@@ -1618,6 +1618,54 @@ def videolar_uret(cikti, simdi, generated, saglik=None):
     return dict(generated=generated, videolar=out, saglik=saglik or {}, kanallar=sorted({(v['sid'], v['kanal']) for v in out}),
                 not_='Videolar kanalların kendi YouTube sayfasına bağlanır; içerik hakları kanallara aittir.')
 
+def sosyal_uret(cikti, simdi, generated):
+    """Sosyal medya paylaşım masası: TechTurco (teknoloji/oto/yz/siber/bilim/savunma/oyun) ve Okan Gündem (kesin paylaşılır gündem)."""
+    TT_ALAN = {'tekno', 'yz', 'siber', 'oto', 'bilim', 'oyun', 'savunma'}
+    OG_ALAN = {'gundem', 'ekonomi', 'siyaset', 'adana', 'eglence'}
+    OG_RED = re.compile(r"maç sonucu|maç(ın)? özeti|mağlup etti|yendi|itiraf[ıiI]|kapıcı muamelesi|dizi seti|veda ziyareti|trafik kazas|kafa kafaya çarpıştı|gözaltına alındı|tutuklama talebiyle", re.I)
+    TT_RED = re.compile(r"\b(cheat|walkthrough|tier list|inceleme|review:)\b|çarpıştı|trafik kazas|feci kaza|kafa kafaya|şarampole|ölü ve yaralı|kişi yaralandı|hayatını kaybetti", re.I)
+    def kart(c, etiket, neden):
+        return dict(id=c['id'], t=c['t'], s=c['s'][:180], i=c['i'], l=c['l'], dil=c['dil'], diller=c['diller'],
+                    ks=c['ks'], kb=c['kb'], ilk=c['ilk'], son=c['son'], alanlar=c['alanlar'],
+                    kaynaklar=c['kaynaklar'][:6], kanit=c['kanit'], etiket=etiket, neden=neden,
+                    og=c['og'][:6], farkli=c['farkli'][:3])
+    tt_aday, og_aday = [], []
+    for c, og, bas in cikti:
+        if c['elen'] or (simdi - c['son']) > 48 * 3600: continue
+        t = bas['t']; al = set(c['alanlar']); id_kat, id_p = iddiali_bul(t, c['alanlar'])
+        yas_k = math.exp(-(simdi - c['son']) / 3600 / 16)
+        # 1) TechTurco: teknoloji, yapay zekâ, otomobil, siber, bilim, savunma, oyun
+        if (al & TT_ALAN) and c['kb'] >= 2 and not TT_RED.search(t):
+            if KURUMSAL_B2B.search(t) and not TUKETICI_ETKI.search(t) and not TURKIYE.search(t):
+                pass
+            else:
+                p = (min(c['kb'], 10) * 3.0 + c['h6'] * 1.8 + (5.0 if c.get('_uzman') else 0)
+                     + (8.0 if TUKETICI_ETKI.search(t) else 0) + (5.0 if c['n_tr'] >= 1 else 0) + id_p * 0.8) * yas_k
+                if c['dil'] not in ('tr', 'en'): p *= 0.55
+                et = ('Otomobil' if 'oto' in al else 'Yapay zekâ' if 'yz' in al else 'Siber güvenlik' if 'siber' in al
+                      else 'Savunma' if 'savunma' in al else 'Tüketici tekno' if TUKETICI_ETKI.search(t)
+                      else 'Bilim' if 'bilim' in al else 'Oyun' if 'oyun' in al else 'Teknoloji')
+                ned = '%d kaynak · %s' % (c['kb'], 'uzman kaynaklı' if c.get('_uzman') else 'çok kaynaklı')
+                tt_aday.append((p, kart(c, et, ned)))
+        # 2) Okan Gündem: sosyal medyada kesin paylaşılır gündem (cebe dokunan, emsal karar, yasak, büyük olay)
+        if (al & OG_ALAN) and not OG_RED.search(t) and not (al <= {'spor'}):
+            cep = ('cep' in id_kat) or bool(TUKETICI_ETKI.search(t))
+            huk = 'hukuk' in id_kat
+            if c['kb'] < 3 and not (c['kb'] >= 2 and (cep or huk) and c['n_tr'] >= 1): continue
+            if any(ad in c.get('_ceza', ()) for ad in ('magazin itirafi/polemik', 'rutin siyasi demeç/polemik', 'tekil trafik/kaza/asayiş', 'magazin dedikodusu', 'sıradan hava/ulaşım duyurusu')):
+                continue
+            p = (min(c['kb'], 12) * 2.8 + c['h6'] * 1.8 + (14.0 if cep else 0) + (10.0 if huk else 0)
+                 + (6.0 if TURKIYE.search(t) or c['n_tr'] >= 2 else 0) + id_p * 1.2) * yas_k
+            if c['sadece_yabanci'] and not TURKIYE.search(t): p *= 0.55
+            et = ('Cebe dokunuyor' if cep else 'Hukuk / Karar' if huk else 'Ekonomi' if 'ekonomi' in al
+                  else 'Türkiye gündem' if (TURKIYE.search(t) or c['n_tr'] >= 1) else 'Dünya')
+            ned = '%d bağımsız kaynak' % c['kb']
+            og_aday.append((p, kart(c, et, ned)))
+    tt_aday.sort(key=lambda x: -x[0])
+    og_aday.sort(key=lambda x: -x[0])
+    return dict(generated=generated, techturco=[x[1] for x in tt_aday[:40]], okangundem=[x[1] for x in og_aday[:40]])
+
+
 def main():
     j = json.load(open('site/feeds.json', encoding='utf-8'))
     src = {s['id']: s for s in json.load(open('sources.json', encoding='utf-8'))}
@@ -1675,6 +1723,7 @@ def main():
     yaz('reels.json', dict(generated=j['generated'], adaylar=reels_json, elenen=dict(elenen_say),
                            kriterler=[dict(k=k, w=w, ad=a) for k, w, a in KRITER],
                            not_='Tahmini editoryal değerlendirmedir (kural tabanlı), viral garantisi değildir.'))
+    yaz('sosyal.json', sosyal_uret(cikti, simdi, j['generated']))
     yaz('surum.json', dict(generated=j['generated']))   # arayüz tazelik yoklaması için (ozet.json 300 KB yerine birkaç bayt)
     yaz('videolar.json', videolar_uret(cikti, simdi, j['generated'], video_saglik(src, dur, simdi)))
     # ana ekran
