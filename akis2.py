@@ -284,6 +284,7 @@ ELE = [
                                           r"tanıtıldı[:!,]?\s*(işte )?(özellikleri|fiyatı|teknik)|(satışa|piyasaya) (sunuldu|çıktı)[:!,]?\s*(işte )?(fiyatı|özellikleri)|teknik özellikleri|"
                                           r"\bprice,? (and )?(specs|specifications|availability|release date)\b|\bspecs,? (and )?price\b|\bfull specs?\b|\bspecs and features\b|launch(es|ed)? with .{0,40}\bprice\b)", re.I | re.S)),
  ('yerel duyuru/kurs', re.compile(r"deneme sınav\w*|\bkurs(u|lar\w*|una|a)?\b.{0,40}\b(başladı|açıldı|kayıt\w*|başvuru\w*)|\b(ücretsiz|yeni) kurs\w*|\bkurs kayıt\w*|halk eğitim\w*|meslek edindirme|etüt merkez\w*|\beğitim desteği\b.{0,30}\bücretsiz|\bücretsiz\b.{0,30}\beğitim desteği", re.I)),
+ ('mac skoru', re.compile(r"^(?!.*" + BUYUK_MAC.pattern + r"|.*" + SKANDAL.pattern + r").*(?:\bmaç sonucu\b|\bmaç(ın)? özeti\b|\b\d{1,3}\s?[-–]\s?\d{1,3}\s*(?:mağlup etti|yendi|yenildi|berabere kaldı))", re.I | re.S)),
  ('canlı blog', re.compile(r"^[^\wÇĞİÖŞÜçğıöşü]*(?:live|canl[ıiI]|watch|izle)\s*[:|\-–—]|live updates|liveblog|live blog|canlı (anlatım|blog)|son dakika gelişmeleri|minute[- ]by[- ]minute", re.I)),
 ]
 ELE_ALAN = {'rutin mac ozeti/sonucu': {'spor'}, 'urun tanitim/fiyat sayfasi': {'tekno', 'oto', 'oyun', 'yz'}}
@@ -310,6 +311,8 @@ CEZA = [
  ('tekil trafik/kaza/asayiş', re.compile(r"\b(trafik|şerit|makas|drift|alkollü|ehliyetsiz|hız sınırı|yol verme|sürücü\w*|şoför\w*)\b.{0,70}\bceza\w*|\bceza\w*\b.{0,40}\b(sürücü\w*|şoför\w*)\b|"
                                          r"\bkaza(da|sında|yı|yla|ya)?\b.{0,40}\b(yaralandı|öldü|hayatını kaybetti|ceza\w*)|\bkaza yap(an|tı)\b|göçük altında|toprak kayması\w*.{0,20}\bişçi|"
                                          r"\b(kavga\w*|bıçakl\w*|silahl\w*|darp\w*)\b.{0,50}\b(yaralandı|gözaltı\w*|ceza\w*|tutuklan\w*)", re.I), 20, ('gundem', 'tekno')),
+ ('magazin itirafi/polemik', re.compile(r"\b(itiraf[ıiI]|kapıcı muamelesi|dizi seti|oyuncusundan|şarkıcıdan|ünlü oyuncunun|set arkası|yıllar sonra itiraf)\b", re.I), 18, ('gundem', 'eglence')),
+ ('rutin siyasi demeç/polemik', re.compile(r"^(?!.*\b(zam\w*|vergi\w*|indirim\w*|yasak\w*|yasa\w*|karar\w*|dava\w*|ceza\w*|maaş\w*|emekli\w*|kira\w*|asgari ücret|kredi\w*|faiz\w*|enflasyon\w*|siber|hack\w*|güvenlik açığ)\b).*(\b(çıkışı|eleştirisi|tepkisi|veda ziyareti|ziyareti)\b|basınından .{0,30}itiraf)", re.I | re.S), 16, ('gundem',)),
  ('yalnız ABD pazarı', re.compile(r"\b(us-only|only in the us|yalnızca abd|sadece abd|verizon|t-mobile|at&t|walmart|costco|best buy)\b", re.I), 8, ('tekno',)),
 ]
 CEZA_ISTISNA = {'sıradan transfer söylentisi': re.compile(r"\b(rekor\w*|record|tarihi|en pahalı|most expensive|bedava|free transfer)\b|" + BUYUK_MAC.pattern, re.I),
@@ -779,8 +782,12 @@ def reels_puanla(c, og, bas, metin, simdi, kay_ad):
     for a in kr: kr[a] = round(max(0, min(10, kr[a])), 1)
     p = sum(kr[k] * w for k, w, _ in KRITER) / 10.0
     # 2026-11-21: Türkiye'de cebe dokunan konu (akaryakıt, zam, indirim, vergi, maaş, faiz, kira, enerji fiyatı) Okan'ın en çok izlenen türü: ek +8
-    if kr['iddiali'] >= 9 and 'cep' in iddiali_bul(t, c['alanlar'])[0]: p += CEP_EK
+    id_kat = iddiali_bul(t, c['alanlar'])[0]
+    if kr['iddiali'] >= 9 and 'cep' in id_kat: p += CEP_EK
+    # 2026-11-29: 4+ bağımsız kaynakta doğrulanmış tüketici/cebe dokunan viral olaylar öne; 2 kaynaklı zayıf gündem geriye
+    if c['kb'] >= 4 and TUKETICI_ETKI.search(t) and not HASSAS.search(t): p += 5
     ceza = []
+    if c['kb'] == 2 and not (set(id_kat) & {'cep', 'guvenlik', 'hukuk'}) and 'siyaset' not in c['alanlar']: p -= 5; ceza.append('düşük kaynaklı zayıf konu')
     for ad, rx, d, alanlar in CEZA:
         if set(c['alanlar']) & set(alanlar) and rx.search(t) and not (ad.startswith('rutin') and carpici_gercek(t)) and not (ad in CEZA_ISTISNA and CEZA_ISTISNA[ad].search(t)):
             p -= d; ceza.append(ad)
@@ -807,7 +814,7 @@ def reels_puanla(c, og, bas, metin, simdi, kay_ad):
         if rx.search(t): elen = ad; break
     return round(max(0, p), 1), kr, ceza, elen
 
-REELS_ESIK = 48        # 2026-11-18: 38'den yükseltildi (187 aday 'aşırı' bulundu)
+REELS_ESIK = 52        # 2026-11-29: 48'den yükseltildi (alakasız/vasat gündem haberleri girmesin)
 REELS_TOPLAM = 40      # 2026-11-21 (tasarım-7): daha az, daha iddialı; liste dolmazsa doldurulmaz
 REELS_PROFIL = 15      # kesin sınır: bir kart dolu profile sayılmaz (kartın profil listesinden düşer)
 REELS_GUC3, REELS_GUC2 = 65, 56
@@ -1451,15 +1458,18 @@ GELISTIRICI = re.compile(r"\b(github|gitlab|stack ?overflow|npm\b|pypi|rustlang|
 # Kod terimi geçse de asıl konusu tüketici ürünü olan başlık kalır (ör. 'ChatGPT ve Codex yeni modelle güncellendi', telefonda yapay zekâyla uygulama).
 TUKETICI = re.compile(r"chatgpt|\bgpt-\d|gemini (app|uygulama)|iphone|ipad|galaxy|xiaomi|pixel \d|playstation|xbox|nintendo|\bgta\b|whatsapp|instagram", re.I)
 
-# Loto sonuç/sorgulama sayfaları, çıplak vergi dairesi/mahkeme/icra ilanları ve SEO biyografi kalıpları kümelere de girmez.
+# Loto sonuç/sorgulama sayfaları, çıplak vergi dairesi/mahkeme/icra ilanları, SEO biyografi/tık tuzağı ve yabancı rehber spamı kümelere de girmez.
 AKIS_COP = re.compile(
-    r"(?:süper loto|say[ıiI]sal loto|ç[ıiI]lg[ıiI]n say[ıiI]sal|şans topu|on numara)\b|"
+    r"(?:süper loto|say[ıiI]sal loto|ç[ıiI]lg[ıiI]n say[ıiI]sal|şans topu|on numara|lotof[aá]cil)\b|"
     r"m[iİ]ll[iİ] p[iİ]yango.{0,35}(?:sonuç|çek[iİ]l[iİ]ş|numara|b[iİ]let|sorgula)|"
     r"\bsorgulama ekran[ıiI]\b|sonuç(?:lar[ıiI])?\s+sorgulama\b|"
     r"\bverg[iİ] da[iİ]res[iİ] müdürlüğü\b(?!.{0,45}\b(?:bask[ıiI]n|yolsuzluk|soruşturma|gözalt[ıiI]|tutuklan|yang[ıiI]n|patlama|protesto|grev|rüşvet|operasyon)\b)|"
     r"\b\d+\.\s*(?:asl[iİ]ye|sulh|ağ[ıiI]r)\s+(?:hukuk|ceza)\s+mahkemes[iİ]\s*$|"
+    r"\bt\.c\.\s+[\wçğıöşüÇĞİÖŞÜ\s]{2,35}(?:sulh|asl[iİ]ye)\s+(?:hukuk|ceza)\b|"
     r"\bicra (?:müdürlüğü|dairesi)(?:nden)? ilan\b|"
-    r"\bk[iİ]md[iİ]r,\s*kaç yaş[ıiI]nda\b",
+    r"\bk[iİ]md[iİ]r,\s*kaç yaş[ıiI]nda\b|"
+    r"okullar tatil mi|yarın okullar tatil|hangi kanalda\??\s*$|saat kaçta\??\s*$|ne zaman yatacak|"
+    r"\bcheat codes?\b|all working cheats|\bprice,\s*specifications?\b|\bfull specifications?\b|\bwalkthrough\b|\btier list\b",
     re.I,
 )
 
@@ -1548,6 +1558,10 @@ def kumeler_kur(kumeler, simdi):
         # sıcaklık: yalnız çok kaynaklı konular "sıcak" sayılır
         for w, hh in (('1', h1), ('6', h6), ('24', h24)):
             c['sicak' + w] = round(hh[1] * 3 + hh[0] * .7, 1) if (kb >= 2 and hh[1] >= 1) else 0
+        c['_uzman'] = any(o.get('tip') in ('uzman teknoloji', 'sirket duyurusu') for o in og)
+        # Bugün Öne Çıkanlar: rutin maç sonuçları ve tekil yerel trafik kazaları tepeyi işgal etmesin
+        if any(rx.search(bas['t']) for ad, rx in ELE if ad == 'rutin mac ozeti/sonucu') or any(rx.search(bas['t']) for ad, rx, _, _ in CEZA if ad == 'tekil trafik/kaza/asayiş'):
+            for w in ('1', '6', '24'): c['sicak' + w] = round(c['sicak' + w] * .45, 1)
         # yükselen: yoğunluk x çeşitlilik x ivme (hesap kullanıcıya gösterilir)
         yog_s = h6[0]; cesit = h6[1]; ivme = (h6[0] + 1) / (h6[2] + 1)
         c['yuk'] = dict(yogunluk=yog_s, cesit=cesit, ivme=round(ivme, 2), puan=round(math.log2(1 + yog_s) * math.log2(1 + cesit) * min(ivme, 6), 2) if (kb >= 2 and yog_s >= 2) else 0,
@@ -1635,11 +1649,18 @@ def main():
     def sade(c):
         return {k: v for k, v in c.items() if not k.startswith('_') and k not in OKUNMAYAN and k not in ('yuk', 'r', 'elen', 'kategoriler', 'plat_topluluk', 'sadece_yabanci', 'n_tr', 'ulkeler', 'liderler', 'markalar')}
     alan_json = {}
+    _tekno_oyun_rehber = re.compile(r"\b(inceleme|review:|cheat|walkthrough|guide|fps test)\b", re.I)
+    def alan_skor(c, a):
+        baz = (min(c['kb'], 10) * 2 + c['h6'] * 1.5 + c['h24'] * .3)
+        if a in ('tekno', 'yz', 'siber'):
+            if c.get('_uzman'): baz += 5.0
+            if c.get('dil') not in ('tr', 'en'): baz *= .55
+            if a == 'tekno' and _tekno_oyun_rehber.search(c.get('t', '')): baz *= .35
+        return baz * math.exp(-(simdi - c['son']) / 3600 / 14)
     for a in ALANLAR:
         lst = [c for c, _, _ in cikti if a in c['alanlar']]
-        lst.sort(key=lambda c: -(c['son'] / 3600.0 - 6 * max(0, 3 - c['kb']) / 3.0 * 0 + 0) if False else -c['son'])
-        # alan içi sıralama: yakın zamanda güncellenen ve çok kaynaklı öne
-        lst.sort(key=lambda c: -(min(c['kb'], 10) * 2 + c['h6'] * 1.5 + c['h24'] * .3) * math.exp(-(simdi - c['son']) / 3600 / 14))
+        # alan içi sıralama: yakın zamanda güncellenen, çok kaynaklı ve (teknolojide) birinci el uzman kaynaklı öne
+        lst.sort(key=lambda c: -alan_skor(c, a))
         sec = lst[:KUME_ALAN_SINIR]
         var = {c['id'] for c in sec}
         ayrilan = Counter()
