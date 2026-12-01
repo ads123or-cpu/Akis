@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b0f17">
+<title>Arka Plan Sil · Ücretsiz HD AI Stüdyo</title>
+<style>
+:root{
+  --bg:#0b0f17;
+  --s1:#121826;
+  --s2:#1a2234;
+  --s3:#232e45;
+  --bd:rgba(255,255,255,.09);
+  --tx:#f3f6fb;
+  --mu:#94a3b8;
+  --ac:#38bdf8;
+  --gr:#22c55e;
+  --or:#f59e0b;
+  --rd:#ef4444;
+  --pu:#a78bfa;
+  --r:16px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;line-height:1.45;min-height:100vh}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:none;background:none}
+.wrap{max-width:1280px;margin:0 auto;padding:16px 18px 40px}
+
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#0ea5e9,#8b5cf6);display:grid;place-items:center;font-size:20px;box-shadow:0 8px 24px rgba(14,165,233,.28)}
+.brand h1{margin:0;font-size:19px;letter-spacing:-.02em}
+.brand p{margin:0;font-size:12px;color:var(--mu)}
+.privacy-pill{display:flex;align-items:center;gap:7px;background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.3);color:#86efac;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:600}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+@media (max-width:960px){.layout{grid-template-columns:1fr}}
+
+.stage-card{background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:12px}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.tb-group{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.btn{padding:8px 12px;border-radius:10px;background:var(--s2);border:1px solid var(--bd);font-size:12.5px;font-weight:600;display:inline-flex;align-items:center;gap:6px;transition:.15s}
+.btn:hover:not(:disabled){background:var(--s3);border-color:rgba(255,255,255,.18)}
+.btn:disabled{opacity:.42;cursor:not-allowed}
+.btn.active{background:rgba(56,189,248,.18);border-color:var(--ac);color:var(--ac)}
+.btn.primary{background:linear-gradient(135deg,#0ea5e9,#22c55e);color:#041219;border:none;font-weight:700}
+.btn.primary:hover:not(:disabled){filter:brightness(1.07)}
+.btn.warn{background:rgba(245,158,11,.15);border-color:rgba(245,158,11,.4);color:#fcd34d}
+
+.dropzone{position:relative;min-height:460px;border-radius:14px;border:1.5px dashed rgba(255,255,255,.16);background:
+  linear-gradient(45deg,#182030 25%,transparent 25%),
+  linear-gradient(-45deg,#182030 25%,transparent 25%),
+  linear-gradient(45deg,transparent 75%,#182030 75%),
+  linear-gradient(-45deg,transparent 75%,#182030 75%);
+  background-size:20px 20px;background-position:0 0,0 10px,10px -10px,-10px 0;background-color:#101623;
+  display:grid;place-items:center;overflow:hidden;user-select:none;touch-action:none}
+.dropzone.drag{border-color:var(--ac);box-shadow:0 0 0 3px rgba(56,189,248,.22) inset}
+.empty-state{text-align:center;padding:34px 20px;max-width:440px}
+.empty-ico{font-size:42px;margin-bottom:8px}
+.empty-state h2{margin:0 0 6px;font-size:18px}
+.empty-state p{margin:0 0 16px;font-size:13px;color:var(--mu)}
+.empty-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+
+.canvas-wrap{position:relative;display:none;max-width:100%;max-height:580px;line-height:0}
+.canvas-wrap.show{display:inline-block}
+canvas#preview{max-width:100%;max-height:560px;border-radius:8px;display:block;box-shadow:0 12px 34px rgba(0,0,0,.45)}
+.split-line{position:absolute;top:0;bottom:0;width:2px;background:#fff;box-shadow:0 0 10px rgba(0,0,0,.8);pointer-events:none;display:none}
+.split-handle{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;background:#fff;color:#0b0f17;display:grid;place-items:center;font-weight:800;font-size:13px;box-shadow:0 4px 16px rgba(0,0,0,.45)}
+.brush-cursor{position:fixed;pointer-events:none;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.6);display:none;z-index:60;transform:translate(-50%,-50%)}
+
+.overlay-busy{position:absolute;inset:0;background:rgba(11,15,23,.82);backdrop-filter:blur(6px);display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;z-index:20}
+.overlay-busy.show{display:flex}
+.spinner{width:38px;height:38px;border-radius:50%;border:3px solid rgba(255,255,255,.15);border-top-color:var(--ac);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.prog-bar{width:min(320px,85%);height:8px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.prog-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--ac),var(--gr));transition:width .2s}
+.busy-sub{font-size:12px;color:var(--mu);max-width:340px}
+
+.batch-strip{display:none;gap:8px;overflow-x:auto;padding:4px 0}
+.batch-strip.show{display:flex}
+.batch-item{position:relative;flex:0 0 68px;height:68px;border-radius:10px;overflow:hidden;border:2px solid transparent;background:var(--s2);cursor:pointer}
+.batch-item.active{border-color:var(--ac)}
+.batch-item img{width:100%;height:100%;object-fit:cover;display:block}
+.batch-badge{position:absolute;right:3px;bottom:3px;font-size:10px;padding:1px 5px;border-radius:99px;background:rgba(0,0,0,.78);font-weight:700}
+.batch-badge.ok{color:#4ade80}.batch-badge.err{color:#f87171}
+
+.panel{background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:14px}
+.sec-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--bg);padding:4px;border-radius:11px;border:1px solid var(--bd)}
+.sec-tab{padding:7px 4px;border-radius:8px;font-size:11.5px;font-weight:700;color:var(--mu);text-align:center}
+.sec-tab.active{background:var(--s2);color:var(--tx)}
+.pane{display:none;flex-direction:column;gap:12px}
+.pane.active{display:flex}
+
+.field{display:flex;flex-direction:column;gap:6px}
+.field-head{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:600;color:#cbd5e1}
+.field-head span.val{color:var(--ac);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--ac);cursor:pointer}
+.seg{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.seg.three{grid-template-columns:repeat(3,1fr)}
+.seg.five{grid-template-columns:repeat(5,1fr)}
+.chip{padding:7px 6px;border-radius:9px;background:var(--s2);border:1px solid var(--bd);font-size:11.5px;font-weight:600;text-align:center;color:var(--mu)}
+.chip.active{background:rgba(56,189,248,.16);border-color:var(--ac);color:var(--tx)}
+
+.swatches{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.swatch{width:30px;height:30px;border-radius:9px;border:2px solid rgba(255,255,255,.15);cursor:pointer;position:relative}
+.swatch.active{border-color:#fff;transform:scale(1.08)}
+.swatch.checker{background:
+  linear-gradient(45deg,#475569 25%,transparent 25%),
+  linear-gradient(-45deg,#475569 25%,transparent 25%),
+  linear-gradient(45deg,transparent 75%,#475569 75%),
+  linear-gradient(-45deg,transparent 75%,#475569 75%);
+  background-size:10px 10px;background-position:0 0,0 5px,5px -5px,-5px 0;background-color:#1e293b}
+.color-pick{width:32px;height:30px;padding:0;border:none;border-radius:8px;overflow:hidden;cursor:pointer;background:none}
+
+.export-box{border-top:1px solid var(--bd);padding-top:12px;display:flex;flex-direction:column;gap:8px}
+.export-row{display:flex;gap:8px}
+.export-row .btn{flex:1;justify-content:center;padding:10px}
+.hint{font-size:11.5px;color:var(--mu)}
+.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#0f1d17;border:1px solid rgba(34,197,94,.5);color:#bbf7d0;padding:9px 16px;border-radius:999px;font-size:13px;font-weight:600;display:none;z-index:80;box-shadow:0 10px 28px rgba(0,0,0,.5)}
+.toast.show{display:block}
+</style>
+</head>
+<body>
+<div class="toast" id="toast"></div>
+<div class="brush-cursor" id="brushCursor"></div>
+
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="logo">✂️</div>
+      <div>
+        <h1>Arka Plan Sil · AI Stüdyo</h1>
+        <p>Tam çözünürlük · Filigransız · Rötuş fırçası, kontur, bokeh &amp; toplu işlem</p>
+      </div>
+    </div>
+    <div class="privacy-pill">🔒 %100 Tarayıcı İçi · Sunucuya Yüklenmez</div>
+  </header>
+
+  <div class="layout">
+    <!-- Sol: Önizleme ve araç çubuğu -->
+    <section class="stage-card">
+      <div class="toolbar">
+        <div class="tb-group">
+          <button class="btn" id="pickBtn">📁 Fotoğraf Seç</button>
+          <button class="btn" id="sampleBtn">🧪 Örnek Dene</button>
+          <select class="btn" id="modelSelect" aria-label="AI Kalitesi">
+            <option value="isnet_quint8" selected>⚡ Hızlı AI (~40 MB)</option>
+            <option value="isnet_fp16">✨ Stüdyo HD AI (~80 MB)</option>
+          </select>
+        </div>
+        <div class="tb-group">
+          <button class="btn" id="splitBtn" disabled>◧ Öncesi / Sonrası</button>
+          <button class="btn" id="reprocessBtn" disabled>🔄 Yeniden Ayır</button>
+        </div>
+      </div>
+
+      <div class="dropzone" id="dropzone">
+        <div class="empty-state" id="emptyState">
+          <div class="empty-ico">🖼️</div>
+          <h2>Fotoğrafı Sürükle Bırak veya Yapıştır (⌘V / Ctrl+V)</h2>
+          <p>Birden fazla fotoğrafı aynı anda seçebilirsin. Yapay zekâ doğrudan cihazında çalışır; ilk seferde model önbelleğe iner, sonrası saniyeler sürer.</p>
+          <div class="empty-actions">
+            <button class="btn primary" id="emptyPickBtn">Fotoğraf Seç (Tek / Çoklu)</button>
+            <button class="btn" id="emptySampleBtn">Örnek Görselle Test Et</button>
+          </div>
+        </div>
+
+        <div class="canvas-wrap" id="canvasWrap">
+          <canvas id="preview"></canvas>
+          <div class="split-line" id="splitLine"><div class="split-handle">↔</div></div>
+        </div>
+
+        <div class="overlay-busy" id="busyOverlay">
+          <div class="spinner"></div>
+          <strong id="busyTitle">Yapay zekâ hazırlanıyor…</strong>
+          <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
+          <div class="busy-sub" id="busySub">İlk kullanımda AI modeli tarayıcı önbelleğine indirilir, sonraki fotoğraflarda tekrar indirilmez.</div>
+        </div>
+      </div>
+
+      <div class="batch-strip" id="batchStrip"></div>
+      <div class="toolbar">
+        <span class="hint" id="metaInfo">Henüz görsel seçilmedi.</span>
+        <span class="hint">İpucu: Fırça modundayken [ / ] veya kaydırıcı ile fırça boyutu ayarlanır.</span>
+      </div>
+    </section>
+
+    <!-- Sağ: Gelişmiş Stüdyo Kontrolleri -->
+    <aside class="panel">
+      <div class="sec-tabs">
+        <button class="sec-tab active" data-pane="bg">Arka Plan</button>
+        <button class="sec-tab" data-pane="refine">Kenar &amp; Efekt</button>
+        <button class="sec-tab" data-pane="brush">Rötuş Fırçası</button>
+        <button class="sec-tab" data-pane="canvas">Boyut</button>
+      </div>
+
+      <!-- 1. Arka Plan -->
+      <div class="pane active" id="pane-bg">
+        <div class="field">
+          <div class="field-head"><span>Arka Plan Türü</span></div>
+          <div class="seg five">
+            <button class="chip active" data-bgmode="transparent">Şeffaf</button>
+            <button class="chip" data-bgmode="color">Renk</button>
+            <button class="chip" data-bgmode="gradient">Gradyan</button>
+            <button class="chip" data-bgmode="blur">Bokeh</button>
+            <button class="chip" data-bgmode="image">Görsel</button>
+          </div>
+        </div>
+
+        <div class="field" id="bgColorBox" style="display:none">
+          <div class="field-head"><span>Düz Renk Seç</span></div>
+          <div class="swatches" id="colorSwatches">
+            <button class="swatch active" data-color="#ffffff" style="background:#ffffff" title="Beyaz"></button>
+            <button class="swatch" data-color="#0b0f17" style="background:#0b0f17" title="Koyu Siyah"></button>
+            <button class="swatch" data-color="#ef4444" style="background:#ef4444" title="Kırmızı"></button>
+            <button class="swatch" data-color="#0ea5e9" style="background:#0ea5e9" title="Mavi"></button>
+            <button class="swatch" data-color="#22c55e" style="background:#22c55e" title="Yeşil"></button>
+            <button class="swatch" data-color="#f59e0b" style="background:#f59e0b" title="Sarı"></button>
+            <button class="swatch" data-color="#f1f5f9" style="background:#f1f5f9" title="Stüdyo Gri"></button>
+            <input type="color" class="color-pick" id="customColor" value="#ffffff" title="Özel Renk">
+          </div>
+        </div>
+
+        <div class="field" id="bgGradBox" style="display:none">
+          <div class="field-head"><span>Stüdyo Gradyanları</span></div>
+          <div class="swatches" id="gradSwatches">
+            <button class="swatch active" data-grad="linear-gradient(135deg,#0ea5e9,#6366f1)" style="background:linear-gradient(135deg,#0ea5e9,#6366f1)"></button>
+            <button class="swatch" data-grad="linear-gradient(135deg,#f97316,#ec4899)" style="background:linear-gradient(135deg,#f97316,#ec4899)"></button>
+            <button class="swatch" data-grad="linear-gradient(135deg,#10b981,#06b6d4)" style="background:linear-gradient(135deg,#10b981,#06b6d4)"></button>
+            <button class="swatch" data-grad="linear-gradient(135deg,#1e293b,#0f172a)" style="background:linear-gradient(135deg,#1e293b,#0f172a)"></button>
+            <button class="swatch" data-grad="linear-gradient(135deg,#fde047,#f97316)" style="background:linear-gradient(135deg,#fde047,#f97316)"></button>
+            <button class="swatch" data-grad="linear-gradient(135deg,#e2e8f0,#cbd5e1)" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1)"></button>
+          </div>
+        </div>
+
+        <div class="field" id="bgBlurBox" style="display:none">
+          <div class="field-head"><span>Portre Bulanıklığı (Bokeh)</span><span class="val" id="blurVal">12 px</span></div>
+          <input type="range" id="blurRange" min="2" max="32" value="12">
+          <span class="hint">Orijinal arka planı DSLR lens gibi bulanıklaştırır, özneyi keskin bırakır.</span>
+        </div>
+
+        <div class="field" id="bgImgBox" style="display:none">
+          <div class="field-head"><span>Özel Arka Plan Fotoğrafı</span></div>
+          <button class="btn" id="pickBgImgBtn">🌄 Arka Plan Görseli Yükle</button>
+          <input type="file" id="bgImgInput" accept="image/*" hidden>
+        </div>
+      </div>
+
+      <!-- 2. Kenar & Efekt -->
+      <div class="pane" id="pane-refine">
+        <div class="field">
+          <div class="field-head"><span>Kenar Yumuşatma (Feather)</span><span class="val" id="featherVal">0 px</span></div>
+          <input type="range" id="featherRange" min="0" max="6" step="0.5" value="0">
+        </div>
+        <div class="field">
+          <div class="field-head"><span>Beyaz Hale Temizliği (Kenar Sıkılaştır)</span><span class="val" id="trimVal">0</span></div>
+          <input type="range" id="trimRange" min="0" max="40" step="2" value="0">
+          <span class="hint">Saç veya ürün etrafındaki yarı saydam beyaz kenarları keskinleştirir.</span>
+        </div>
+        <div class="field">
+          <div class="field-head"><span>Stüdyo Gölgesi</span></div>
+          <div class="seg three">
+            <button class="chip active" data-shadow="none">Yok</button>
+            <button class="chip" data-shadow="soft">Yumuşak</button>
+            <button class="chip" data-shadow="studio">Stüdyo</button>
+          </div>
+        </div>
+        <div class="field">
+          <div class="field-head"><span>Dış Çizgi (YouTube / Reels Kapak Konturu)</span><span class="val" id="strokeVal">0 px</span></div>
+          <input type="range" id="strokeRange" min="0" max="24" step="1" value="0">
+          <div class="swatches" id="strokeSwatches">
+            <button class="swatch active" data-scolor="#ffffff" style="background:#ffffff" title="Beyaz"></button>
+            <button class="swatch" data-scolor="#fde047" style="background:#fde047" title="Sarı"></button>
+            <button class="swatch" data-scolor="#38bdf8" style="background:#38bdf8" title="Camgöbeği"></button>
+            <button class="swatch" data-scolor="#ef4444" style="background:#ef4444" title="Kırmızı"></button>
+            <button class="swatch" data-scolor="#000000" style="background:#000000" title="Siyah"></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Manuel Rötuş Fırçası -->
+      <div class="pane" id="pane-brush">
+        <div class="field">
+          <div class="field-head"><span>Fırça Modu</span></div>
+          <div class="seg three">
+            <button class="chip active" data-brush="off">Kapalı</button>
+            <button class="chip" data-brush="erase">🧹 Sil</button>
+            <button class="chip" data-brush="restore">✨ Geri Getir</button>
+          </div>
+        </div>
+        <div class="field">
+          <div class="field-head"><span>Fırça Boyutu</span><span class="val" id="brushSizeVal">34 px</span></div>
+          <input type="range" id="brushSizeRange" min="6" max="140" value="34">
+        </div>
+        <div class="tb-group">
+          <button class="btn" id="undoMaskBtn" disabled>↩ Geri Al</button>
+          <button class="btn warn" id="resetMaskBtn" disabled>Maskeyi Sıfırla</button>
+        </div>
+        <span class="hint">Yapay zekânın eksik bıraktığı yerleri <strong>Geri Getir</strong>, fazla kalan yerleri <strong>Sil</strong> ile doğrudan önizleme üzerinde boya.</span>
+      </div>
+
+      <!-- 4. Tuval / Kırpma -->
+      <div class="pane" id="pane-canvas">
+        <div class="field">
+          <div class="field-head"><span>Tuval Oranı</span></div>
+          <div class="seg five">
+            <button class="chip active" data-ratio="orig">Orijinal</button>
+            <button class="chip" data-ratio="1:1">1:1</button>
+            <button class="chip" data-ratio="4:5">4:5</button>
+            <button class="chip" data-ratio="9:16">9:16</button>
+            <button class="chip" data-ratio="16:9">16:9</button>
+          </div>
+        </div>
+        <div class="field">
+          <div class="field-head"><span>Özne Ölçeği</span><span class="val" id="scaleVal">%100</span></div>
+          <input type="range" id="scaleRange" min="40" max="150" value="100">
+        </div>
+        <div class="field">
+          <div class="field-head"><span>Dikey Konum</span><span class="val" id="offsetYVal">0%</span></div>
+          <input type="range" id="offsetYRange" min="-40" max="40" value="0">
+        </div>
+      </div>
+
+      <!-- Dışa Aktarım -->
+      <div class="export-box">
+        <div class="field">
+          <div class="field-head"><span>İndirme Biçimi</span><span class="val" id="fmtNote">Şeffaf HD PNG</span></div>
+          <div class="seg three">
+            <button class="chip active" data-fmt="png">PNG</button>
+            <button class="chip" data-fmt="webp">WebP</button>
+            <button class="chip" data-fmt="jpg">JPG</button>
+          </div>
+        </div>
+        <div class="export-row">
+          <button class="btn primary" id="downloadBtn" disabled>⬇ Tam Kalite İndir</button>
+          <button class="btn" id="copyBtn" disabled>📋 Kopyala</button>
+        </div>
+        <button class="btn" id="downloadAllBtn" style="display:none;justify-content:center">⬇ Tüm Fotoğrafları İndir</button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<input type="file" id="fileInput" accept="image/*" multiple hidden>
+
+<script type="module">
+const CDN_URL = "https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.7/+esm";
+let removeBackgroundFn = null;
+
+const $ = id => document.getElementById(id);
+const preview = $("preview");
+const pctx = preview.getContext("2d");
+
+const S = {
+  items: [], // {id, name, file, origCanvas, aiMaskCanvas, maskCanvas, undoStack:[], status:'idle'|'done'|'err', ms:0}
+  activeIdx: -1,
+  bgMode: "transparent",
+  bgColor: "#ffffff",
+  bgGrad: "linear-gradient(135deg,#0ea5e9,#6366f1)",
+  blurPx: 12,
+  bgImage: null,
+  feather: 0,
+  trim: 0,
+  shadow: "none",
+  strokePx: 0,
+  strokeColor: "#ffffff",
+  brushMode: "off", // off | erase | restore
+  brushSize: 34,
+  ratio: "orig",
+  scalePct: 100,
+  offsetYPct: 0,
+  format: "png",
+  splitOn: false,
+  splitPct: 0.5,
+  busy: false
+};
+
+function toast(msg){
+  const t = $("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => t.classList.remove("show"), 2600);
+}
+
+function setBusy(show, title = "", sub = "", pct = null){
+  S.busy = show;
+  $("busyOverlay").classList.toggle("show", show);
+  if(title) $("busyTitle").textContent = title;
+  if(sub) $("busySub").textContent = sub;
+  if(pct !== null) $("progFill").style.width = `${Math.max(4, Math.min(100, pct))}%`;
+}
+
+async function ensureAI(){
+  if(removeBackgroundFn) return removeBackgroundFn;
+  setBusy(true, "Yapay zekâ motoru yükleniyor…", "CDN üzerinden modül alınıyor.", 10);
+  const mod = await import(CDN_URL);
+  removeBackgroundFn = mod.removeBackground;
+  return removeBackgroundFn;
+}
+
+function loadImage(src){
+  return new Promise((res, rej) => {
+    const img = new Image();
+    img.onload = () => res(img);
+    img.onerror = rej;
+    img.src = src;
+  });
+}
+
+function imageToCanvas(img){
+  const c = document.createElement("canvas");
+  c.width = img.naturalWidth || img.width;
+  c.height = img.naturalHeight || img.height;
+  c.getContext("2d").drawImage(img, 0, 0);
+  return c;
+}
+
+function cloneCanvas(src){
+  const c = document.createElement("canvas");
+  c.width = src.width; c.height = src.height;
+  c.getContext("2d").drawImage(src, 0, 0);
+  return c;
+}
+
+async function addFiles(fileList){
+  const files = Array.from(fileList).filter(f => f.type.startsWith("image/"));
+  if(!files.length){ toast("Geçerli bir fotoğraf dosyası seç."); return; }
+  const startIdx = S.items.length;
+  for(const file of files){
+    const url = URL.createObjectURL(file);
+    try{
+      const img = await loadImage(url);
+      const origCanvas = imageToCanvas(img);
+      S.items.push({
+        id: crypto.randomUUID ? crypto.randomUUID() : String(Math.random()),
+        name: file.name.replace(/\.[^.]+$/, "") || "fotograf",
+        file, origCanvas,
+        aiMaskCanvas: null, maskCanvas: null, undoStack: [],
+        status: "idle", ms: 0
+      });
+    }finally{ URL.revokeObjectURL(url); }
+  }
+  S.activeIdx = startIdx;
+  $("emptyState").style.display = "none";
+  $("canvasWrap").classList.add("show");
+  renderBatchStrip();
+  await processQueueFrom(startIdx);
+}
+
+async function processQueueFrom(idx){
+  for(let i = idx; i < S.items.length; i++){
+    if(S.items[i].status === "done") continue;
+    S.activeIdx = i;
+    renderBatchStrip();
+    await runRemovalOn(S.items[i]);
+    renderBatchStrip();
+    if(i === S.activeIdx) renderPreview();
+  }
+  updateControls();
+}
+
+async function runRemovalOn(item){
+  const t0 = performance.now();
+  try{
+    const rm = await ensureAI();
+    const model = $("modelSelect").value;
+    setBusy(true, `Arka plan kaldırılıyor (${item.name})…`, "İlk seferde model tarayıcıya önbelleklenir.", 22);
+    const blob = await rm(item.file, {
+      model,
+      output: { format: "image/png", quality: 1 },
+      progress: (key, current, total) => {
+        if(!total) return;
+        const pct = Math.round((current / total) * 100);
+        const label = key.includes("fetch") ? "AI modeli indiriliyor…" : "Nesne ayrıştırılıyor…";
+        setBusy(true, `${label} %${pct}`, `Aşama: ${key}`, pct);
+      }
+    });
+    const outUrl = URL.createObjectURL(blob);
+    try{
+      const cutImg = await loadImage(outUrl);
+      const cutCanvas = document.createElement("canvas");
+      cutCanvas.width = item.origCanvas.width;
+      cutCanvas.height = item.origCanvas.height;
+      cutCanvas.getContext("2d").drawImage(cutImg, 0, 0, cutCanvas.width, cutCanvas.height);
+
+      // Sadece alpha maskesini sakla (rötuş ve kenar ayarları için orijinal pikseller bozulmaz).
+      item.aiMaskCanvas = extractAlphaMask(cutCanvas);
+      item.maskCanvas = cloneCanvas(item.aiMaskCanvas);
+      item.undoStack = [];
+      item.status = "done";
+      item.ms = Math.round(performance.now() - t0);
+      toast(`Tamamlandı (${(item.ms / 1000).toFixed(1)} sn)`);
+    }finally{ URL.revokeObjectURL(outUrl); }
+  }catch(err){
+    console.error(err);
+    item.status = "err";
+    toast("Arka plan kaldırma hatası: " + (err?.message || "Tekrar dene"));
+  }finally{
+    setBusy(false);
+    updateControls();
+    renderPreview();
+  }
+}
+
+function extractAlphaMask(cutCanvas){
+  const m = document.createElement("canvas");
+  m.width = cutCanvas.width; m.height = cutCanvas.height;
+  const ctx = m.getContext("2d");
+  ctx.drawImage(cutCanvas, 0, 0);
+  const imgData = ctx.getImageData(0, 0, m.width, m.height);
+  const d = imgData.data;
+  for(let i = 0; i < d.length; i += 4){
+    const a = d[i + 3];
+    d[i] = 255; d[i + 1] = 255; d[i + 2] = 255; d[i + 3] = a;
+  }
+  ctx.putImageData(imgData, 0, 0);
+  return m;
+}
+
+function activeItem(){ return S.activeIdx >= 0 ? S.items[S.activeIdx] : null; }
+
+function targetDimensions(origW, origH){
+  if(S.ratio === "orig") return {w: origW, h: origH};
+  const map = {"1:1": 1, "4:5": 4/5, "9:16": 9/16, "16:9": 16/9};
+  const r = map[S.ratio] || (origW / origH);
+  const maxSide = Math.max(origW, origH, 1080);
+  if(r >= 1) return {w: Math.round(maxSide), h: Math.round(maxSide / r)};
+  return {w: Math.round(maxSide * r), h: Math.round(maxSide)};
+}
+
+function buildCutout(item){
+  const w = item.origCanvas.width, h = item.origCanvas.height;
+  // 1. Maskeyi kenar ayarlarıyla hazırla
+  const mask = document.createElement("canvas");
+  mask.width = w; mask.height = h;
+  const mctx = mask.getContext("2d");
+  if(S.feather > 0) mctx.filter = `blur(${S.feather}px)`;
+  mctx.drawImage(item.maskCanvas, 0, 0);
+  mctx.filter = "none";
+
+  if(S.trim > 0){
+    const id = mctx.getImageData(0, 0, w, h);
+    const d = id.data;
+    const minA = S.trim * 4;
+    for(let i = 3; i < d.length; i += 4){
+      if(d[i] < minA) d[i] = 0;
+      else if(d[i] < 255) d[i] = Math.min(255, Math.round(((d[i] - minA) / (255 - minA)) * 255));
+    }
+    mctx.putImageData(id, 0, 0);
+  }
+
+  // 2. Orijinal görseli maskeyle kes
+  const cut = document.createElement("canvas");
+  cut.width = w; cut.height = h;
+  const cctx = cut.getContext("2d");
+  cctx.drawImage(item.origCanvas, 0, 0);
+  cctx.globalCompositeOperation = "destination-in";
+  cctx.drawImage(mask, 0, 0);
+  cctx.globalCompositeOperation = "source-over";
+  return {cut, mask};
+}
+
+function parseGradient(ctx, css, w, h){
+  const cols = css.match(/#[0-9a-fA-F]{6}/g) || ["#0ea5e9", "#6366f1"];
+  const g = ctx.createLinearGradient(0, 0, w, h);
+  g.addColorStop(0, cols[0]);
+  g.addColorStop(1, cols[1] || cols[0]);
+  return g;
+}
+
+function renderComposite(item, forExport = false){
+  const origW = item.origCanvas.width, origH = item.origCanvas.height;
+  const dim = targetDimensions(origW, origH);
+  const out = document.createElement("canvas");
+  out.width = dim.w; out.height = dim.h;
+  const ctx = out.getContext("2d");
+
+  // Arka plan çizimi
+  if(S.bgMode === "color" || (forExport && S.format === "jpg" && S.bgMode === "transparent")){
+    ctx.fillStyle = S.bgMode === "color" ? S.bgColor : "#ffffff";
+    ctx.fillRect(0, 0, dim.w, dim.h);
+  } else if(S.bgMode === "gradient"){
+    ctx.fillStyle = parseGradient(ctx, S.bgGrad, dim.w, dim.h);
+    ctx.fillRect(0, 0, dim.w, dim.h);
+  } else if(S.bgMode === "blur"){
+    ctx.save();
+    ctx.filter = `blur(${S.blurPx}px)`;
+    const scale = Math.max(dim.w / origW, dim.h / origH) * 1.06;
+    const bw = origW * scale, bh = origH * scale;
+    ctx.drawImage(item.origCanvas, (dim.w - bw)/2, (dim.h - bh)/2, bw, bh);
+    ctx.restore();
+  } else if(S.bgMode === "image" && S.bgImage){
+    const iw = S.bgImage.naturalWidth, ih = S.bgImage.naturalHeight;
+    const scale = Math.max(dim.w / iw, dim.h / ih);
+    const bw = iw * scale, bh = ih * scale;
+    ctx.drawImage(S.bgImage, (dim.w - bw)/2, (dim.h - bh)/2, bw, bh);
+  }
+
+  if(!item.maskCanvas){
+    const fit = Math.min(dim.w / origW, dim.h / origH);
+    const dw = origW * fit, dh = origH * fit;
+    ctx.drawImage(item.origCanvas, (dim.w - dw)/2, (dim.h - dh)/2, dw, dh);
+    return out;
+  }
+
+  const {cut, mask} = buildCutout(item);
+  const baseFit = Math.min(dim.w / origW, dim.h / origH);
+  const s = baseFit * (S.scalePct / 100);
+  const dw = origW * s, dh = origH * s;
+  const dx = (dim.w - dw) / 2;
+  const dy = (dim.h - dh) / 2 + (dim.h * (S.offsetYPct / 100));
+
+  // Dış çizgi (YouTube / Reels kapak konturu) — yalnız belirgin (alpha >= 140) nesne piksellerinin etrafına çizilir.
+  if(S.strokePx > 0){
+    const silhouette = document.createElement("canvas");
+    silhouette.width = origW; silhouette.height = origH;
+    const sctx = silhouette.getContext("2d");
+    sctx.drawImage(mask, 0, 0);
+    const sid = sctx.getImageData(0, 0, origW, origH);
+    const sd = sid.data;
+    for(let i = 3; i < sd.length; i += 4){ sd[i] = sd[i] >= 140 ? 255 : 0; }
+    sctx.putImageData(sid, 0, 0);
+    sctx.globalCompositeOperation = "source-in";
+    sctx.fillStyle = S.strokeColor;
+    sctx.fillRect(0, 0, origW, origH);
+
+    const r = S.strokePx * (dim.w / 1080);
+    const steps = 16;
+    for(let i = 0; i < steps; i++){
+      const ang = (i / steps) * Math.PI * 2;
+      ctx.drawImage(silhouette, dx + Math.cos(ang) * r, dy + Math.sin(ang) * r, dw, dh);
+    }
+  }
+
+  // Gölge + kesilmiş nesne
+  ctx.save();
+  if(S.shadow === "soft"){
+    ctx.shadowColor = "rgba(0,0,0,0.42)";
+    ctx.shadowBlur = Math.round(dim.w * 0.025);
+    ctx.shadowOffsetY = Math.round(dim.h * 0.014);
+  } else if(S.shadow === "studio"){
+    ctx.shadowColor = "rgba(0,0,0,0.62)";
+    ctx.shadowBlur = Math.round(dim.w * 0.045);
+    ctx.shadowOffsetY = Math.round(dim.h * 0.028);
+  }
+  ctx.drawImage(cut, dx, dy, dw, dh);
+  ctx.restore();
+
+  return out;
+}
+
+function renderPreview(){
+  const item = activeItem();
+  if(!item) return;
+  const comp = renderComposite(item, false);
+  preview.width = comp.width;
+  preview.height = comp.height;
+  pctx.clearRect(0, 0, preview.width, preview.height);
+  pctx.drawImage(comp, 0, 0);
+
+  // Öncesi / Sonrası bölünmüş önizleme
+  if(S.splitOn && item.maskCanvas){
+    const splitX = Math.round(preview.width * S.splitPct);
+    pctx.save();
+    pctx.beginPath();
+    pctx.rect(0, 0, splitX, preview.height);
+    pctx.clip();
+    const fit = Math.min(preview.width / item.origCanvas.width, preview.height / item.origCanvas.height);
+    const dw = item.origCanvas.width * fit, dh = item.origCanvas.height * fit;
+    pctx.drawImage(item.origCanvas, (preview.width - dw)/2, (preview.height - dh)/2, dw, dh);
+    pctx.restore();
+    $("splitLine").style.display = "block";
+    $("splitLine").style.left = `${S.splitPct * 100}%`;
+  } else {
+    $("splitLine").style.display = "none";
+  }
+
+  $("metaInfo").textContent = `${item.name} · ${comp.width} × ${comp.height} px` + (item.ms ? ` · ${(item.ms/1000).toFixed(1)} sn` : "");
+}
+
+function renderBatchStrip(){
+  const strip = $("batchStrip");
+  if(S.items.length <= 1){ strip.classList.remove("show"); return; }
+  strip.classList.add("show");
+  strip.innerHTML = S.items.map((it, i) => `
+    <div class="batch-item ${i===S.activeIdx?"active":""}" data-bidx="${i}">
+      <img src="${it.origCanvas.toDataURL("image/jpeg", 0.5)}" alt="">
+      <span class="batch-badge ${it.status==="done"?"ok":it.status==="err"?"err":""}">${it.status==="done"?"✓":it.status==="err"?"!":"…"}</span>
+    </div>
+  `).join("");
+  strip.querySelectorAll(".batch-item").forEach(el => {
+    el.onclick = () => { S.activeIdx = Number(el.dataset.bidx); renderBatchStrip(); updateControls(); renderPreview(); };
+  });
+}
+
+function updateControls(){
+  const item = activeItem();
+  const ready = Boolean(item && item.maskCanvas && !S.busy);
+  $("downloadBtn").disabled = !ready;
+  $("copyBtn").disabled = !ready;
+  $("splitBtn").disabled = !ready;
+  $("reprocessBtn").disabled = !(item && !S.busy);
+  $("undoMaskBtn").disabled = !(item && item.undoStack.length > 0);
+  $("resetMaskBtn").disabled = !(item && item.aiMaskCanvas);
+  const doneCount = S.items.filter(i => i.status === "done").length;
+  $("downloadAllBtn").style.display = doneCount > 1 ? "flex" : "none";
+  $("downloadAllBtn").textContent = `⬇ Tümünü İndir (${doneCount} fotoğraf)`;
+}
+
+// Manuel Rötuş Fırçası + Split Slider etkileşimi
+let painting = false, draggingSplit = false, lastPt = null;
+
+function canvasPoint(ev){
+  const rect = preview.getBoundingClientRect();
+  const item = activeItem();
+  if(!item) return null;
+  const rx = (ev.clientX - rect.left) / rect.width;
+  const ry = (ev.clientY - rect.top) / rect.height;
+  return {
+    rx: Math.max(0, Math.min(1, rx)),
+    x: rx * item.origCanvas.width,
+    y: ry * item.origCanvas.height
+  };
+}
+
+function paintAt(pt){
+  const item = activeItem();
+  if(!item || !item.maskCanvas) return;
+  const mctx = item.maskCanvas.getContext("2d");
+  const radius = S.brushSize * (item.origCanvas.width / Math.max(300, preview.clientWidth));
+  mctx.save();
+  mctx.lineCap = "round";
+  mctx.lineJoin = "round";
+  mctx.lineWidth = radius * 2;
+  if(S.brushMode === "erase"){
+    mctx.globalCompositeOperation = "destination-out";
+    mctx.strokeStyle = "rgba(0,0,0,1)";
+    mctx.fillStyle = "rgba(0,0,0,1)";
+  } else {
+    mctx.globalCompositeOperation = "source-over";
+    mctx.strokeStyle = "rgba(255,255,255,1)";
+    mctx.fillStyle = "rgba(255,255,255,1)";
+  }
+  if(lastPt){
+    mctx.beginPath();
+    mctx.moveTo(lastPt.x, lastPt.y);
+    mctx.lineTo(pt.x, pt.y);
+    mctx.stroke();
+  } else {
+    mctx.beginPath();
+    mctx.arc(pt.x, pt.y, radius, 0, Math.PI * 2);
+    mctx.fill();
+  }
+  mctx.restore();
+  lastPt = pt;
+  renderPreview();
+}
+
+preview.addEventListener("pointerdown", ev => {
+  const item = activeItem();
+  if(!item || !item.maskCanvas) return;
+  if(S.splitOn){
+    draggingSplit = true;
+    const pt = canvasPoint(ev);
+    if(pt){ S.splitPct = pt.rx; renderPreview(); }
+    preview.setPointerCapture(ev.pointerId);
+    return;
+  }
+  if(S.brushMode !== "off"){
+    if(S.ratio !== "orig" || S.scalePct !== 100 || S.offsetYPct !== 0){
+      toast("Fırça en doğru Orijinal boyutta (%100) çalışır.");
+    }
+    item.undoStack.push(cloneCanvas(item.maskCanvas));
+    if(item.undoStack.length > 15) item.undoStack.shift();
+    painting = true; lastPt = null;
+    preview.setPointerCapture(ev.pointerId);
+    paintAt(canvasPoint(ev));
+    updateControls();
+  }
+});
+
+preview.addEventListener("pointermove", ev => {
+  const cur = $("brushCursor");
+  if(S.brushMode !== "off" && !S.splitOn){
+    cur.style.display = "block";
+    cur.style.left = ev.clientX + "px";
+    cur.style.top = ev.clientY + "px";
+    cur.style.width = (S.brushSize * 2) + "px";
+    cur.style.height = (S.brushSize * 2) + "px";
+    cur.style.borderColor = S.brushMode === "erase" ? "#f87171" : "#4ade80";
+  } else {
+    cur.style.display = "none";
+  }
+  if(draggingSplit){
+    const pt = canvasPoint(ev);
+    if(pt){ S.splitPct = pt.rx; renderPreview(); }
+  } else if(painting){
+    paintAt(canvasPoint(ev));
+  }
+});
+
+preview.addEventListener("pointerup", () => { painting = false; draggingSplit = false; lastPt = null; });
+preview.addEventListener("pointerleave", () => { $("brushCursor").style.display = "none"; });
+
+// Örnek test görseli üretici (sunucusuz, net stüdyo ürünü/figürü)
+async function createSampleFile(){
+  const c = document.createElement("canvas");
+  c.width = 900; c.height = 900;
+  const ctx = c.getContext("2d");
+  // Karmaşık stüdyo arka planı
+  const bg = ctx.createLinearGradient(0, 0, 900, 900);
+  bg.addColorStop(0, "#1e3a5f"); bg.addColorStop(0.5, "#3b2f63"); bg.addColorStop(1, "#0f172a");
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, 900, 900);
+  ctx.fillStyle = "rgba(255,255,255,0.08)";
+  for(let i = 0; i < 6; i++){ ctx.beginPath(); ctx.arc(140 + i*140, 180 + (i%2)*420, 90, 0, Math.PI*2); ctx.fill(); }
+  // Ortada belirgin kahve kupası / kulaklık benzeri stüdyo objesi
+  ctx.fillStyle = "#f8fafc";
+  ctx.beginPath(); ctx.roundRect(270, 260, 320, 410, 42); ctx.fill();
+  ctx.strokeStyle = "#f8fafc"; ctx.lineWidth = 38;
+  ctx.beginPath(); ctx.arc(600, 460, 88, -Math.PI/2, Math.PI/2); ctx.stroke();
+  ctx.fillStyle = "#f97316";
+  ctx.beginPath(); ctx.roundRect(270, 380, 320, 140, 12); ctx.fill();
+  ctx.fillStyle = "#0f172a"; ctx.font = "bold 54px sans-serif"; ctx.textAlign = "center";
+  ctx.fillText("STUDIO", 430, 468);
+  const blob = await new Promise(r => c.toBlob(r, "image/png"));
+  return new File([blob], "ornek-kupa.png", {type: "image/png"});
+}
+
+// Dışa aktarım
+function exportBlob(item){
+  const comp = renderComposite(item, true);
+  const mime = S.format === "jpg" ? "image/jpeg" : S.format === "webp" ? "image/webp" : "image/png";
+  return new Promise(r => comp.toBlob(r, mime, 0.94));
+}
+
+async function downloadItem(item){
+  const blob = await exportBlob(item);
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `${item.name}-arkaplansiz.${S.format}`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+// Olay bağlamaları
+const openPicker = () => $("fileInput").click();
+$("pickBtn").onclick = openPicker;
+$("emptyPickBtn").onclick = openPicker;
+$("fileInput").onchange = e => { if(e.target.files.length) addFiles(e.target.files); e.target.value = ""; };
+
+const runSample = async () => { const f = await createSampleFile(); addFiles([f]); };
+$("sampleBtn").onclick = runSample;
+$("emptySampleBtn").onclick = runSample;
+
+$("reprocessBtn").onclick = () => { const it = activeItem(); if(it) runRemovalOn(it); };
+
+$("splitBtn").onclick = () => {
+  S.splitOn = !S.splitOn;
+  $("splitBtn").classList.toggle("active", S.splitOn);
+  renderPreview();
+};
+
+// Sürükle-bırak & Panodan yapıştır
+const dz = $("dropzone");
+dz.ondragover = e => { e.preventDefault(); dz.classList.add("drag"); };
+dz.ondragleave = () => dz.classList.remove("drag");
+dz.ondrop = e => { e.preventDefault(); dz.classList.remove("drag"); if(e.dataTransfer.files.length) addFiles(e.dataTransfer.files); };
+window.addEventListener("paste", e => {
+  const files = Array.from(e.clipboardData?.items || []).filter(i => i.type.startsWith("image/")).map(i => i.getAsFile()).filter(Boolean);
+  if(files.length) addFiles(files);
+});
+
+// Sağ panel sekmeleri
+document.querySelectorAll(".sec-tab").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll(".sec-tab").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".pane").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    $("pane-" + btn.dataset.pane).classList.add("active");
+  };
+});
+
+// Arka plan kontrolleri
+document.querySelectorAll("[data-bgmode]").forEach(btn => {
+  btn.onclick = () => {
+    S.bgMode = btn.dataset.bgmode;
+    document.querySelectorAll("[data-bgmode]").forEach(b => b.classList.toggle("active", b === btn));
+    $("bgColorBox").style.display = S.bgMode === "color" ? "flex" : "none";
+    $("bgGradBox").style.display = S.bgMode === "gradient" ? "flex" : "none";
+    $("bgBlurBox").style.display = S.bgMode === "blur" ? "flex" : "none";
+    $("bgImgBox").style.display = S.bgMode === "image" ? "flex" : "none";
+    renderPreview();
+  };
+});
+
+$("colorSwatches").querySelectorAll(".swatch").forEach(sw => {
+  sw.onclick = () => {
+    S.bgColor = sw.dataset.color;
+    $("customColor").value = S.bgColor;
+    $("colorSwatches").querySelectorAll(".swatch").forEach(s => s.classList.toggle("active", s === sw));
+    renderPreview();
+  };
+});
+$("customColor").oninput = e => { S.bgColor = e.target.value; renderPreview(); };
+
+$("gradSwatches").querySelectorAll(".swatch").forEach(sw => {
+  sw.onclick = () => {
+    S.bgGrad = sw.dataset.grad;
+    $("gradSwatches").querySelectorAll(".swatch").forEach(s => s.classList.toggle("active", s === sw));
+    renderPreview();
+  };
+});
+
+$("blurRange").oninput = e => { S.blurPx = Number(e.target.value); $("blurVal").textContent = `${S.blurPx} px`; renderPreview(); };
+$("pickBgImgBtn").onclick = () => $("bgImgInput").click();
+$("bgImgInput").onchange = async e => {
+  const f = e.target.files[0]; if(!f) return;
+  const u = URL.createObjectURL(f);
+  S.bgImage = await loadImage(u);
+  renderPreview();
+  toast("Özel arka plan yüklendi.");
+};
+
+// Kenar & Efekt
+$("featherRange").oninput = e => { S.feather = Number(e.target.value); $("featherVal").textContent = `${S.feather} px`; renderPreview(); };
+$("trimRange").oninput = e => { S.trim = Number(e.target.value); $("trimVal").textContent = `${S.trim}`; renderPreview(); };
+document.querySelectorAll("[data-shadow]").forEach(b => {
+  b.onclick = () => { S.shadow = b.dataset.shadow; document.querySelectorAll("[data-shadow]").forEach(x => x.classList.toggle("active", x === b)); renderPreview(); };
+});
+$("strokeRange").oninput = e => { S.strokePx = Number(e.target.value); $("strokeVal").textContent = `${S.strokePx} px`; renderPreview(); };
+$("strokeSwatches").querySelectorAll(".swatch").forEach(sw => {
+  sw.onclick = () => {
+    S.strokeColor = sw.dataset.scolor;
+    $("strokeSwatches").querySelectorAll(".swatch").forEach(s => s.classList.toggle("active", s === sw));
+    renderPreview();
+  };
+});
+
+// Fırça
+document.querySelectorAll("[data-brush]").forEach(b => {
+  b.onclick = () => {
+    S.brushMode = b.dataset.brush;
+    if(S.brushMode !== "off" && S.splitOn){ S.splitOn = false; $("splitBtn").classList.remove("active"); renderPreview(); }
+    document.querySelectorAll("[data-brush]").forEach(x => x.classList.toggle("active", x === b));
+  };
+});
+$("brushSizeRange").oninput = e => { S.brushSize = Number(e.target.value); $("brushSizeVal").textContent = `${S.brushSize} px`; };
+$("undoMaskBtn").onclick = () => {
+  const it = activeItem(); if(!it || !it.undoStack.length) return;
+  it.maskCanvas = it.undoStack.pop();
+  updateControls(); renderPreview();
+};
+$("resetMaskBtn").onclick = () => {
+  const it = activeItem(); if(!it || !it.aiMaskCanvas) return;
+  it.maskCanvas = cloneCanvas(it.aiMaskCanvas);
+  it.undoStack = [];
+  updateControls(); renderPreview();
+  toast("Maske AI sonucuna sıfırlandı.");
+};
+
+// Tuval
+document.querySelectorAll("[data-ratio]").forEach(b => {
+  b.onclick = () => { S.ratio = b.dataset.ratio; document.querySelectorAll("[data-ratio]").forEach(x => x.classList.toggle("active", x === b)); renderPreview(); };
+});
+$("scaleRange").oninput = e => { S.scalePct = Number(e.target.value); $("scaleVal").textContent = `%${S.scalePct}`; renderPreview(); };
+$("offsetYRange").oninput = e => { S.offsetYPct = Number(e.target.value); $("offsetYVal").textContent = `${S.offsetYPct}%`; renderPreview(); };
+
+// Biçim & İndirme
+document.querySelectorAll("[data-fmt]").forEach(b => {
+  b.onclick = () => {
+    S.format = b.dataset.fmt;
+    document.querySelectorAll("[data-fmt]").forEach(x => x.classList.toggle("active", x === b));
+    $("fmtNote").textContent = S.format === "png" ? "Şeffaf HD PNG" : S.format === "webp" ? "Hafif Şeffaf WebP" : "Küçük Boyut JPG";
+  };
+});
+$("downloadBtn").onclick = () => { const it = activeItem(); if(it) downloadItem(it); };
+$("downloadAllBtn").onclick = async () => {
+  for(const it of S.items.filter(x => x.status === "done")){
+    await downloadItem(it);
+    await new Promise(r => setTimeout(r, 250));
+  }
+  toast("Tüm fotoğraflar indirildi.");
+};
+$("copyBtn").onclick = async () => {
+  const it = activeItem(); if(!it) return;
+  try{
+    const comp = renderComposite(it, true);
+    const blob = await new Promise(r => comp.toBlob(r, "image/png"));
+    await navigator.clipboard.write([new ClipboardItem({"image/png": blob})]);
+    toast("Panoya kopyalandı! (⌘V ile yapıştır)");
+  }catch(_){ toast("Tarayıcı pano yazımına izin vermedi; İndir düğmesini kullan."); }
+};
+</script>
+</body>
+</html>
