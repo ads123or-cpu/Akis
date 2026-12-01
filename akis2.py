@@ -1536,7 +1536,14 @@ def kumeler_kur(kumeler, simdi):
         yog24 = int(round(100 * (h24[0] - h24[2]) / max(1, h24[2]))) if (h24[0] or h24[2]) else 0
         resmi = any('resmi' in o['nit'] for o in og)
         alt = {a: alt_etiket(a, metin_bas if a == 'adana' else m_tum) for a in alanlar if a in ALT_RX}
-        gimg = bas.get('i') or next((o['i'] for o in sorted(og, key=lambda o: -len(o['tok'] & bas['tok'])) if o.get('i')), None)
+        og_sirali = sorted(og, key=lambda o: -len(o['tok'] & bas['tok']))
+        bas_i = bas.get('i') or ''
+        gimg = (
+            (bas_i if bas_i.startswith('https://') else None)
+            or next((o['i'] for o in og_sirali if (o.get('i') or '').startswith('https://')), None)
+            or (bas_i or None)
+            or next((o['i'] for o in og_sirali if o.get('i')), None)
+        )
         # farklı anlatılan ayrıntılar: ana başlıkla benzerliği düşük başlıklar
         farkli = []
         for o in og:

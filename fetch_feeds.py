@@ -31,11 +31,46 @@ def clean(data):
     s = s.lstrip('﻿ \r\n\t')
     return re.sub(r'[\x00-\x08\x0b\x0c\x0e-\x1f]', '', s)
 
-def parse_et(data):
+IMG_EXT = re.compile(r'\.(?:jpe?g|png|webp)(?:[?#].*)?$', re.I)
+
+def _media_url(el):
+    k = ln(el.tag)
+    u = (el.get('url') or '').strip()
+    if not u: return None
+    if k in ('thumbnail', 'content'):
+        t = (el.get('type') or '').lower()
+        med = (el.get('medium') or '').lower()
+        if med in ('', 'image') and (not t or 'image' in t): return u
+        if 'image' in t or IMG_EXT.search(u): return u
+    elif k == 'enclosure':
+        if 'image' in (el.get('type') or '').lower() or IMG_EXT.search(u): return u
+    return None
+
+def _img_from_html(s):
+    if not s: return None
+    h = html.unescape(s)
+    for tag in re.findall(r'<img\b[^>]+>', h, re.I):
+        for attr in ('data-lazy-src', 'data-src', 'src'):
+            m = re.search(r'\b' + attr + r'\s*=\s*["\']([^"\']+)["\']', tag, re.I)
+            if m:
+                u = m.group(1).strip()
+                if u and not u.startswith('data:'): return u
+    return None
+
+def _tam_img(img, link='', base_url=''):
+    if not img: return None
+    img = html.unescape(img).strip()
+    if not img or img.startswith('data:'): return None
+    taban = link or base_url or ''
+    if taban: img = urllib.parse.urljoin(taban, img)
+    elif img.startswith('//'): img = 'https:' + img
+    return img if img.startswith(('http://', 'https://')) else None
+
+def parse_et(data, base_url=''):
     root = ET.fromstring(clean(data).encode('utf-8')); out = []
     for it in root.iter():
         if ln(it.tag) not in ('item', 'entry'): continue
-        d = {}; img = None; desc = ''
+        d = {}; img = None; desc = ''; descs = []
         for c in it:
             k = ln(c.tag); t = (c.text or '').strip()
             if k == 'title': d['t'] = strip(t)
@@ -44,9 +79,12 @@ def parse_et(data):
                 if l and c.get('rel') in (None, 'alternate'): d['l'] = d.get('l') or l
             elif k in ('pubDate', 'published', 'updated', 'date') and 'd' not in d: d['d'] = pdate(t)
             elif k == 'source' and t and not t.startswith('http'): d['p'] = strip(t)
-            elif k in ('description', 'summary', 'content', 'encoded') and len(t) > len(desc): desc = t
-            elif k in ('thumbnail', 'content') and c.get('url') and not img and (c.get('medium') in (None, 'image') or 'image' in (c.get('type') or 'image')): img = c.get('url')
-            elif k == 'enclosure' and c.get('url') and 'image' in (c.get('type') or ''): img = c.get('url')
+            elif k in ('description', 'summary', 'content', 'encoded'):
+                if t: descs.append(t)
+                if len(t) > len(desc): desc = t
+            elif k in ('thumbnail', 'content', 'enclosure') and not img:
+                u = _media_url(c)
+                if u: img = u
             # Google Trends (ht:) alanları: yaklaşık arama hacmi ve trendi açıklayan haberler
             elif k == 'approx_traffic':
                 d['tr'] = t; sayi = re.sub(r'\D', '', t)
@@ -57,10 +95,17 @@ def parse_et(data):
                 if h.get('news_item_title') and h.get('news_item_url') and not YASAK_YAYINCI.search(h['news_item_url'] + h.get('news_item_source', '')):
                     d.setdefault('hn', []).append(dict(t=html.unescape(strip(h['news_item_title']))[:160], l=h['news_item_url'], p=h.get('news_item_source', '')))
         if not img:
-            m = re.search(r'<img[^>]+src=["\']([^"\']+)', html.unescape(desc))
-            if m: img = m.group(1)
+            for mc in it.iter():
+                if mc is it: continue
+                u = _media_url(mc)
+                if u: img = u; break
+        if not img:
+            for blob in ([desc] + [x for x in descs if x != desc]):
+                u = _img_from_html(blob)
+                if u: img = u; break
         d['s'] = '' if 'news.google.com' in d.get('l', '') else strip(desc)[:200]
-        if img and img.startswith('http'): d['i'] = img
+        img = _tam_img(img, d.get('l', ''), base_url)
+        if img: d['i'] = img
         if not d.get('t') and d.get('s'): d['t'] = d['s'][:110]
         if d.get('t') and d.get('l'):
             yt = re.search(r'youtube\.com/(?:watch\?v=|shorts/)([\w-]{6,})', d['l'])
@@ -76,7 +121,7 @@ def parse_et(data):
             out.append(d)
     return out
 
-def parse_re(data):
+def parse_re(data, base_url=''):
     """Bozuk XML için yedek: regex ile item/entry ayıkla."""
     s = clean(data); out = []
     for blk in re.findall(r'<(?:item|entry)[\s>].*?</(?:item|entry)>', s, re.S):
@@ -88,9 +133,11 @@ def parse_re(data):
         l = g('link').strip() or (re.search(r'<link[^>]+href=["\']([^"\']+)', blk) or [None, ''])[1]
         d = pdate(g('pubDate') or g('published') or g('updated') or g('dc:date'))
         desc = g('description') or g('summary') or g('content:encoded')
-        img = (re.search(r'<(?:media:thumbnail|media:content|enclosure)[^>]+url=["\']([^"\']+)', blk) or re.search(r'<img[^>]+src=["\']([^"\']+)', html.unescape(desc)) or [None, ''])[1]
+        m_med = re.search(r'<(?:media:thumbnail|media:content|enclosure)[^>]+url=["\']([^"\']+)', blk)
+        img = (m_med.group(1) if m_med else None) or _img_from_html(desc)
         it = dict(t=t, l=html.unescape(l), d=d, s=strip(desc)[:200])
-        if img.startswith('http'): it['i'] = html.unescape(img)
+        img = _tam_img(img, it['l'], base_url)
+        if img: it['i'] = img
         if not it['t'] and it['s']: it['t'] = it['s'][:110]
         if it['t'] and it['l']: out.append(it)
     return out
@@ -166,10 +213,10 @@ def fix_future(items):
             it['d'] = (sh if sh <= now + timedelta(minutes=2) else now).isoformat()
     return items
 
-def parse(data):
-    try: items = parse_et(data)
+def parse(data, base_url=''):
+    try: items = parse_et(data, base_url)
     except Exception: items = []
-    if not items: items = parse_re(data)
+    if not items: items = parse_re(data, base_url)
     items = fix_future(items)
     items.sort(key=lambda x: x.get('d') or '', reverse=True)
     return items[:MAX_ITEMS]
@@ -232,7 +279,7 @@ def go(s):
                 items = fetch_x(s['url'][4:]); et = lm = None
             else:
                 data, et, lm = fetch(s['url'], od.get('etag') if attempt == 0 else None, od.get('lm') if attempt == 0 else None)
-                items = parse(data)
+                items = parse(data, s['url'])
             ek = {'ms': int((time.time() - t0) * 1000), 'etag': et, 'lm': lm}
             if items: return s, items, None, 200, None, ek
         except DegismedI:
@@ -359,22 +406,26 @@ def gorselleri_doldur(feeds):
             if it.get('i') and KOTU_GORSEL.search(it['i']): it.pop('i')
             if it.get('i'): continue
             l = it.get('l', '')
-            if l in on:
-                if on[l]: it['i'] = on[l]
+            if on.get(l):
+                it['i'] = on[l]
             elif f.get('plat') in ('web', 'hn') and (it.get('d') or '') >= sinir and 'news.google.com' not in l and f.get('cat') != 'viral':
                 bos.append((it, l))
     bos.sort(key=lambda x: x[0].get('d') or '', reverse=True)
     def al(p):
         try:
             u = og_gorsel(p[1])
-            return p, (u if u.startswith('http') and not KOTU_GORSEL.search(u) else '')
+            return p, (u if u.startswith(('http://', 'https://')) and not KOTU_GORSEL.search(u) else '')
         except Exception:
             return p, ''
     with cf.ThreadPoolExecutor(20) as ex:
         for (it, l), u in ex.map(al, bos[:GORSEL_TUR]):
-            on[l] = u
-            if u: it['i'] = u
-    json.dump(dict(list(on.items())[-4000:]), open(GORSEL_DOSYA, 'w'), ensure_ascii=False, separators=(',', ':'))
+            if u:
+                on[l] = u
+                it['i'] = u
+            elif l in on and not on[l]:
+                on.pop(l, None)
+    temiz = [(k, v) for k, v in on.items() if v]
+    json.dump(dict(temiz[-4000:]), open(GORSEL_DOSYA, 'w'), ensure_ascii=False, separators=(',', ':'))
     print('og:image denendi', len(bos[:GORSEL_TUR]))
 
 # Kaynak olarak yasak yayincilar (kullanici karari): haber karti ve kaynak listesinde gorunmez.
