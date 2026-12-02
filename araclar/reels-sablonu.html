@@ -139,6 +139,12 @@ details summary { cursor: pointer; font-weight: 600; min-height: 32px; display: 
 @media (prefers-reduced-motion: reduce) { .cubuk i { transition: none; } }
 
 /* Çalışma alanı */
+#hesaplar{padding:8px;gap:0}
+#hesaplar h2{display:none}
+#hesaplar .segment{grid-template-columns:1fr 1.45fr 1fr}
+#hesaplar span{height:100%;min-height:46px;text-align:center;padding:4px;white-space:normal;font-size:clamp(12px,1.2vw,15px)}
+#hesaplar input:checked + span{background:#19263e;color:white}
+
 #fotoAyar{display:grid;gap:12px}
 #olcu.uyari{display:block;color:#ffcf93;grid-column:1/-1}
 #dis{color:var(--ink)}
@@ -243,8 +249,7 @@ header p{display:none}header h1{font-size:24px}
         <h2>Hesap</h2>
         <div class="segment" role="radiogroup" aria-label="Hesap">
           <label><input type="radio" name="marka" value="techturco" checked><span>TechTurco</span></label>
-          <label><input type="radio" name="marka" value="okan"><span>Okan Güleş</span></label>
-          <label><input type="radio" name="marka" value="gundem"><span>Gündem</span></label>
+          <label><input type="radio" name="marka" value="gundem"><span><b>@okangules<wbr>.gundem</b></span></label>
           <label><input type="radio" name="marka" value="adananabzi"><span>Adana Nabzı</span></label>
         </div>
       </section>
@@ -497,8 +502,7 @@ header p{display:none}header h1{font-size:24px}
 
   var MARKALAR = {
     techturco: { ad: "TechTurco", aksan: "#4D9BFF", imza: "techturco.com", logo: "svg" },
-    okan: { ad: "Okan Güleş", aksan: "#38BDF8", imza: "@okangulesofficial", logo: "rozet", rozet: "OG", ust: "OKAN GÜLEŞ", alt: "Teknoloji Editörü" },
-    gundem: { ad: "Gündem", aksan: "#FF4D3D", imza: "@okangules.gundem", logo: "rozet", rozet: "OG", ust: "OKAN GÜLEŞ", alt: "GÜNDEM" },
+    gundem: { ad: "Okan Güleş Gündem", aksan: "#FF4D3D", imza: "@okangules.gundem", logo: "rozet", rozet: "OG", ust: "GÜNDEM", alt: "@okangules.gundem" },
     // Adana Nabzı: sitedeki logo (kırmızı kare içinde nabız çizgisi + adana/nabzı); koyu zeminde "adana" beyaz.
     adananabzi: { ad: "Adana Nabzı", aksan: "#E5372B", imza: "adananabzi.com", logo: "nabiz", on: "adana", son: "nabzı" }
   };
@@ -660,7 +664,7 @@ header p{display:none}header h1{font-size:24px}
     aralikPx(2.6 * s); c.fillText(m.ust, x + r + 18 * s, ust + 30 * s); aralikSifir();
     c.fillStyle = zemin === "acik" ? "#5B6578" : (zemin === "aksan" ? ink : "#B8BDCC"); c.font = font(Math.round(21 * s), 500); c.fillText(m.alt, x + r + 18 * s, ust + 56 * s);
     c.font = font(Math.round(29 * s), 700); aralikPx(2.6 * s); var w1 = c.measureText(m.ust).width; aralikSifir();
-    return r + 18 * s + w1;
+    c.font = font(Math.round(21*s),500); return r + 18*s + Math.max(w1,c.measureText(m.alt).width);
   }
 
   // Üst etiket rozeti (GÜNDEM, CANLI vb.). Dönen değer: {w, h}.
@@ -1395,12 +1399,18 @@ header p{display:none}header h1{font-size:24px}
     $("alt").disabled = S.platform !== "reels";
     kirli = true; ciz(); kucukleriCiz();
   }
+  function markaAnahtari(k) {
+    if (["okan","okangules.gundem","@okangules.gundem"].includes(k)) return "gundem";
+    return Object.hasOwn(MARKALAR,k) ? k : "";
+  }
   function markaSec(k) {
-    S.marka = MARKALAR[k] ? k : "techturco"; aksanUygula(); depoYaz("rs-marka", S.marka);
+    S.marka = markaAnahtari(k) || "techturco"; aksanUygula(); depoYaz("rs-marka", S.marka);
     kirli = true; ciz(); kucukleriCiz();
   }
   Array.prototype.forEach.call(document.querySelectorAll("input[name=marka]"), function (r) {
-    r.addEventListener("change", function () { if (r.checked) { markaSec(r.value); } });
+    r.addEventListener("change", function () { if (r.checked) { markaSec(r.value);
+      const url=new URL(location.href);url.searchParams.set("marka",r.value);
+      history.replaceState(history.state,"",url); } });
   });
   Array.prototype.forEach.call(document.querySelectorAll("input[name=platform]"), function (r) {
     r.addEventListener("change", function () { if (r.checked) { platformSec(r.value); } });
@@ -2016,7 +2026,7 @@ header p{display:none}header h1{font-size:24px}
   var kayitliYazi = depo("rs-yazi", null); if (kayitliYazi !== null) { $("yazi").value = kayitliYazi; }
   $("kicker").value = depo("rs-kicker", "");
   KAT_ALAN.forEach(function (id) { var x = depo("rs-" + id, ""); $(id).value = x.slice(0, +$(id).maxLength); }); // değerler saklanır, katmanlar her açılışta kapalı başlar
-  var kayitliMarka = depo("rs-marka", "techturco"); S.marka = MARKALAR[kayitliMarka] ? kayitliMarka : "techturco";
+  var kayitliMarka = depo("rs-marka", "techturco"); S.marka = markaAnahtari(kayitliMarka) || "techturco";
   Array.prototype.forEach.call(document.querySelectorAll("input[name=marka]"), function (r) { r.checked = r.value === S.marka; });
   var kayitliPlatform = depo("rs-platform", "reels"); S.platform = PLATFORMLAR[kayitliPlatform] ? kayitliPlatform : "reels";
   Array.prototype.forEach.call(document.querySelectorAll("input[name=platform]"), function (r) { r.checked = r.value === S.platform; });
@@ -2024,8 +2034,10 @@ header p{display:none}header h1{font-size:24px}
   const panel=document.querySelector(".panel"), sahne=document.querySelector(".sahne");
   const groups=["Biçim","Biçim","Şablon","Medya","Medya","Başlık","Efekt","Efekt","Biçim"];
   const cards=Array.from(panel.querySelectorAll(":scope > section:not(#sonuc)"));
+  cards[0].id="hesaplar";
+  panel.prepend(cards[0]);
   function openGroup(name,move){
-    cards.forEach((card,i)=>card.classList.toggle("kapali",groups[i]!==name));
+    cards.forEach((card,i)=>card.classList.toggle("kapali",i!==0 && groups[i]!==name));
     for(const btn of $("bolum").children)btn.setAttribute("aria-pressed",String(btn.textContent===name));
     if(move){
       (innerWidth<740?sahne:panel).scrollIntoView({block:"start"});
@@ -2097,7 +2109,7 @@ header p{display:none}header h1{font-size:24px}
   // Akış'tan gelen bağlantı: ?yazi=…&marka=…&kicker=…&tasarim=…&platform=… (haber başlığı şablona hazır gelir)
   (function () {
     try {
-      var q = new URLSearchParams(location.search), y = q.get("yazi"), m = q.get("marka"), k = q.get("kicker"), t = q.get("tasarim"), p = q.get("platform");
+      var q = new URLSearchParams(location.search), y = q.get("yazi"), m = markaAnahtari(q.get("marka")), k = q.get("kicker"), t = q.get("tasarim"), p = q.get("platform");
       if (y) { $("yazi").value = y; }
       if (k !== null) { $("kicker").value = k; }
       if (m && Object.hasOwn(MARKALAR,m)) { S.marka = m; Array.prototype.forEach.call(document.querySelectorAll("input[name=marka]"), function (r) { r.checked = r.value === m; }); }
