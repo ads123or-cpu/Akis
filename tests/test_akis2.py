@@ -14,6 +14,18 @@ def oge(t, dil='tr', org='x', dk=10, s='', nit=(), plat='web', cal='gundem'):
     return o
 def kume_say(ogeler): return sorted(len(k['ogeler']) for k in A.kumele_tam(ogeler))
 
+class PaylasimKapaklari(unittest.TestCase):
+    def test_kapaklar_kume_kimligi_ile_bolunur_ve_listeler_sinirlanir(self):
+        c = dict(id='a001234567', i='https://example.test/0.jpg')
+        ayni = dict(i=c['i'], kaynak='A')
+        diger = [dict(i='https://example.test/%d.jpg' % n, kaynak='B') for n in range(1, 7)]
+        guvensiz = dict(i='http://example.test/x.jpg', kaynak='C')
+        tek = dict(id='b001234567', i=c['i'])
+        sonuc = A.paylasim_kapaklari([(c, [ayni, ayni, guvensiz] + diger, ayni), (tek, [ayni], ayni)])
+        self.assertEqual(len(sonuc), 16)
+        self.assertEqual(sonuc['a'][c['id']], [dict(i=ayni['i'], p='A')] + [dict(i=k['i'], p='B') for k in diger[:3]])
+        self.assertEqual(sonuc['b'], {})
+
 class Kumeleme(unittest.TestCase):
     def test_ayni_olay_farkli_basliklar(self):
         k = A.kumele2([oge("Samsung Galaxy S26 Ultra'nın fiyatı sızdı", org='a'), oge("Galaxy S26 Ultra fiyatı ortaya çıktı: Samsung planı sızdırıldı", org='b', dk=20),

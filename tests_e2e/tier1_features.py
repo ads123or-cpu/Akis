@@ -368,7 +368,7 @@ def test_e3_save_and_kayit_persistence(ctx):
 
     rel = b.navigate('#/kayit', reset_storage=False)
     assert_clean_nav(rel)
-    present = b.eval(f"Boolean(document.querySelector('#ana [data-id=' + {json.dumps(sid)} + ']'))")
+    present = b.eval(f"[...document.querySelectorAll('#ana [data-id]')].some(row => row.dataset.id === {json.dumps(sid)})")
     assert present, f'Saved item {sid} not displayed in #/kayit after navigation'
 
 
@@ -1057,3 +1057,78 @@ def test_e8_no_junk_misclassification_or_kb1_crowding(ctx):
         f'Too many kb==1 non-official items ({len(kb1_non_official)}/{len(adaylar)}) in Reels: '
         f"{[c['t'][:50] for c in kb1_non_official]}"
     )
+
+
+@e2e_test('E5_T1_06', 1, 'E5', 'Akış summary opens inline and exposes social sharing only in Okan mode')
+def test_e5_inline_summary_and_share(ctx):
+    b = ctx.browser
+    route = '#/akis/gundem'
+    trigger = '.sat .hizli-ozet'
+    for mobile in (False, True):
+        (b.set_mobile if mobile else b.set_desktop)()
+        assert_clean_nav(b.navigate(route))
+        ensure_akis_rows(b)
+        b.click(trigger)
+        assert b.eval("!!document.querySelector('.sat.ozet-acik .hizli-icerik p')")
+        assert not b.eval("document.querySelector('#panel')?.open")
+        assert not b.eval("document.querySelector('.hizli-icerik [data-act=okxAc]')")
+
+        assert_clean_nav(b.navigate(route, pre_storage={'akis2-okx': '1'}))
+        ensure_akis_rows(b)
+        if not mobile:
+            b.click('.sat .hizli-paylas')
+            assert b.eval("document.querySelector('#okxD')?.open && !document.querySelector('#panel')?.open")
+            b.click('#okxD [data-act=okxKapat]')
+        b.click(trigger)
+        b.click('.sat.ozet-acik .hizli-icerik [data-act=okxAc]')
+        assert b.eval("document.querySelector('#okxD')?.open && !document.querySelector('#panel')?.open")
+        b.click('#okxD [data-act=okxKapat]')
+        b.click(trigger, index=1)
+        assert b.eval("document.querySelectorAll('.sat.ozet-acik').length") == 1
+        b.press_key('Escape')
+        assert not b.eval("document.querySelector('.sat.ozet-acik')")
+
+        assert_clean_nav(b.navigate(route, pre_storage={
+            'akis2-okx': '1',
+            'akis2-ayar': json.dumps({'profil': 'piril'}),
+        }))
+        ensure_akis_rows(b)
+        b.click(trigger)
+        assert not b.eval("document.querySelector('#ana [data-act=okxAc]')")
+
+
+@e2e_test('E5_T1_07', 1, 'E5', 'X media picker caps selection at four and hands off PNG plus prefilled text')
+def test_e5_x_multiple_photos(ctx):
+    b = ctx.browser
+    b.set_mobile()
+    assert_clean_nav(b.navigate(
+        '#/akis/tekno', pre_storage={'akis2-okx': '1'}, intercept_window_open=True,
+    ))
+    ensure_akis_rows(b)
+    b.click('.sat:has(.sat-g) [data-act=menu]')
+    b.click('[data-act=mOkx]')
+    b.click('[data-act=okxMedyaSil][data-v="0"]')
+    b.eval("""(async () => {
+      const canvas=document.createElement('canvas');
+      canvas.width=canvas.height=3;
+      const photo=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+      const selected=new DataTransfer();
+      for(let i=0;i<5;i++)selected.items.add(new File([photo], 'foto-'+i+'.png', {type:'image/png'}));
+      const picker=document.getElementById('okxDosya');
+      picker.files=selected.files;
+      picker.dispatchEvent(new Event('change',{bubbles:true}));
+      Object.defineProperty(navigator,'clipboard',{configurable:true,value:{
+        write:items=>items[0].getType('image/png').then(blob=>window.__copiedPhotoType=blob.type)
+      }});
+    })()""")
+    b.wait_for("document.querySelectorAll('.okx-medya-x ol li').length===4")
+    assert b.eval("document.querySelector('[data-act=okxDosyaSec]').disabled")
+    b.click('[data-act=okxSek][data-v=ayar]')
+    b.click('[data-act=okxSek][data-v=taslak]')
+    assert b.eval("document.querySelectorAll('.okx-medya-x ol li').length===4")
+    b.eval("document.querySelector('#okxM').value='Güncel teknoloji haberi'")
+    b.click('[data-act=okxGitFotograf]')
+    b.wait_for("window.__copiedPhotoType==='image/png' && window.__openedUrls.length===1")
+    b.wait_for("document.querySelector('#okxBildirim:not([hidden])')?.textContent.includes('İlk fotoğraf kopyalandı')")
+    assert b.eval("new URL(window.__openedUrls[0].url).searchParams.get('text')") == 'Güncel teknoloji haberi'
+    b.click('#okxD [data-act=okxKapat]')

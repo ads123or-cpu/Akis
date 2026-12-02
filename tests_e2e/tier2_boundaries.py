@@ -55,11 +55,11 @@ def test_e1_bva_deep_link_dil(ctx):
     nav = b.navigate('#/akis/yz?dil=en')
     assert_clean_nav(nav)
     st = b.eval("""(() => ({
-      enPressed: document.querySelector('[data-act="trf"][data-v="en"]')?.getAttribute('aria-pressed'),
+      language: document.querySelector('select[data-act="trf"]')?.value,
       rows: document.querySelectorAll('#ana [data-id]').length,
       empty: Boolean(document.querySelector('#ana .bosluk')),
     }))()""")
-    assert st['enPressed'] == 'true', f'Deep link ?dil=en did not activate EN chip: {st}'
+    assert st.get('language') == 'en', f'Deep link ?dil=en did not select English: {st}'
     assert st['rows'] > 0 or st['empty'], f'Deep link ?dil=en rendered nothing: {st}'
 
 

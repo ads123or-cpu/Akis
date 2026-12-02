@@ -144,11 +144,25 @@ class OkanFotografTest(unittest.TestCase):
 
     def test_fotograf_kopyalama_vaadi_kullanici_hareketini_korur_ve_indirme_var(self):
         s = sablon()
-        kop = re.search(r"function okxGorsel\(u\)\{(.*?)\n\}", s, re.S).group(1)
+        kop = re.search(r"function okxFotografPanoya\(u,dosya\)\{(.*?)\n\}", s, re.S).group(1)
         # ClipboardItem'a söz verilir: tıklama izni uzun indirmede kaybolmaz
         self.assertIn("new ClipboardItem({'image/png':png})", kop)
         self.assertIn("data-act=\"okxGorInd\"", s)
         self.assertIn("case'okxGorInd':okxGorselIndir(v)", s)
+
+    def test_x_fotograf_ve_metin_ayni_kullanici_hareketinde_hazirlanir(self):
+        s = sablon()
+        ac = re.search(r"function okxGitFotograf\(\)\{(.*?)\n\}", s, re.S).group(1)
+        self.assertIn("!okx(d.c)", ac)
+        self.assertLess(ac.index("okxHata(okxMetin())"), ac.index("okxFotografPanoya"))
+        self.assertLess(ac.index("okxFotografPanoya"), ac.index("okxGit()"))
+
+    def test_cihaz_fotografi_dis_servise_gitmez(self):
+        s = sablon()
+        kop = re.search(r"function okxFotografPanoya\(u,dosya\)\{(.*?)\n\}", s, re.S).group(1)
+        self.assertIn("dosya?Promise.resolve(dosya):okxGorselAl", kop)
+        self.assertIn("URL.revokeObjectURL(f.url)", s)
+        self.assertIn("OKX_FOTOGRAF_SINIR=4", s)
 
 
 class OkanIngilizceTest(unittest.TestCase):

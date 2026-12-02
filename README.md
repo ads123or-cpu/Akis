@@ -4,13 +4,15 @@ Haber merkezi + Google Trends + güncelleme radarı + Reels konu keşfi. GitHub 
 
 ## Ekranlar (Akış 3, 2026-11-10)
 - **Bugün:** Google Trends şeridi (Türkiye), öne çıkanlar (1/6/24 sa, en az 2 bağımsız kaynak), takip ettiklerin, yükselen, son gelenler. Sağda: "Aranıyor, yazan az" (trend var, haberimiz yok/tek kaynak), güncelleme radarı özeti, Reels önerileri. "Günün özetini kopyala" gündem + trend + güncellemeleri metin olarak panoya alır.
-- **Akış:** 9 çalışma alanı; zaman, 3+ kaynak, Türkçe, alt konu süzgeçleri; Önemli / En yeni sıralama.
+- **Akış:** 13 çalışma alanı. Zaman, dil, kaynak, bağımsız kaynak sayısı ve alt konu süzgeçleri. Önemli / En yeni sıralama. Satırdaki özet düğmesi metni yerinde açar. Ayrıntılar ve kaynak bağlantısı bu alandan erişilebilir.
 - **Trendler:** Google Trends (TR, ABD, BK, Almanya, Fransa, Japonya, Kore). Hacim, başlangıç saati, hacim seyri, Google'ın gösterdiği haberler, Akış'taki eşleşen konu, "Bizde yok / az" süzgeci, son 48 saatte sönenler.
 - **Güncellemeler:** iOS, Android, One UI, HyperOS, Windows, WhatsApp, Instagram, Chrome, ChatGPT, Gemini, Claude… ürün bazında; tür: Yayında / Yeni özellik / Arayüz / Beta / Güvenlik / Sızıntı.
 - **Reels:** Teknoloji / Gündem / Siyaset / Spor profilleri, alt kategoriler, 10 ölçütlü puan, hook kopyalama.
 - **Kayıtlı:** iş akışı durumu (Yeni konu … Yayınlandı), notlar, JSON dışa/içe aktarma. **Kaynaklar:** durum, süzgeç, yeni kaynak taslağı.
-- **Ayarlar (⋯):** tema (sistem/açık/koyu), sıkı liste, görseller, takip kelimeleri (vurgu + Bugün'de liste).
+- **Ayarlar:** sistem/açık/koyu tema, yüzey paleti ve vurgu rengi, liste görünümü, görseller ve takip kelimeleri. Görünüm menüsünden tema da değiştirilebilir.
 - Kişisel her şey tarayıcıda (localStorage); eski anahtarlar korunur (`akis-kayit/okundu/gizli/ziyaret`, `akis2-not/durum/ayar`).
+
+Okan modunda haber satırı, özet ve ayrıntıdan X veya Facebook taslağı açılır. X taslağına haber fotoğrafı, ilişkili kaynak görselleri ve cihazdan seçilen fotoğraflar eklenebilir. Bir taslak en çok dört fotoğraf alır. X metni hazır açar. Fotoğraflar Akış’tan kopyalanıp X’in gönderi kutusuna yapıştırılır veya X’in medya seçicisinde eklenir.
 
 ## Dosyalar
 | Dosya | İş |

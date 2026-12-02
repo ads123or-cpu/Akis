@@ -1754,6 +1754,25 @@ def sosyal_uret(cikti, simdi, generated):
     return dict(generated=generated, techturco=[x[1] for x in tt_aday[:40]], okangundem=[x[1] for x in og_aday[:40]])
 
 
+def paylasim_kapaklari(cikti):
+    """Paylaşım penceresinde isteğe bağlı açılan kaynak fotoğraflarını konu kimliğine göre böl."""
+    parcalar = {k: {} for k in '0123456789abcdef'}
+    for c, og, _ in cikti:
+        gorulen = set()
+        kapaklar = []
+        for o in og:
+            url = o.get('i') or ''
+            if not url.startswith('https://') or len(url) > 600 or url in gorulen:
+                continue
+            gorulen.add(url)
+            kapaklar.append(dict(i=url, p=o['kaynak']))
+            if len(kapaklar) == 4:
+                break
+        if any(k['i'] != c['i'] for k in kapaklar):
+            parcalar[c['id'][0]][c['id']] = kapaklar
+    return parcalar
+
+
 def main():
     j = json.load(open('site/feeds.json', encoding='utf-8'))
     src = {s['id']: s for s in json.load(open('sources.json', encoding='utf-8'))}
@@ -1816,6 +1835,8 @@ def main():
         alan_json[a] = sec
     def yaz(ad, nesne):
         with open(os.path.join(CIKTI, ad), 'w', encoding='utf-8') as f: json.dump(nesne, f, ensure_ascii=False, separators=(',', ':'))
+    for basamak, kapaklar in paylasim_kapaklari(cikti).items():
+        yaz('paylasim-kapak-%s.json' % basamak, dict(generated=j['generated'], kumeler=kapaklar))
     for a, lst in alan_json.items():
         yaz('kume-%s.json' % a, dict(generated=j['generated'], alan=a, ad=ALAN_AD[a], toplam=sum(1 for c, _, _ in cikti if a in c['alanlar']), kumeler=[sade(c) for c in lst]))
     yaz('reels.json', dict(generated=j['generated'], adaylar=reels_json, elenen=dict(elenen_say),
