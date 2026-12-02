@@ -12,7 +12,7 @@ Haber merkezi + Google Trends + güncelleme radarı + Reels konu keşfi. GitHub 
 - **Ayarlar:** sistem/açık/koyu tema, yüzey paleti ve vurgu rengi, liste görünümü, görseller ve takip kelimeleri. Görünüm menüsünden tema da değiştirilebilir.
 - Kişisel her şey tarayıcıda (localStorage); eski anahtarlar korunur (`akis-kayit/okundu/gizli/ziyaret`, `akis2-not/durum/ayar`).
 
-Okan modunda haber satırı, özet ve ayrıntıdan X veya Facebook taslağı açılır. X taslağına haber fotoğrafı, ilişkili kaynak görselleri ve cihazdan seçilen fotoğraflar eklenebilir. Bir taslak en çok dört fotoğraf alır. X metni hazır açar. Fotoğraflar Akış’tan kopyalanıp X’in gönderi kutusuna yapıştırılır veya X’in medya seçicisinde eklenir.
+Haber satırı, özet ve ayrıntıdan X veya Facebook taslağı açılır. Okan modu, TechTurco Business Suite ve otomatik X taslaklarına erişim sağlar. Pırıl profilinde paylaşım taslağı gizlidir. X taslağına haber fotoğrafı, ilişkili kaynak görselleri ve cihazdan seçilen fotoğraflar eklenebilir. Bir taslak en çok dört fotoğraf alır. X metni hazır açar. Fotoğraflar Akış’tan kopyalanıp X’in gönderi kutusuna yapıştırılır veya X’in medya seçicisinde eklenir.
 
 ## Dosyalar
 | Dosya | İş |

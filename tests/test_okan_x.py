@@ -26,12 +26,13 @@ class OkanXTest(unittest.TestCase):
         for parca in ("okxAcik", "ayar.profil!=='piril'", "S.sayfa!=='piril'", "'pc:'"):
             self.assertIn(parca, fn)
 
-    def test_her_giris_noktasi_okx_ile_korunur(self):
+    def test_paylasim_girisleri_ve_okan_ayarlari_ayri(self):
         s = sablon()
-        self.assertRegex(s, r"\(okx\(c\)\?'<button[^']*data-act=\"okxAc\"")
-        self.assertIn("if(okx(c))it.push('<button type=\"button\" data-act=\"mOkx\"", s)
+        self.assertRegex(s, r"\(sosyalPaylasim\(c\)\?'<button[^']*data-act=\"okxAc\"")
+        self.assertIn("if(sosyalPaylasim(c))it.push('<button type=\"button\" data-act=\"mOkx\"", s)
         # ayar nesnesinde iz bırakmaz (Pırıl ayarlara bakabilir); bayrak ayrı anahtarda
         self.assertNotIn('ayar.okx', s)
+        self.assertIn("if(!okx())return 'akis-sosyal-'+p+'-'+ad", s)
 
     def test_sitede_x_anahtari_ve_api_yok(self):
         s = sablon()
@@ -80,7 +81,7 @@ class OkanXTest(unittest.TestCase):
 
     def test_reels_baglantilari_yalniz_okx_ile(self):
         s = sablon()
-        self.assertEqual(len(re.findall(r"\(okx\(c\)\?'<(?:a|div)[^']*(?:href|class)=\"[^\"]*\"[^']*'\+esc\(okxReelsUrl\(c\)\)", s)), 2)
+        self.assertEqual(len(re.findall(r"\(okx\(c\)\?'<(?:a|div)[^']*(?:href|class)=\"[^\"]*\"[^']*'\+esc\(okxReelsUrl\(c\)\)", s)), 3)
         self.assertIn("reels-sablonu.html?marka='", s)
 
     def test_taslaklar_yerel_ve_sinirli(self):
@@ -91,10 +92,10 @@ class OkanFacebookTest(unittest.TestCase):
     def test_facebook_sablonlari_ve_varsayilani(self):
         s = sablon()
         self.assertIn("var OKF_SABLON={", s)
-        self.assertIn("link:['Bağlantılı: başlık + kaynak + haber bağlantısı'", s)
+        self.assertIn("link:['Facebook: açılış, haber ve okur sorusu'", s)
         self.assertIn("sablon:'link'", s)
         for sb in ("sade", "kanca", "ozetli"):
-            self.assertIn(sb + ":OKX_SABLON." + sb, s)
+            self.assertRegex(s, rf"{sb}:\['[^']+','[^']*\{{soru\}}")
 
     def test_facebook_denetimi_madde_listesi_ve_kisalik(self):
         s = sablon()
@@ -127,7 +128,7 @@ class OkanFacebookTest(unittest.TestCase):
         s = sablon()
         pl = re.search(r"function okxPl\(v\)\{(.*?)\n\}", s, re.S).group(1)
         self.assertIn("d.m=null", pl)
-        self.assertIn("yaz('akis2-okx-son',v)", pl)
+        self.assertIn("yaz(okx()?'akis2-okx-son':'akis-sosyal-son',v)", pl)
         self.assertIn("window.confirm", pl)
 
 
@@ -153,7 +154,7 @@ class OkanFotografTest(unittest.TestCase):
     def test_x_fotograf_ve_metin_ayni_kullanici_hareketinde_hazirlanir(self):
         s = sablon()
         ac = re.search(r"function okxGitFotograf\(\)\{(.*?)\n\}", s, re.S).group(1)
-        self.assertIn("!okx(d.c)", ac)
+        self.assertIn("!sosyalPaylasim(d.c)", ac)
         self.assertLess(ac.index("okxHata(okxMetin())"), ac.index("okxFotografPanoya"))
         self.assertLess(ac.index("okxFotografPanoya"), ac.index("okxGit()"))
 

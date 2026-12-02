@@ -713,7 +713,7 @@ def test_e5_okan_activation_and_dialogs(ctx):
     b.wait_for("!location.search.includes('okan=')")
     bad_st = b.eval("""({
       okx: localStorage.getItem('akis2-okx'),
-      cnt: document.querySelectorAll('[data-act="okxOto"], [data-act="okxAc"]').length,
+      cnt: document.querySelectorAll('[data-act="okxOto"]').length,
     })""")
     assert bad_st['okx'] is None and bad_st['cnt'] == 0, f'Bad ?okan= leaked state: {bad_st}'
 
@@ -752,7 +752,7 @@ def test_e5_okan_activation_and_dialogs(ctx):
     assert_clean_nav(nav4)
     off_st = b.eval("""({
       okx: localStorage.getItem('akis2-okx'),
-      cnt: document.querySelectorAll('[data-act="okxOto"], [data-act="okxAc"]').length,
+      cnt: document.querySelectorAll('[data-act="okxOto"]').length,
     })""")
     assert off_st['okx'] == '0' and off_st['cnt'] == 0, f'?okan=kapat failed to disable: {off_st}'
 
@@ -1059,7 +1059,7 @@ def test_e8_no_junk_misclassification_or_kb1_crowding(ctx):
     )
 
 
-@e2e_test('E5_T1_06', 1, 'E5', 'Akış summary opens inline and exposes social sharing only in Okan mode')
+@e2e_test('E5_T1_06', 1, 'E5', 'Akış summary opens inline with sharing in standard and Okan profiles')
 def test_e5_inline_summary_and_share(ctx):
     b = ctx.browser
     route = '#/akis/gundem'
@@ -1071,7 +1071,7 @@ def test_e5_inline_summary_and_share(ctx):
         b.click(trigger)
         assert b.eval("!!document.querySelector('.sat.ozet-acik .hizli-icerik p')")
         assert not b.eval("document.querySelector('#panel')?.open")
-        assert not b.eval("document.querySelector('.hizli-icerik [data-act=okxAc]')")
+        assert b.eval("!!document.querySelector('.hizli-icerik [data-act=okxAc]')")
 
         assert_clean_nav(b.navigate(route, pre_storage={'akis2-okx': '1'}))
         ensure_akis_rows(b)
