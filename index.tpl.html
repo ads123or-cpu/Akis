@@ -976,6 +976,11 @@ function okxTaslakHtml(d,a){
   if(onceki)h+='<p class="okx-u">Bu haber daha önce '+(p==='fb'?'Facebook':'X')+' için açıldı: '+esc(new Date(onceki).toLocaleString('tr',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}))+'</p>';
   if(d.m==null){d.m=okxTaslak(c,a,p);d.m0=d.m}
   h+='<label class="gizli-m" for="okxM">Gönderi metni</label><textarea id="okxM" spellcheck="true">'+esc(d.m)+'</textarea><div class="okx-s"><span id="okxN"></span><span>'+(okx(c)?(p==='fb'?'TechTurco sayfası':'@okangules13'):'')+'</span></div><ul class="okx-l" id="okxL" aria-live="polite"></ul>';
+  if(c.dil==='en'&&p!=='en'){
+    var ingilizce=String(c.t||'')+(c.s?'\n\n'+ozetTemiz(c.s):'');
+    h+='<div class="okx-b">'+(window.Translator?'<button type="button" class="dg" data-act="okxCevir">'+ik('cevir')+'İngilizceden Türkçeye çevir</button>':'')+
+      '<a class="dg" href="https://translate.google.com/?sl=en&amp;tl=tr&amp;op=translate&amp;text='+encodeURIComponent(ingilizce)+'" target="_blank" rel="noopener noreferrer">'+ik('dis')+'Haberi Google Çeviri’de aç</a></div>';
+  }
   h+='<div class="okx-yayin"><div class="okx-b">'+(p==='fb'
     ?(okx(c)?'<button type="button" class="dg ana-d" data-act="okxFbSayfa">'+ik('paylas')+'Metni kopyala ve Business Suite’i aç</button>':'')+'<button type="button" class="dg'+(okx(c)?'':' ana-d')+'" data-act="okxFbProfil">Kişisel profilde paylaş</button>'
     :(n?'<button type="button" class="dg ana-d" data-act="okxGitFotograf">'+ik('paylas')+(n>1?'İlk fotoğrafı kopyala':'Fotoğrafı kopyala')+' ve X’te aç</button>':'')+'<button type="button" class="dg'+(n?'':' ana-d')+'" data-act="okxGit">X’te aç</button>')+'</div>';
@@ -1106,6 +1111,26 @@ function okxTAc(i){
 function okxTSil(i){var p=okxP(),tl=okxTaslaklar(p);tl.splice(+i,1);yaz(okxAnahtar(p,'taslak'),tl);okxCiz()}
 function okxKayit(id,p){var k=okxAnahtar(p,'log'),log=oku(k,{});log[id]=Date.now();var ks=Object.keys(log);if(ks.length>300){ks.sort(function(a,b){return log[a]-log[b]}).slice(0,ks.length-300).forEach(function(x){delete log[x]})}yaz(k,log)}
 function okxPano(m,sonra){(navigator.clipboard?navigator.clipboard.writeText(m):Promise.reject()).then(function(){sonra(true)},function(){sonra(false)})}
+async function okxCevir(t){
+  var d=S._okx,m=$('okxM'),cevirmen;
+  if(!d||!m||!window.Translator||d.c.dil!=='en'||d.p==='en'||!sosyalPaylasim(d.c))return;
+  var metin=m.value,p=d.p,options={sourceLanguage:'en',targetLanguage:'tr'};
+  if(!metin.trim())return;
+  t.disabled=true;t.textContent='Çeviri hazırlanıyor…';
+  try{
+    if(await window.Translator.availability(options)==='unavailable')throw new Error('unavailable');
+    cevirmen=await window.Translator.create(options);
+    var sonuc=await cevirmen.translate(metin);
+    if(S._okx!==d||d.p!==p||$('okxM')!==m)return;
+    if(m.value!==metin){toast('Taslak değişti. Türkçeye çevirmek için düğmeye tekrar bas.');return}
+    d.m=m.value=sonuc;okxSayac();toast('Türkçe çeviri taslağa eklendi.');
+  }catch(e){
+    if(S._okx===d&&d.p===p&&$('okxM')===m)toast('Tarayıcı çevirisi şu anda kullanılamıyor. Haberi Google Çeviri’de açabilirsin.');
+  }finally{
+    if(cevirmen)cevirmen.destroy();
+    t.disabled=false;t.textContent='İngilizceden Türkçeye çevir';
+  }
+}
 function okxGit(){
   var d=S._okx;if(!d||d.p==='fb'||!sosyalPaylasim(d.c))return;var m=okxMetin();
   if(okxHata(m)){okxSayac();toast('Önce kırmızı hataları gider');return}
@@ -2100,6 +2125,7 @@ document.addEventListener('click',function(e){
   case'mOkx':menuKapat(true);okxAc(id);break;
   case'okxAc':okxAc(id);break;
   case'okxKapat':$('okxD').close();break;
+  case'okxCevir':okxCevir(t);break;
   case'okxGit':okxGit();break;
   case'okxGitFotograf':okxGitFotograf();break;
   case'okxDosyaSec':$('okxDosya').click();break;
