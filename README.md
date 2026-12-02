@@ -29,6 +29,8 @@ Haber merkezi + Google Trends + güncelleme radarı + Reels konu keşfi. GitHub 
 ## Veri akışı (parçalı)
 İlk açılış: `index.html` + `data/ozet.json` (+ arkadan `data/trendler.json`). Diğerleri tembel: `data/guncellemeler.json`, `data/kume-<alan>.json`, `data/reels.json`, `data/kaynaklar.json`, `data/indeks.json` (ilk aramada). `site/data/` git'e girmez (`.gitignore`); her turda üretilir ve yayın paketine girer.
 
+Akış’ta bir kaynak seçilince `data/kaynak/<id>.json` açılır. Bu dosya genel alan sıralamasında kaçıncı olduğuna bakmadan kaynağın son 25 konu kümesini, kaynağın kendi başlığı ve bağlantısıyla gösterir.
+
 ## Kalıcı kaynak değişikliği
 Statik sayfada “kaydet” yoktur. Yeni kaynak: `tools/kaynak_test.py` → `sources.json` → ana dala gönder → Actions çeker. Kaynak ShiftDelete kullanılmaz (çekim aşamasında süzülür).
 

@@ -228,7 +228,15 @@ class UcUca(unittest.TestCase):
                 sid = '%s%d' % (ad, j); n += 1
                 src.append(dict(id=sid, name='Kaynak %s %d' % (ad, j), lang=dil, cat=cat, url='https://%s%d.test/rss' % (ad, j), plat='web', calisma={'siyaset': 'siyaset', 'spor': 'spor', 'gundem': 'gundem', 'tech': 'tekno', 'alisveris': 'tekno'}[ad], tip='ana akim', ulke='TR', oncelik=2, nitelik=[], aktif=True))
                 feeds[sid] = dict(name='Kaynak %s %d' % (ad, j), lang=dil, cat=cat, plat='web', url='x', items=[it(t, 15 + j * 7, 'Ayrıntılar için haberin devamına bakın. 70 bin TL rekor.', 'https://img.test/a.jpg')])
-        json.dump(dict(generated=now.isoformat(), saglik={'kaynak': n}, feeds=feeds), open('site/feeds.json', 'w'))
+        src.insert(-1, dict(id='cnbeta', name='cnBeta', lang='zh', cat='tech', url='https://rss.cnbeta.com.tw/',
+                            plat='web', calisma='tekno', tip='ana akim', ulke='CN', oncelik=2, nitelik=[], aktif=True))
+        feeds['cnbeta'] = dict(name='cnBeta', lang='zh', cat='tech', plat='web', items=[
+            {**it('ASML CEO：新款EUV光刻机正式发布', 25), 'p': 'cnBeta.COM'},
+            {**it('中国电影票房断崖式下跌 观众为啥不愿进电影院了', 29), 'p': 'cnBeta.COM'},
+            {**it('11 月成为有记录以来首个升温突破 2℃ 的月份', 32), 'p': 'cnBeta.COM'},
+            {**it('AMD发布七款锐龙8000系列APU 整合Zen 4核心', 48), 'p': 'cnBeta.COM'},
+        ])
+        json.dump(dict(generated=now.isoformat(), saglik={'kaynak': len(feeds)}, feeds=feeds), open('site/feeds.json', 'w'))
         json.dump(src, open('sources.json', 'w'))
         json.dump({s['id']: {'son_basari': now.isoformat(), 'ardisik_basarisiz': 0, 'son_kod': 200, 'ms': 300, 'son_haber': now.isoformat()} for s in src[:-1]}, open('site/kaynak-durum.json', 'w'))
         shutil.copy(os.path.join(KOK, 'masa.py'), 'masa.py') if False else None
@@ -270,6 +278,20 @@ class UcUca(unittest.TestCase):
         d = {k['id']: k['durum'] for k in self.K['kaynaklar']}
         self.assertEqual(d[self.K['kaynaklar'][0]['id']], 'aktif')
         self.assertEqual(d[self.K['kaynaklar'][-1]['id']], 'beklemede')     # durum kaydı yok: beklemede
+
+    def test_cnbeta_kaynak_akisi_ve_alanlar(self):
+        with open('site/data/kaynak/cnbeta.json', encoding='utf-8') as f:
+            kaynak = json.load(f)
+        self.assertEqual(kaynak['kaynak'], 'cnbeta')
+        self.assertEqual(kaynak['generated'], self.O['generated'])
+        kumeler = kaynak['kumeler']
+        self.assertEqual([c['son'] for c in kumeler], sorted((c['son'] for c in kumeler), reverse=True))
+        self.assertEqual([c['alanlar'] for c in kumeler], [['tekno'], ['eglence'], ['bilim'], ['tekno']])
+        self.assertIn('cip', kumeler[0]['alt']['tekno'])
+        for c in kumeler:
+            self.assertEqual((c['l'], c['dil'], c['kaynaklar'][0]), (c['og'][0]['l'], 'zh', 'cnBeta'))
+        katalog = next(k for k in self.K['kaynaklar'] if k['id'] == 'cnbeta')
+        self.assertEqual(katalog['akis_alanlar'], {'tekno': 2, 'eglence': 1, 'bilim': 1})
 
     def test_okunmayan_alanlar_yazilmaz(self):
         k = json.load(open('site/data/kume-gundem.json'))['kumeler'][0]
@@ -675,9 +697,39 @@ class ReelsHookKalite(unittest.TestCase):
         self.assertNotIn('Eczacıbaşı', kart['carpici_ayrinti'])
         self.assertNotIn('noviembre', kart['carpici_ayrinti'])
 
+    def test_cekim_acilisi_iddia_ve_alinti_baglamini_korur(self):
+        c = self._c(kb=3, alanlar=['ekonomi'])
+        baslik = 'Ali Babacan’dan iddia: Merkez Bankası gizli faiz artışı yaptı'
+        plan = A.reels_cekimi(c, dict(t=baslik, dil='tr'), 'Merkez Bankası faizi artırdı.', baslik)
+        self.assertTrue(plan['teyit'])
+        self.assertFalse(plan['alternatif'])
+        self.assertIn('iddia', plan['asamalar'][0]['metin'])
+        self.assertNotIn('faiz artışı yaptı', plan['asamalar'][0]['metin'])
+        baslik = 'Destici asgari ücret önerisini açıkladı: En az 42 bin TL olmalı'
+        plan = A.reels_cekimi(c, dict(t=baslik, dil='tr'), 'En az 42 bin TL olmalı.', baslik)
+        self.assertFalse(plan['teyit'])
+        self.assertFalse(plan['alternatif'])
+        self.assertEqual(plan['asamalar'][0]['metin'], baslik)
+
+    def test_yabanci_haberde_cekim_plani_kaynak_basligini_saklar(self):
+        c = self._c(kb=1, alanlar=['tekno'], sadece_yabanci=True)
+        baslik = '新功能即將登陸手機'
+        plan = A.reels_cekimi(c, dict(t=baslik, dil='zh'), 'Teknoloji gündeminde yeni gelişme.', baslik)
+        self.assertEqual(plan['asamalar'][0], dict(baslik='Kaynak başlığı', metin=baslik))
+        self.assertEqual(plan['format'], 'Ekranda göster')
+        self.assertTrue(plan['teyit'])
+
 
 class ReelsKaliteVeAdalet(unittest.TestCase):
     """F5, F6, F14: Loto/SEO/ilan elemesi, siber/alan koruması, kb=1 ve kurumsal/soru puan adaleti, profil kotası."""
+    def test_gorsel_viral_konuda_ilk_kare_ve_kaynak_kosullari(self):
+        c = dict(t='Kameraya yakalanan bulutlar okyanus dalgasına benziyor', kb=2, alanlar=['bilim'],
+                 _kr=dict(gorsel=6, viral=7, ilk3=5))
+        self.assertTrue(A.icerik_kapisi(c))
+        self.assertFalse(A.icerik_kapisi(dict(c, kb=1)))
+        self.assertFalse(A.icerik_kapisi(dict(c, t=c['t'] + ' iddiası')))
+        self.assertFalse(A.icerik_kapisi(dict(c, _kr=dict(c['_kr'], ilk3=4))))
+
     def test_f6_junk_elemesi_ve_korunanlar(self):
         elenenler = [
             '24 Kasım Süper Loto Sonuçları Sorgulama Ekranı 2026',

@@ -30,6 +30,7 @@ KUME_ALAN_SINIR = 360          # alan başına dosyaya yazılan küme sayısı
 # her alan dosyasında her dile ayrıca bu kadar yer ayrılır (Akış'taki dil süzgeci boş kalmasın).
 DIL_AYRILAN = 6            # 2026-11-20: 12'den indirildi (kume-tekno/gundem 1100 KB sınırına yaklaşıyordu)
 DIL_DOSYA_SINIR = 150          # dil-XX.json başına küme
+KAYNAK_DOSYA_SINIR = 25        # Belirli kaynağı açınca genel sıralamanın dışında kalan konular da okunur.
 DIL_AD = {'tr': ('Türkçe', 'Türkçe'), 'en': ('English', 'İngilizce'), 'zh': ('中文', 'Çince'), 'ja': ('日本語', 'Japonca'),
           'ko': ('한국어', 'Korece'), 'de': ('Deutsch', 'Almanca'), 'fr': ('Français', 'Fransızca'), 'es': ('Español', 'İspanyolca'),
           'it': ('Italiano', 'İtalyanca'), 'ru': ('Русский', 'Rusça'), 'uk': ('Українська', 'Ukraynaca'), 'pt': ('Português', 'Portekizce'),
@@ -78,6 +79,19 @@ TEKNO_COK = re.compile(r"smartphone|\bphone\b|\bpc\b|laptop|notebook|processor|\
 SUC_BAGLAM = re.compile(r"\bhapis\b|tutuklan|gözaltı|cinayet|\bkaza\b|\bölü\b|\böldü\b|öldürül|hayatını kaybet|yaşamını yitir|yaralan|saldırı|saldırdı|işgal|\bsavaş|ateşkes|\bmahkeme|\bdava\b|soruşturma|"
     r"\bkilled|\bwar\b|\battacks?\b|\battacked\b|airstrike|\barrest|\bcourt\b|\bsentenced|\bprison\b|\bwarship|"
     r"krieg|angriff|polizei|drohnen|guerra|attacco|ataque|guerre|attaque|война|атак|战争|战事|空袭", re.I)
+
+# Kaynağın yayın dili ve başlıkta geçen terimler, Çince yayınları İngilizce anahtar kelimelere bağımlı bırakmaz.
+ZH_ALAN = {alan: re.compile(desen, re.I) for alan, desen in {
+    'tekno': r'手机|手機|电脑|電腦|平板|显示器|顯示器|芯片|晶片|半導體|半导体|处理器|處理器|显卡|顯卡|内存|記憶體|光刻机|光刻機|操作系统|作業系統|路由器|全息通信|数据中心|資料中心|机器人|機器人|折叠屏|摺疊螢幕|(?<![a-z])(?:AMD|Intel|ASML|RTX|Ryzen|DirectStorage|EUV|APU|GPU|CPU|OLED|Wi-Fi)(?![a-z])',
+    'yz': r'人工智能|人工智慧|生成式|大语言模型|大型語言模型|DeepSeek',
+    'siber': r'网络攻击|網路攻擊|网络入侵|網路入侵|勒索软件|勒索軟體|数据泄露|資料外洩|隐私法|隱私法|安全漏洞|密码.{0,5}漏洞|密碼.{0,5}漏洞|黑客|駭客',
+    'bilim': r'气候变暖|氣候暖化|升温突破.{0,8}℃|海底火山|恒星|恆星|天文学|天文學|系外行星|量子物理|织物电极|織物電極',
+    'oto': r'福特|丰田|豐田|整车生产|整車生產|电动车|電動車|电动汽车|自動駕駛|自动驾驶',
+    'oyun': r'游戏|遊戲|游戏机|遊戲機',
+    'eglence': r'电影票房|電影票房|电影院|電影院|电影节|電影節',
+    'ekonomi': r'富豪榜|股市|股价|股價',
+    'gundem': r'逝世|发文悼念|發文悼念',
+}.items()}
 
 ORG_ALIAS = [  # (desen, kurum) — aynı kuruluşun farklı bölüm akışları / yazımları tek kurum sayılır
     (r'anadolu (ajans|agency)|^aa$|\baa\b', 'aa'), (r'^trt|trt ', 'trt'), (r'^ntv|ntv ', 'ntv'), (r'\bh[üu]rriyet\b(?! ?(i|haber))', 'hurriyet'), (r'milliyet', 'milliyet'),
@@ -189,9 +203,9 @@ ALT = {
            ('belediye', r'belediye|büyükşehir|muhtar|kaymakam|\bvali(lik)?\b|asfalt|altyapı|\bpark(ı|ı|lar)?\b|otogar|toplu taşıma|\bmetro'),
            ('ekonomi-adana', r'pamuk|narenciye|mandalina|portakal|çiftçi|üretici|hasat|tarım|\bosb\b|aosb|organize sanayi|fabrika|ihracat|yatırım'),
            ('spor-adana', r'adanaspor|demirspor|futbol|\bmaç|\bgol\b|turnuva|basketbol|voleybol|\blig\b')],
- 'tekno': [('apple', r'iphone|ipad|macbook|\bmac\b|ios \d|apple|airpods|vision pro|watchos'), ('samsung', r'samsung|galaxy|one ?ui|exynos'), ('android', r'android|pixel|xiaomi|redmi|huawei|honor|oneplus|oppo|realme|motorola|nothing phone|snapdragon'),
+ 'tekno': [('apple', r'iphone|ipad|macbook|\bmac\b|ios \d|apple|airpods|vision pro|watchos|苹果|蘋果'), ('samsung', r'samsung|galaxy|one ?ui|exynos|三星'), ('android', r'android|pixel|xiaomi|redmi|huawei|honor|oneplus|oppo|realme|motorola|nothing phone|snapdragon|小米|华为|華為|安卓'),
           ('google', r'\bgoogle\b|gemini|chrome|youtube|deepmind|waymo'), ('microsoft', r'microsoft|windows|copilot|xbox|azure|surface'), ('yz', r'yapay zek|chatgpt|openai|claude|anthropic|gemini|grok|deepseek|llm|\bai\b|artificial intelligence|midjourney|sora|copilot|mistral|perplexity'),
-          ('telefon', r'telefon|smartphone|iphone|galaxy|pixel|katlanabilir|foldable'), ('bilgisayar', r'bilgisayar|laptop|macbook|notebook|\bpc\b|masaüstü|monitör'), ('cip', r'işlemci|yarı iletken|\bçip|chip|nvidia|\bamd\b|intel\b|qualcomm|tsmc|gpu|rtx|ryzen|snapdragon|dimensity'),
+          ('telefon', r'telefon|smartphone|iphone|galaxy|pixel|katlanabilir|foldable|手机|手機'), ('bilgisayar', r'bilgisayar|laptop|macbook|notebook|\bpc\b|masaüstü|monitör|电脑|電腦|键盘|鍵盤'), ('cip', r'işlemci|yarı iletken|\bçip|chip|nvidia|\bamd\b|intel\b|qualcomm|tsmc|gpu|rtx|ryzen|snapdragon|dimensity|ASML|光刻机|光刻機|芯片|晶片|半導體|半导体|显卡|顯卡|处理器|處理器|台积电|台積電|英伟达|輝達|锐龙|銳龍'),
           ('siber', r'siber|güvenlik açığ|hack|ransomware|veri ihlali|malware|phishing'), ('sosyal', r'instagram|whatsapp|tiktok|x\.com|twitter|facebook|threads|snapchat|telegram|reddit|bluesky|sosyal medya|youtube'), ('uygulama', r'uygulama|\bapp\b|play store|app store|güncelleme|özellik|feature'),
           ('yazilim', r'yazılım|software|windows|macos|işletim sistemi'), ('oyun', r'oyun|playstation|xbox|nintendo|steam|gta|game|gaming|epic games'), ('oto-tekno', r'otonom|sürücüsüz|tesla|togg|elektrikli|autopilot|self-driving'),
           ('robotik', r'robot|insansı|humanoid|drone|boston dynamics|optimus'), ('giyilebilir', r'akıllı saat|giyilebilir|apple watch|galaxy watch|akıllı bileklik|smartwatch|wearable|airpods|kulaklık|smart ring'), ('ev', r'elektrikli araç|elektrikli otomobil|\bevs\b|\bev (charging|charger|battery|sales|maker|market|startup|range|tax|subsid)|şarj|batarya|battery')],
@@ -589,6 +603,9 @@ def alan_bul(og, bas_metin, say_cal):
     a = set()
     m = bas_metin
     kay = say_cal
+    zh_basliklar = [o['t'] for o in og[:12] if o.get('dil') == 'zh' and o.get('cal') in ('tekno', 'yz', 'siber', 'bilim', 'oto', 'oyun', 'eglence')]
+    a.update(alan for alan, rx in ZH_ALAN.items() if any(rx.search(t) for t in zh_basliklar))
+    if a & {'siber', 'oyun'} and kay.get('tekno'): a.add('tekno')
     # kaynak odaklı alanlar (haber sitesinin bölümü / uzman kaynak)
     for k, rx in (('tekno', 'tekno_guclu'), ('bilim', 'bilim_guclu'), ('ekonomi', 'ekonomi_guclu'), ('spor', 'spor_guclu'), ('oto', 'oto_guclu'), ('eglence', 'eglence_guclu'), ('oyun', 'oyun_guclu'), ('yz', 'yz_guclu')):
         # YZ ve oyun yalnız başlıklardan sayılır (özet metnindeki tek 'AI'/'game' kelimesi alan açmasın)
@@ -752,6 +769,8 @@ def icerik_kapisi(c):
     turk = kr['turk'] if 'turk' in kr else min(10, (6 if TURKIYE.search(c.get('t', '')) or 'turkiye' in ga else 0) + min(3, c.get('n_tr', 0) * 1.2))
     gorsel = kr['gorsel'] if 'gorsel' in kr else ((5 if c.get('i') else 0) + (2 if c.get('resmi') else 0) + (1 if re.search(r'\d', c.get('t', '')) or c.get('markalar') else 0))
     if c['kb'] >= 3 and etki >= 8 and turk >= 5 and gorsel >= 6 and not (a <= {'spor'}): return True
+    if c['kb'] >= 2 and gorsel >= 6 and kr.get('viral', 0) >= 6 and kr.get('ilk3', 0) >= 5 and not IDDIA.search(c['t']):
+        return True
     return c['kb'] >= 10
 
 KURUMSAL_B2B = re.compile(r"\b(ceo|cfo|cto|yönetim kurulu|board|shareholders?|hissedar\w*|h[iİ]sseler[iİ]|stock|shares|market cap|p[iİ]yasa değeri|valuation|funding|raises \$|halka arz|ipo\b|sat[ıiI]n almayı planlıyor|acquisition|merger|reinstat\w*|göreve döndü|anal[iİ]st\w*|analyst|fitch|moody'?s|s&p|data center|veri merkezi|b2b|enterprise)\b", re.I)
@@ -1256,9 +1275,8 @@ def hook_uret(c, bas, ayrinti):
     # Konuya/açıya dayalı güvenli açılışlar (h0 yedeği ve h1/h2 havuzu)
     aci_havuz = []
     if hassas:
-        ekle_uygun(aci_havuz, '%s hakkında resmî açıklama paylaşıldı' % ozne if re.search(r'hayatını kaybet|vefat|öldü|yaşamını yitir', temiz_t, re.I) else '%s konusunda resmî veriler açıklandı' % ozne)
-        ekle_uygun(aci_havuz, 'Resmî açıklamalara yansıyan son bilgiler')
-        ekle_uygun(aci_havuz, 'Doğrulanmış kaynaklardan gelen güncel bilgiler')
+        ekle_uygun(aci_havuz, '%s hakkında şu ana kadar aktarılan bilgiler' % ozne)
+        ekle_uygun(aci_havuz, 'Haberin kaynağı ne bildiriyor, bakalım.')
     else:
         if birincil == 'cep':
             ekle_uygun(aci_havuz, '%s gelişmesi doğrudan bütçeyi ilgilendiriyor' % ozne)
@@ -1270,8 +1288,7 @@ def hook_uret(c, bas, ayrinti):
             ekle_uygun(aci_havuz, '%s kullanıcıları için kritik güvenlik uyarısı' % ozne)
             ekle_uygun(aci_havuz, 'Hesabınız ve güvenliğiniz için önemli ayrıntı')
         elif birincil == 'tartisma':
-            ekle_uygun(aci_havuz, '%s açıklaması yeni tartışma başlattı' % ozne)
-            ekle_uygun(aci_havuz, 'Kamuoyunda geniş yankı uyandıran gelişme')
+            ekle_uygun(aci_havuz, '%s konusunda tartışmanın odağına bakalım' % ozne)
         elif birincil == 'rekor':
             ekle_uygun(aci_havuz, '%s cephesinde yeni eşik aşıldı' % ozne)
             ekle_uygun(aci_havuz, 'Daha önce görülmemiş bir seviye kayda geçti')
@@ -1311,16 +1328,15 @@ def hook_uret(c, bas, ayrinti):
     # h[2]: etki / doğrulama düzeyi / izleyici çerçevesi ("siz" dili, soru yok)
     h2_aday = []
     if hassas:
-        ekle_uygun(h2_aday, 'Resmî açıklamalara yansıyan son bilgiler')
-        ekle_uygun(h2_aday, 'Doğrulanmış kaynaklardan gelen güncel gelişme')
+        ekle_uygun(h2_aday, 'Haberin kaynağını ve zamanını birlikte verelim')
     elif IDDIA.search(temiz_t) or c.get('kanit') == 'on-calisma' or c.get('kb', 1) < 2:
         ekle_uygun(h2_aday, 'Henüz iddia aşamasındaki gelişmeyi yakından izliyoruz')
     if c.get('sadece_yabanci'):
         ekle_uygun(h2_aday, 'Yabancı basında öne çıkan %s başlığı' % ozne)
     for x in h2_aday + aci_havuz + [
-        'Bu gelişme doğrudan günlük hayatınızı etkileyebilir.',
-        'Sürecin arkasındaki kritik ayrıntıyı inceleyelim.',
-        'Gündemin öne çıkan başlığında bilmeniz gereken nokta.',
+        'Haberin dayandığı ayrıntıya birlikte bakalım.',
+        'Gelişmenin kapsamını kaynak üzerinden okuyalım.',
+        'Haberde öne çıkan noktayı açıklayalım.',
     ]:
         x = _hook_noktala(x)
         if x not in h and 3 <= len(x.split()) <= 10:
@@ -1328,6 +1344,73 @@ def hook_uret(c, bas, ayrinti):
         if len(h) == 3:
             break
     return h[:3]
+
+def reels_cekimi(c, bas, hook, metin):
+    """Yayına yönelik olgu üretmeden konuya uygun bir dikey video planı verir."""
+    t = _hook_temiz(bas['t'], c.get('kaynaklar') or ())
+    alan = set(c['alanlar'])
+    konular = set(iddiali_bul(t, alan)[0])
+    hassas = bool(HASSAS.search(t)) and not ('siber' in alan and 'guvenlik' in konular)
+    iddia = bool(IDDIA.search(metin)) or c['kanit'] == 'iddia'
+    arastirma = c['kanit'] == 'on-calisma'
+    teyit = iddia or arastirma or (c['kb'] < 2 and not c['resmi']) or c['plat_topluluk']
+    baglam_gerekli = ':' in t or '?' in t
+    if hassas:
+        format_ad = 'Kaynaklı zaman çizelgesi'
+        sahne = 'Olay yerini sade bir haritada gösterin. Tarihi ve gelişmeleri kaynak adıyla sıraya dizin.'
+        kapanis = 'Kaynağın doğruladığı son bilgiyi tarih ve saatle verin.'
+    elif 'cep' in konular:
+        format_ad = 'Cebe etkisi'
+        sahne = 'Haberde iki karşılaştırılabilir tutar varsa yan yana gösterin. Tutarın birimini ve hangi dönem için geçerli olduğunu ekrana yazın.'
+        kapanis = 'Değişiklik kimleri kapsıyorsa o grubu ve yürürlük tarihini verin.'
+    elif 'hukuk' in konular:
+        format_ad = 'Karar ve kapsamı'
+        sahne = 'Kararın veya teklifin ilgili satırını işaretleyin. Belgenin durumunu, tarihini ve kapsamını ekranda gösterin.'
+        kapanis = 'Uygulamanın başlayacağı tarih veya sıradaki resmî adımı kaynakla gösterin.'
+    elif 'guvenlik' in konular and alan & {'tekno', 'yz', 'siber'}:
+        format_ad = 'Kim etkileniyor?'
+        sahne = 'Etkilenen ürünü ve sürümü duyurudan gösterin. Varsa üreticinin yayımladığı güncelleme veya koruma adımını ekrana alın.'
+        kapanis = 'İzleyicinin kendi cihazında hangi ayarı veya sürümü kontrol edebileceğini söyleyin.'
+    elif alan & {'tekno', 'yz', 'oto', 'oyun', 'siber'}:
+        format_ad = 'Ekranda göster'
+        sahne = 'Özelliğe erişiminiz varsa kendi ekran kaydınızla farkı gösterin. Kaynağa dayanıyorsanız duyurunun ilgili satırını işaretleyin.'
+        kapanis = 'Hangi cihaz, sürüm veya pazarı kapsadığını kaynakta yer aldığı ölçüde söyleyin.'
+    elif 'spor' in alan:
+        format_ad = 'Kırılma anı'
+        sahne = 'Haberin anlattığı anı saha şeması veya zaman çizelgesiyle gösterin. Yayın görüntüsü kullanacaksanız izin durumunu kontrol edin.'
+        kapanis = 'Haberde açıklanan sonucu veya sonraki karşılaşmayı kaynakla verin.'
+    elif 'bilim' in alan:
+        format_ad = 'Bulgu ve sınırı'
+        sahne = 'Çalışmada neyin ölçüldüğünü tek bir grafikle gösterin. Örneklem ve ölçüm koşullarını ekrana yazın.'
+        kapanis = 'Araştırmacıların belirttiği kapsam ve sınırlardan birini söyleyin.'
+    elif konular & {'rekor', 'ilk'} or c['_kr'].get('viral', 0) >= 6:
+        format_ad = 'Görüntüyle aç'
+        sahne = 'Gelişmeyi en iyi anlatan izinli kareyle açın. Rekor söz konusuysa ölçütün ne olduğunu ve önceki değeri kaynağından gösterin.'
+        kapanis = 'İzleyicinin gördüğü ayrıntının hangi koşullarda geçerli olduğunu söyleyin.'
+    else:
+        format_ad = 'Ne değişti?'
+        sahne = 'Kaynakta yer alan önceki durum ile yeni gelişmeyi iki kısa ekran yazısıyla gösterin.'
+        kapanis = 'Haberde yer alan bir sonucu veya takip edilecek sonraki adımı verin.'
+
+    if teyit:
+        acilis = ('Haberde aktarılanlar için hangi kanıt gösteriliyor?' if hassas else
+                  'Bu iddianın dayanağı ne?' if iddia else
+                  'Bu ön çalışma tam olarak neyi ölçtü?' if arastirma else
+                  'Kaynak bu gelişme hakkında ne bildiriyor?')
+        kapanis = 'Kaynakla desteklenen ayrıntıyı ve açık kalan noktayı ayrı cümlelerle verin.'
+    elif baglam_gerekli and bas.get('dil', 'tr') == 'tr':
+        # Konuşmacı veya ihtimal belirten önek düşerse açılışın anlamı değişebilir.
+        acilis = t
+    else:
+        acilis = hook
+    if bas.get('dil', 'tr') != 'tr':
+        asamalar = [dict(baslik='Kaynak başlığı', metin=t),
+                    dict(baslik='Açılış', metin=acilis),
+                    dict(baslik='Türkçe anlatım', metin='Kaynak başlığındaki kapsamı ve ihtimal dilini koruyun.')]
+    else:
+        asamalar = [dict(baslik='Açılış', metin=acilis)]
+    asamalar.extend([dict(baslik='Görüntü', metin=sahne), dict(baslik='Kapanış', metin=kapanis)])
+    return dict(format=format_ad, teyit=teyit, alternatif=not (teyit or baglam_gerekli), asamalar=asamalar)
 
 def reels_kart(c, og, bas, simdi):
     metin = ' '.join(o['t'] + ' ' + o['s'][:100] for o in og)
@@ -1360,9 +1443,9 @@ def reels_kart(c, og, bas, simdi):
     if c['h6'] >= 2: neden.append('son 6 saatte %d haber' % c['h6'])
     if c['yog'] > 0: neden.append('yoğunluk önceki döneme göre +%d%%' % c['yog'])
     neden.append('ilk haber %s önce' % ('%d dk' % int(yas_saat * 60) if yas_saat < 1 else '%d saat' % yas_saat if yas_saat < 48 else '%d gün' % (yas_saat // 24)))
-    tr = 'Türkiye\'yi doğrudan ilgilendiriyor' if TURKIYE.search(metin) else ('Türkçe kaynaklar da yazıyor (%d)' % c['n_tr'] if c['n_tr'] else 'Türkçede henüz yer almamış; ilk anlatan siz olabilirsiniz')
+    tr = 'Haber Türkiye bağlantısı içeriyor' if TURKIYE.search(metin) else ('Türkçe kaynaklar da yazıyor (%d)' % c['n_tr'] if c['n_tr'] else 'Akış henüz Türkçe kaynak bulmadı')
     if c['kb'] >= 2:
-        dog = 'Doğrulandı: %d bağımsız kaynak (%s%s)' % (c['kb'], ', '.join(c['kaynaklar'][:4]), '…' if len(c['kaynaklar']) > 4 else '')
+        dog = '%d bağımsız kaynak yazdı (%s%s)' % (c['kb'], ', '.join(c['kaynaklar'][:4]), '…' if len(c['kaynaklar']) > 4 else '')
     elif c['resmi']:
         dog = 'Resmî kaynaktan; ikinci bağımsız haber bekleniyor'
     else:
@@ -1389,18 +1472,21 @@ def reels_kart(c, og, bas, simdi):
     onerilen = bas['t'] if len(bas['t']) <= 72 else bas['t'][:69].rsplit(' ', 1)[0] + '…'
     en_iyi = sorted(kr.items(), key=lambda kv: -kv[1] * dict((k, w) for k, w, _ in KRITER)[kv[0]])[:3]
     gerekce = '%s: %s/10' % (', '.join(a for a in [dict((k, a) for k, _, a in KRITER)[k] for k, _ in en_iyi]), ' · '.join('%.0f' % v for _, v in en_iyi))
+    hooklar = hook_uret(c, bas, ayrinti)
     return dict(oneri_baslik=onerilen, ozet=oz, neden_gundemde='; '.join(neden), carpici_ayrinti=ayrinti or 'Belirgin tek bir ayrıntı bulunamadı; kaynak başlıklarındaki farka bakın.',
-                turk_onemi=tr, dogrulama=dog, gorsel_potansiyel='; '.join(gor), hooklar=hook_uret(c, bas, ayrinti), aci=aci_uret(c, bas), aci_etiket=aci_etiket_bul(c, bas), anlatim=anlatim, guc=guc_bul(p),
-                puan_gerekce=gerekce, risk=risk)
+                turk_onemi=tr, dogrulama=dog, gorsel_potansiyel='; '.join(gor), hooklar=hooklar, aci=aci_uret(c, bas), aci_etiket=aci_etiket_bul(c, bas), anlatim=anlatim, guc=guc_bul(p),
+                cekim=reels_cekimi(c, bas, hooklar[0], metin), puan_gerekce=gerekce, risk=risk)
 
 def reels_sec(cikti, havuz, simdi):
     """Reels seçimi: eşik + içerik kapısı + tekrar/konu sınırı + profil kotası (en çok REELS_PROFIL) + toplam (en çok REELS_TOPLAM). Liste dolmazsa doldurulmaz."""
-    reels = []
-    gorulen = []; konu_say = Counter(); reels_disi = Counter()
+    reels_son = []
+    gorulen = []; konu_say = Counter(); reels_disi = Counter(); prof_say = Counter()
     for c, og, bas in sorted(cikti, key=lambda x: -x[0]['r']):
         if c['r'] < REELS_ESIK or c['elen'] or c['kb'] < 1: continue
         if (simdi - c['son']) > 72 * 3600: continue
         if not icerik_kapisi(c): reels_disi['icerik kapisi'] += 1; continue
+        kalan = [p for p in c['profil'] if prof_say[p] < REELS_PROFIL]
+        if not kalan: reels_disi['profil dolu'] += 1; continue
         # aynı olayın ikinci kartı: çok benzer başlık, ortak ad çifti (anthropic+ipo, myanmar+rohingya) ya da ortak ad + benzer başlık
         toks = [{M.kok(w) for w in M.sozcuk(o['t'])} for o in og[:6]]
         ad, cift = reels_anahtar(og, havuz, c['t'])
@@ -1420,12 +1506,6 @@ def reels_sec(cikti, havuz, simdi):
         if any(konu_say[v] >= 2 for v in modeller): reels_disi['konu siniri'] += 1; continue
         gorulen.append((toks, ad, cift, lider))
         for v in modeller: konu_say[v] += 1
-        reels.append((c, og, bas))
-    # çıktı: reels (profil dengeli: her profilden en fazla REELS_PROFIL)
-    prof_say = Counter(); reels_son = []
-    for c, og, bas in reels:
-        kalan = [p for p in c['profil'] if prof_say[p] < REELS_PROFIL]      # kesin sınır: dolu profil karttan düşer
-        if not kalan: reels_disi['profil dolu'] += 1; continue
         c['_reels_profil'] = kalan
         for p in kalan: prof_say[p] += 1
         reels_son.append((c, og, bas))
@@ -1496,6 +1576,7 @@ def ogeler_kur(j, src, simdi):
             gor.add(anahtar)
             p = (it.get('p') or '').strip()
             if not p or p.startswith('http'): p = f['name']
+            if sid == 'cnbeta' and p.lower() == 'cnbeta.com': p = f['name']
             org = kurum(p, sid)
             # aynı kurumun aynı başlığı farklı adreslerle (bölüm/sürüm akışları) tek haber sayılır
             tek = (org, re.sub(r'\W+', '', t.lower())[:80])
@@ -1717,11 +1798,21 @@ def main():
         # alan içi sıralama: yakın zamanda güncellenen, çok kaynaklı ve (teknolojide) birinci el uzman kaynaklı öne
         lst.sort(key=lambda c: -alan_skor(c, a))
         sec = lst[:KUME_ALAN_SINIR]
-        var = {c['id'] for c in sec}
         ayrilan = Counter()
-        for c in lst[KUME_ALAN_SINIR:]:
-            if c['dil'] in ('tr', 'en') or ayrilan[c['dil']] >= DIL_AYRILAN or c['id'] in var: continue
-            ayrilan[c['dil']] += 1; sec.append(c)
+        # Yabancı dil kontenjanına bir yayınevinin peş peşe gelen haberleri hâkim olmasın.
+        # Önce her dilde farklı yayıncıların son haberlerine, sonra kalan sıralamalı adaylara yer ver.
+        ek_adaylar = [c for c in lst[KUME_ALAN_SINIR:] if c['dil'] not in ('tr', 'en')]
+        kaynak_goruldu = set()
+        secilen = set()
+        for c in sorted(ek_adaylar, key=lambda c: -c['son']):
+            d = c['dil']; k = (d, c['kaynaklar'][0])
+            if ayrilan[d] >= DIL_AYRILAN or k in kaynak_goruldu: continue
+            ayrilan[d] += 1; kaynak_goruldu.add(k); secilen.add(c['id'])
+        for c in ek_adaylar:
+            d = c['dil']
+            if ayrilan[d] >= DIL_AYRILAN or c['id'] in secilen: continue
+            ayrilan[d] += 1; secilen.add(c['id'])
+        sec.extend(c for c in ek_adaylar if c['id'] in secilen)
         alan_json[a] = sec
     def yaz(ad, nesne):
         with open(os.path.join(CIKTI, ad), 'w', encoding='utf-8') as f: json.dump(nesne, f, ensure_ascii=False, separators=(',', ':'))
@@ -1750,16 +1841,37 @@ def main():
     # sayılar
     sayim = {a: dict(toplam=sum(1 for c in tum if a in c['alanlar']), son6=sum(1 for c in tum if a in c['alanlar'] and simdi - c['son'] < 6 * 3600), cok_kaynakli=sum(1 for c in tum if a in c['alanlar'] and c['kb'] >= 3)) for a in ALANLAR}
     # kaynaklar
+    # Kaynak görünümü genel önem/dil sınırından önceki kümeleri kullanır. Kartın başlığı ve bağlantısı seçili kurumundur.
+    kaynak_akisi = defaultdict(list)
+    for c, og, _ in cikti:
+        son_yayinlar = {}
+        for o in og: son_yayinlar.setdefault(o['sid'], o)
+        for sid, o in son_yayinlar.items():
+            if sid in src: kaynak_akisi[sid].append((c, o))
+    os.makedirs(os.path.join(CIKTI, 'kaynak'), exist_ok=True)
     kay = []
     for sid, s in src.items():
         d = dur.get(sid) or {}
         durum = durum_hesapla(s, d, simdi_iso, simdi, n72)
         sb = d.get('son_basari')
         sessiz = int(simdi - datetime.fromisoformat(sb).timestamp()) if sb else None
+        son_yayinlar = sorted(kaynak_akisi.get(sid, ()), key=lambda co: -co[1]['z'])[:KAYNAK_DOSYA_SINIR]
+        kaynak_kumeleri = []
+        for c, o in son_yayinlar:
+            sonuc = sade(c)
+            kaynak_oge = next((x for x in c['og'] if x['l'] == o['l']), None)
+            if kaynak_oge is None:
+                kaynak_oge = dict(t=o['t'][:140], l=o['l'], p=o['kaynak'], z=int(o['z']), d=o['dil'])
+            kaynaklar = [o['kaynak']] + [p for p in c['kaynaklar'] if p != o['kaynak']]
+            haberler = [kaynak_oge] + [x for x in c['og'] if x['l'] != o['l']][:9]
+            sonuc.update(t=o['t'], l=o['l'], s=o['s'], i=o.get('i'), dil=o['dil'], son=int(o['z']), kaynaklar=kaynaklar, og=haberler)
+            kaynak_kumeleri.append(sonuc)
+        akis_alanlar = Counter(a for c in kaynak_kumeleri for a in c['alanlar'])
+        yaz('kaynak/%s.json' % sid, dict(generated=j['generated'], kaynak=sid, kumeler=kaynak_kumeleri))
         kay.append(dict(id=sid, ad=s['name'], calisma=s.get('calisma'), cat=s['cat'], dil=s['lang'], ulke=s.get('ulke'), tip=s.get('tip'), plat=s.get('plat'), url=s['url'], oncelik=s.get('oncelik'),
                         nitelik=s.get('nitelik', []), aktif=s.get('aktif', True), dogrulama=s.get('dogrulama'), pasif_neden=s.get('pasif_neden'),
                         son_kontrol=d.get('son_kontrol'), son_basari=sb, son_haber=d.get('son_haber'), son_hata=d.get('son_hata'), hata=d.get('hata'), kod=d.get('son_kod'),
-                        ardisik=d.get('ardisik_basarisiz', 0), ms=d.get('ms'), haber72=n72.get(sid, 0), sessiz_sn=sessiz, durum=durum, bekle_kadar=d.get('bekle_kadar')))
+                        ardisik=d.get('ardisik_basarisiz', 0), ms=d.get('ms'), haber72=n72.get(sid, 0), akis_alanlar=dict(akis_alanlar), sessiz_sn=sessiz, durum=durum, bekle_kadar=d.get('bekle_kadar')))
     durum_say = Counter(k['durum'] for k in kay)
     yaz('kaynaklar.json', dict(generated=j['generated'], saglik=j.get('saglik', {}), kaynaklar=kay, durum_say=dict(durum_say)))
     # arama dizini
