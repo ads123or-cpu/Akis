@@ -881,7 +881,12 @@ function facebookMetni(c,v){
   if(!okxHassas(c)){
     if(/spotify/.test(metin)&&/wrapped|ozeti|yil ozeti/.test(metin)){
       acilis='Spotify’da bu yıl en çok kimi dinledin?';
-      baglam=v.baslik.replace(/[.!]\s+(?:müzik özeti|spotify özeti|yıl özeti)\s+nasıl[^?]*\?$/iu,'.');
+      var baslik=fold(v.baslik),yil=baslik.match(/\b(?:wrapped|ozeti)\s+(20\d{2})\b|\b(20\d{2})\s+(?:wrapped|ozeti)\b/);
+      if(/\b(aciklandi|yayinlandi|yayimlandi|yayinda|cikti)\b/.test(baslik)){
+        baglam='Spotify Wrapped'+(yil?' '+(yil[1]||yil[2]):'')+' yayınlandı.';
+      }else{
+        baglam=v.baslik.replace(/[.!]\s+(?:müzik özeti|spotify özeti|yıl özeti)\s+nasıl[^?]*\?$/iu,'.');
+      }
       soru='Listenin zirvesindeki sanatçıyı ya da şarkıyı yorumda paylaş. Sonuç seni şaşırttı mı?';
     }else if(/\b(zam|ucret|fiyat|abonelik|tarife|vergi)\b/.test(metin)){
       soru='Bu değişiklik harcamalarını veya tercihlerini nasıl etkiler?';
