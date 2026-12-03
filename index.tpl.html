@@ -68,7 +68,7 @@ kbd,.kbd{font:11.5px ui-monospace,SFMono-Regular,Menlo,monospace;border:1px soli
 .kat-cip{flex:none;position:relative;display:inline-flex;align-items:center;gap:5px;height:27px;padding:0 9px;border-radius:99px;font-size:12.5px;font-weight:550;color:var(--ik);background:var(--bg);box-shadow:inset 0 0 0 1px var(--cz);white-space:nowrap;transition:background .12s,color .12s}
 .kat-cip:hover{color:var(--yaz);box-shadow:inset 0 0 0 1px var(--cz2)}
 .kat-cip[aria-current=page],.kat-cip.on{background:var(--yaz);color:var(--bg);box-shadow:none}
-.kat-cip small{opacity:.72;font-size:11px}
+.kat-cip small{font-size:12px;font-variant-numeric:tabular-nums}
 /* masaüstü sol kategori rayı */
 .kat-ray{display:none}
 .ana-kapsa{width:100%}
@@ -672,7 +672,7 @@ dialog.dlg[open]{display:flex;flex-direction:column}
 #ana .sat.ozet-acik{background:var(--yuz2);content-visibility:visible}
 #ana .sat.ozet-acik .sat-t a{-webkit-line-clamp:unset}
 .hizli-icerik{grid-column:1/-1;align-self:stretch;min-width:0;margin:8px 0 5px;padding:10px 12px;border-inline-start:2px solid var(--vr);border-radius:var(--r1);background:var(--yuz);cursor:auto}
-#ana .hizli-icerik p{display:block;margin:0 0 8px;color:var(--yaz);font-size:14px;overflow-wrap:anywhere}
+#ana .hizli-icerik p{display:block;margin:0 0 8px;color:var(--yaz);font-size:15px;line-height:1.55;max-inline-size:70ch;overflow-wrap:anywhere}
 .hizli-baglar,.manset-eylem{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
 .hizli-baglar .dg,.manset-eylem .dg{min-height:36px}
 .hizli-baglar [data-act=okxAc]{color:var(--vr);background:var(--vr-z)}
@@ -680,13 +680,14 @@ dialog.dlg[open]{display:flex;flex-direction:column}
 .manset-eylem .hizli-ozet::after{content:"Özet"}
 .manset-eylem .hizli-ozet{display:inline-flex;justify-content:center;gap:4px;width:auto;padding:0 8px;font-size:13px;font-weight:650}
 .haber-masasi .manset>.hizli-icerik{margin:0 12px 10px;padding:10px 12px}
-.manset.ozet-acik>div>p{display:none}
+.manset.ozet-acik>div:not(.hizli-icerik)>p{display:none}
+.haber-masasi .manset.ozet-acik h2 a{-webkit-line-clamp:unset}
 .g-kartlar #ana .gv .sat{align-items:stretch}
 .g-kartlar #ana .gv .sat-e{border-top:1px solid var(--cz);justify-content:flex-end;padding:2px 8px}
 .g-kartlar #ana .gv .hizli-icerik{margin:4px 9px 9px}
 .g-kartlar #ana .gv .sat.ozet-acik .sat-o{display:none}
 @media(hover:none),(max-width:760px){
-  #ana .sat-e .hizli-paylas{display:none}
+
   #ana .sat-e .ik-b,.manset-eylem .ik-b,.hizli-baglar .dg,.manset-eylem .dg{min-width:44px;min-height:44px}
   .mob-gs.g-akis #ana .gv .sat{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"m e"}
 }
@@ -695,6 +696,7 @@ dialog.dlg[open]{display:flex;flex-direction:column}
   body:not(.gorselsiz,.g-basliklar,.g-kartlar) #ana .liste:not(.sik) .sat:has(>.sat-g){
     grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"m g" "m e";row-gap:0;column-gap:5px
   }
+  #ana .liste:not(.sik) .sat:has(.hizli-paylas)>.sat-e{grid-column:1/-1;grid-row:auto;justify-content:flex-end}
   #ana .sat>.sat-g{justify-self:center;width:54px;height:34px}
   #ana .sat-t a{-webkit-line-clamp:3}
   #ana .sat.ozet-acik .sat-t a{-webkit-line-clamp:unset}
@@ -1341,7 +1343,7 @@ function hizliOzetAc(t,id,kaydir){
     onceki.remove();
   }
   if(acik)return;
-  var ozet=ozetTemiz(c.s||'').trim();
+  var ozet=ozetTemiz(c.s||c.ozet||'').trim();
   var ozetVar=ozet&&fold(ozet)!==fold(c.t);
   kart.insertAdjacentHTML('beforeend','<div class="hizli-icerik"><p dir="auto">'+(ozetVar?esc(ozet):'Bu haber için kaynak özeti bulunamadı.')+'</p><div class="hizli-baglar">'+
     '<button type="button" class="dg" data-act="detay" data-id="'+esc(id)+'">Ayrıntılar</button>'+
