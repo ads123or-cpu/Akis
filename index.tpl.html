@@ -936,6 +936,7 @@ body.kat-var .kat-ray{box-shadow:0 0 0 1px var(--cz)}
  .haber-alani .akis-konu{margin-bottom:4px}
  .haber-alani .akis-bar{margin-bottom:2px}
 }
+.rk-kop{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0}
 </style>
 </head>
 <body>
@@ -1858,7 +1859,7 @@ function reelsKart(c){
    '<h3 class="rk-t" dir="auto"><a href="'+esc(secU(c.id))+'">'+vurgu(c.oneri_baslik||c.t)+'</a></h3>'+
    (c.carpici_ayrinti&&fold(c.t).indexOf(fold(c.carpici_ayrinti).replace(/[….!]+$/,'').trim())<0?'<p class="rk-ayr" dir="auto"><b>Ayrıntı:</b> '+esc(c.carpici_ayrinti)+'</p>':'')+
    (!asamalar.length&&c.gorsel_potansiyel?'<p class="rk-gor" dir="auto"><b>Çekim / görsel:</b> '+esc(c.gorsel_potansiyel)+'</p>':'')+
-   (hook?'<div class="hook"><span dir="auto">'+esc(hook)+'</span><button type="button" class="dg" data-act="kop" data-v="'+esc(hook)+'">'+ik('kopya')+'Açılışı kopyala</button></div>':c.yabanci&&c.l?'<p class="rk-gor"><a class="dg" href="'+esc(acU(c))+'" target="_blank" rel="noopener">'+ik('dis')+(cevrilir(c)?'Haberi Türkçe aç':'Kaynağı aç')+'</a></p>':'')+
+   (hook&&fold(hook).replace(/[.!?… ]+$/,'')===fold(c.oneri_baslik||c.t).replace(/[.!?… ]+$/,'')?'<p class="rk-kop"><button type="button" class="dg" data-act="kop" data-v="'+esc(hook)+'">'+ik('kopya')+'Açılışı kopyala</button> <span class="bilgi">Açılış cümlesi başlıkla aynı</span></p>':hook?'<div class="hook"><span dir="auto">'+esc(hook)+'</span><button type="button" class="dg" data-act="kop" data-v="'+esc(hook)+'">'+ik('kopya')+'Açılışı kopyala</button></div>':c.yabanci&&c.l?'<p class="rk-gor"><a class="dg" href="'+esc(acU(c))+'" target="_blank" rel="noopener">'+ik('dis')+(cevrilir(c)?'Haberi Türkçe aç':'Kaynağı aç')+'</a></p>':'')+
    '<div class="rk-ek">'+reelsPlan(asamalar)+
    (cekim&&c.dogrulama?'<details><summary>Kaynak ve teyit</summary>'+(c.neden_gundemde?'<p class="rk-neden" dir="auto"><b>Neden şimdi:</b> '+esc(c.neden_gundemde)+'</p>':'')+'<p class="rk-gor" dir="auto">'+esc(c.dogrulama)+'</p>'+(c.risk||[]).map(function(r){return'<p class="rk-gor" dir="auto">'+esc(r)+'</p>'}).join('')+'<p><a href="'+esc(secU(c.id))+'">Haberin kaynaklarını aç</a></p></details>':'')+
    (digerHooks.length?'<details class="rk-hooks"><summary>Diğer kancalar ('+digerHooks.length+')</summary>'+digerHooks.map(function(x){return'<div class="hook" style="margin-top:6px"><span dir="auto">'+esc(x)+'</span><button type="button" class="dg" data-act="kop" data-v="'+esc(x)+'">'+ik('kopya')+'Kopyala</button></div>'}).join('')+'</details>':'')+
