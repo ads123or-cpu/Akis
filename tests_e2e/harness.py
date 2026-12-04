@@ -322,13 +322,10 @@ def ensure_akis_rows(browser):
     return browser.eval("document.querySelectorAll('#ana [data-id]').length")
 
 
-def visible_okx_count(browser):
-    """Count Okan-only controls currently visible (excluding closed dialogs/popovers)."""
-    return browser.eval("""(() => {
-      const els = document.querySelectorAll(
-        '[data-act="okxOto"], [data-act="okxAc"], [data-act="mOkx"], a[href*="reels-sablonu"]'
-      );
-      return Array.from(els).filter(el => {
+def _gorunen(browser, secici):
+    """Seçiciye uyan, kapalı pencere/açılır içinde olmayan öge sayısı."""
+    return browser.eval("""((secici) => {
+      return Array.from(document.querySelectorAll(secici)).filter(el => {
         if (el.closest('[hidden]')) return false;
         const d = el.closest('dialog');
         if (d && !d.open) return false;
@@ -336,7 +333,22 @@ def visible_okx_count(browser):
         if (p && !p.matches(':popover-open')) return false;
         return true;
       }).length;
-    })()""")
+    })(%s)""" % json.dumps(secici))
+
+
+def visible_okx_count(browser):
+    """Pırıl'da hiçbiri görünmemesi gereken tüm girişler: paylaşım ve Okan araçları."""
+    return _gorunen(browser, '[data-act="okxOto"], [data-act="okxAc"], [data-act="mOkx"], [data-act="okxFbSayfa"], a[href*="reels-sablonu"]')
+
+
+def visible_okan_count(browser):
+    """Yalnız Okan modunda görünmesi gereken denetimler (otomatik taslaklar, Business Suite, Reels şablonu). Paylaşım düğmesi herkese açık."""
+    return _gorunen(browser, '[data-act="okxOto"], [data-act="okxFbSayfa"], a[href*="reels-sablonu"]')
+
+
+def visible_share_count(browser):
+    """Herkese açık paylaşım girişleri (Pırıl'da 0 olmalı)."""
+    return _gorunen(browser, '[data-act="okxAc"], [data-act="mOkx"]')
 
 
 def load_json(rel_path):

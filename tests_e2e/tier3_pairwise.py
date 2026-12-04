@@ -11,7 +11,9 @@ from harness import (
     git_cmd,
     load_json,
     parse_snap,
+    visible_okan_count,
     visible_okx_count,
+    visible_share_count,
 )
 
 PAIRWISE_CASES = [
@@ -64,8 +66,12 @@ def _make_pairwise_fn(tid, feat, vp, theme, view, profile, route):
         body_classes = b.eval("Array.from(document.body.classList)")
         okx_count = visible_okx_count(b)
         assert f'g-{view}' in body_classes, f'{tid} missing g-{view} class: {body_classes}'
-        if profile == 'piril' or profile == 'default':
-            assert okx_count == 0, f'{tid} Okan controls leaked under profile={profile}: {okx_count}'
+        if profile == 'piril':
+            assert okx_count == 0, f'{tid} share/Okan controls leaked under profile={profile}: {okx_count}'
+        elif profile == 'default':
+            okan = visible_okan_count(b)
+            assert okan == 0, f'{tid} Okan-only controls leaked under profile=default: {okan}'
+            assert visible_share_count(b) >= 1, f'{tid} public share button missing on {route}'
         elif profile == 'okan' and route in ('#/bugun', '#/reels'):
             assert okx_count >= 1, f'{tid} Okan controls missing under okan profile on {route}'
 

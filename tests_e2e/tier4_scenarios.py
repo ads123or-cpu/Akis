@@ -11,7 +11,9 @@ from harness import (
     git_cmd,
     load_json,
     parse_snap,
+    visible_okan_count,
     visible_okx_count,
+    visible_share_count,
 )
 
 
@@ -150,7 +152,8 @@ def test_t4_scenario4_okan_editorial_workflow(ctx):
     # Disable via ?okan=kapat
     b.navigate('?okan=kapat#/bugun', reset_storage=False)
     assert b.eval("localStorage.getItem('akis2-okx') === '0'")
-    assert visible_okx_count(b) == 0, 'Okan controls stayed visible after ?okan=kapat'
+    assert visible_okan_count(b) == 0, 'Okan controls stayed visible after ?okan=kapat'
+    assert visible_share_count(b) >= 1, 'Public share button missing after ?okan=kapat'
 
 
 @e2e_test('T4_05', 4, 'E7', 'Scenario 5: Full local data & repo sanity workflow (sources, caps, freshness, snap, reels, git)', gate='M1_M2_DATA')

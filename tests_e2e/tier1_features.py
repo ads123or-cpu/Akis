@@ -12,7 +12,9 @@ from harness import (
     git_cmd,
     load_json,
     parse_snap,
+    visible_okan_count,
     visible_okx_count,
+    visible_share_count,
 )
 
 SAYFALAR_CANON = [
@@ -697,15 +699,16 @@ def test_e5_piril_data_isolation(ctx):
     assert not any(s['id'].startswith('pc-') for s in ana_src), 'pc- IDs leaked into main sources.json'
 
 
-@e2e_test('E5_T1_04', 1, 'E5', 'Okan controls hidden by default & on bad ?okan=, active on akis2-okx=1, off on ?okan=kapat')
+@e2e_test('E5_T1_04', 1, 'E5', 'Share open to all; Okan tools hidden by default & on bad ?okan=, active on akis2-okx=1, off on ?okan=kapat')
 def test_e5_okan_activation_and_dialogs(ctx):
     b = ctx.browser
     b.set_desktop()
-    # 1. Default hidden
+    # 1. Default: share is public, Okan-only tools hidden
     nav = b.navigate('#/bugun')
     assert_clean_nav(nav)
-    def_cnt = b.eval("document.querySelectorAll('[data-act=\"okxOto\"], [data-act=\"okxAc\"], [data-act=\"mOkx\"], a[href*=\"reels-sablonu\"]').length")
-    assert def_cnt == 0, f'Okan controls visible by default: {def_cnt}'
+    def_cnt = visible_okan_count(b)
+    assert def_cnt == 0, f'Okan-only controls visible by default: {def_cnt}'
+    assert visible_share_count(b) >= 1, 'Public share button missing by default'
 
     # 2. Wrong ?okan=yanlis-kod scrubs query & stays off
     nav2 = b.navigate('?okan=yanlis-kod#/bugun', reset_storage=True)

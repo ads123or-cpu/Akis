@@ -30,10 +30,10 @@ Okan'ın haber merkezi: ~770 RSS kaynağı, çok dilli kümeleme, 12 çalışma 
 - Geliştirici/kod haberi eklenmez (Okan istemiyor; kaynaklar `aktif:false`, başlık süzgeci `GELISTIRICI`).
 - Reels puanı viral garantisi gibi sunulmaz; sahte sayı yazılmaz.
 
-## Okan'a özel "X'te paylaş" (22.11.2026)
-- Haber ayrıntısında ve kart menüsünde "X'te paylaş (@okangules13)": taslak metin + fotoğrafı kopyala + `x.com/intent/post`. Gönderiyi X'te Okan'ın kendi tıklaması yayınlar.
-- **Varsayılan görünmez; Pırıl profilinde/masasında (`pc:` kimlikleri dahil) hiçbir koşulda görünmez.** Ayarlar ekranına, ayar nesnesine ya da herhangi bir listeye eklenmez (bayrak ayrı anahtarda: `akis2-okx`).
-- Açmak: cihazda bir kez `…/Akis/?okan=<kod>`; kapatmak: `?okan=kapat`. Depoda yalnız kodun SHA-256'sı (`OKX_HASH`) var; kod Okan'da. Kod kaybolursa yeni kod üret, hash'i değiştir (`python3 -c "import secrets,hashlib;k=secrets.token_urlsafe(9);print(k,hashlib.sha256(k.encode()).hexdigest())"`) ve kodu yalnız Okan'a söyle, depoya yazma.
+## Paylaşım taslağı ve Okan modu (22.11.2026, güncelleme 04.12.2026)
+- **Paylaşım herkese açık** (Okan 04.12.2026: "Açık kalsın"): haber satırı, özet, ayrıntı ve kart menüsünden X / X (English) / Facebook taslağı: metin + fotoğrafı kopyala + `x.com/intent/post`. Gönderiyi kullanıcının kendi tıklaması yayınlar.
+- **Pırıl profilinde/masasında (`pc:` kimlikleri dahil) paylaşım da Okan araçları da hiçbir koşulda görünmez** (`sosyalPaylasim`, `okx`).
+- **Okan modu varsayılan kapalı**, yalnız ek araçları açar: @okangules13 / TechTurco etiketi, Facebook sayfası (Business Suite), Reels şablonu bağlantıları, otomatik X taslakları. Ayar ve taslaklar Okan modunda `akis2-okx*`, dışında `akis-sosyal-*` anahtarlarında. Bayrak ayrı anahtarda (`akis2-okx`), Ayarlar ekranına ya da ayar nesnesine eklenmez. Açmak: cihazda bir kez `…/Akis/?okan=<kod>`; kapatmak: `?okan=kapat`. Depoda yalnız kodun SHA-256'sı (`OKX_HASH`) var; kod Okan'da. Kod kaybolursa yeni kod üret, hash'i değiştir (`python3 -c "import secrets,hashlib;k=secrets.token_urlsafe(9);print(k,hashlib.sha256(k.encode()).hexdigest())"`) ve kodu yalnız Okan'a söyle, depoya yazma.
 - Site statik ve herkese açık: **X anahtarı/API belirteci sitede ve depoda tutulmaz** (`tests/test_okan_x.py` denetler). Otomatik gönderim gerekiyorsa ayrı, kapalı bir arka uç gerekir; Okan karar verir.
 - Taslak şablondan gelir (`okxTaslak`): sade / özetli / kanca (yer tutuculu) / özel; olgu eklenmez, iddia ise öntakı (`İddia: `) eklenir. Bağlantı ana gönderide değil ilk yanıtta (`okxYanit`).
 - Pencerede 3 sekme: Taslak, Taslaklarım (en çok 50, `akis2-okx-taslak`), Ayarlar (`akis2-okx-ayar`: şablon, kaynak biçimi/sayısı, öntak, yanıt metni, UTM). Hepsi bu cihazda; Pırıl'a görünmez.

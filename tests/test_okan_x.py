@@ -1,4 +1,4 @@
-"""Okan'a özel "X'te paylaş" (22.11.2026): varsayılan görünmez, Pırıl'a hiçbir koşulda görünmez, sitede X anahtarı yok. Ağ gerekmez."""
+"""Paylaşım taslağı herkese açık (Okan, 04.12.2026); Okan araçları yalnız Okan modunda, Pırıl'a hiçbiri görünmez, sitede X anahtarı yok. Ağ gerekmez."""
 import os
 import re
 import unittest
