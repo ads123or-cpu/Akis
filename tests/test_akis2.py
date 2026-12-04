@@ -1091,4 +1091,24 @@ class TemsilciKaynakVeListeler(unittest.TestCase):
         self.assertEqual(sorted(len(x['ogeler']) for x in ayri), [1, 1, 1, 2])
 
 
+class KisaOzet(unittest.TestCase):
+    def test_tam_cumlede_durur(self):
+        s = ("Hakimler ve Savcilar Kurulu tarafindan adli ve idari yargi hakimleri ile Cumhuriyet savcisi adaylarinin atanmalarina "
+             "iliskin kararlar Resmi Gazete'de yayimlandi. 1 Aralik'")
+        self.assertTrue(A.kisa_ozet(s + ' ' * 40, 160).endswith('…'))
+        uzun = s.replace('iliskin', 'iliskin bugunku ve gecen haftaki')
+        self.assertTrue(A.kisa_ozet(uzun, 220).endswith("yayimlandi."))
+
+    def test_yarim_sozcuk_kalmaz(self):
+        s = ('sozcuk ' * 40)[:200]
+        k = A.kisa_ozet(s, 220)
+        self.assertTrue(k.endswith('sozcuk…'))
+        self.assertLessEqual(len(k), 220)
+        self.assertLessEqual(len(A.kisa_ozet(s, 160)), 160)
+
+    def test_kisa_ya_da_bitmis_ozet_degismez(self):
+        for s in ('', 'Kisa ozet', 'Tamam cumle. ' * 15 + 'Son.'):
+            self.assertEqual(A.kisa_ozet(s, 220), s.strip())
+
+
 if __name__ == '__main__': unittest.main()

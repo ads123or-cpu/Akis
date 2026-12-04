@@ -416,6 +416,18 @@ def ozet_temiz(s, baslik='', kaynak=''):
             s = re.sub(r'\s*\bThe post\s+' + re.escape(b[:20]) + r'.*$', '', kalan, flags=re.S).strip()
     return _BAS_ONEK.sub('', s).strip()
 
+def kisa_ozet(s, n):
+    """Gösterim özeti. Akıştan (200 karakterde) ya da burada kesilen özet yarım sözcükle bitmez: son tam cümlede, yoksa son sözcükte '…' ile durur."""
+    s = (s or '').strip()
+    kesik = len(s) > n or len(s) >= 190
+    s = s[:n].rstrip()
+    if not kesik or re.search(r'(?:[.!?…]["”’)\]]*)$', s): return s
+    son = None
+    for m in re.finditer(r'(?<=[^\W\d_]{3})[.!?]["”’)]*(?=\s)', s): son = m.end()
+    if son and son >= len(s) * .6: return s[:son]
+    s = s[:n - 1]
+    return (s.rsplit(' ', 1)[0] if ' ' in s else s).rstrip(' ,;:-–\'"“‘(') + '…'
+
 # Arama motoru için yazılmış başlık/cümle: soru yığını, "ne zaman açıklanacak", sorgulama ve liste sayfası dili.
 SEO_METIN = re.compile(r"ne zaman (?:açıklan\w*|yatacak|yatırılacak|ödenecek|belli olacak|başlayacak|yapılacak)|\b(?:m[ıiuü]) (?:oldu|olacak)\s*\?|merak (?:ediliyor|konusu)|merakla araştır\w*|"
                        r"arama motorlar\w*|sorgulama ekran\w*|depremler listesi|deprem haberler[iİ]|\btatil mi\b|hangi kanalda|tıklayın|haberin devamı|işte (?:detaylar|ayrıntılar|o liste)", re.I)
@@ -1649,7 +1661,7 @@ def sosyal_uret(cikti, simdi, generated):
     OG_RED = re.compile(r"maç sonucu|maç(ın)? özeti|mağlup etti|yendi|itiraf[ıiI]|kapıcı muamelesi|dizi seti|veda ziyareti|trafik kazas|kafa kafaya çarpıştı|gözaltına alındı|tutuklama talebiyle", re.I)
     TT_RED = re.compile(r"\b(cheat|walkthrough|tier list|inceleme|review:)\b|çarpıştı|trafik kazas|feci kaza|kafa kafaya|şarampole|ölü ve yaralı|kişi yaralandı|hayatını kaybetti", re.I)
     def kart(c, etiket, neden):
-        return dict(id=c['id'], t=c['t'], s=c['s'][:180], i=c['i'], l=c['l'], dil=c['dil'], diller=c['diller'],
+        return dict(id=c['id'], t=c['t'], s=kisa_ozet(c['s'], 180), i=c['i'], l=c['l'], dil=c['dil'], diller=c['diller'],
                     ks=c['ks'], kb=c['kb'], ilk=c['ilk'], son=c['son'], alanlar=c['alanlar'],
                     kaynaklar=c['kaynaklar'][:6], kanit=c['kanit'], etiket=etiket, neden=neden,
                     og=c['og'][:6], farkli=c['farkli'][:3])
@@ -1738,7 +1750,9 @@ def main():
     # Bellekteki küme (ekler.py, kisisel.py) bu alanları kullanmaya devam eder.
     OKUNMAYAN = {'cat', 'h1', 'h6', 'h24', 'h6o', 'h24o', 'k6', 'k24', 'sicak1', 'sicak6', 'sicak24', 'yog', 'yog24', 'resmi', 'reels_alt'}
     def sade(c):
-        return {k: v for k, v in c.items() if not k.startswith('_') and k not in OKUNMAYAN and k not in ('yuk', 'r', 'elen', 'kategoriler', 'plat_topluluk', 'sadece_yabanci', 'n_tr', 'ulkeler', 'liderler', 'markalar')}
+        d = {k: v for k, v in c.items() if not k.startswith('_') and k not in OKUNMAYAN and k not in ('yuk', 'r', 'elen', 'kategoriler', 'plat_topluluk', 'sadece_yabanci', 'n_tr', 'ulkeler', 'liderler', 'markalar')}
+        if d.get('s'): d['s'] = kisa_ozet(d['s'], 220)
+        return d
     alan_json = {}
     _tekno_oyun_rehber = re.compile(r"\b(inceleme|review:|cheat|walkthrough|guide|fps test)\b", re.I)
     def alan_skor(c, a):
@@ -1784,11 +1798,11 @@ def main():
     # ana ekran
     tum = [c for c, _, _ in cikti]
     def ozet_kume(c, w=None):
-        d = dict(id=c['id'], t=c['t'], s=c['s'][:160], i=c['i'], l=c['l'], dil=c['dil'], ks=c['ks'], kb=c['kb'], ilk=c['ilk'], son=c['son'],
+        d = dict(id=c['id'], t=c['t'], s=kisa_ozet(c['s'], 160), i=c['i'], l=c['l'], dil=c['dil'], ks=c['ks'], kb=c['kb'], ilk=c['ilk'], son=c['son'],
                  alanlar=c['alanlar'], gundem_alt=c['gundem_alt'], kaynaklar=c['kaynaklar'][:6], kanit=c['kanit'], diller=c['diller'])
         return d
     def tam(c, **ek):
-        d = ozet_kume(c); d.update(og=c['og'], farkli=c['farkli'], s=c['s'][:220]); d.update(ek); return d
+        d = ozet_kume(c); d.update(og=c['og'], farkli=c['farkli'], s=kisa_ozet(c['s'], 220)); d.update(ek); return d
     sicak = {}
     for w in ('1', '6', '24'):
         lst = one_cikanlar(sorted([c for c in tum if c['sicak' + w] > 0], key=lambda c: -c['sicak' + w]))
