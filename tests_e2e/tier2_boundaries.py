@@ -864,6 +864,8 @@ def test_e8_bva_hook_conciseness(ctx):
     r = load_json('site/data/reels.json')
     too_long = []
     for c in r['adaylar']:
+        if not c['hooklar']:
+            continue
         h0 = c['hooklar'][0].strip()
         first_sent = re.split(r'[.!?]\s+', h0, maxsplit=1)[0]
         if len(first_sent.split()) > 16 or len(h0) > 150:

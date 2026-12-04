@@ -11,7 +11,7 @@ TechTurco paneli onları okur. Bu betik yalnız yeni arayüzün parçalı verisi
   data/indeks.json     arama dizini (ilk aramada yüklenir)
 
 Kümeleme ve puanlama açık kuraldır, yapay zekâ değildir; her puanın dökümü çıktıda durur."""
-import json, re, math, hashlib, os, sys, urllib.parse
+import html, json, re, math, hashlib, os, sys, urllib.parse
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 
@@ -367,6 +367,80 @@ def cumle(s):
         return s.rsplit(' ', 1)[0].rstrip(' ,;:-–') if ' ' in s else s
     return s
 
+# ------------------------------------------------------------------ gösterim temizliği
+# "SON DAKİKA!", "SON DAKİKA |", "Son dakika haberi:" önekleri. Ardında ayraç şarttır: "Son dakika golü", "Son dakikada" başlığın parçasıdır.
+_BAS_ONEK = re.compile(
+    r"""^[^\w"'“‘(]*(?:son\s+dak[iİı]ka(?:(?:\s+[^\W\d_]{2,15})?\s+haberler[iİı]|\s+haber[iİı]?)?|fla[sş](?:\s+haber)?(?=\s*[!:|]))"""
+    r"""(?:\s*(?:[!:|…]+|\.{2,})|\s+[-–—]+(?=\s)|(?-i:\s+[Il](?=\s+[\dA-ZÇĞİÖŞÜ"“'‘])))[\s!:|….\-–—]*""", re.I)
+_BAS_SONEK = re.compile(r"\s*(?:[|›»]|\s[-–—])\s*son\s+dak[iİı]ka(?:(?:\s+[^\W\d_]{2,20}){0,2}\s+haber(?:ler[iİı]|[iİı])\b[^|›»]*|\s*!?\s*)$", re.I)
+_BAS_YEREL = re.compile(r"\s*(?:[|›»]|\s[-–—])\s*yerel\s+haberler\s*$", re.I)
+_BAS_BOLGE = re.compile(r"^[^-–—|:]{2,30}?\s+haberler[iİı]\s*[-–—|]\s+", re.I)
+
+def baslik_temiz(t):
+    """Gösterim başlığı: son dakika öneki ve site künyesi atılır; sözcük eklenmez, harfler küçültülmez. Geriye anlamlı başlık kalmazsa özgün başlık döner."""
+    t = re.sub(r'\s+', ' ', t or '').strip()
+    s = t
+    for _ in range(2): s = _BAS_ONEK.sub('', s)
+    onek = s != t
+    if _BAS_YEREL.search(s): s = _BAS_BOLGE.sub('', _BAS_YEREL.sub('', s))
+    s = _BAS_SONEK.sub('', s).strip()
+    if s == t or len(s) < 12 or len(s.split()) < 2: return t
+    if onek and s[0].islower() and not any(ch.isupper() for ch in s[1:3]): s = _tr_ilk_buyuk(s)     # iPhone, eSIM olduğu gibi kalır
+    return s
+
+def metin_temiz(s):
+    """HTML etiketi ve (çift kaçışlı olanlar dahil) entity, video kısa kodu, 'devamı için tıklayınız' kuyruğu."""
+    s = s or ''
+    for _ in range(2): s = html.unescape(s)
+    s = re.sub(r'<!--.*?(?:-->|$)|</?[A-Za-z][^<>]*(?:>|$)', ' ', s, flags=re.S)
+    s = re.sub(r'\{\w+\|[^{}]*(?:\}|$)', ' ', s)
+    s = re.sub(r'\s*\bThe post\b.*\bappeared first on\b.*$', '', s, flags=re.S)
+    s = re.sub(r'\s*\b(?:devamı için tıklayınız|haberin devamı için tıklayınız|devamını okumak için tıklayınız)\b\.?', '', s, flags=re.I)
+    s = re.sub(r'\s+', ' ', s)
+    s = re.sub(r'(?<=\w) (?=[,;.](?:\s|$))', '', s)                    # "OpenAI , kullanıcının"
+    s = re.sub(r'(?<=\w) (?=[’](?:n?[ıiuü]n|y?[ae]|d[ae]n?|t[ae]n?|y?[ıiuü])\b)', '', s)   # "dots ’un"
+    return s.strip()
+
+def ozet_temiz(s, baslik='', kaynak=''):
+    """Akış özeti: metin_temiz + bazı akışların özete yapıştırdığı 'başlık [tarih] kaynak adı' künyesi."""
+    s = metin_temiz(s)
+    b = re.sub(r'\s+', ' ', baslik or '').strip()
+    k = (kaynak or '').strip()
+    if b and s[:len(b)].lower() == b.lower():
+        kalan = s[len(b):].lstrip(' -–—|:')
+        tarih = re.match(r'\d{1,2}[./]\d{1,2}[./]\d{4}(?:\s+\d{1,2}:\d{2})?\s*', kalan)
+        if tarih: kalan = kalan[tarih.end():]
+        kunye = bool(k) and kalan.lower().startswith(k.lower()) and (len(kalan) == len(k) or kalan[len(k):].lstrip(' .-–—|:')[:1].isupper())
+        if kunye: kalan = kalan[len(k):].lstrip(' .-–—|:')
+        if tarih or kunye:
+            s = re.sub(r'\s*\bThe post\s+' + re.escape(b[:20]) + r'.*$', '', kalan, flags=re.S).strip()
+    return _BAS_ONEK.sub('', s).strip()
+
+# Arama motoru için yazılmış başlık/cümle: soru yığını, "ne zaman açıklanacak", sorgulama ve liste sayfası dili.
+SEO_METIN = re.compile(r"ne zaman (?:açıklan\w*|yatacak|yatırılacak|ödenecek|belli olacak|başlayacak|yapılacak)|\b(?:m[ıiuü]) (?:oldu|olacak)\s*\?|merak (?:ediliyor|konusu)|merakla araştır\w*|"
+                       r"arama motorlar\w*|sorgulama ekran\w*|depremler listesi|deprem haberler[iİ]|\btatil mi\b|hangi kanalda|tıklayın|haberin devamı|işte (?:detaylar|ayrıntılar|o liste)", re.I)
+def anahtar_yigini(s):
+    """Anahtar kelime yığını: virgüllerle dizilen cümlede aynı kök üç ve daha çok kez geçer."""
+    if (s or '').count(',') < 2: return False
+    say = Counter(M.kok(w) for w in M.sozcuk(s) if len(w) >= 4 and not w[0].isdigit())
+    return any(n >= 3 for n in say.values())
+def seo_derece(t):
+    """Temsilci başlık seçimi: 0 düz başlık, 1 soru ya da çok uzun başlık, 2 soru/SEO yığını."""
+    if t.count('?') >= 2 or SEO_METIN.search(t) or anahtar_yigini(t): return 2
+    return 1 if '?' in t or len(t) > 150 else 0
+
+# Sözcük sonunda çekimli fiil (bir parçanın/başlığın tam cümle olduğunun belirtisi). Ad tamlaması ekleriyle ("hayatı", "adı") karışmayan sonlar.
+_CUMLE_SONU = re.compile(r"(?:[lr]d[ıiİuü]|[ae]nd[ıiİuü]|[ıiİuü]nd[ıiİuü]|[tpkşçfh]t[ıiİuü]|l[ae]d[ıiİuü]|[ae]m[ae]d[ıiİuü]|[yz]d[ıiİuü]|[ıiİuü]yor|[ae]c[ae]k|m[ıiİuü]ş)(?:l[ae]r)?[.!\"'”’)]*$", re.I)
+
+# haber vermeyen kaynak cümlesi: ayrıntı ya da açılış olmaz
+BOS_CUMLE = re.compile(r'\b(?:önemli|yeni|dikkat çeken) bir (?:gelişme|açıklama) (?:yaşandı|geldi)\b|\bdetaylar (?:belli oldu|netleşti)\b|\bişte (?:o )?(?:detaylar|ayrıntılar)\b', re.I)
+
+def tam_cumle(s):
+    """Noktayla/ünlemle biten, yarıda kesilmemiş, en az 5 sözcüklük, soru olmayan cümle."""
+    s = (s or '').strip()
+    return (len(s.split()) >= 5 and bool(re.search(r'[.!]["\'”’)]*$', s)) and '?' not in s
+            and not re.search(r'(?:\.\.\.|…)\s*["\'”’)\]]*$|\[(?:\.\.\.|…)\]', s))
+
 # ------------------------------------------------------------------ kümeleme
 def kumele2(ogeler):
     """Haberleri olay kümelerine ayırır.
@@ -572,10 +646,24 @@ def birlestir_akis(kumeler, havuz, pencere=36):
         sonuc.append(ana)
     return sonuc
 
+# Sürüm notu akışlarının başlıkları birbirine çok benzer ("Stable Channel Update for Desktop" / "Chrome Beta for iOS Update") ama her biri ayrı duyurudur.
+SURUM_NOTU_AKIS = {'chrome-releases'}
+def surum_notu_ayir(kumeler):
+    """Aynı kümeye düşen birden çok Chrome sürüm notundan yalnız biri (diğer haberlere en yakın, yoksa en yeni) kalır; ötekiler tek başına konu olur."""
+    out = []
+    for k in kumeler:
+        notlar = [o for o in k['ogeler'] if o.get('sid') in SURUM_NOTU_AKIS]
+        if len(notlar) < 2: out.append(k); continue
+        diger = [o for o in k['ogeler'] if o.get('sid') not in SURUM_NOTU_AKIS]
+        kalan = max(notlar, key=lambda o: (max((len(o['tok'] & q['tok']) for q in diger), default=0), o['z']))
+        for og in [diger + [kalan]] + [[o] for o in notlar if o is not kalan]:
+            out.append(dict(k, ogeler=og, tok=set().union(*(o['tok'] for o in og)), son=max(o['z'] for o in og)))
+    return out
+
 def kumele_akis(ogeler, havuz=None):
-    """Akış kümelemesi: kumele_tam (masa ile ortak iki geçiş) + ad çifti geçişi."""
+    """Akış kümelemesi: kumele_tam (masa ile ortak iki geçiş) + ad çifti geçişi; sürüm notları birbirine karışmaz."""
     if havuz is None: havuz = ozel_ad_havuzu([o['t'] for o in ogeler])
-    return birlestir_akis(kumele_tam(ogeler), havuz)
+    return surum_notu_ayir(birlestir_akis(kumele_tam(ogeler), havuz))
 
 def bagimsiz_say(og):
     """Bağımsız doğrulama sayısı: kurum başına 1; ajans kopyaları ve aynı bültenden türeyenler ilk yayıncıyla bir sayılır.
@@ -992,20 +1080,13 @@ _HOOK_SAYI_EK = [
     (re.compile(r'\byears?\b', re.I), 'yıl'),
     (re.compile(r'\btracks?\b', re.I), 'parça'),
 ]
-_HOOK_OZEL_AD = {
-    'turkiye': 'Türkiye', 'abd': 'ABD', 'ingiltere': 'İngiltere', 'almanya': 'Almanya',
-    'fransa': 'Fransa', 'cin': 'Çin', 'rusya': 'Rusya', 'ukrayna': 'Ukrayna',
-    'israil': 'İsrail', 'filistin': 'Filistin', 'iran': 'İran', 'suriye': 'Suriye',
-    'japonya': 'Japonya', 'hindistan': 'Hindistan', 'erdogan': 'Erdoğan', 'openai': 'OpenAI', 'spacex': 'SpaceX',
-    'tiktok': 'TikTok', 'togg': 'Togg', 'galatasaray': 'Galatasaray', 'fenerbahce': 'Fenerbahçe',
-    'besiktas': 'Beşiktaş', 'trabzonspor': 'Trabzonspor', 'nba': 'NBA', 'uefa': 'UEFA',
-    'fifa': 'FIFA', 'nato': 'NATO', 'bm': 'BM', 'ab': 'AB', 'fed': 'Fed', 'tcmb': 'TCMB',
-    'youtube': 'YouTube', 'iphone': 'iPhone', 'chatgpt': 'ChatGPT', 'whatsapp': 'WhatsApp',
-}
 _HOOK_EMOJI = re.compile(r'[\U00010000-\U0010ffff\u2600-\u27bf]+')
-_HOOK_YASAK = re.compile(r'\b(?:son dak[iİ]ka|flaş|flas|şok|inanamayacaks[ıiI]n[ıiI]z|arkadaşlar|beğenmey[iİ] unutmay[ıiI]n)\b[:!,\s-]*', re.I)
+_HOOK_YASAK = re.compile(r'\b(?:son dak[iİ]ka(?:\s+haber(?:ler)?[iİ]?)?(?=\s*[:!|,….\-–—])|flaş(?=\s*[:!|])|flas(?=\s*[:!|])|şok|inanamayacaks[ıiI]n[ıiI]z|arkadaşlar|beğenmey[iİ] unutmay[ıiI]n)\b[:!|,….\s\-–—]*', re.I)
 _HOOK_DOLGU = re.compile(r'^(?:işte\s+(?:detaylar|o\s+\w+|yeni\s+rakam|ayrıntılar)|peki\s+(?:nasıl|neden|ne\s+olacak))[\s.!]*$', re.I)
-_HOOK_APOS = re.compile(r"['’](?:n?[ıiuü]n|n?[dt][ae]n?|y?[ae]|n?[ıiuü]|l[ıiuü]k?)$", re.I)
+# Soru kipi: başlıktaki '?' düşse bile soru cümlesi düz cümleye çevrilip açılış yapılmaz.
+_HOOK_SORU = re.compile(r'\bne (?:kadar|zaman)\b|\bnasıl\b|\bneden\b|\bm[ıiİuü](?:y[dm][ıiuü])?\b', re.I)
+# Açılış cümlesine alınmayan ifadeler: cümle düzeltilmez, tümüyle atlanır (haberin sözü değiştirilmez).
+_HOOK_RED = re.compile(r'\bşok|\bsana\b|son dak[iİ]ka|\bfla[sş]\b|inanamayacaks|arkadaşlar|beğenmey', re.I)
 
 def _hook_sayi_bul(s):
     if not s: return None
@@ -1040,147 +1121,43 @@ def _hook_temiz(t, kaynaklar=()):
     s = re.sub(r'([:!—–|]\s*)(?:işte|peki)\s+', r'\1', s, flags=re.I)
     return re.sub(r'\s+', ' ', s).strip(' .:;,-–|')
 
-_HOOK_FIIL_VAR = re.compile(
-    r"(?:\b(?:oldu|olacak|geldi|geliyor|gelecek|başladı|başlıyor|bitti|bitiyor|arttı|artıyor|düştü|düşüyor|yükseldi|yükseliyor|"
+_HOOK_FIILLER = (r"oldu|olacak|geldi|geliyor|gelecek|başladı|başlıyor|bitti|bitiyor|arttı|artıyor|düştü|düşüyor|yükseldi|yükseliyor|"
     r"verildi|verilecek|yapıldı|yapılacak|alındı|alınacak|edildi|edilecek|açıklandı|netleşti|belirlendi|görüşülecek|"
     r"yasaklandı|yasakladı|kapatıldı|kapatılacak|sızdı|sızdırıldı|tanıtıldı|duyuruldu|çıktı|girdi|görüldü|gördü|"
     r"kırdı|kazandı|kaybetti|yenildi|yendi|geçti|bildirdi|paylaştı|yayınlandı|değişti|bekleniyor|planlanıyor|etkiliyor|"
-    r"sürüyor|girebiliyor|yapacağız|edecek|ediyor|kalacak|ödenecek|kesilecek|yapmıştı|sakatlan\w*|edemedi|amadı|bıraktı|itiraf etti|karar aldı)\b|"
-    r"\b(?:açıklama\w*|karar\w*|tepki\w*|yasak\w*|zam\w*|indirim\w*|kota\w*|rekor\w*|ceza\w*|işlem\w*|soruşturma\w*|"
+    r"sürüyor|girebiliyor|yapacağız|edecek|ediyor|kalacak|ödenecek|kesilecek|yapmıştı|sakatlan\w*|edemedi|amadı|bıraktı|itiraf etti|karar aldı")
+_HOOK_FIIL = re.compile(r"\b(?:" + _HOOK_FIILLER + r")\b", re.I)
+_HOOK_FIIL_VAR = re.compile(
+    r"\b(?:" + _HOOK_FIILLER + r")\b|"
+    r"\b(?:açıklama\w*|karar\w*|tepki\w*|yasak\w*|zam\w*|indirim\w*|kota\w*|rekor\w*|ceza\w*|işlem\w*|soruşturma\w*|tartışma\w*|"
     r"operasyon\w*|dava\w*|kriz\w*|uyarı\w*|sızıntı\w*|katılım\w*|ihracat\w*|maliyet\w*|ücret\w*|fiyat\w*|vergi\w*|"
-    r"maaş\w*|destek\w*|hibe\w*|gelişme\w*|duyuru\w*|jest\w*|tasarrufu\w*)\b)",
+    r"maaş\w*|destek\w*|hibe\w*|gelişme\w*|duyuru\w*|jest\w*|tasarrufu\w*)\b",
     re.I,
 )
+_HOOK_BIRIM = re.compile(r'\b\d+(?:[.,]\d+)?\s*(?:%|tl|lira|dolar|euro|avro|sterlin|bin|milyon|milyar|trilyon)\b', re.I)
+
+def _fiilli(p):
+    return bool(_HOOK_FIIL.search(p) or _CUMLE_SONU.search(p))
 
 def _hook_parcalar(temiz_t):
+    """Başlıktan tek başına söylenebilecek cümleler. Bölünen başlıkta yalnız fiilli parçalar alınır; konuşanı ya da
+    'iddia' kaydını düşürecek bölme yapılmaz. Uygun parça yoksa başlığın tamamı (olay/rakam bildiriyorsa) tek adaydır."""
     out = []
-    for p in re.split(r'\s*(?::\s+|!\s+|\s+\|\s+|\s+[–—]\s+|\.\.\.\s*)', temiz_t):
-        p = re.sub(r'^\s*(?:işte|peki)\s+', '', p, flags=re.I)
-        p = re.sub(r'\s+', ' ', p).strip(' .:;,-–|')
-        if not p or '?' in p or _HOOK_DOLGU.match(p): continue
-        if re.search(r'\s[-–—]\s', p) and not (_HOOK_FIIL_VAR.search(p) or re.search(r'\b\d+[-–]\d+\b', p)):
-            continue
-        if not _HOOK_FIIL_VAR.search(p) and not re.search(r'\b\d+(?:[.,]\d+)?\s*(?:%|tl|lira|dolar|euro|avro|sterlin|bin|milyon|milyar|trilyon)\b', p, re.I):
-            continue
-        if len(p.split()) >= 2:
-            out.append(p)
+    bol = re.split(r'(\s*(?::\s+|!\s+|\s+\|\s+|\s+[–—]\s+|\.\.\.\s*))', temiz_t)
+    parcalar, ayraclar = bol[0::2], [''] + bol[1::2]
+    if len(parcalar) > 1 and not IDDIA.search(temiz_t):
+        for i, (p, ayrac) in enumerate(zip(parcalar, ayraclar)):
+            p = re.sub(r'^\s*(?:işte|peki)\s+', '', p, flags=re.I).strip(' .:;,-–|')
+            if not p or '?' in p or _HOOK_DOLGU.match(p) or not _fiilli(p): continue
+            if p[0] in '"“\'‘«': continue                                                    # bağlamsız alıntı
+            if ':' in ayrac and len(parcalar[i - 1].split()) <= 3 and not _fiilli(parcalar[i - 1].strip()): continue   # "Ad Soyad: ..." konuşanı düşürmez
+            if i == 0 and ':' in temiz_t and len(p.split()) <= 4 and re.search(r'(?:m[ıiuü]şt[ıiuü]|yordu)$', p, re.I): continue
+            if len(p.split()) >= 3: out.append(p)
+    if not out:
+        t = temiz_t.strip(' .:;,-–|')
+        if '?' not in t and not _HOOK_DOLGU.match(t) and not re.search(r'\s\|\s', t) and (_HOOK_FIIL_VAR.search(t) or _HOOK_BIRIM.search(t) or _CUMLE_SONU.search(t)):
+            out.append(t)
     return out
-
-_HOOK_YAB_DUR = {
-    'nicht', 'kein', 'keine', 'warum', 'wie', 'hier', 'more', 'most', 'latest', 'inside', 'every', 'all', 'some', 'many', 'best', 'top',
-    'la', 'el', 'le', 'les', 'los', 'las', 'un', 'une', 'il', 'lo', 'gli', 'der', 'die', 'das', 'ein', 'eine', 'den', 'dem', 'des', 'du', 'del', 'una',
-}
-_HOOK_COKLU_OZEL = (
-    'New York Times', 'New York', 'New Zealand', 'New Jersey', 'New Delhi', 'New Orleans', 'New Mexico',
-    'Los Angeles', 'Las Vegas', 'San Francisco', 'San Diego', 'La Liga', 'El Salvador',
-    'One UI', 'Wall Street', 'White House', 'United States', 'United Kingdom',
-    'European Union', 'South Korea', 'North Korea', 'Saudi Arabia', 'South Africa',
-    'Hong Kong', 'Abu Dhabi', 'Sri Lanka', 'Costa Rica', 'Puerto Rico',
-)
-_HOOK_TR_DUR = {
-    'işte', 'peki', 'tam', 'liste', 'yılında', 'yılı', 'yıl', 'günü', 'ayı', 'ayında', 'haftası', 'saat',
-    'ücret', 'ücreti', 'ücretleri', 'fiyat', 'fiyatı', 'fiyatları', 'harç', 'harçları', 'harcı',
-    'oran', 'oranı', 'oranıyla', 'maaş', 'maaşı', 'maaşları', 'zam', 'zammı', 'vergi', 'vergisi',
-    'tutar', 'tutarı', 'tutarları', 'karar', 'kararı', 'düzenleme', 'düzenlemesi', 'açıklama', 'açıklaması',
-    'gelişme', 'detay', 'detaylar', 'ayrıntı', 'ayrıntılar', 'meslek', 'grubu', 'kayıt', 'kayıtları',
-    'alım', 'alımlar', 'duyuru', 'duyurusu', 'model', 'modelleri', 'modellerinin', 'kamera', 'özellik', 'özellikleri',
-    'hafta', 'haftanın', 'gün', 'günün', 'bölüm', 'bölümü', 'sezon', 'finali', 'başkanı', 'başkanlığı',
-    'yeni', 'eski', 'son', 'ilk', 'tek', 'bir', 'en', 'çok', 'az', 'tüm', 'bütün', 'her', 'bazı', 'diğer',
-    'göre', 'karşı', 'için', 'ile', 'üzerine', 'hakkında', 'kapsamında', 'sonrası', 'öncesi',
-    'belli', 'oldu', 'netleşti', 'açıklandı', 'görüşülecek', 'geliyor', 'geldi', 'başladı', 'başlıyor',
-    'bitti', 'arttı', 'düştü', 'yükseldi', 'verildi', 'yapıldı', 'alındı', 'edildi', 'yasaklandı', 'yasakladı',
-    'kapatıldı', 'sızdı', 'sızdırıldı', 'tanıtıldı', 'duyuruldu', 'çıktı', 'girdi', 'görüldü', 'gördü',
-    'kırdı', 'kazandı', 'kaybetti', 'yenildi', 'yendi', 'geçti', 'bildirdi', 'paylaştı', 'yayınlandı',
-    'değişti', 'bekleniyor', 'planlanıyor', 'etkiliyor', 'sürüyor', 'olacak', 'gelecek', 'yapılacak',
-    'verilecek', 'alınacak', 'ödenecek', 'kesilecek', 'kalacak', 'nasıl', 'neden', 'kadar', 'kim', 'ne',
-    'emekli', 'asgari',
-}
-_HOOK_TR_FIIL_RX = re.compile(
-    r"(?:landı|lendi|tıldı|tildi|tuldu|tüldü|le[sş]ti|la[sş]tı|açıklandı|netleşti|belirlendi|"
-    r"görüşülecek|yapılacak|verilecek|alınacak|edilecek|kapatılacak|ödenecek|kesilecek|"
-    r"geliyor|gidiyor|başlıyor|bitiyor|artıyor|düşüyor|yükseliyor|bekleniyor|planlanıyor|etkiliyor|sürüyor)$",
-    re.I,
-)
-_HOOK_MODEL_MARKA = {
-    'gta', 'iphone', 'ipad', 'macbook', 'playstation', 'ps', 'switch', 'galaxy', 'pixel', 'android', 'ios', 'gpt',
-    'redmi', 'poco', 'xiaomi', 'huawei', 'honor', 'oneplus', 'oppo', 'vivo', 'realme', 'rx', 'rtx', 'gtx', 'm', 'ti', 'byd',
-    'fold', 'flip', 'pro', 'max', 'ultra', 'plus', 'mini', 'air', 'edge', 'note', 'tab', 'watch', 'buds', 'ring', 'book', 'series',
-    'ui', 'one', 'z', 's', 'a', 'gt', 'rs', 'fe', 'se', 'xl', 'xr',
-}
-_HOOK_MODEL_TOKEN = {'fold', 'flip', 'pro', 'max', 'ultra', 'plus', 'mini', 'air', 'edge', 'note', 'tab', 'watch', 'buds', 'ring', 'book', 'series', 'fe', 'se', 'xl', 'xr', 'gt', 'rs', 'ti', 'ui', 'z', 's', 'a', 'm'}
-
-def _hook_ozne(c, bas, temiz_t):
-    tr_dil = bas.get('dil', 'tr') == 'tr'
-    bic = baslik_bicimi(temiz_t)
-    en_canon = None
-    for k, rx in CANON_RX:
-        m = rx.search(temiz_t)
-        if m and (en_canon is None or m.start() < en_canon[0]):
-            en_canon = (m.start(), _HOOK_OZEL_AD.get(k, k.title()))
-    en_ozel = None
-    for m in re.finditer(r'\b([A-ZÇĞİÖŞÜ][A-Za-zÇĞİÖŞÜçğıöşü0-9\-\.]{1,20}(?:\s+(?:[A-ZÇĞİÖŞÜ][A-Za-zÇĞİÖŞÜçğıöşü0-9\-\.]{0,20}|[0-9]{1,2}\b)){0,4})', temiz_t):
-        ham = m.group(1).strip(' .,:;')
-        cand = _HOOK_APOS.sub('', ham)
-        coklu = next((p for p in _HOOK_COKLU_OZEL if cand == p or cand.startswith(p + ' ')), None)
-        if coklu:
-            if coklu == 'One UI' and re.match(r'^One UI \d+\b', cand):
-                cand = re.match(r'^One UI \d+', cand).group(0)
-            else:
-                cand = coklu
-            parca_w = cand.split()
-            w0 = parca_w[0]
-        else:
-            parca_w = cand.split()
-            if tr_dil and len(parca_w) >= 3:
-                while len(parca_w) >= 3 and parca_w[0].translate(M.TR).lower() in (AD_GENEL | _HOOK_TR_DUR):
-                    parca_w.pop(0)
-            if not any(w.translate(M.TR).lower() in _HOOK_MODEL_TOKEN or re.search(r'\d', w) for w in parca_w[1:]):
-                parca_w = parca_w[:3]
-            while len(parca_w) >= 2:
-                wl = parca_w[-1].translate(M.TR).lower()
-                if parca_w[-1].isdigit() and parca_w[-2].translate(M.TR).lower() not in _HOOK_MODEL_MARKA:
-                    parca_w.pop()
-                elif wl in (M.STOP | AD_GENEL | _HOOK_YAB_DUR):
-                    parca_w.pop()
-                elif tr_dil and (wl in _HOOK_TR_DUR or _HOOK_TR_FIIL_RX.search(parca_w[-1]) or re.search(r"l[ae]r(?:[aeıi]|d[ae]n?|[ıiuü]n)?$", parca_w[-1], re.I)):
-                    parca_w.pop()
-                else:
-                    break
-            cand = ' '.join(parca_w)
-            w0 = parca_w[0]
-            w0l = w0.translate(M.TR).lower()
-            candl = cand.translate(M.TR).lower()
-            if w0l in AD_GENEL or w0l in M.STOP or w0l in _HOOK_YAB_DUR or w0l in _HOOK_TR_DUR or candl in AD_GENEL or len(cand) < 2:
-                continue
-        if '-' in cand and any(p and p[0].islower() for p in cand.split('-')[1:]): continue
-        if not coklu and re.fullmatch(r'[A-ZÇĞİÖŞÜ]{2,8}', w0) and ' ' in cand and not re.search(r'\d', cand.split()[1]):
-            cand = w0
-        if re.fullmatch(r'[A-ZÇĞİÖŞÜ]{2,6}', cand) and re.match(r'^\s+(?:[A-ZÇĞİÖŞÜ]\w*\s+)?(?:eski|önceki)\s+(?:başkan|genel\s+başkan|bakan|milletvekili|üye)', temiz_t[m.end():], re.I):
-            continue
-        tam_canon = any(rx.fullmatch(cand) for _, rx in CANON_RX)
-        if tr_dil and ' ' not in cand and not re.fullmatch(r'[A-ZÇĞİÖŞÜ0-9]{2,8}', cand) and not tam_canon:
-            if _HOOK_TR_FIIL_RX.search(w0) or re.search(r"(?:[ıiuü]nd[ae]n?|l[ae]r(?:[aeıi]|d[ae]n?|[ıiuü]n)?|l[ıiuü]ğ[ıiuü])$", w0, re.I):
-                continue
-        if not tr_dil:
-            if not coklu and not tam_canon:
-                if ' ' not in cand and len(cand) >= 14: continue
-                if any(w.translate(M.TR).lower() in (M.STOP | _HOOK_YAB_DUR) for w in cand.split()): continue
-                if bic == 'baslik' and not re.search(r'\d', cand) and not re.fullmatch(r'[A-ZÇĞİÖŞÜ0-9]{2,8}', cand): continue
-        if m.start() == 0 and ' ' not in cand and not re.fullmatch(r'[A-ZÇĞİÖŞÜ0-9]{2,8}', cand) and not tam_canon:
-            if tr_dil and re.search(r'(?:d[ae]|t[ae]|l[ıiuü])$', w0, re.I): continue
-            if tr_dil and bic == 'cumle': continue
-            if not tr_dil and en_canon is not None: continue
-        en_ozel = (m.start(), cand)
-        break
-    if en_ozel:
-        guclu_ozel = tr_dil or any(rx.fullmatch(en_ozel[1]) for _, rx in CANON_RX) or en_ozel[1] in _HOOK_COKLU_OZEL or bool(re.search(r'\d', en_ozel[1])) or bool(re.fullmatch(r'[A-ZÇĞİÖŞÜ0-9]{2,8}', en_ozel[1]))
-        if (guclu_ozel or en_canon is None) and (en_canon is None or en_ozel[0] <= en_canon[0]):
-            return en_ozel[1]
-    if en_canon:
-        return en_canon[1]
-    alanlar = c.get('alanlar') or []
-    alt = c.get('alt') or {}
-    return next((ALT_AD[x] for a in alanlar for x in alt.get(a, []) if x in ALT_AD), None) or next((ALAN_AD[a] for a in alanlar if a in ALAN_AD), 'Gündem')
 
 def _turkce_mi(s):
     if not s: return False
@@ -1211,139 +1188,31 @@ def _hook_noktala(s):
     return s
 
 def hook_uret(c, bas, ayrinti):
-    """3 açılış cümlesi (konuşma Türkçesi, <=10 sözcük, soru yok). Uydurma sayı/iddia içermez."""
+    """En çok 3 açılış cümlesi (3-10 sözcük, soru yok). Her biri haberin başlığından ya da özet cümlesinden alınır;
+    şablon dolgu, uydurma sayı/iddia yoktur. Uygun cümle yoksa liste kısa ya da boştur. Yabancı başlığa açılış üretilmez."""
+    if bas.get('dil', 'tr') != 'tr': return []
     temiz_t = _hook_temiz(bas['t'], c.get('kaynaklar') or ())
-    tr_dil = bas.get('dil', 'tr') == 'tr'
-    hassas = bool(HASSAS.search(temiz_t))
-    alanlar = c.get('alanlar') or []
-    kat, _ = iddiali_bul(temiz_t, alanlar)
-    birincil = kat[0] if kat else ''
-    ozne = _hook_ozne(c, bas, temiz_t)
-    konu_kisa = aci_konu(c).split('(')[0].strip()
+    adaylar = _hook_parcalar(temiz_t)
     s_t = _hook_sayi_bul(temiz_t)
-    s_ay = _hook_sayi_bul(ayrinti) if ayrinti else None
-    parcalar = _hook_parcalar(temiz_t) if tr_dil else []
-    ay_tr = _turkce_mi(ayrinti)
-    ay_cumleler = []
-    if ay_tr:
-        ay_s = ayrinti.strip()
-        kes = [0]
-        for m in re.finditer(r'([.!])\s+(?=[A-ZÇĞİÖŞÜ0-9"\'“«(])', ay_s):
-            if m.group(1) == '.' and re.search(r'\b\d{1,2}$', ay_s[:m.start()]): continue
-            kes.append(m.start() + 1)
-        kes.append(len(ay_s))
-        for a_i, b_i in zip(kes, kes[1:]):
-            seg = _hook_noktala(ay_s[a_i:b_i].strip())
-            if 4 <= len(seg.split()) <= 10 and '?' not in seg and '…' not in seg:
-                ay_cumleler.append(seg)
-
-    def ekle_uygun(havuz, met):
-        met = _hook_noktala(met)
-        w = met.split()
-        if 3 <= len(w) <= 10 and met not in havuz:
-            havuz.append(met)
-
-    # h[0]: somut sayı veya en keskin tam cümle
-    h0 = []
-    s_ay_met = None
-    if tr_dil:
-        if s_t:
-            dig = re.findall(r'\d+', s_t)
-            tam_p = next((p for p in parcalar if 3 <= len(p.split()) <= 10 and all(d in p for d in dig)), None)
-            if tam_p:
-                ekle_uygun(h0, tam_p)
-            kisa_p = next((p for p in parcalar if 2 <= len(p.split()) <= 10 - len(s_t.split()) and not all(d in p for d in dig)), None)
-            if kisa_p:
-                ekle_uygun(h0, '%s. %s' % (s_t, kisa_p))
-            ekle_uygun(h0, '%s. %s konusunda yeni veri' % (s_t, ozne) if hassas else '%s. %s cephesinde yeni rakam' % (s_t, ozne))
-        for idx_p, p in enumerate(parcalar):
-            pw = p.split()
-            if idx_p == 0 and ':' in temiz_t and len(pw) <= 4 and re.search(r'(?:m[ıiuü]şt[ıiuü]|yordu)$', p, re.I):
-                continue
-            if (len(pw) >= 4 or re.search(r'\d', p)) and len(pw) <= 10:
-                ekle_uygun(h0, p)
-        if not h0 and s_ay and ay_tr:
-            s_ay_met = _hook_noktala('%s. %s konusunda yeni veri' % (s_ay, ozne) if hassas else '%s. %s ayrıntısında öne çıkan rakam' % (s_ay, ozne))
-            ekle_uygun(h0, s_ay_met)
-    else:
-        if s_t:
-            ekle_uygun(h0, '%s. %s konusunda yeni veri' % (s_t, ozne) if hassas else '%s. %s cephesinde yeni gelişme' % (s_t, ozne))
-        elif s_ay:
-            s_ay_met = _hook_noktala('%s. %s için dikkat çeken ayrıntı' % (s_ay, ozne))
-            ekle_uygun(h0, s_ay_met)
-
-    # Konuya/açıya dayalı güvenli açılışlar (h0 yedeği ve h1/h2 havuzu)
-    aci_havuz = []
-    if hassas:
-        ekle_uygun(aci_havuz, '%s hakkında şu ana kadar aktarılan bilgiler' % ozne)
-        ekle_uygun(aci_havuz, 'Haberin kaynağı ne bildiriyor, bakalım.')
-    else:
-        if birincil == 'cep':
-            ekle_uygun(aci_havuz, '%s gelişmesi doğrudan bütçeyi ilgilendiriyor' % ozne)
-            ekle_uygun(aci_havuz, 'Cebinizdeki hesabı doğrudan ilgilendiren gelişme')
-        elif birincil == 'hukuk':
-            ekle_uygun(aci_havuz, 'Yasak ve yaptırım kararı kuralları değiştiriyor')
-            ekle_uygun(aci_havuz, 'Dava ve yaptırım kararı dikkat çekiyor')
-        elif birincil == 'guvenlik' and ('siber' in alanlar or KURAL['siber'].search(temiz_t)):
-            ekle_uygun(aci_havuz, '%s kullanıcıları için kritik güvenlik uyarısı' % ozne)
-            ekle_uygun(aci_havuz, 'Hesabınız ve güvenliğiniz için önemli ayrıntı')
-        elif birincil == 'tartisma':
-            ekle_uygun(aci_havuz, '%s konusunda tartışmanın odağına bakalım' % ozne)
-        elif birincil == 'rekor':
-            ekle_uygun(aci_havuz, '%s cephesinde yeni eşik aşıldı' % ozne)
-            ekle_uygun(aci_havuz, 'Daha önce görülmemiş bir seviye kayda geçti')
-        elif birincil == 'ilk':
-            ekle_uygun(aci_havuz, '%s için bir ilk niteliğinde adım' % ozne)
-            ekle_uygun(aci_havuz, 'Alanında ilk kez yaşanan gelişmeye bakalım')
-        elif birincil == 'bilim':
-            ekle_uygun(aci_havuz, '%s araştırmasında dikkat çeken yeni bulgu' % ozne)
-            ekle_uygun(aci_havuz, 'Bilim dünyasında öne çıkan yeni veri')
-        elif birincil == 'buyuk_mac':
-            ekle_uygun(aci_havuz, '%s için kritik maç gelişmesi' % ozne)
-            ekle_uygun(aci_havuz, 'Karşılaşmada dengeleri değiştiren anlar')
-        ekle_uygun(aci_havuz, '%s gündeminde öne çıkan yeni gelişme' % (ozne if tr_dil else konu_kisa))
-        ekle_uygun(aci_havuz, '%s başlığında dikkat çeken önemli ayrıntı' % ozne)
-
+    if s_t:                                                      # somut rakam taşıyan parça öne
+        rakam = re.findall(r'\d+', s_t)
+        adaylar.sort(key=lambda p: not all(d in p for d in rakam))
+    if ayrinti and _turkce_mi(ayrinti):
+        ay = ayrinti.strip()
+        kes = [0] + [m.start() + 1 for m in re.finditer(r'([.!])\s+(?=[A-ZÇĞİÖŞÜ0-9"\'“«(])', ay)
+                     if not (m.group(1) == '.' and re.search(r'\b(?:\d{1,2}|Dr|Prof|Doç|Av)$', ay[:m.start()]))] + [len(ay)]
+        adaylar += [p for p in (ay[a:b].strip() for a, b in zip(kes, kes[1:])) if re.search(r'[.!]["\'”’)]*$', p)]
     h = []
-    for x in h0 + aci_havuz:
-        if x not in h:
-            h.append(x); break
-    s_ay_kullanildi = bool(h and s_ay_met and h[0] == s_ay_met) or bool(h and s_ay and re.findall(r'\d+', s_ay) and all(d in h[0] for d in re.findall(r'\d+', s_ay)))
-
-    # h[1]: ayrıntı cümlesi, ikincil sayı, ikinci başlık parçası veya yabancı-Türkçe vurgusu
-    h1_aday = []
-    for ac in ay_cumleler:
-        ekle_uygun(h1_aday, ac)
-    if s_ay and not s_ay_kullanildi and (not s_t or set(re.findall(r'\d+', s_ay)) != set(re.findall(r'\d+', s_t))):
-        ekle_uygun(h1_aday, '%s. Açıklanan yeni veri' % s_ay if hassas else '%s. Öne çıkan yeni ayrıntı' % s_ay)
-    for p in parcalar:
-        if 3 <= len(p.split()) <= 10:
-            ekle_uygun(h1_aday, p)
-    if c.get('sadece_yabanci'):
-        ekle_uygun(h1_aday, 'Türkçede henüz anlatılmayan %s gelişmesi' % ozne)
-    for x in h1_aday + aci_havuz:
-        if x not in h:
-            h.append(x); break
-
-    # h[2]: etki / doğrulama düzeyi / izleyici çerçevesi ("siz" dili, soru yok)
-    h2_aday = []
-    if hassas:
-        ekle_uygun(h2_aday, 'Haberin kaynağını ve zamanını birlikte verelim')
-    elif IDDIA.search(temiz_t) or c.get('kanit') == 'on-calisma' or c.get('kb', 1) < 2:
-        ekle_uygun(h2_aday, 'Henüz iddia aşamasındaki gelişmeyi yakından izliyoruz')
-    if c.get('sadece_yabanci'):
-        ekle_uygun(h2_aday, 'Yabancı basında öne çıkan %s başlığı' % ozne)
-    for x in h2_aday + aci_havuz + [
-        'Haberin dayandığı ayrıntıya birlikte bakalım.',
-        'Gelişmenin kapsamını kaynak üzerinden okuyalım.',
-        'Haberde öne çıkan noktayı açıklayalım.',
-    ]:
-        x = _hook_noktala(x)
-        if x not in h and 3 <= len(x.split()) <= 10:
-            h.append(x)
-        if len(h) == 3:
-            break
-    return h[:3]
+    anahtar = lambda x: ' '.join(re.findall(r'\w+', x.translate(M.TR).lower()))
+    sorular = [anahtar(q) for q in re.findall(r'[^.!?:|]+\?', bas['t'])]
+    for p in adaylar:
+        if '?' in p or '…' in p or '...' in p or _HOOK_RED.search(p) or _HOOK_SORU.search(p) or SEO_METIN.search(p) or anahtar_yigini(p) or BOS_CUMLE.search(p): continue
+        if any(q and (q in anahtar(p) or anahtar(p) in q) for q in sorular): continue
+        x = _hook_noktala(p)
+        if not 3 <= len(x.split()) <= 10 or any(anahtar(x) in anahtar(y) or anahtar(y) in anahtar(x) for y in h): continue
+        h.append(x)
+        if len(h) == 3: break
+    return h
 
 def reels_cekimi(c, bas, hook, metin):
     """Yayına yönelik olgu üretmeden konuya uygun bir dikey video planı verir."""
@@ -1392,18 +1261,20 @@ def reels_cekimi(c, bas, hook, metin):
         sahne = 'Kaynakta yer alan önceki durum ile yeni gelişmeyi iki kısa ekran yazısıyla gösterin.'
         kapanis = 'Haberde yer alan bir sonucu veya takip edilecek sonraki adımı verin.'
 
+    yabanci = bas.get('dil', 'tr') != 'tr'
     if teyit:
         acilis = ('Haberde aktarılanlar için hangi kanıt gösteriliyor?' if hassas else
                   'Bu iddianın dayanağı ne?' if iddia else
                   'Bu ön çalışma tam olarak neyi ölçtü?' if arastirma else
                   'Kaynak bu gelişme hakkında ne bildiriyor?')
         kapanis = 'Kaynakla desteklenen ayrıntıyı ve açık kalan noktayı ayrı cümlelerle verin.'
-    elif baglam_gerekli and bas.get('dil', 'tr') == 'tr':
+    elif baglam_gerekli:
         # Konuşmacı veya ihtimal belirten önek düşerse açılışın anlamı değişebilir.
         acilis = t
     else:
-        acilis = hook
-    if bas.get('dil', 'tr') != 'tr':
+        acilis = hook or ''
+    if yabanci: acilis = ''                      # Türkçe başlık yoksa açılış uydurulmaz; arayüz boş alanı gizler
+    if yabanci:
         asamalar = [dict(baslik='Kaynak başlığı', metin=t),
                     dict(baslik='Açılış', metin=acilis),
                     dict(baslik='Türkçe anlatım', metin='Kaynak başlığındaki kapsamı ve ihtimal dilini koruyun.')]
@@ -1411,6 +1282,14 @@ def reels_cekimi(c, bas, hook, metin):
         asamalar = [dict(baslik='Açılış', metin=acilis)]
     asamalar.extend([dict(baslik='Görüntü', metin=sahne), dict(baslik='Kapanış', metin=kapanis)])
     return dict(format=format_ad, teyit=teyit, alternatif=not (teyit or baglam_gerekli), asamalar=asamalar)
+
+def ayrinti_cumle(o):
+    """Bir haberin özetinden ilk cümle: HTML, künye (başlık/tarih/kaynak adı) ve baştaki tarih temizlenir."""
+    x = cumle(ozet_temiz(o['s'], o.get('t', ''), o.get('kaynak', '')))
+    x = re.sub(r'^\s*\d{1,2}[./]\d{1,2}[./]\d{4}\s*', '', x).strip(' -–·')
+    # kesilmemiş (kısa) özetin noktası unutulmuş yüklemle biten cümlesi tam sayılır
+    if x and len(o['s']) < 195 and o['s'].rstrip().endswith(x) and _CUMLE_SONU.search(x) and x[-1] not in '.!?"\'”’)': x += '.'
+    return x
 
 def reels_kart(c, og, bas, simdi):
     metin = ' '.join(o['t'] + ' ' + o['s'][:100] for o in og)
@@ -1423,6 +1302,7 @@ def reels_kart(c, og, bas, simdi):
     bas_kulupler = canon_bul(bas['t']) & {'galatasaray', 'fenerbahce', 'besiktas', 'trabzonspor', 'real', 'barcelona'}
     def yeni_mi(x):
         if not x or len(x) < 25: return False
+        if not tam_cumle(x) or not _turkce_mi(x) or SEO_METIN.search(x) or anahtar_yigini(x) or BOS_CUMLE.search(x): return False
         if re.match(r'^işte\b', x, re.I) and len(x) < 45 and not re.search(r'\d', x): return False
         if bas_kulupler and not (canon_bul(x) & bas_kulupler): return False
         xt = {M.kok(w) for w in M.sozcuk(x)}
@@ -1430,14 +1310,22 @@ def reels_kart(c, og, bas, simdi):
         ort = len(xt & bt)
         if tr_dil and ort < 1: return False
         return ort / max(1, len(xt | bt)) < .5          # başlığı tekrarlayan cümle ayrıntı değildir
-    tr_og = [o for o in og if o.get('dil', 'tr') == 'tr'] if tr_dil else og
-    aday = [cumle(o['s']) for o in tr_og if o['s'] and (CARPICI.search(o['s']) or re.search(r'\d{2,}', o['s'])) and yeni_mi(cumle(o['s']))]
-    aday = aday or [cumle(o['s']) for o in tr_og if o['s'] and yeni_mi(cumle(o['s']))]
-    farkli_aday = [f['t'] for f in c['farkli'] if (not tr_dil or _turkce_mi(f['t'])) and yeni_mi(f['t'])]
-    ayrinti = aday[0] if aday else (farkli_aday[0] if farkli_aday else '')
-    ayrinti = re.sub(r'\b\d{1,2}[./]\d{1,2}[./]\d{4}\b', '', ayrinti)                       # akış künyesi: tarih
-    ayrinti = re.sub(r'\s+', ' ', ayrinti).strip(' -–·')
-    if len(ayrinti) < 25: ayrinti = ''
+    # yalnız Türkçe haberlerin özet cümlesi; yoksa tam cümle biçimindeki farklı bir Türkçe başlık; o da yoksa boş (dolgu metni yazılmaz)
+    ozetler = [(o, ayrinti_cumle(o)) for o in og if o.get('dil', 'tr') == 'tr' and o['s']]
+    # başlıkla en çok örtüşen cümle öne (kümenin kıyısındaki başka olayın cümlesi seçilmesin); rakam/rekor ve temsilci haber artı puan
+    def skor(p):
+        o, x = p
+        return (len({M.kok(w) for w in M.sozcuk(x)} & bt) + (1.5 if CARPICI.search(x) or re.search(r'\d{2,}', x) else 0)
+                + (2 if o.get('l') == bas.get('l') else 0))
+    aday = [x for _, x in sorted((p for p in ozetler if yeni_mi(p[1])), key=skor, reverse=True)]
+    if not aday:
+        for f in c['farkli']:
+            t = baslik_temiz(metin_temiz(f['t'])).strip(' -–·|')
+            if not _CUMLE_SONU.search(t): continue
+            x = t if t[-1] in '.!"\'”’)' else t + '.'
+            if x[-1] not in '.!': x += '.'
+            if yeni_mi(x): aday.append(x); break
+    ayrinti = aday[0] if aday else ''
     neden = []
     neden.append('%d bağımsız kaynak yazdı' % c['kb'] if c['kb'] >= 2 else 'şu an tek kaynak var')
     if c['h6'] >= 2: neden.append('son 6 saatte %d haber' % c['h6'])
@@ -1468,14 +1356,14 @@ def reels_kart(c, og, bas, simdi):
     if c['sadece_yabanci'] and not TURKIYE.search(metin): risk.append('Türkiye bağlantısı zayıf: izleyiciye "neden önemli" bağını kurun')
     if not risk: risk.append('Belirgin risk yok; yine de yayından önce kaynak bağlantılarını açıp kontrol edin')
     anlatim = next(t for f, t in ACI if f(c, metin))      # eski 'aci' (anlatım kalıbı); 'aci' artık tek cümlelik iddialı açı
-    oz = cumle(bas['s']) or bas['t']
+    oz = cumle(ozet_temiz(bas['s'], bas['t'], bas.get('kaynak', ''))) or bas['t']
     onerilen = bas['t'] if len(bas['t']) <= 72 else bas['t'][:69].rsplit(' ', 1)[0] + '…'
     en_iyi = sorted(kr.items(), key=lambda kv: -kv[1] * dict((k, w) for k, w, _ in KRITER)[kv[0]])[:3]
     gerekce = '%s: %s/10' % (', '.join(a for a in [dict((k, a) for k, _, a in KRITER)[k] for k, _ in en_iyi]), ' · '.join('%.0f' % v for _, v in en_iyi))
     hooklar = hook_uret(c, bas, ayrinti)
-    return dict(oneri_baslik=onerilen, ozet=oz, neden_gundemde='; '.join(neden), carpici_ayrinti=ayrinti or 'Belirgin tek bir ayrıntı bulunamadı; kaynak başlıklarındaki farka bakın.',
+    return dict(oneri_baslik=onerilen, ozet=oz, neden_gundemde='; '.join(neden), carpici_ayrinti=ayrinti,
                 turk_onemi=tr, dogrulama=dog, gorsel_potansiyel='; '.join(gor), hooklar=hooklar, aci=aci_uret(c, bas), aci_etiket=aci_etiket_bul(c, bas), anlatim=anlatim, guc=guc_bul(p),
-                cekim=reels_cekimi(c, bas, hooklar[0], metin), puan_gerekce=gerekce, risk=risk)
+                cekim=reels_cekimi(c, bas, hooklar[0] if hooklar else '', metin), puan_gerekce=gerekce, risk=risk)
 
 def reels_sec(cikti, havuz, simdi):
     """Reels seçimi: eşik + içerik kapısı + tekrar/konu sınırı + profil kotası (en çok REELS_PROFIL) + toplam (en çok REELS_TOPLAM). Liste dolmazsa doldurulmaz."""
@@ -1553,6 +1441,14 @@ AKIS_COP = re.compile(
     re.I,
 )
 
+# Mahkeme/icra/satış memurluğu ilanları haber değildir: hiçbir listeye ve kümelemeye girmez ('resmi ilan' elemesi + başlığı yalnız merci adı olan ilanlar).
+ILAN_RX = next(rx for ad, rx in ELE if ad == 'resmi ilan')
+ILAN_MERCI = re.compile(
+    r"^\s*t\.\s?c\.?\s.{0,90}?(?:mahkeme|\bmah\.|hak[iİ]ml[iİ][ğk]|sat[ıI]ş memurlu|icra (?:da[iİ]res|müdürlü)|başkanl[ıI]ğ[ıI]ndan|müdürlüğünden)|"
+    r"^\s*(?:[^\W\d_.]+\s+){0,4}\d{1,3}\.\s*(?:asl[iİ]ye|sulh|ağ[ıI]r|a[iİ]le|[iİ]ş|[iİ]cra|t[iİ]caret|tüket[iİ]c[iİ]|kadastro)(?:\s+(?:hukuk|ceza|t[iİ]caret))?\s+mahkemes[iİ](?:nden|\s+(?:hak[iİ]ml[iİ]ğ[iİ]|başkanl[ıI]ğ[ıI])(?:nden)?)?\s*$", re.I)
+def ilan_mi(t):
+    return bool(ILAN_MERCI.search(t) or ILAN_RX.search(t))
+
 def ogeler_kur(j, src, simdi):
     """feeds.json -> tekilleştirilmiş haber öğeleri (kümelemeye girer). Dönüş: (ogeler, kaynak başına 72 sa sayaç)"""
     ogeler, gor = [], set()
@@ -1562,13 +1458,13 @@ def ogeler_kur(j, src, simdi):
         if sid.startswith('trends-'): continue
         if s.get('aktif') is False: continue   # kapatılan kaynağın eski kayıtları (feeds.json bir tur geriden gelir) akışa girmez   # Google Trends haber değil, arama sinyali: ayrı işlenir (ekler.trendler_uret)
         for it in f['items']:
-            l = it.get('l'); t = (it.get('t') or '').strip()
+            l = it.get('l'); t = baslik_temiz(metin_temiz(it.get('t')))
             if not l or not t or not it.get('d'): continue
             if GELISTIRICI.search(t) and not TUKETICI.search(t): continue
             try: z = datetime.fromisoformat(it['d']).timestamp()
             except Exception: continue
             if simdi - z <= 72 * 3600 and z <= simdi + 300: n72[sid] += 1   # gerçekten son 72 saat (önce akıştaki tüm öğeler sayılıyordu)
-            if AKIS_COP.search(t): continue
+            if AKIS_COP.search(t) or ilan_mi(t): continue
             if simdi - z > SAAT * 3600 or z > simdi + 300: continue
             kl = kanonik(l) if 'news.google.com' not in l else l
             anahtar = kl if 'news.google.com' not in l else (re.sub(r'\W+', '', t.lower())[:60] + (it.get('p') or ''))
@@ -1583,8 +1479,9 @@ def ogeler_kur(j, src, simdi):
             if tek in gor: continue
             gor.add(tek)
             cat = it.get('c') or f['cat']
-            metin = t + ' ' + (it.get('s') or '')[:120]
-            o = dict(id=hashlib.md5(l.encode()).hexdigest()[:10], t=t, l=l, z=z, s=(it.get('s') or '')[:220], i=it.get('i'), cat=cat, dil=f['lang'], kaynak=p, sid=sid, org=org,
+            ozet = ozet_temiz(it.get('s'), metin_temiz(it.get('t')), p)
+            metin = t + ' ' + ozet[:120]
+            o = dict(id=hashlib.md5(l.encode()).hexdigest()[:10], t=t, l=l, z=z, s=ozet[:220], i=it.get('i'), cat=cat, dil=f['lang'], kaynak=p, sid=sid, org=org,
                      plat=f.get('plat', 'web'), n=it.get('n'), tip=s.get('tip', 'ana akim'), nit=set(s.get('nitelik') or []), cal=s.get('calisma') or 'gundem', ulke=s.get('ulke', ''))
             o['tok'] = tok2(t); o['ent'] = canon_bul(t); o['var'] = M.varlik(t) | {'@' + e for e in o['ent']}
             if o['cal'] == 'tekno' and o['plat'] == 'gnews':
@@ -1595,6 +1492,13 @@ def ogeler_kur(j, src, simdi):
             ogeler.append(o)
     return ogeler, n72
 
+def temsilci_sec(adaylar, og):
+    """Kümenin başlığı/bağlantısı: diğer haberlerle en çok ortak sözcüğü olan başlık; soru/SEO yığını başlık geriye atılır
+    (yeterince temsil eden, en az en iyinin dörtte biri kadar ortak sözcüklü düz başlık varsa o seçilir)."""
+    ortak = {id(o): sum(len(o['tok'] & q['tok']) for q in og) for o in adaylar}
+    en = max(ortak.values())
+    return min(adaylar, key=lambda o: (seo_derece(o['t']) if ortak[id(o)] >= .25 * en else 3, -ortak[id(o)], o['z']))
+
 def kumeler_kur(kumeler, simdi):
     """kumele_tam çıktısı -> (küme sözlüğü, öğeler, baş haber) listesi; puanlar dahil."""
     cikti = []
@@ -1602,11 +1506,12 @@ def kumeler_kur(kumeler, simdi):
         og = sorted(k['ogeler'], key=lambda x: -x['z'])
         if len(og) > 40: og = og[:40]
         kb, kopya = bagimsiz_say(og)
-        kaynaklar = list(dict.fromkeys(o['kaynak'] for o in og))
         say_cal = Counter(o['cal'] for o in og)
         tr_og = [o for o in og if o['dil'] == 'tr']
         adaylar = tr_og or og
-        bas = max(adaylar, key=lambda o: (sum(len(o['tok'] & q['tok']) for q in og), -o['z']))
+        bas = temsilci_sec(adaylar, og)
+        # arayüz satırda kaynaklar[0]'ı yazar: başlığı ve bağlantısı gösterilen yayıncı listenin başında
+        kaynaklar = list(dict.fromkeys([bas['kaynak']] + [o['kaynak'] for o in og]))
         metin_bas = bas['t'] + ' ' + bas['s']
         m_tum = ' '.join(o['t'] for o in og[:12]) + ' ' + bas['s']
         alanlar = alan_bul(og, m_tum, say_cal)
@@ -1656,6 +1561,37 @@ def kumeler_kur(kumeler, simdi):
                         ilk_saat=round((simdi - c['ilk']) / 3600, 1))
         cikti.append((c, og, bas))
     return cikti
+
+# ------------------------------------------------------------------ Bugün ekranı listeleri
+ONE_CIKAN_DIL = ('tr', 'en')
+def one_cikanlar(sirali, n=12):
+    """Sıcak/yükselen listesi (sıralı girdi): Türkçe arayüzde yalnız Türkçe ve İngilizce başlık; manşet (ilk sıra) varsa Türkçe."""
+    uygun = [c for c in sirali if video_dil(c['t'], c['dil']) in ONE_CIKAN_DIL]
+    lst = uygun[:n]
+    if lst and lst[0]['dil'] != 'tr':
+        ilk = next((c for c in uygun if c['dil'] == 'tr'), None)
+        if ilk is not None: lst = [ilk] + [c for c in lst if c is not ilk][:n - 1]
+    return lst
+
+SON_SINIR, SON_KAYNAK, SON_EN = 40, 2, 8
+DERGI_KUNYE = re.compile(r"\b\d{1,4},\s*\d{3,6}\s*\(\d{4}\)\s*$")        # "The Lancet 408, 10571 (2026)": sayı içindekiler akışı
+def dergi_icindekiler(c, bas):
+    """Hakemli derginin sayı içeriği (anma/kişi yazısı, yazar yanıtı, makale künyesi): başka basın yazmadıysa 'son gelen haber' değildir."""
+    if c['kb'] >= 2: return False
+    return bool(DERGI_KUNYE.search(bas['kaynak'])) or ('hakemli-dergi' in bas['nit'] and 'news' not in bas['kaynak'].lower())
+
+def son_gelenler(cikti):
+    """En yeni konular: kaynak başına en çok SON_KAYNAK, Türkçe öncelikli (İngilizce en çok SON_EN), diğer diller ve dergi içindekileri girmez."""
+    out, kaynak, en = [], Counter(), 0
+    for c, _, bas in sorted(cikti, key=lambda x: -x[0]['son']):
+        d = video_dil(c['t'], c['dil'])
+        if d not in ONE_CIKAN_DIL or dergi_icindekiler(c, bas) or kaynak[bas['org']] >= SON_KAYNAK: continue
+        if d == 'en':
+            if en >= SON_EN: continue
+            en += 1
+        kaynak[bas['org']] += 1; out.append(c)
+        if len(out) == SON_SINIR: break
+    return out
 
 # ------------------------------------------------------------------ Videolar
 VIDEO_SAAT = 72
@@ -1855,10 +1791,10 @@ def main():
         d = ozet_kume(c); d.update(og=c['og'], farkli=c['farkli'], s=c['s'][:220]); d.update(ek); return d
     sicak = {}
     for w in ('1', '6', '24'):
-        lst = sorted([c for c in tum if c['sicak' + w] > 0], key=lambda c: -c['sicak' + w])[:12]
+        lst = one_cikanlar(sorted([c for c in tum if c['sicak' + w] > 0], key=lambda c: -c['sicak' + w]))
         sicak[w] = [tam(c, puan=c['sicak' + w]) for c in lst]
-    yuk = [tam(c) for c in sorted([c for c in tum if c['yuk']['puan'] > 0 and c['yuk']['ilk_saat'] <= 48], key=lambda c: -c['yuk']['puan'])[:12]]
-    son = [ozet_kume(c) for c in sorted(tum, key=lambda c: -c['son'])[:40]]   # Bugün ekranı 24 gösterir; arama indeksi aynı konuları zaten içerir
+    yuk = [tam(c) for c in one_cikanlar(sorted([c for c in tum if c['yuk']['puan'] > 0 and c['yuk']['ilk_saat'] <= 48], key=lambda c: -c['yuk']['puan']))]
+    son = [ozet_kume(c) for c in son_gelenler(cikti)]   # Bugün ekranı 24 gösterir; arama indeksi tüm konuları zaten içerir
     # sayılar
     sayim = {a: dict(toplam=sum(1 for c in tum if a in c['alanlar']), son6=sum(1 for c in tum if a in c['alanlar'] and simdi - c['son'] < 6 * 3600), cok_kaynakli=sum(1 for c in tum if a in c['alanlar'] and c['kb'] >= 3)) for a in ALANLAR}
     # kaynaklar
@@ -1911,7 +1847,7 @@ def main():
         yaz('dil-%s.json' % d, dict(generated=j['generated'], dil=d, ad=ad, tr=tr_ad, kumeler=[sade(c) for c in lst]))
     yaz('diller.json', dict(generated=j['generated'], diller=dil_ozet))
     # Akış 3 ekleri: Google Trends ve Güncelleme Radarı
-    trend = E.trendler_uret(j['feeds'], tum, simdi)
+    trend = E.trendler_uret(j['feeds'], tum, simdi, temizle=lambda t: baslik_temiz(metin_temiz(t)))
     yaz('trendler.json', dict(generated=j['generated'], **trend))
     gunc = E.guncellemeler_uret(tum, simdi)
     yaz('guncellemeler.json', dict(generated=j['generated'], **gunc))

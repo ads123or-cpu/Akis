@@ -276,7 +276,7 @@ class UcUca(unittest.TestCase):
     def test_reels_alanlari(self):
         r = self.R['adaylar'][0]
         for k in ['oneri_baslik', 'ozet', 'neden_gundemde', 'carpici_ayrinti', 'turk_onemi', 'dogrulama', 'gorsel_potansiyel', 'hooklar', 'aci', 'guc', 'anlatim', 'puan', 'puan_gerekce', 'risk', 'kriter']: self.assertIn(k, r)
-        self.assertEqual(len(r['hooklar']), 3); self.assertEqual(sum(w for _, w, _ in A.KRITER), 100); self.assertIn('viral garantisi', self.R['not_'])
+        self.assertLessEqual(len(r['hooklar']), 3); self.assertEqual(sum(w for _, w, _ in A.KRITER), 100); self.assertIn('viral garantisi', self.R['not_'])
 
     def test_reels_aci_ve_guc(self):
         # her kartın açısı kısa ve yalnız başlık/özetteki sayıları içerir (özetler '70 bin TL rekor' dese de başlıkta yoksa 'Rekor' öneki gelmez)
@@ -626,7 +626,7 @@ class TeknolojiIlgisiz(unittest.TestCase):
 
 
 class ReelsHookKalite(unittest.TestCase):
-    """F4: İlk 3 saniye hookları konuşma Türkçesi, <=10 sözcük, sorusuz, rakamları doğrulanmış ve yabancı başlıkta Türkçe çerçeveli."""
+    """F4: İlk 3 saniye hookları <=10 sözcük, sorusuz ve yalnız haberin kendi cümlelerinden; uygun cümle ya da Türkçe başlık yoksa boş."""
     def _c(self, **kw):
         d = dict(id='h1', t='', s='', i='https://img.test/x.jpg', l='https://x.test/1', dil='tr', diller=['tr'],
                  alanlar=['gundem'], alt={}, kb=4, ks=4, ilk=Z0 - 3600, son=Z0 - 600, h6=2, yog=0,
@@ -637,8 +637,11 @@ class ReelsHookKalite(unittest.TestCase):
         return d
 
     def _denetle_hook(self, h, kaynak_metin):
-        self.assertEqual(len(h), 3, h)
-        self.assertEqual(len(set(h)), 3, h)
+        self.assertLessEqual(len(h), 3, h)
+        self.assertEqual(len(set(h)), len(h), h)
+        duz = lambda x: ' '.join(re.findall(r'\w+', x.translate(M.TR).lower()))
+        for x in h:                                   # şablon dolgu yok: her açılış haber metninde aynen geçer
+            self.assertIn(duz(x), duz(kaynak_metin), (x, kaynak_metin))
         yasak = ('?', '…', '3 saniyede özet', 'başlıkta yazmayan', 'rakam bu', 'farklı kaynak', 'bağımsız kaynak', 'son dakika', 'flaş', 'şok', 'inanamayacaksınız')
         for x in h:
             self.assertLessEqual(len(x.split()), 10, x)
@@ -667,18 +670,13 @@ class ReelsHookKalite(unittest.TestCase):
         vakalar = [
             ("Dolar/TL'den bir rekor daha geldi: 50,62 lirayı gördü", '', '50,62 lira'),
             ('Kartlı ödemelerde rekor! Ekim ayında 2,9 trilyon liralık harcama yapıldı', '', '2,9 trilyon lira'),
-            ('2027 Pasaport Ücretleri Netleşti: Harçlara Zam Geliyor', 'Yeniden değerleme oranı 2026 yılı için yüzde 27,83 olarak tespit edildi.', 'yüzde 27,83'),
+            ('2027 Pasaport Ücretleri Netleşti: Harçlara Zam Geliyor', 'Yeniden değerleme oranı yüzde 27,83 olarak tespit edildi.', 'yüzde 27,83'),
             ("Anthropic halka arz fiyatının altına düştü, ANT 83 doların altında", '', '83 dolar'),
-            ('Amazon, yapay zeka girişimi Decart’ı 7,5 milyar dolara satın almayı planlıyor', '', '7,5 milyar dolar'),
-            ('Tidal to ban millions of AI-generated tracks', 'The company expects to purge 29 million tracks starting on December 9.', '29 milyon'),
-            ('New York Bans Car Subscriptions', 'Violators will face civil penalties of up to $250 per violation.', '250 dolar'),
-            ('AMD Radeon RX 9060 XT reaches 4.837 GHz world record', '', '4.837 GHz'),
+            ('Amazon, Decart’ı 7,5 milyar dolara satın almayı planlıyor', '', '7,5 milyar dolar'),
             ('2026 Dubai Koşusu’na rekor düzeyde 310 bini aşkın katılım', '', '310 bin'),
         ]
         for t, ayr, beklenen in vakalar:
-            dil = 'en' if any(w in t for w in ('Tidal', 'New York', 'AMD')) else 'tr'
-            c = self._c(sadece_yabanci=(dil != 'tr'), n_tr=0 if dil != 'tr' else 3)
-            h = A.hook_uret(c, dict(t=t, s='', dil=dil), ayr)
+            h = A.hook_uret(self._c(n_tr=3), dict(t=t, s='', dil='tr'), ayr)
             self._denetle_hook(h, t + ' ' + ayr)
             self.assertIn(beklenen.lower(), ' '.join(h).lower(), (t, h))
         # 24 Kasım Öğretmenler Günü'nden "24 öğretmen" üretilmemeli; 2026 yılı takvim yılıdır
@@ -825,62 +823,51 @@ class ReelsR2Gerileme(unittest.TestCase):
         d.update(kw)
         return d
 
-    def test_ozne_yabanci_ve_coklu_ad(self):
-        # New York M.STOP'a takılmaz, Car Subscriptions For sızmaz
-        t_ny = 'New York Bans Car Subscriptions For Features Your Car Already Has, With Exceptions'
-        self.assertEqual(A._hook_ozne(self._c(alanlar=['oto'], sadece_yabanci=True, n_tr=0), dict(t=t_ny, dil='en'), t_ny), 'New York')
-        h_ny = A.hook_uret(self._c(alanlar=['oto'], sadece_yabanci=True, n_tr=0), dict(t=t_ny, s='', dil='en'), 'Violators face up to $250 per violation.')
-        self.assertIn('New York', ' '.join(h_ny))
-        self.assertNotIn('Car Subscriptions', ' '.join(h_ny))
-
-        # Almanca uzun sözcük Verbraucherzentrale yerine Meta tercih edilir
-        t_de = 'Nicht legal nutzbar: Verbraucherzentrale verklagt Meta und Ray-Ban wegen Smart Glasses'
-        self.assertEqual(A._hook_ozne(self._c(alanlar=['tekno'], sadece_yabanci=True, n_tr=0, markalar=['meta']), dict(t=t_de, dil='de'), t_de), 'Meta')
-
-        # Fransızca / İspanyolca tanım edatları (La, El) özne olmaz
-        for t_yab, dil, kotu in [
-            ("La nouvelle loi française sur l'intelligence artificielle suscite des débats", 'fr', 'La'),
-            ("El banco central de España anuncia nuevas medidas", 'es', 'El'),
+    def test_yabanci_basliga_acilis_uydurulmaz(self):
+        for t, dil, ayr in [
+            ('Tidal to ban and remove millions of AI-generated tracks', 'en', 'The company expects to purge 29 million tracks starting on December 9.'),
+            ('New York Bans Car Subscriptions For Features Your Car Already Has', 'en', 'Violators will face civil penalties of up to $250 per violation.'),
+            ("La nouvelle loi française sur l'intelligence artificielle suscite des débats", 'fr', ''),
+            ('EU Says Meta Is Failing to Stop Scam Ads on Facebook and Instagram', 'en', ''),
         ]:
-            oz = A._hook_ozne(self._c(sadece_yabanci=True, n_tr=0), dict(t=t_yab, dil=dil), t_yab)
-            self.assertNotIn(oz, ('La', 'El'), t_yab)
-            h = A.hook_uret(self._c(sadece_yabanci=True, n_tr=0), dict(t=t_yab, s='', dil=dil), '')
-            self.assertFalse(any(re.search(r'\b' + kotu + r'\b', x) for x in h), h)
+            c = self._c(alanlar=['tekno', 'yz'], sadece_yabanci=True, n_tr=0)
+            h = A.hook_uret(c, dict(t=t, s='', dil=dil), ayr)
+            self.assertEqual(h, [], t)
+            plan = A.reels_cekimi(c, dict(t=t, dil=dil), '', t)
+            acilis = [a for a in plan['asamalar'] if a['baslik'] == 'Açılış']
+            self.assertEqual(acilis, [dict(baslik='Açılış', metin='')], t)
 
-        # Title-case İngilizce fiil yakalanmaz: Virginia Sue SpaceX yerine SpaceX
-        t_sx = 'Oregon and Virginia Sue SpaceX Over Grok Sexual Deepfakes'
-        self.assertEqual(A._hook_ozne(self._c(alanlar=['tekno', 'yz'], sadece_yabanci=True, n_tr=0, markalar=['spacex']), dict(t=t_sx, dil='en'), t_sx), 'SpaceX')
-
-        # Samsung Galaxy Z Fold 9 kısaltılmaz
-        t_fold = 'Samsung Galaxy Z Fold 9 ve Flip 9 modellerinin kamera özellikleri ortaya çıktı'
-        self.assertEqual(A._hook_ozne(self._c(alanlar=['tekno'], markalar=['samsung']), dict(t=t_fold, dil='tr'), t_fold), 'Samsung Galaxy Z Fold 9')
-
-    def test_ozne_turkce_ek_fiil_ve_tbmm(self):
-        # : sonrası İşte ve hal ekli Araçlara / YILINDA / fiiller özne olmaz
-        for t, yasak in [
-            ("Yeniden değerleme oranı belli oldu: İşte 2027'nin yeni ehliyet, pasaport ve kimlik harçları", 'İşte'),
-            ('Tam liste: Araçlara göre 2027 MTV tutarları', 'Araçlara'),
-            ('2027 YILINDA EMEKLİ MAAŞLARI NE KADAR OLACAK', 'YILINDA'),
-            ('2027 Pasaport Ücretleri Netleşti: Harçlara Zam Geliyor', 'Netleşti'),
+    def test_sablon_dolgu_yok_ve_tek_ya_da_bos(self):
+        kalip = ('doğrudan bütçeyi', 'gündeminde öne çıkan', 'başlığında dikkat çeken', 'cebinizdeki', 'yeni ayrıntı', 'birlikte bakalım',
+                 'cephesinde', 'yaptırım kararı', 'henüz iddia', 'yabancı basında', 'henüz anlatılmayan')
+        for t, ayr, beklenen in [
+            ('Aralık ayı kira artış oranı belli oldu: TÜİK kasım ayı enflasyon verilerini açıkladı', '',
+             ['Aralık ayı kira artış oranı belli oldu.', 'TÜİK kasım ayı enflasyon verilerini açıkladı.']),
+            ('PFDK’den 7 Süper Lig kulübüne para cezası', '', ['PFDK’den 7 Süper Lig kulübüne para cezası.']),
+            ('Instagram’da Yapay Zekâ İçeriklerine Yeni Kural: Etiketlemeyenlerin Erişimi Büyük Ölçüde Kısıtlanacak!', '', ['Etiketlemeyenlerin Erişimi Büyük Ölçüde Kısıtlanacak!']),
+            ('Ali Babacan’dan iddia: Merkez Bankası gizli faiz artışı yaptı', '', ['Ali Babacan’dan iddia: Merkez Bankası gizli faiz artışı yaptı.']),
+            ('Yeni Parti’den asgari ücret çağrısı: "50 bin 500 TL olması gerekiyor"', '', []),
+            ('VERGİ BORCU YAPILANDIRMA 2026: Yeni Taksitlendirme Ne Zaman? Hangi Borçlar Kapsamda Olacak?', '', []),
         ]:
-            temiz = A._hook_temiz(t)
-            oz = A._hook_ozne(self._c(alanlar=['ekonomi', 'gundem']), dict(t=t, dil='tr'), temiz)
-            self.assertNotIn(yasak, oz, (t, oz))
+            h = A.hook_uret(self._c(alanlar=['ekonomi', 'gundem']), dict(t=t, s='', dil='tr'), ayr)
+            self.assertEqual(h, beklenen, t)
+            for x in h:
+                for k in kalip: self.assertNotIn(k, x.lower(), x)
 
-        # Hikmet Çetin vefatında TBMM yerine Hikmet Çetin öne çıkar
-        t_hc = 'TBMM eski Başkanı ve CHP eski Genel Başkanı Hikmet Çetin 89 yaşında hayatını kaybetti'
-        self.assertEqual(A._hook_ozne(self._c(alanlar=['gundem', 'siyaset']), dict(t=t_hc, dil='tr'), A._hook_temiz(t_hc)), 'Hikmet Çetin')
+    def test_son_dakika_artigi_ve_bos_acilis(self):
+        c = self._c(alanlar=['spor'])
+        t = 'Son dakika haberi: Başkent derbisinde kazanan Gençlerbirliği! Ankaragücü kupaya veda etti…'
+        h = A.hook_uret(c, dict(t=t, s='', dil='tr'), '')
+        plan = A.reels_cekimi(c, dict(t=t, dil='tr'), h[0] if h else '', t)
+        acilis = next(a['metin'] for a in plan['asamalar'] if a['baslik'] == 'Açılış')
+        self.assertTrue(A._hook_temiz(t).startswith('Başkent derbisinde'), A._hook_temiz(t))
+        for x in h + [acilis]:
+            self.assertNotRegex(x, r'(?i)son dakika|^haberi')
+        self.assertEqual(A._hook_temiz('Son dakika golüyle Galatasaray kazandı'), 'Son dakika golüyle Galatasaray kazandı')
+        plan = A.reels_cekimi(c, dict(t='Fenerbahçe antrenmanı', dil='tr'), '', 'Fenerbahçe antrenmanı')
+        self.assertEqual(plan['asamalar'][0], dict(baslik='Açılış', metin=''))
 
     def test_s_ay_tekrarsiz_ve_notr_sablonlar(self):
-        # Yabancı haberlerde s_ay hem h[0] hem h[1]'de tekrarlanmaz
-        for t, ayr in [
-            ('Tidal to ban and remove millions of AI-generated tracks', 'The company expects to purge 29 million tracks starting on December 9.'),
-            ('New York Bans Car Subscriptions For Features Your Car Already Has, With Exceptions', 'Violators will face civil penalties of up to $250 per violation.'),
-        ]:
-            h = A.hook_uret(self._c(alanlar=['tekno'], sadece_yabanci=True, n_tr=0), dict(t=t, s='', dil='en'), ayr)
-            sayi_ilk = [re.findall(r'\d+', x) for x in h[:2]]
-            self.assertFalse(sayi_ilk[0] and sayi_ilk[0] == sayi_ilk[1], h)
-
         # Tersine çeviren 'hakkında yeni dava ve yaptırım süreci' ve erken 'kararı doğrudan bütçenizi etkiliyor' üretilmez
         for t in [
             'Kadınlar çağrı yapmıştı: Beyoğlu Kaymakamlığı 25 Kasım Kadına Yönelik Şiddete Karşı Mücadele Günü yürüyüşünü yasakladı',
@@ -971,6 +958,137 @@ class ReelsR2Gerileme(unittest.TestCase):
         ogeler, n72 = A.ogeler_kur(j, {'test': {'id': 'test', 'calisma': 'gundem', 'tip': 'ana akim'}}, simdi.timestamp())
         self.assertEqual(n72['test'], 4)
         self.assertEqual([o['t'] for o in ogeler], ['Vergi Dairesi Müdürlüğüne rüşvet operasyonu: 5 gözaltı'])
+
+
+class CarpiciAyrinti(unittest.TestCase):
+    def _kart(self, t, ozet, dil='tr', kaynak='diken', farkli=()):
+        c = ReelsHookKalite()._c(t=t, dil=dil, alanlar=['ekonomi', 'gundem'], farkli=[dict(t=x, p='B') for x in farkli])
+        bas = oge(t, dil=dil, org=kaynak, s=ozet)
+        return A.reels_kart(c, [bas], bas, Z0)
+
+    def test_bos_cumle_nokta_ve_basliga_yakin_ozet(self):
+        self.assertEqual(self._kart('Xiaomi 18 kamera özellikleri tanıtıldı', "Xiaomi'nin yeni amiral gemisine dair önemli bir gelişme yaşandı.")['carpici_ayrinti'], '')
+        k = self._kart('Elektrikli otomobil satışı benzinliyi geçti', 'Birlikte elektrikli otomobil satışı 2,6 milyonla ilk kez benzinli araçlardan fazla satıldı')
+        self.assertEqual(k['carpici_ayrinti'], 'Birlikte elektrikli otomobil satışı 2,6 milyonla ilk kez benzinli araçlardan fazla satıldı.')
+        t = 'Suç örgütü lideri Mehmet Ali Bahçeci Türkiye’ye getirildi'
+        c = ReelsHookKalite()._c(t=t, alanlar=['gundem'], farkli=[])
+        bas = oge(t, org='a', s='')
+        yakin = oge(t, org='b', s='Mehmet Ali Bahçeci adlı suç örgütü lideri Lazkiye kentinde düzenlenen operasyonla yakalandı.')
+        uzak = oge('Suç örgütü elebaşı Türkiye’ye getirildi', org='c', s='Hakkında 11 yakalama kaydı bulunan suç örgütü elebaşı Alaettin Onur Çavuşoğlu Sırbistan’da yakalandı.')
+        self.assertIn('Bahçeci', A.reels_kart(c, [bas, uzak, yakin], bas, Z0)['carpici_ayrinti'])
+
+    def test_html_ve_entity_temizlenir(self):
+        ham = '<p>MindsEye&#39;ın geliştiricisi Build a Rocket Boy, bir YouTuber&#39;a 200 milyon dolarlık dava açtı.</p> <p>Bir'
+        for s in (ham, ham.replace('<', '&lt;').replace('>', '&gt;')):
+            k = self._kart('MindsEye Geliştiricisinden YouTuber hakkında büyük hamle', s)
+            for alan in ('carpici_ayrinti', 'ozet'):
+                self.assertNotRegex(k[alan], r'<|&#|&lt;', k[alan])
+            self.assertIn("MindsEye'ın geliştiricisi", k['carpici_ayrinti'])
+        self.assertEqual(A.metin_temiz('<p>Fragman geldi.</p> <p>{ogzvideo|type:ytb|id:fUBD}</p>'), 'Fragman geldi.')
+        self.assertEqual(A.metin_temiz('OpenAI , asistanı dots ’un kapsamını genişletti .'), 'OpenAI, asistanı dots’un kapsamını genişletti.')
+
+    def test_yapisik_kunye_ayrilir(self):
+        t = 'Michelin Rehberi 2027 seçkisi açıklandı'
+        s = t + ' 04.12.2026 Diken Dünyanın restoran değerlendirme sistemi Türkiye seçkisini duyurdu. The post ' + t + ' appeared first on Diken.'
+        self.assertEqual(A.ozet_temiz(s, t, 'Diken'), 'Dünyanın restoran değerlendirme sistemi Türkiye seçkisini duyurdu.')
+        self.assertEqual(A.ozet_temiz('Emekliye zam açıklandı\xa0\xa0 Karar', 'Emekliye zam açıklandı', 'Karar'), '')
+        # başlıkla başlayan gerçek cümle kesilmez
+        s = 'Merkez Bankası faizi indirdi ve piyasalar yükseldi.'
+        self.assertEqual(A.ozet_temiz(s, 'Merkez Bankası faizi indirdi', 'AA'), s)
+
+    def test_seo_yarim_ve_yabanci_metin_yerine_bos(self):
+        t = 'Aralık ayı kira artış oranı belli oldu'
+        for ozet, dil in [
+            ('Kasım 2026 enflasyon rakamları, TÜİK enflasyon verileri, enflasyon ne zaman açıklanacak, kasım ayı TÜFE oranı ve enflasyon beklentisi merak ediliyor.', 'tr'),
+            ('Milyonlarca kiracı ve ev sahibi için açıklanacak yeni oran hesaplamasında yaşam', 'tr'),
+            ('Dışişleri Bakanlığı kazada hayatını kaybeden askeri personel için ...', 'tr'),
+            ('The standard plan is increasing from $82.99 to $89.99 per month.', 'en'),
+            ('', 'tr'),
+        ]:
+            self.assertEqual(self._kart(t, ozet, dil=dil)['carpici_ayrinti'], '', ozet)
+        k = self._kart(t, '', farkli=['Tokat Emniyetinden SMS Dolandırıcılık Uyarısı'])
+        self.assertEqual(k['carpici_ayrinti'], '')
+        k = self._kart(t, '', farkli=['Yeni kira tavanı yüzde 31 olarak açıklandı'])
+        self.assertEqual(k['carpici_ayrinti'], 'Yeni kira tavanı yüzde 31 olarak açıklandı.')
+
+
+class BaslikTemizligi(unittest.TestCase):
+    def test_son_dakika_onekleri(self):
+        for ham, temiz in [
+            ("SON DAKİKA! Kanun teklifi TBMM'de kabul edildi! GSS prim borçları siliniyor", "Kanun teklifi TBMM'de kabul edildi! GSS prim borçları siliniyor"),
+            ("SON DAKİKA | MİT'ten sınır ötesinde operasyon", "MİT'ten sınır ötesinde operasyon"),
+            ('Son dakika haberi: Başkent derbisinde kazanan Gençlerbirliği', 'Başkent derbisinde kazanan Gençlerbirliği'),
+            ('Son dakika... Aralık ayı kira zam oranı belli oldu', 'Aralık ayı kira zam oranı belli oldu'),
+            ('Son Dakika… Akdeniz Açıklarında 3.5 büyüklüğünde sarsıntı', 'Akdeniz Açıklarında 3.5 büyüklüğünde sarsıntı'),
+            ('SON DAKİKA I 11 ayrı yakalama kaydı bulunuyordu', '11 ayrı yakalama kaydı bulunuyordu'),
+            ('🔴 SON DAKİKA HABERİ: iPhone 20 tanıtıldı', 'iPhone 20 tanıtıldı'),
+            ('Edirne Haberleri - Edirne Emniyetinden WhatsApp dolandırıcılığı uyarısı - Yerel Haberler', 'Edirne Emniyetinden WhatsApp dolandırıcılığı uyarısı'),
+            ("Amasya'da damperin trafik lambalarına çarptığı kaza görüntülendi › Son Dakika Haberleri - Türkiye ve Dünya Gündemi", "Amasya'da damperin trafik lambalarına çarptığı kaza görüntülendi"),
+        ]:
+            self.assertEqual(A.baslik_temiz(ham), temiz, ham)
+
+    def test_basligin_parcasi_olan_ifade_kalir(self):
+        for t in ['Son dakika golüyle Galatasaray kazandı', 'Son dakikada gelen karar piyasayı salladı', 'Flaş bellek fiyatları yükseldi',
+                  'ABD Başkanı son dakika kararını açıkladı', 'Yağış uyarısı: 10 ilde okullar tatil', 'SON DAKİKA!']:
+            self.assertEqual(A.baslik_temiz(t), t)
+
+    def test_temsilci_seo_basligini_geriye_atar(self):
+        seo = "DEPREM HABERLERİ: Çorum'da deprem mi oldu? Ankara'da deprem mi oldu? Çorum 5,5 büyüklüğünde deprem AFAD listesi"
+        duz = "Çorum'da 5,5 büyüklüğünde deprem: Ankara'da da hissedildi"
+        og = [oge(seo, org='a'), oge(duz, org='b', dk=20), oge("Çorum'da 5,5 büyüklüğünde deprem", org='c', dk=30)]
+        self.assertEqual(A.temsilci_sec(og, og)['t'], duz)
+        self.assertEqual(A.temsilci_sec(og[:1], og)['t'], seo)       # başka aday yoksa kalır
+
+    def test_resmi_ilan_kumelemeye_girmez(self):
+        simdi = datetime(2026, 12, 4, tzinfo=timezone.utc)
+        ilanlar = ['T.C. BİRECİK 3. ASLİYE HUKUK MAHKEMESİ HAKİMLİĞİ', 'T.C. Küçükçekmece 5. (Sulh Hukuk Mah.) Satış Memurluğu', 'T.C. Ankara Batı 2. Aile Mahkemesinden', 'BAKIRKÖY 9. AİLE MAHKEMESİ']
+        gercek = ['İstanbul 26. Asliye Hukuk Mahkemesi kurultay davasında kararını açıkladı', 'Anayasa Mahkemesi başvuruyu reddetti']
+        j = {'feeds': {'x': dict(name='X', lang='tr', cat='tr', items=[dict(t=t, l='https://x.test/%d' % i, d=simdi.isoformat()) for i, t in enumerate(ilanlar + gercek)])}}
+        og, _ = A.ogeler_kur(j, {}, simdi.timestamp())
+        self.assertEqual([o['t'] for o in og], gercek)
+
+
+class TemsilciKaynakVeListeler(unittest.TestCase):
+    def test_temsilci_yayinci_kaynaklarin_basinda(self):
+        og = [oge('Galatasaray açıklama yaptı', org='yeni', dk=1),
+              oge("Merkez Bankası politika faizini yüzde 40'ta sabit tuttu", org='temsilci', dk=40),
+              oge("Merkez Bankası politika faizini yüzde 40 seviyesinde tuttu", org='diger', dk=20)]
+        c, _, bas = A.kumeler_kur([dict(ogeler=og, tok=set(), son=max(o['z'] for o in og))], Z0)[0]
+        self.assertEqual(bas['kaynak'], 'temsilci')
+        self.assertEqual(c['kaynaklar'][0], 'temsilci')
+        self.assertEqual(c['l'], bas['l'])
+        self.assertEqual(sorted(c['kaynaklar']), ['diger', 'temsilci', 'yeni'])
+
+    def _k(self, t, dil='tr', org='a', son=0, kb=2, nit=(), kaynak=None):
+        bas = dict(oge(t, dil=dil, org=org, nit=nit), kaynak=kaynak or org)
+        return dict(t=t, dil=dil, kb=kb, son=Z0 - son), [bas], bas
+
+    def test_son_gelenler(self):
+        girdi = [self._k('Konu %d' % i, org='aa', son=i) for i in range(5)]
+        girdi += [self._k('Story %d' % i, dil='en', org='en%d' % i, son=10 + i) for i in range(12)]
+        girdi += [self._k('조선 뉴스', dil='ko', org='ko'), self._k('Neues aus Berlin', dil='de', org='de'),
+                  self._k('Felton James Earls', dil='en', org='lancet', kb=1, nit=['hakemli-dergi'], kaynak='The Lancet 408, 10571 (2026)'),
+                  self._k('Yerli haber', org='bb', son=100)]
+        t = [c['t'] for c in A.son_gelenler(girdi)]
+        self.assertEqual([x for x in t if x.startswith('Konu')], ['Konu 0', 'Konu 1'])
+        self.assertEqual(len([x for x in t if x.startswith('Story')]), A.SON_EN)
+        self.assertIn('Yerli haber', t)
+        for x in ('조선 뉴스', 'Neues aus Berlin', 'Felton James Earls'): self.assertNotIn(x, t)
+
+    def test_one_cikanlar_dil_ve_manset(self):
+        L = [dict(t=t, dil=d) for t, d in [('삼성전자 갤럭시 행사', 'ko'), ('Nvidia chief testifies', 'en'), ('Neues Gesetz', 'de'), ('Kanun teklifi kabul edildi', 'tr'), ('Second story', 'en')]]
+        self.assertEqual([c['t'] for c in A.one_cikanlar(L)], ['Kanun teklifi kabul edildi', 'Nvidia chief testifies', 'Second story'])
+        self.assertEqual([c['t'] for c in A.one_cikanlar(L, 1)], ['Kanun teklifi kabul edildi'])
+        self.assertEqual([c['t'] for c in A.one_cikanlar([L[0], L[1]])], ['Nvidia chief testifies'])
+
+    def test_chrome_surum_notlari_ayri_konu(self):
+        adlar = ['Stable Channel Update for ChromeOS / ChromeOS Flex', 'Beta Channel Update for ChromeOS / ChromeOS Flex', 'Dev Channel Update for ChromeOS / ChromeOS Flex', 'Chrome Stable for iOS Update']
+        og = [dict(oge(t, dil='en', org='chrome', dk=10 + i), sid='chrome-releases') for i, t in enumerate(adlar)]
+        k = A.kumele_akis(og)
+        self.assertEqual(sorted(len(x['ogeler']) for x in k), [1, 1, 1, 1])
+        haber = oge('Google ships ChromeOS Flex stable channel update', dil='en', org='verge')
+        ayri = A.surum_notu_ayir([dict(ogeler=og + [haber], tok=set(), son=Z0)])
+        self.assertEqual(sorted(len(x['ogeler']) for x in ayri), [1, 1, 1, 2])
 
 
 if __name__ == '__main__': unittest.main()

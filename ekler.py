@@ -46,7 +46,7 @@ def trend_eslestir(trend, kumeler):
     return en, round(en_p, 2)
 
 
-def trendler_uret(feeds, kumeler, simdi):
+def trendler_uret(feeds, kumeler, simdi, temizle=None):
     """feeds: feeds.json 'feeds'; kumeler: akis2 küme sözlükleri (t, og, kb, son, alanlar, id). simdi: epoch sn."""
     _SIMDI[0] = simdi
     try: gecmis = json.load(open(GECMIS, encoding='utf-8'))
@@ -83,7 +83,8 @@ def trendler_uret(feeds, kumeler, simdi):
             alan = (c['alanlar'][0] if c and c.get('alanlar') else ('spor' if SPOR_TREND.search(h['t'] + ' ' + ' '.join(x['t'] for x in h['hn'][:2])) else 'gundem'))
             onceki = h['seri'][-2][1] if len(h['seri']) > 1 else 0
             lst.append(dict(t=h['t'], tr=h.get('tr', ''), n=h['seri'][-1][1] if h['seri'] else 0, tepe=h['tepe'], ilk=h['ilk'], son=h['son'], aktif=k in aktif,
-                            artis=(h['seri'][-1][1] > onceki > 0), seri=h['seri'][-12:], l=h['l'], i=h.get('i'), hn=h['hn'], alan=alan,
+                            artis=(h['seri'][-1][1] > onceki > 0), seri=h['seri'][-12:], l=h['l'], i=h.get('i'), alan=alan,
+                            hn=[dict(x, t=temizle(x['t'])) for x in h['hn']] if temizle else h['hn'],
                             kume=dict(id=c['id'], t=c['t'], kb=c['kb'], son=c['son'], alanlar=c['alanlar']) if c else None, eslesme=puan,
                             firsat=(c is None or c['kb'] <= 1) if denendi else None))
         lst.sort(key=lambda x: (not x['aktif'], -x['n'], -x['ilk']))
@@ -139,18 +140,22 @@ TUR = [  # ilk eşleşen kazanır
 ]
 
 
+CHROME_IOS = re.compile(r"\bchrome\b.{0,30}\bfor i(?:pad)?os\b", re.I)    # "Chrome Stable for iOS Update": tarayıcı sürümü, iOS güncellemesi değil
+
+
 def guncellemeler_uret(kumeler, simdi, gun=7):
     out = {}
     for c in kumeler:
         if simdi - c['son'] > gun * 86400: continue
         basliklar = [c['t']] + [o['t'] for o in c['og'][:8]]
         metin = ' '.join(basliklar)
-        # Ürün: başlıkta ürün adı ve ürün adının 60 karakter çevresinde güncelleme ifadesi (ana başlıkta ya da en az 2 başlıkta)
+        # Ürün: gösterilen ana başlıkta ürün adı şart; ürün adının 60 karakter çevresinde güncelleme ifadesi (ana başlıkta ya da en az 2 başka başlıkta)
         urun = None
         for k, ad, g, rx in URUN_RX:
             def yakin(b):
                 m = rx.search(b)
                 return bool(m) and bool(GUNCEL.search(b[max(0, m.start() - 60):m.end() + 60]))
+            if not rx.search(c['t']) or (k == 'ios' and CHROME_IOS.search(c['t'])): continue
             if yakin(c['t']) or sum(1 for b in basliklar[1:] if yakin(b)) >= 2: urun = (k, ad, g); break
         if not urun: continue
         tur = next((k for k, ad, rx in TUR if rx.search(c['t'])), None) or next((k for k, ad, rx in TUR if rx.search(metin)), 'ozellik')

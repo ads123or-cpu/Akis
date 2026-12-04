@@ -95,6 +95,16 @@ class TrendGecmisi(unittest.TestCase):
         self.assertTrue(all(x['firsat'] is None for x in r['ulkeler']['JP']['trendler']))
 
 
+class TrendHaberBasligi(unittest.TestCase):
+    def test_haber_basligi_gosterimde_temizlenir(self):
+        d = tempfile.mkdtemp(); eski = E.GECMIS
+        self.addCleanup(shutil.rmtree, d); self.addCleanup(setattr, E, 'GECMIS', eski)
+        E.GECMIS = os.path.join(d, 'g.json')
+        import akis2 as A
+        feeds = {'trends-tr': dict(items=[dict(t='deprem', l='https://x.test', n=100, hn=[dict(t="SON DAKİKA | Ankara'da deprem oldu", l='https://x.test/1', p='A')])])}
+        r = E.trendler_uret(feeds, [], time.time(), temizle=A.baslik_temiz)
+        self.assertEqual(r['ulkeler']['TR']['trendler'][0]['hn'][0]['t'], "Ankara'da deprem oldu")
+
 class Guncelleme(unittest.TestCase):
     def tur(self, t, *diger):
         og = [dict(t=x, l='https://x.test/%d' % i, p='A', z=int(time.time()), d='tr') for i, x in enumerate((t,) + diger)]
@@ -112,6 +122,11 @@ class Guncelleme(unittest.TestCase):
         self.assertEqual(self.tur('New GTA 6 trailer showcases PS5 exclusive content'), [])
         self.assertEqual(self.tur("Everything We Know About Netflix's 'Better Than The Movies' Feature Adaptation"), [])
         self.assertEqual(self.tur('WhatsApp CEO testifies before Congress'), [])
+
+    def test_urun_ana_baslikta_zorunlu(self):
+        self.assertEqual(self.tur('Stable Channel Update for ChromeOS / ChromeOS Flex', 'Chrome Stable for iOS Update', 'Chrome Stable for iOS Update'), [])
+        self.assertEqual(self.tur('Weekly platform notes', 'WhatsApp update adds new tab', 'WhatsApp new feature rolling out'), [])
+        self.assertEqual(self.tur('Chrome Stable for iOS Update'), [('chrome', 'yayinda')])
 
     def test_eski_konu_girmez(self):
         r = E.guncellemeler_uret([kume('k', 'iOS 27.2 update released', son=int(time.time()) - 9 * 86400)], time.time())

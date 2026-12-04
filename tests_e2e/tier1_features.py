@@ -958,7 +958,7 @@ def test_e8_reels_schema(ctx):
     for c in adaylar:
         missing = req_fields - set(c.keys())
         assert not missing, f"Reels card {c.get('id')} missing fields: {missing}"
-        assert len(c['hooklar']) == 3 and all(isinstance(h, str) and h.strip() for h in c['hooklar']), c['id']
+        assert len(c['hooklar']) <= 3 and all(isinstance(h, str) and h.strip() for h in c['hooklar']), c['id']  # dolgu yok: haberden cumle cikmazsa bos
         assert c['guc'] in (1, 2, 3), f"Invalid guc on {c['id']}: {c['guc']}"
         for p in c['profil']:
             prof_counts[p] = prof_counts.get(p, 0) + 1
