@@ -26,6 +26,10 @@ ALAN_AD = {'gundem': 'Gündem Radarı', 'adana': 'Adana', 'tekno': 'Teknoloji Ra
            'bilim': 'Bilim ve Uzay', 'siber': 'Siber Güvenlik', 'oto': 'Otomobil ve Ulaşım', 'eglence': 'Kültür ve Eğlence',
            'yz': 'Yapay Zekâ', 'oyun': 'Oyun', 'savunma': 'Savunma Sanayi'}
 KUME_ALAN_SINIR = 360          # alan başına dosyaya yazılan küme sayısı
+# Geçmiş bantları (2026-12-06): ana dosyaya sığmayan konular alan başına yaş bantlarına bölünür ve arayüzde zaman süzgeciyle yüklenir.
+# (ad, en az yaş sa, en çok yaş sa, bant başına küme sınırı). Ana dosya yalnız en yüksek puanlı KUME_ALAN_SINIR konuyu taşıdığı için eskiden 24 saatten eski haber hiç görünmüyordu.
+ESKI_BANT = (('a', 0, 24, 1300), ('b', 24, 72, 700), ('c', 72, 168, 450))
+ESKI_BAYT = 1000 * 1024        # bant dosyası üst sınırı
 # Türkçe/İngilizce dışındaki diller çoğunlukla tek kaynaklı kalır ve önem sıralamasında 360'ın altına düşer;
 # her alan dosyasında her dile ayrıca bu kadar yer ayrılır (Akış'taki dil süzgeci boş kalmasın).
 DIL_AYRILAN = 6            # 2026-11-20: 12'den indirildi (kume-tekno/gundem 1100 KB sınırına yaklaşıyordu)
@@ -1528,7 +1532,7 @@ def kumeler_kur(kumeler, simdi):
         m_tum = ' '.join(o['t'] for o in og[:12]) + ' ' + bas['s']
         alanlar = alan_bul(og, m_tum, say_cal)
         ent_tum = set().union(*(o['ent'] for o in og))
-        h1 = zaman_pencere(og, simdi, 1); h6 = zaman_pencere(og, simdi, 6); h24 = zaman_pencere(og, simdi, 24)
+        h1 = zaman_pencere(og, simdi, 1); h6 = zaman_pencere(og, simdi, 6); h24 = zaman_pencere(og, simdi, 24); h72 = zaman_pencere(og, simdi, 72)
         yog = int(round(100 * (h6[0] - h6[2]) / max(1, h6[2]))) if (h6[0] or h6[2]) else 0
         yog = max(-100, min(900, yog))
         yog24 = int(round(100 * (h24[0] - h24[2]) / max(1, h24[2]))) if (h24[0] or h24[2]) else 0
@@ -1561,12 +1565,12 @@ def kumeler_kur(kumeler, simdi):
         p, kr, ceza, elen = reels_puanla(c, og, bas, m_tum, simdi, None)
         c['r'] = p; c['_kr'] = kr; c['_ceza'] = ceza; c['elen'] = elen
         # sıcaklık: yalnız çok kaynaklı konular "sıcak" sayılır
-        for w, hh in (('1', h1), ('6', h6), ('24', h24)):
+        for w, hh in (('1', h1), ('6', h6), ('24', h24), ('72', h72)):
             c['sicak' + w] = round(hh[1] * 3 + hh[0] * .7, 1) if (kb >= 2 and hh[1] >= 1) else 0
         c['_uzman'] = any(o.get('tip') in ('uzman teknoloji', 'sirket duyurusu') for o in og)
         # Bugün Öne Çıkanlar: rutin maç sonuçları ve tekil yerel trafik kazaları tepeyi işgal etmesin
         if any(rx.search(bas['t']) for ad, rx in ELE if ad == 'rutin mac ozeti/sonucu') or any(rx.search(bas['t']) for ad, rx, _, _ in CEZA if ad == 'tekil trafik/kaza/asayiş'):
-            for w in ('1', '6', '24'): c['sicak' + w] = round(c['sicak' + w] * .45, 1)
+            for w in ('1', '6', '24', '72'): c['sicak' + w] = round(c['sicak' + w] * .45, 1)
         # yükselen: yoğunluk x çeşitlilik x ivme (hesap kullanıcıya gösterilir)
         yog_s = h6[0]; cesit = h6[1]; ivme = (h6[0] + 1) / (h6[2] + 1)
         c['yuk'] = dict(yogunluk=yog_s, cesit=cesit, ivme=round(ivme, 2), puan=round(math.log2(1 + yog_s) * math.log2(1 + cesit) * min(ivme, 6), 2) if (kb >= 2 and yog_s >= 2) else 0,
@@ -1748,7 +1752,7 @@ def main():
     os.makedirs(CIKTI, exist_ok=True)
     # Arayüzün (index.tpl.html) okumadığı alanlar dosyalara yazılmaz (2026-11-20, hız raporu madde 7; grep ile doğrulandı).
     # Bellekteki küme (ekler.py, kisisel.py) bu alanları kullanmaya devam eder.
-    OKUNMAYAN = {'cat', 'h1', 'h6', 'h24', 'h6o', 'h24o', 'k6', 'k24', 'sicak1', 'sicak6', 'sicak24', 'yog', 'yog24', 'resmi', 'reels_alt'}
+    OKUNMAYAN = {'cat', 'h1', 'h6', 'h24', 'h6o', 'h24o', 'k6', 'k24', 'sicak1', 'sicak6', 'sicak24', 'sicak72', 'yog', 'yog24', 'resmi', 'reels_alt'}
     def sade(c):
         d = {k: v for k, v in c.items() if not k.startswith('_') and k not in OKUNMAYAN and k not in ('yuk', 'r', 'elen', 'kategoriler', 'plat_topluluk', 'sadece_yabanci', 'n_tr', 'ulkeler', 'liderler', 'markalar')}
         if d.get('s'): d['s'] = kisa_ozet(d['s'], 220)
@@ -1783,12 +1787,34 @@ def main():
             ayrilan[d] += 1; secilen.add(c['id'])
         sec.extend(c for c in ek_adaylar if c['id'] in secilen)
         alan_json[a] = sec
+    def kisa_kume(c, og_say=4):
+        d = sade(c)
+        d['og'] = (d.get('og') or [])[:og_say]
+        if d.get('farkli'): d['farkli'] = d['farkli'][:2]
+        return d
+    def eski_bantlar(a):
+        """Ana dosyada olmayan konular: yaş bantlarına bölünür, bant içinde kaynak sayısı ve tazelik puanıyla seçilir, yeniden eskiye sıralanır."""
+        ana = {c['id'] for c in alan_json[a]}
+        aday = [c for c, _, _ in cikti if a in c['alanlar'] and c['id'] not in ana]
+        sonuc = {}
+        for ad, en_az, en_cok, sinir in ESKI_BANT:
+            band = [c for c in aday if en_az <= (simdi - c['son']) / 3600 < en_cok]
+            band.sort(key=lambda c: -(min(c['kb'], 10) * 2 + c['ks'] * .4 + (c['h6'] * 1.5 + c['h24'] * .3 if ad == 'a' else 0) + (c['dil'] == 'tr') * 1.5 - (simdi - c['son']) / 3600 / 24))
+            sec_b = sorted(band[:sinir], key=lambda c: -c['son'])
+            sonuc[ad] = (sec_b, len(band))
+        return sonuc
     def yaz(ad, nesne):
         with open(os.path.join(CIKTI, ad), 'w', encoding='utf-8') as f: json.dump(nesne, f, ensure_ascii=False, separators=(',', ':'))
     for basamak, kapaklar in paylasim_kapaklari(cikti).items():
         yaz('paylasim-kapak-%s.json' % basamak, dict(generated=j['generated'], kumeler=kapaklar))
     for a, lst in alan_json.items():
-        yaz('kume-%s.json' % a, dict(generated=j['generated'], alan=a, ad=ALAN_AD[a], toplam=sum(1 for c, _, _ in cikti if a in c['alanlar']), kumeler=[sade(c) for c in lst]))
+        eski_say = {}
+        for ad, (sec_b, toplam_b) in eski_bantlar(a).items():
+            kl = [kisa_kume(c, 3 if ad == 'a' else 4) for c in sec_b]
+            while kl and len(json.dumps(kl, ensure_ascii=False, separators=(',', ':')).encode('utf-8')) > ESKI_BAYT: kl = kl[:int(len(kl) * .9)]
+            yaz('eski-%s-%s.json' % (a, ad), dict(generated=j['generated'], alan=a, bant=ad, toplam=toplam_b, kumeler=kl))
+            eski_say[ad] = dict(n=len(kl), toplam=toplam_b)
+        yaz('kume-%s.json' % a, dict(generated=j['generated'], alan=a, ad=ALAN_AD[a], toplam=sum(1 for c, _, _ in cikti if a in c['alanlar']), eski=eski_say, kumeler=[sade(c) for c in lst]))
     yaz('reels.json', dict(generated=j['generated'], adaylar=reels_json, elenen=dict(elenen_say),
                            kriterler=[dict(k=k, w=w, ad=a) for k, w, a in KRITER],
                            not_='Tahmini editoryal değerlendirmedir (kural tabanlı), viral garantisi değildir.'))
@@ -1804,7 +1830,7 @@ def main():
     def tam(c, **ek):
         d = ozet_kume(c); d.update(og=c['og'], farkli=c['farkli'], s=kisa_ozet(c['s'], 220)); d.update(ek); return d
     sicak = {}
-    for w in ('1', '6', '24'):
+    for w in ('1', '6', '24', '72'):
         lst = one_cikanlar(sorted([c for c in tum if c['sicak' + w] > 0], key=lambda c: -c['sicak' + w]))
         sicak[w] = [tam(c, puan=c['sicak' + w]) for c in lst]
     yuk = [tam(c) for c in one_cikanlar(sorted([c for c in tum if c['yuk']['puan'] > 0 and c['yuk']['ilk_saat'] <= 48], key=lambda c: -c['yuk']['puan']))]

@@ -80,7 +80,7 @@ class UiSozlesmeTest(unittest.TestCase):
         self.assertIn('data-act="zaman" data-v="0"', gov)
         self.assertIn('data-act="akisSifirla"', gov)
         self.assertIn('Son 3 günü göster', gov)
-        self.assertIn('Tüm zamanlar', gov)
+        self.assertIn('Son 7 gün (', gov)
         self.assertIn('ayar.zaman', s)
         self.assertIn('String(ayar.zaman)', s)
         self.assertIn('ayar.cok', s)

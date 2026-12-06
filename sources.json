@@ -2823,7 +2823,8 @@
     "ulke": "US",
     "oncelik": 2,
     "nitelik": [],
-    "aktif": true
+    "aktif": false,
+    "pasif_neden": "Actions 403 (erişim engelli); 2026-12-06 kapatıldı"
   },
   {
     "id": "appleinsider",
@@ -5125,7 +5126,8 @@
     "ulke": "US",
     "oncelik": 2,
     "nitelik": [],
-    "aktif": true
+    "aktif": false,
+    "pasif_neden": "Actions 403, son 72 saatte haber yok; 2026-12-06 kapatıldı"
   },
   {
     "id": "win-blog",
@@ -10460,13 +10462,14 @@
     "ulke": "US",
     "oncelik": 2,
     "nitelik": [],
-    "aktif": true,
+    "aktif": false,
     "dogrulama": {
       "durum": "gecti",
       "tarih": "2026-11-10",
       "n": 25,
       "ms": 173
-    }
+    },
+    "pasif_neden": "Actions 403, son 72 saatte haber yok; 2026-12-06 kapatıldı"
   },
   {
     "id": "android-tr-gn",
@@ -13435,13 +13438,14 @@
     "ulke": "FR",
     "oncelik": 2,
     "nitelik": [],
-    "aktif": true,
+    "aktif": false,
     "dogrulama": {
       "durum": "gecti",
       "tarih": "2026-11-12",
       "n": 25,
       "ms": 421
-    }
+    },
+    "pasif_neden": "Actions 403 (erişim engelli); 2026-12-06 kapatıldı"
   },
   {
     "id": "fr-macg",
@@ -13896,13 +13900,14 @@
     "ulke": "BR",
     "oncelik": 2,
     "nitelik": [],
-    "aktif": true,
+    "aktif": false,
     "dogrulama": {
       "durum": "gecti",
       "tarih": "2026-11-12",
       "n": 20,
       "ms": 343
-    }
+    },
+    "pasif_neden": "Actions 403 (erişim engelli); 2026-12-06 kapatıldı"
   },
   {
     "id": "br-canaltech",
@@ -14397,13 +14402,14 @@
     "nitelik": [
       "video"
     ],
-    "aktif": true,
+    "aktif": false,
     "dogrulama": {
       "durum": "gecti",
       "tarih": "2026-11-15",
       "n": 15,
       "ms": 307
-    }
+    },
+    "pasif_neden": "31 gündür video yok; 2026-12-06 kapatıldı"
   },
   {
     "id": "yt-cnet",
@@ -16682,13 +16688,14 @@
     "ulke": "TR",
     "oncelik": 2,
     "nitelik": [],
-    "aktif": true,
+    "aktif": false,
     "dogrulama": {
       "durum": "gecti",
       "tarih": "2026-11-25",
       "n": 15,
       "ms": 203
-    }
+    },
+    "pasif_neden": "Actions 403 (erişim engelli); 2026-12-06 kapatıldı"
   },
   {
     "id": "sozcu-otomotiv",
@@ -17884,13 +17891,14 @@
     "nitelik": [
       "uzman"
     ],
-    "aktif": true,
+    "aktif": false,
     "dogrulama": {
       "durum": "gecti",
       "tarih": "2026-11-25",
       "n": 7,
       "ms": 1081
-    }
+    },
+    "pasif_neden": "Actions 403 (erişim engelli); 2026-12-06 kapatıldı"
   },
   {
     "id": "yt-ozansihay",
@@ -18000,6 +18008,3447 @@
       "tarih": "2026-11-25",
       "n": 25,
       "ms": 851
+    }
+  },
+  {
+    "id": "objektifa",
+    "name": "Objektif Adana",
+    "lang": "tr",
+    "cat": "tr",
+    "url": "https://www.objektifa.com/rss.xml",
+    "plat": "web",
+    "calisma": "adana",
+    "tip": "ana akim",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [
+      "yerel"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 221
+    }
+  },
+  {
+    "id": "kozanekspres",
+    "name": "Kozan Ekspres",
+    "lang": "tr",
+    "cat": "tr",
+    "url": "https://www.kozanekspres.com/rss.xml",
+    "plat": "web",
+    "calisma": "adana",
+    "tip": "ana akim",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [
+      "yerel"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 685
+    }
+  },
+  {
+    "id": "akdenizgazetesi",
+    "name": "Akdeniz Gazetesi",
+    "lang": "tr",
+    "cat": "tr",
+    "url": "https://www.akdenizgazetesi.com/rss",
+    "plat": "web",
+    "calisma": "adana",
+    "tip": "ana akim",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [
+      "yerel"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 20,
+      "ms": 287
+    }
+  },
+  {
+    "id": "8gunhaber",
+    "name": "8 Gün Haber",
+    "lang": "tr",
+    "cat": "tr",
+    "url": "https://8gunhaber.com/feed/",
+    "plat": "web",
+    "calisma": "adana",
+    "tip": "ana akim",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [
+      "yerel"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 594
+    }
+  },
+  {
+    "id": "sondakikahatay",
+    "name": "Son Dakika Hatay",
+    "lang": "tr",
+    "cat": "tr",
+    "url": "https://www.sondakikahatay.com/rss",
+    "plat": "web",
+    "calisma": "adana",
+    "tip": "ana akim",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [
+      "yerel"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 10,
+      "ms": 225
+    }
+  },
+  {
+    "id": "yuregir-bel",
+    "name": "Yüreğir Belediyesi",
+    "lang": "tr",
+    "cat": "tr",
+    "url": "https://yuregir.bel.tr/feed/",
+    "plat": "web",
+    "calisma": "adana",
+    "tip": "resmi kurum",
+    "ulke": "TR",
+    "oncelik": 1,
+    "nitelik": [
+      "resmi",
+      "yerel"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 10,
+      "ms": 789
+    }
+  },
+  {
+    "id": "haber7",
+    "name": "Haber7",
+    "lang": "tr",
+    "cat": "tr",
+    "url": "https://i12.haber7.net/sondakika/newsstand/latest.xml",
+    "plat": "web",
+    "calisma": "gundem",
+    "tip": "ana akim",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 337
+    }
+  },
+  {
+    "id": "turkiyegazetesi",
+    "name": "Türkiye Gazetesi",
+    "lang": "tr",
+    "cat": "tr",
+    "url": "https://www.turkiyegazetesi.com.tr/feed",
+    "plat": "web",
+    "calisma": "gundem",
+    "tip": "ana akim",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 249
+    }
+  },
+  {
+    "id": "aydinlik",
+    "name": "Aydınlık",
+    "lang": "tr",
+    "cat": "tr",
+    "url": "https://www.aydinlik.com.tr/rss",
+    "plat": "web",
+    "calisma": "gundem",
+    "tip": "ana akim",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 301
+    }
+  },
+  {
+    "id": "haber1",
+    "name": "Haber1",
+    "lang": "tr",
+    "cat": "tr",
+    "url": "https://www.haber1.com/feed/",
+    "plat": "web",
+    "calisma": "gundem",
+    "tip": "ana akim",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 4764
+    }
+  },
+  {
+    "id": "tgrthaber",
+    "name": "TGRT Haber",
+    "lang": "tr",
+    "cat": "tr",
+    "url": "https://www.tgrthaber.com/rss/manset",
+    "plat": "web",
+    "calisma": "gundem",
+    "tip": "ana akim",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 274
+    }
+  },
+  {
+    "id": "artigercek",
+    "name": "Artı Gerçek",
+    "lang": "tr",
+    "cat": "tr",
+    "url": "https://artigercek.com/feed",
+    "plat": "web",
+    "calisma": "siyaset",
+    "tip": "ana akim",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [
+      "bagimsiz"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 20,
+      "ms": 315
+    }
+  },
+  {
+    "id": "sputnik-tr",
+    "name": "Sputnik Türkiye",
+    "lang": "tr",
+    "cat": "world",
+    "url": "https://anlatilaninotesi.com.tr/export/rss2/archive/index.xml",
+    "plat": "web",
+    "calisma": "gundem",
+    "tip": "ana akim",
+    "ulke": "RU",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 741
+    }
+  },
+  {
+    "id": "tubitak",
+    "name": "TÜBİTAK",
+    "lang": "tr",
+    "cat": "tr",
+    "url": "https://www.tubitak.gov.tr/rss.xml",
+    "plat": "web",
+    "calisma": "bilim",
+    "tip": "resmi kurum",
+    "ulke": "TR",
+    "oncelik": 1,
+    "nitelik": [
+      "resmi",
+      "bilimsel"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 10,
+      "ms": 713
+    }
+  },
+  {
+    "id": "cozumpark",
+    "name": "ÇözümPark",
+    "lang": "tr",
+    "cat": "tech",
+    "url": "https://www.cozumpark.com/feed/",
+    "plat": "web",
+    "calisma": "tekno",
+    "tip": "uzman teknoloji",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [
+      "uzman"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 10,
+      "ms": 1025
+    }
+  },
+  {
+    "id": "teknolojituru",
+    "name": "Teknoloji Turu",
+    "lang": "tr",
+    "cat": "tech",
+    "url": "https://www.teknolojituru.com/service/rss.php",
+    "plat": "web",
+    "calisma": "tekno",
+    "tip": "uzman teknoloji",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 439
+    }
+  },
+  {
+    "id": "teknoport",
+    "name": "Teknoport",
+    "lang": "tr",
+    "cat": "tech",
+    "url": "https://www.teknoport.com/rss/news",
+    "plat": "web",
+    "calisma": "tekno",
+    "tip": "uzman teknoloji",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 656
+    }
+  },
+  {
+    "id": "hwp",
+    "name": "Hardware Plus",
+    "lang": "tr",
+    "cat": "tech",
+    "url": "https://www.hwp.com.tr/feed",
+    "plat": "web",
+    "calisma": "tekno",
+    "tip": "uzman teknoloji",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 6926
+    }
+  },
+  {
+    "id": "teknotalk",
+    "name": "Teknotalk",
+    "lang": "tr",
+    "cat": "tech",
+    "url": "https://teknotalk.com/feed",
+    "plat": "web",
+    "calisma": "tekno",
+    "tip": "uzman teknoloji",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 10,
+      "ms": 821
+    }
+  },
+  {
+    "id": "pembeteknoloji",
+    "name": "Pembe Teknoloji",
+    "lang": "tr",
+    "cat": "tech",
+    "url": "https://pembeteknoloji.com.tr/feed",
+    "plat": "web",
+    "calisma": "tekno",
+    "tip": "uzman teknoloji",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 414
+    }
+  },
+  {
+    "id": "yesilrobot",
+    "name": "Yeşil Robot",
+    "lang": "tr",
+    "cat": "tech",
+    "url": "https://yesilrobot.net/feed",
+    "plat": "web",
+    "calisma": "tekno",
+    "tip": "uzman teknoloji",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 521
+    }
+  },
+  {
+    "id": "bthaber",
+    "name": "BT Haber",
+    "lang": "tr",
+    "cat": "tech",
+    "url": "https://www.bthaber.com/feed",
+    "plat": "web",
+    "calisma": "tekno",
+    "tip": "uzman teknoloji",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 1414
+    }
+  },
+  {
+    "id": "girisimhaber",
+    "name": "Girişim Haber (TR)",
+    "lang": "tr",
+    "cat": "tech",
+    "url": "https://www.girisimhaber.com/syndication.axd?format=rss",
+    "plat": "web",
+    "calisma": "tekno",
+    "tip": "uzman teknoloji",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 15,
+      "ms": 300
+    }
+  },
+  {
+    "id": "oyungunlugu",
+    "name": "Oyun Günlüğü",
+    "lang": "tr",
+    "cat": "ent",
+    "url": "https://www.oyungunlugu.com/rss.xml",
+    "plat": "web",
+    "calisma": "oyun",
+    "tip": "ana akim",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 500
+    }
+  },
+  {
+    "id": "konsolkosesi",
+    "name": "Konsol Köşesi",
+    "lang": "tr",
+    "cat": "ent",
+    "url": "https://konsolkosesi.com/feed/",
+    "plat": "web",
+    "calisma": "oyun",
+    "tip": "ana akim",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 504
+    }
+  },
+  {
+    "id": "atarita",
+    "name": "Atarita",
+    "lang": "tr",
+    "cat": "ent",
+    "url": "https://www.atarita.com/feed/",
+    "plat": "web",
+    "calisma": "oyun",
+    "tip": "ana akim",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 10,
+      "ms": 762
+    }
+  },
+  {
+    "id": "turkmmo",
+    "name": "TurkMMO",
+    "lang": "tr",
+    "cat": "ent",
+    "url": "https://www.turkmmo.com/feed",
+    "plat": "web",
+    "calisma": "oyun",
+    "tip": "ana akim",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 2620
+    }
+  },
+  {
+    "id": "gamereactor-tr",
+    "name": "Gamereactor Türkiye",
+    "lang": "tr",
+    "cat": "ent",
+    "url": "https://www.gamereactor.com.tr/feed/",
+    "plat": "web",
+    "calisma": "oyun",
+    "tip": "ana akim",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 10,
+      "ms": 623
+    }
+  },
+  {
+    "id": "gamer-tr",
+    "name": "Gamer.com.tr",
+    "lang": "tr",
+    "cat": "ent",
+    "url": "https://www.gamer.com.tr/feed",
+    "plat": "web",
+    "calisma": "oyun",
+    "tip": "ana akim",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 178
+    }
+  },
+  {
+    "id": "saglikaktuel",
+    "name": "Sağlık Aktüel",
+    "lang": "tr",
+    "cat": "sci",
+    "url": "https://www.saglikaktuel.com/rss/",
+    "plat": "web",
+    "calisma": "bilim",
+    "tip": "ana akim",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 14,
+      "ms": 288
+    }
+  },
+  {
+    "id": "cnbce",
+    "name": "CNBC-e",
+    "lang": "tr",
+    "cat": "eco",
+    "url": "https://www.cnbce.com/rss",
+    "plat": "web",
+    "calisma": "ekonomi",
+    "tip": "ana akim",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 404
+    }
+  },
+  {
+    "id": "ekonomigazetesi",
+    "name": "Ekonomi Gazetesi",
+    "lang": "tr",
+    "cat": "eco",
+    "url": "https://www.ekonomigazetesi.com/rss",
+    "plat": "web",
+    "calisma": "ekonomi",
+    "tip": "ana akim",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 821
+    }
+  },
+  {
+    "id": "forbes-tr",
+    "name": "Forbes Türkiye",
+    "lang": "tr",
+    "cat": "eco",
+    "url": "https://forbes.com.tr/rss",
+    "plat": "web",
+    "calisma": "ekonomi",
+    "tip": "ana akim",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 831
+    }
+  },
+  {
+    "id": "doviz-com",
+    "name": "Doviz.com Haber",
+    "lang": "tr",
+    "cat": "eco",
+    "url": "https://haber.doviz.com/rss",
+    "plat": "web",
+    "calisma": "ekonomi",
+    "tip": "ana akim",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 20,
+      "ms": 160
+    }
+  },
+  {
+    "id": "fxstreet-tr",
+    "name": "FXStreet Türkçe",
+    "lang": "tr",
+    "cat": "eco",
+    "url": "https://www.fxstreet.com.tr/rss",
+    "plat": "web",
+    "calisma": "ekonomi",
+    "tip": "ana akim",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 490
+    }
+  },
+  {
+    "id": "enerjigunlugu",
+    "name": "Enerji Günlüğü",
+    "lang": "tr",
+    "cat": "eco",
+    "url": "https://www.enerjigunlugu.net/rss/",
+    "plat": "web",
+    "calisma": "ekonomi",
+    "tip": "ana akim",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 283
+    }
+  },
+  {
+    "id": "bitcoinsistemi",
+    "name": "Bitcoin Sistemi",
+    "lang": "tr",
+    "cat": "eco",
+    "url": "https://bitcoinsistemi.com/feed/",
+    "plat": "web",
+    "calisma": "ekonomi",
+    "tip": "ana akim",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 20,
+      "ms": 1359
+    }
+  },
+  {
+    "id": "koinmedya",
+    "name": "Koin Medya",
+    "lang": "tr",
+    "cat": "eco",
+    "url": "https://koinmedya.com/feed/",
+    "plat": "web",
+    "calisma": "ekonomi",
+    "tip": "ana akim",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 20,
+      "ms": 995
+    }
+  },
+  {
+    "id": "hbr-tr",
+    "name": "Harvard Business Review Türkiye",
+    "lang": "tr",
+    "cat": "eco",
+    "url": "https://hbrturkiye.com/export/rss",
+    "plat": "web",
+    "calisma": "ekonomi",
+    "tip": "ana akim",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 306
+    }
+  },
+  {
+    "id": "ekonomist",
+    "name": "Ekonomist",
+    "lang": "tr",
+    "cat": "eco",
+    "url": "https://www.ekonomist.com.tr/rss",
+    "plat": "web",
+    "calisma": "ekonomi",
+    "tip": "ana akim",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 591
+    }
+  },
+  {
+    "id": "euronews-tr2",
+    "name": "Euronews Türkçe Ekonomi",
+    "lang": "tr",
+    "cat": "world",
+    "url": "https://tr.euronews.com/rss?level=theme&name=business",
+    "plat": "web",
+    "calisma": "ekonomi",
+    "tip": "ana akim",
+    "ulke": "FR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 311
+    }
+  },
+  {
+    "id": "trf1",
+    "name": "TRF1",
+    "lang": "tr",
+    "cat": "sport",
+    "url": "https://trf1.net/feed/",
+    "plat": "web",
+    "calisma": "spor",
+    "tip": "spor",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 15,
+      "ms": 225
+    }
+  },
+  {
+    "id": "basketdergisi",
+    "name": "Basket Dergisi",
+    "lang": "tr",
+    "cat": "sport",
+    "url": "https://basketdergisi.com/feed",
+    "plat": "web",
+    "calisma": "spor",
+    "tip": "spor",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 10,
+      "ms": 249
+    }
+  },
+  {
+    "id": "voleybolplus",
+    "name": "Voleybol Plus",
+    "lang": "tr",
+    "cat": "sport",
+    "url": "https://www.voleybolplus.com/feed/",
+    "plat": "web",
+    "calisma": "spor",
+    "tip": "spor",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 10,
+      "ms": 1339
+    }
+  },
+  {
+    "id": "medyasiyahbeyaz",
+    "name": "Medya Siyah Beyaz",
+    "lang": "tr",
+    "cat": "sport",
+    "url": "https://medyasiyahbeyaz.com/rss",
+    "plat": "web",
+    "calisma": "spor",
+    "tip": "spor",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 539
+    }
+  },
+  {
+    "id": "ssbulten",
+    "name": "SSBülten",
+    "lang": "tr",
+    "cat": "tr",
+    "url": "https://ssbulten.com.tr/feed",
+    "plat": "web",
+    "calisma": "savunma",
+    "tip": "ana akim",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 279
+    }
+  },
+  {
+    "id": "envantermedya",
+    "name": "Envanter Medya",
+    "lang": "tr",
+    "cat": "tr",
+    "url": "https://envantermedya.com/feed/",
+    "plat": "web",
+    "calisma": "savunma",
+    "tip": "ana akim",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 520
+    }
+  },
+  {
+    "id": "savunmahatti",
+    "name": "Savunma Hattı",
+    "lang": "tr",
+    "cat": "tr",
+    "url": "https://savunmahatti.com/feed/",
+    "plat": "web",
+    "calisma": "savunma",
+    "tip": "ana akim",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 10,
+      "ms": 149
+    }
+  },
+  {
+    "id": "tabyadijital",
+    "name": "Tabya Dijital",
+    "lang": "tr",
+    "cat": "tr",
+    "url": "https://www.tabyadijital.com/rss",
+    "plat": "web",
+    "calisma": "savunma",
+    "tip": "ana akim",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 869
+    }
+  },
+  {
+    "id": "ehamedya",
+    "name": "EHA Medya",
+    "lang": "tr",
+    "cat": "tr",
+    "url": "https://ehamedya.com.tr/rss.xml",
+    "plat": "web",
+    "calisma": "savunma",
+    "tip": "ana akim",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 337
+    }
+  },
+  {
+    "id": "havasosyalmedya",
+    "name": "Hava Sosyal Medya",
+    "lang": "tr",
+    "cat": "tr",
+    "url": "https://havasosyalmedya.com/feed/",
+    "plat": "web",
+    "calisma": "savunma",
+    "tip": "ana akim",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 10,
+      "ms": 834
+    }
+  },
+  {
+    "id": "edebiyathaber",
+    "name": "Edebiyat Haber",
+    "lang": "tr",
+    "cat": "ent",
+    "url": "https://www.edebiyathaber.net/feed/",
+    "plat": "web",
+    "calisma": "eglence",
+    "tip": "ana akim",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 12,
+      "ms": 907
+    }
+  },
+  {
+    "id": "atv",
+    "name": "ATV",
+    "lang": "tr",
+    "cat": "ent",
+    "url": "https://www.atv.com.tr/rss/index.xml",
+    "plat": "web",
+    "calisma": "eglence",
+    "tip": "ana akim",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 162
+    }
+  },
+  {
+    "id": "sinetopya",
+    "name": "Sinetopya",
+    "lang": "tr",
+    "cat": "ent",
+    "url": "https://sinetopya.com/rss/",
+    "plat": "web",
+    "calisma": "eglence",
+    "tip": "ana akim",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 15,
+      "ms": 386
+    }
+  },
+  {
+    "id": "magazinname",
+    "name": "Magazin Name",
+    "lang": "tr",
+    "cat": "ent",
+    "url": "https://magazinname.com/feed",
+    "plat": "web",
+    "calisma": "eglence",
+    "tip": "ana akim",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 682
+    }
+  },
+  {
+    "id": "beyazperde",
+    "name": "Beyazperde",
+    "lang": "tr",
+    "cat": "ent",
+    "url": "https://www.beyazperde.com/rss/haberler.xml",
+    "plat": "web",
+    "calisma": "eglence",
+    "tip": "ana akim",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 20,
+      "ms": 164
+    }
+  },
+  {
+    "id": "ekranom",
+    "name": "Ekranom",
+    "lang": "tr",
+    "cat": "ent",
+    "url": "https://ekranom.com/feed/",
+    "plat": "web",
+    "calisma": "eglence",
+    "tip": "ana akim",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 10,
+      "ms": 579
+    }
+  },
+  {
+    "id": "oggusto",
+    "name": "Oggusto",
+    "lang": "tr",
+    "cat": "ent",
+    "url": "https://www.oggusto.com/rss/posts.xml",
+    "plat": "web",
+    "calisma": "eglence",
+    "tip": "ana akim",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 239
+    }
+  },
+  {
+    "id": "dizidoktoru",
+    "name": "Dizi Doktoru",
+    "lang": "tr",
+    "cat": "ent",
+    "url": "https://www.dizidoktoru.com/rss",
+    "plat": "web",
+    "calisma": "eglence",
+    "tip": "ana akim",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 274
+    }
+  },
+  {
+    "id": "kayiprihtim",
+    "name": "Kayıp Rıhtım",
+    "lang": "tr",
+    "cat": "ent",
+    "url": "https://kayiprihtim.com/feed/",
+    "plat": "web",
+    "calisma": "eglence",
+    "tip": "ana akim",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 10,
+      "ms": 1034
+    }
+  },
+  {
+    "id": "altyazi",
+    "name": "Altyazı",
+    "lang": "tr",
+    "cat": "ent",
+    "url": "https://altyazi.net/feed/",
+    "plat": "web",
+    "calisma": "eglence",
+    "tip": "ana akim",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 10,
+      "ms": 675
+    }
+  },
+  {
+    "id": "sanatatak",
+    "name": "Sanat Atak",
+    "lang": "tr",
+    "cat": "ent",
+    "url": "https://www.sanatatak.com/feed",
+    "plat": "web",
+    "calisma": "eglence",
+    "tip": "ana akim",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 10,
+      "ms": 959
+    }
+  },
+  {
+    "id": "arkitera",
+    "name": "Arkitera",
+    "lang": "tr",
+    "cat": "ent",
+    "url": "https://www.arkitera.com/feed/",
+    "plat": "web",
+    "calisma": "eglence",
+    "tip": "ana akim",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 3335
+    }
+  },
+  {
+    "id": "gn-tr-siber-dolandir",
+    "name": "Siber dolandırıcılık TR (GN)",
+    "lang": "tr",
+    "cat": "tech",
+    "url": "https://news.google.com/rss/search?q=siber%20doland%C4%B1r%C4%B1c%C4%B1l%C4%B1k%20OR%20%22veri%20s%C4%B1z%C4%B1nt%C4%B1s%C4%B1%22%20OR%20%22siber%20sald%C4%B1r%C4%B1%22%20T%C3%BCrkiye%20when:3d&hl=tr&gl=TR&ceid=TR:tr",
+    "plat": "gnews",
+    "calisma": "siber",
+    "tip": "toplayici",
+    "ulke": "TR",
+    "oncelik": 3,
+    "nitelik": [
+      "toplayici"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 213
+    }
+  },
+  {
+    "id": "gn-tr-uzay",
+    "name": "Uzay Türkiye (GN)",
+    "lang": "tr",
+    "cat": "sci",
+    "url": "https://news.google.com/rss/search?q=%22T%C3%BCrkiye%20Uzay%20Ajans%C4%B1%22%20OR%20TUA%20OR%20%22uzay%22%20T%C3%BCrkiye%20when:7d&hl=tr&gl=TR&ceid=TR:tr",
+    "plat": "gnews",
+    "calisma": "bilim",
+    "tip": "toplayici",
+    "ulke": "TR",
+    "oncelik": 3,
+    "nitelik": [
+      "toplayici"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 214
+    }
+  },
+  {
+    "id": "gn-tr-otomobil-fiyat",
+    "name": "Otomobil fiyat/ÖTV (GN)",
+    "lang": "tr",
+    "cat": "auto",
+    "url": "https://news.google.com/rss/search?q=otomobil%20fiyat%20OR%20%C3%96TV%20OR%20kampanya%20when:3d&hl=tr&gl=TR&ceid=TR:tr",
+    "plat": "gnews",
+    "calisma": "oto",
+    "tip": "toplayici",
+    "ulke": "TR",
+    "oncelik": 3,
+    "nitelik": [
+      "toplayici"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 215
+    }
+  },
+  {
+    "id": "gn-tr-nba",
+    "name": "NBA / basketbol (GN)",
+    "lang": "tr",
+    "cat": "sport",
+    "url": "https://news.google.com/rss/search?q=NBA%20OR%20EuroLeague%20OR%20%22Basketbol%20S%C3%BCper%20Ligi%22%20when:2d&hl=tr&gl=TR&ceid=TR:tr",
+    "plat": "gnews",
+    "calisma": "spor",
+    "tip": "toplayici",
+    "ulke": "TR",
+    "oncelik": 3,
+    "nitelik": [
+      "toplayici"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 241
+    }
+  },
+  {
+    "id": "gn-tr-voleybol",
+    "name": "Voleybol (GN)",
+    "lang": "tr",
+    "cat": "sport",
+    "url": "https://news.google.com/rss/search?q=voleybol%20Sultanlar%20Ligi%20OR%20Filenin%20OR%20CEV%20when:3d&hl=tr&gl=TR&ceid=TR:tr",
+    "plat": "gnews",
+    "calisma": "spor",
+    "tip": "toplayici",
+    "ulke": "TR",
+    "oncelik": 3,
+    "nitelik": [
+      "toplayici"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 204
+    }
+  },
+  {
+    "id": "gn-tr-f1",
+    "name": "Formula 1 TR (GN)",
+    "lang": "tr",
+    "cat": "sport",
+    "url": "https://news.google.com/rss/search?q=Formula%201%20OR%20MotoGP%20when:3d&hl=tr&gl=TR&ceid=TR:tr",
+    "plat": "gnews",
+    "calisma": "spor",
+    "tip": "toplayici",
+    "ulke": "TR",
+    "oncelik": 3,
+    "nitelik": [
+      "toplayici"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 264
+    }
+  },
+  {
+    "id": "gn-tr-espor",
+    "name": "Espor TR (GN)",
+    "lang": "tr",
+    "cat": "ent",
+    "url": "https://news.google.com/rss/search?q=espor%20OR%20%22League%20of%20Legends%22%20OR%20Valorant%20OR%20CS2%20T%C3%BCrkiye%20when:7d&hl=tr&gl=TR&ceid=TR:tr",
+    "plat": "gnews",
+    "calisma": "oyun",
+    "tip": "toplayici",
+    "ulke": "TR",
+    "oncelik": 3,
+    "nitelik": [
+      "toplayici",
+      "espor"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 210
+    }
+  },
+  {
+    "id": "gn-tr-ps5",
+    "name": "PlayStation/Xbox TR (GN)",
+    "lang": "tr",
+    "cat": "ent",
+    "url": "https://news.google.com/rss/search?q=PlayStation%20OR%20Xbox%20OR%20%22Nintendo%20Switch%22%20oyun%20when:3d&hl=tr&gl=TR&ceid=TR:tr",
+    "plat": "gnews",
+    "calisma": "oyun",
+    "tip": "toplayici",
+    "ulke": "TR",
+    "oncelik": 3,
+    "nitelik": [
+      "toplayici"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 187
+    }
+  },
+  {
+    "id": "gn-adana-ekonomi",
+    "name": "Adana ekonomi (GN)",
+    "lang": "tr",
+    "cat": "tr",
+    "url": "https://news.google.com/rss/search?q=Adana%20sanayi%20OR%20ihracat%20OR%20tar%C4%B1m%20OR%20pamuk%20when:3d&hl=tr&gl=TR&ceid=TR:tr",
+    "plat": "gnews",
+    "calisma": "adana",
+    "tip": "toplayici",
+    "ulke": "TR",
+    "oncelik": 3,
+    "nitelik": [
+      "toplayici",
+      "yerel"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 202
+    }
+  },
+  {
+    "id": "bis",
+    "name": "BIS",
+    "lang": "en",
+    "cat": "world",
+    "url": "https://www.bis.org/doclist/bis_fsi_publs.rss",
+    "plat": "web",
+    "calisma": "ekonomi",
+    "tip": "uluslararasi kurum",
+    "ulke": "CH",
+    "oncelik": 1,
+    "nitelik": [
+      "resmi"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 20,
+      "ms": 349
+    }
+  },
+  {
+    "id": "wto",
+    "name": "WTO",
+    "lang": "en",
+    "cat": "world",
+    "url": "https://www.wto.org/library/rss/latest_news_e.xml",
+    "plat": "web",
+    "calisma": "ekonomi",
+    "tip": "uluslararasi kurum",
+    "ulke": "CH",
+    "oncelik": 1,
+    "nitelik": [
+      "resmi"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 10,
+      "ms": 400
+    }
+  },
+  {
+    "id": "decrypt",
+    "name": "Decrypt",
+    "lang": "en",
+    "cat": "eco",
+    "url": "https://decrypt.co/feed",
+    "plat": "web",
+    "calisma": "ekonomi",
+    "tip": "ana akim",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 145
+    }
+  },
+  {
+    "id": "voxeu",
+    "name": "VoxEU",
+    "lang": "en",
+    "cat": "eco",
+    "url": "https://cepr.org/rss/vox-content",
+    "plat": "web",
+    "calisma": "ekonomi",
+    "tip": "ana akim",
+    "ulke": "GB",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 229
+    }
+  },
+  {
+    "id": "forbes-en",
+    "name": "Forbes",
+    "lang": "en",
+    "cat": "eco",
+    "url": "https://www.forbes.com/business/feed/",
+    "plat": "web",
+    "calisma": "ekonomi",
+    "tip": "ana akim",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 258
+    }
+  },
+  {
+    "id": "mining-com",
+    "name": "Mining.com",
+    "lang": "en",
+    "cat": "eco",
+    "url": "https://www.mining.com/feed/",
+    "plat": "web",
+    "calisma": "ekonomi",
+    "tip": "ana akim",
+    "ulke": "CA",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 428
+    }
+  },
+  {
+    "id": "fxstreet-en",
+    "name": "FXStreet",
+    "lang": "en",
+    "cat": "eco",
+    "url": "https://www.fxstreet.com/rss/news",
+    "plat": "web",
+    "calisma": "ekonomi",
+    "tip": "ana akim",
+    "ulke": "CH",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 191
+    }
+  },
+  {
+    "id": "technode",
+    "name": "TechNode",
+    "lang": "en",
+    "cat": "eco",
+    "url": "https://technode.com/feed/",
+    "plat": "web",
+    "calisma": "ekonomi",
+    "tip": "ana akim",
+    "ulke": "CN",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 1019
+    }
+  },
+  {
+    "id": "upi",
+    "name": "UPI",
+    "lang": "en",
+    "cat": "world",
+    "url": "https://rss.upi.com/news/top_news.rss",
+    "plat": "web",
+    "calisma": "gundem",
+    "tip": "ajans",
+    "ulke": "US",
+    "oncelik": 1,
+    "nitelik": [
+      "ajans"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 23,
+      "ms": 222
+    }
+  },
+  {
+    "id": "cgtn",
+    "name": "CGTN",
+    "lang": "en",
+    "cat": "world",
+    "url": "https://www.cgtn.com/subscribe/rss/section/world.xml",
+    "plat": "web",
+    "calisma": "gundem",
+    "tip": "ana akim",
+    "ulke": "CN",
+    "oncelik": 2,
+    "nitelik": [
+      "devlet-yayini"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 683
+    }
+  },
+  {
+    "id": "arabnews",
+    "name": "Arab News",
+    "lang": "en",
+    "cat": "world",
+    "url": "https://www.arabnews.com/rss.xml",
+    "plat": "web",
+    "calisma": "gundem",
+    "tip": "ana akim",
+    "ulke": "SA",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 257
+    }
+  },
+  {
+    "id": "dawn",
+    "name": "Dawn",
+    "lang": "en",
+    "cat": "world",
+    "url": "https://www.dawn.com/feeds/home",
+    "plat": "web",
+    "calisma": "gundem",
+    "tip": "ana akim",
+    "ulke": "PK",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 366
+    }
+  },
+  {
+    "id": "hindustantimes",
+    "name": "Hindustan Times",
+    "lang": "en",
+    "cat": "world",
+    "url": "https://www.hindustantimes.com/feeds/rss/world-news/rssfeed.xml",
+    "plat": "web",
+    "calisma": "gundem",
+    "tip": "ana akim",
+    "ulke": "IN",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 373
+    }
+  },
+  {
+    "id": "theatlantic",
+    "name": "The Atlantic",
+    "lang": "en",
+    "cat": "world",
+    "url": "https://www.theatlantic.com/feed/all/",
+    "plat": "web",
+    "calisma": "gundem",
+    "tip": "ana akim",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 399
+    }
+  },
+  {
+    "id": "theconversation",
+    "name": "The Conversation",
+    "lang": "en",
+    "cat": "world",
+    "url": "https://theconversation.com/global/articles.atom",
+    "plat": "web",
+    "calisma": "gundem",
+    "tip": "ana akim",
+    "ulke": "AU",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 379
+    }
+  },
+  {
+    "id": "cna",
+    "name": "CNA Channel NewsAsia",
+    "lang": "en",
+    "cat": "world",
+    "url": "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml",
+    "plat": "web",
+    "calisma": "gundem",
+    "tip": "ana akim",
+    "ulke": "SG",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 20,
+      "ms": 496
+    }
+  },
+  {
+    "id": "bellingcat",
+    "name": "Bellingcat",
+    "lang": "en",
+    "cat": "world",
+    "url": "https://www.bellingcat.com/feed/",
+    "plat": "web",
+    "calisma": "siyaset",
+    "tip": "dogrulama",
+    "ulke": "NL",
+    "oncelik": 1,
+    "nitelik": [
+      "dogrulama"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 10,
+      "ms": 289
+    }
+  },
+  {
+    "id": "moscowtimes",
+    "name": "The Moscow Times",
+    "lang": "en",
+    "cat": "world",
+    "url": "https://www.themoscowtimes.com/rss/news",
+    "plat": "web",
+    "calisma": "siyaset",
+    "tip": "ana akim",
+    "ulke": "RU",
+    "oncelik": 2,
+    "nitelik": [
+      "bagimsiz"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 602
+    }
+  },
+  {
+    "id": "thediplomat",
+    "name": "The Diplomat",
+    "lang": "en",
+    "cat": "world",
+    "url": "https://thediplomat.com/feed/",
+    "plat": "web",
+    "calisma": "siyaset",
+    "tip": "ana akim",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 315
+    }
+  },
+  {
+    "id": "meduza-en",
+    "name": "Meduza English",
+    "lang": "en",
+    "cat": "world",
+    "url": "https://meduza.io/rss/en/all",
+    "plat": "web",
+    "calisma": "siyaset",
+    "tip": "ana akim",
+    "ulke": "LV",
+    "oncelik": 2,
+    "nitelik": [
+      "bagimsiz"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 224
+    }
+  },
+  {
+    "id": "rfa",
+    "name": "Radio Free Asia",
+    "lang": "en",
+    "cat": "world",
+    "url": "https://www.rfa.org/english/rss2.xml",
+    "plat": "web",
+    "calisma": "siyaset",
+    "tip": "ana akim",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [
+      "kamu-yayincisi"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 1341
+    }
+  },
+  {
+    "id": "responsiblestatecraft",
+    "name": "Responsible Statecraft",
+    "lang": "en",
+    "cat": "world",
+    "url": "https://responsiblestatecraft.org/feed/",
+    "plat": "web",
+    "calisma": "siyaset",
+    "tip": "ana akim",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 1250
+    }
+  },
+  {
+    "id": "balkaninsight",
+    "name": "Balkan Insight",
+    "lang": "en",
+    "cat": "world",
+    "url": "https://balkaninsight.com/feed/",
+    "plat": "web",
+    "calisma": "siyaset",
+    "tip": "ana akim",
+    "ulke": "GB",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 629
+    }
+  },
+  {
+    "id": "rferl",
+    "name": "Radio Free Europe/Radio Liberty",
+    "lang": "en",
+    "cat": "world",
+    "url": "https://www.rferl.org/api/",
+    "plat": "web",
+    "calisma": "siyaset",
+    "tip": "ana akim",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [
+      "kamu-yayincisi"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 20,
+      "ms": 298
+    }
+  },
+  {
+    "id": "dvids",
+    "name": "DVIDS",
+    "lang": "en",
+    "cat": "world",
+    "url": "https://www.dvidshub.net/rss/unit/news",
+    "plat": "web",
+    "calisma": "savunma",
+    "tip": "resmi kurum",
+    "ulke": "US",
+    "oncelik": 1,
+    "nitelik": [
+      "resmi"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 834
+    }
+  },
+  {
+    "id": "uk-mod",
+    "name": "UK Ministry of Defence",
+    "lang": "en",
+    "cat": "world",
+    "url": "https://www.gov.uk/government/organisations/ministry-of-defence.atom",
+    "plat": "web",
+    "calisma": "savunma",
+    "tip": "resmi kurum",
+    "ulke": "GB",
+    "oncelik": 1,
+    "nitelik": [
+      "resmi"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 20,
+      "ms": 334
+    }
+  },
+  {
+    "id": "af-mil",
+    "name": "US Air Force",
+    "lang": "en",
+    "cat": "world",
+    "url": "https://www.af.mil/DesktopModules/ArticleCS/RSS.ashx?ContentType=1&Site=1&max=10",
+    "plat": "web",
+    "calisma": "savunma",
+    "tip": "resmi kurum",
+    "ulke": "US",
+    "oncelik": 1,
+    "nitelik": [
+      "resmi"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 10,
+      "ms": 1274
+    }
+  },
+  {
+    "id": "defensedaily",
+    "name": "Defense Daily",
+    "lang": "en",
+    "cat": "world",
+    "url": "https://www.defensedaily.com/feed/",
+    "plat": "web",
+    "calisma": "savunma",
+    "tip": "ana akim",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 362
+    }
+  },
+  {
+    "id": "defence24",
+    "name": "Defence24",
+    "lang": "en",
+    "cat": "world",
+    "url": "https://defence24.com/rss",
+    "plat": "web",
+    "calisma": "savunma",
+    "tip": "ana akim",
+    "ulke": "PL",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 660
+    }
+  },
+  {
+    "id": "usni",
+    "name": "USNI News",
+    "lang": "en",
+    "cat": "world",
+    "url": "https://news.usni.org/feed",
+    "plat": "web",
+    "calisma": "savunma",
+    "tip": "ana akim",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 248
+    }
+  },
+  {
+    "id": "taskandpurpose",
+    "name": "Task & Purpose",
+    "lang": "en",
+    "cat": "world",
+    "url": "https://taskandpurpose.com/feed/",
+    "plat": "web",
+    "calisma": "savunma",
+    "tip": "ana akim",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 16,
+      "ms": 320
+    }
+  },
+  {
+    "id": "military-com",
+    "name": "Military.com",
+    "lang": "en",
+    "cat": "world",
+    "url": "https://www.military.com/feed",
+    "plat": "web",
+    "calisma": "savunma",
+    "tip": "ana akim",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 10,
+      "ms": 1351
+    }
+  },
+  {
+    "id": "cert-fr",
+    "name": "CERT-FR",
+    "lang": "fr",
+    "cat": "world",
+    "url": "https://www.cert.ssi.gouv.fr/feed/",
+    "plat": "web",
+    "calisma": "siber",
+    "tip": "resmi kurum",
+    "ulke": "FR",
+    "oncelik": 1,
+    "nitelik": [
+      "resmi",
+      "siber-uyari"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 237
+    }
+  },
+  {
+    "id": "ncsc-nl",
+    "name": "NCSC-NL",
+    "lang": "en",
+    "cat": "world",
+    "url": "https://advisories.ncsc.nl/rss/advisories",
+    "plat": "web",
+    "calisma": "siber",
+    "tip": "resmi kurum",
+    "ulke": "NL",
+    "oncelik": 1,
+    "nitelik": [
+      "resmi",
+      "siber-uyari"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 687
+    }
+  },
+  {
+    "id": "cert-eu",
+    "name": "CERT-EU",
+    "lang": "en",
+    "cat": "world",
+    "url": "https://cert.europa.eu/publications/threat-intelligence-rss",
+    "plat": "web",
+    "calisma": "siber",
+    "tip": "resmi kurum",
+    "ulke": "EU",
+    "oncelik": 1,
+    "nitelik": [
+      "resmi",
+      "siber-uyari"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 10,
+      "ms": 424
+    }
+  },
+  {
+    "id": "grahamcluley",
+    "name": "Graham Cluley",
+    "lang": "en",
+    "cat": "tech",
+    "url": "https://grahamcluley.com/feed/",
+    "plat": "web",
+    "calisma": "siber",
+    "tip": "uzman teknoloji",
+    "ulke": "GB",
+    "oncelik": 2,
+    "nitelik": [
+      "uzman"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 20,
+      "ms": 467
+    }
+  },
+  {
+    "id": "rapid7",
+    "name": "Rapid7 Blog",
+    "lang": "en",
+    "cat": "tech",
+    "url": "https://blog.rapid7.com/rss/",
+    "plat": "web",
+    "calisma": "siber",
+    "tip": "uzman teknoloji",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 20,
+      "ms": 1158
+    }
+  },
+  {
+    "id": "heise-sec",
+    "name": "heise Security",
+    "lang": "de",
+    "cat": "tech",
+    "url": "https://www.heise.de/security/feed.xml",
+    "plat": "web",
+    "calisma": "siber",
+    "tip": "uzman teknoloji",
+    "ulke": "DE",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 20,
+      "ms": 276
+    }
+  },
+  {
+    "id": "hotforsecurity",
+    "name": "Hot for Security",
+    "lang": "en",
+    "cat": "tech",
+    "url": "https://www.bitdefender.com/blog/api/rss/hotforsecurity/",
+    "plat": "web",
+    "calisma": "siber",
+    "tip": "uzman teknoloji",
+    "ulke": "RO",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 15,
+      "ms": 304
+    }
+  },
+  {
+    "id": "troyhunt",
+    "name": "Troy Hunt",
+    "lang": "en",
+    "cat": "tech",
+    "url": "https://www.troyhunt.com/rss/",
+    "plat": "web",
+    "calisma": "siber",
+    "tip": "uzman teknoloji",
+    "ulke": "AU",
+    "oncelik": 2,
+    "nitelik": [
+      "uzman"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 15,
+      "ms": 224
+    }
+  },
+  {
+    "id": "jpl",
+    "name": "NASA JPL",
+    "lang": "en",
+    "cat": "sci",
+    "url": "https://www.jpl.nasa.gov/feeds/news/",
+    "plat": "web",
+    "calisma": "bilim",
+    "tip": "resmi kurum",
+    "ulke": "US",
+    "oncelik": 1,
+    "nitelik": [
+      "resmi"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 438
+    }
+  },
+  {
+    "id": "fda",
+    "name": "FDA Press Releases",
+    "lang": "en",
+    "cat": "sci",
+    "url": "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/press-releases/rss.xml",
+    "plat": "web",
+    "calisma": "bilim",
+    "tip": "resmi kurum",
+    "ulke": "US",
+    "oncelik": 1,
+    "nitelik": [
+      "resmi"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 20,
+      "ms": 1438
+    }
+  },
+  {
+    "id": "eso",
+    "name": "ESO",
+    "lang": "en",
+    "cat": "sci",
+    "url": "https://feeds.feedburner.com/EsoAnnouncements",
+    "plat": "web",
+    "calisma": "bilim",
+    "tip": "resmi kurum",
+    "ulke": "DE",
+    "oncelik": 1,
+    "nitelik": [
+      "resmi"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 10,
+      "ms": 549
+    }
+  },
+  {
+    "id": "ecdc",
+    "name": "ECDC",
+    "lang": "en",
+    "cat": "sci",
+    "url": "https://www.ecdc.europa.eu/en/taxonomy/term/1307/feed",
+    "plat": "web",
+    "calisma": "bilim",
+    "tip": "uluslararasi kurum",
+    "ulke": "SE",
+    "oncelik": 1,
+    "nitelik": [
+      "resmi"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 10,
+      "ms": 277
+    }
+  },
+  {
+    "id": "popsci",
+    "name": "Popular Science",
+    "lang": "en",
+    "cat": "sci",
+    "url": "https://www.popsci.com/feed/",
+    "plat": "web",
+    "calisma": "bilim",
+    "tip": "bilimsel",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 548
+    }
+  },
+  {
+    "id": "phys-bio",
+    "name": "Phys.org Biology",
+    "lang": "en",
+    "cat": "sci",
+    "url": "https://phys.org/rss-feed/biology-news/",
+    "plat": "web",
+    "calisma": "bilim",
+    "tip": "bilimsel",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 668
+    }
+  },
+  {
+    "id": "mongabay",
+    "name": "Mongabay",
+    "lang": "en",
+    "cat": "sci",
+    "url": "https://news.mongabay.com/feed/",
+    "plat": "web",
+    "calisma": "bilim",
+    "tip": "bilimsel",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 606
+    }
+  },
+  {
+    "id": "nejm",
+    "name": "NEJM",
+    "lang": "en",
+    "cat": "sci",
+    "url": "https://www.nejm.org/action/showFeed?jc=nejm&type=etoc&feed=rss",
+    "plat": "web",
+    "calisma": "bilim",
+    "tip": "bilimsel",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [
+      "hakemli-dergi"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 470
+    }
+  },
+  {
+    "id": "pcmag",
+    "name": "PCMag",
+    "lang": "en",
+    "cat": "tech",
+    "url": "https://uk.pcmag.com/feed.xml",
+    "plat": "web",
+    "calisma": "tekno",
+    "tip": "uzman teknoloji",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 204
+    }
+  },
+  {
+    "id": "stuff-tv",
+    "name": "Stuff",
+    "lang": "en",
+    "cat": "tech",
+    "url": "https://www.stuff.tv/feed",
+    "plat": "web",
+    "calisma": "tekno",
+    "tip": "uzman teknoloji",
+    "ulke": "GB",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 727
+    }
+  },
+  {
+    "id": "tech-asia",
+    "name": "Tech in Asia",
+    "lang": "en",
+    "cat": "tech",
+    "url": "https://www.techinasia.com/feed",
+    "plat": "web",
+    "calisma": "tekno",
+    "tip": "uzman teknoloji",
+    "ulke": "SG",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 1937
+    }
+  },
+  {
+    "id": "cnet-japan",
+    "name": "CNET Japan",
+    "lang": "ja",
+    "cat": "tech",
+    "url": "http://feed.japan.cnet.com/rss/index.rdf",
+    "plat": "web",
+    "calisma": "tekno",
+    "tip": "uzman teknoloji",
+    "ulke": "JP",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 1737
+    }
+  },
+  {
+    "id": "lifehacker",
+    "name": "Lifehacker",
+    "lang": "en",
+    "cat": "tech",
+    "url": "https://lifehacker.com/feed/rss",
+    "plat": "web",
+    "calisma": "tekno",
+    "tip": "uzman teknoloji",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 624
+    }
+  },
+  {
+    "id": "ubergizmo",
+    "name": "Ubergizmo",
+    "lang": "en",
+    "cat": "tech",
+    "url": "https://www.ubergizmo.com/feed/",
+    "plat": "web",
+    "calisma": "tekno",
+    "tip": "uzman teknoloji",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 308
+    }
+  },
+  {
+    "id": "ieee-spectrum",
+    "name": "IEEE Spectrum",
+    "lang": "en",
+    "cat": "tech",
+    "url": "https://spectrum.ieee.org/feeds/feed.rss",
+    "plat": "web",
+    "calisma": "tekno",
+    "tip": "uzman teknoloji",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 1726
+    }
+  },
+  {
+    "id": "pcworld",
+    "name": "PCWorld",
+    "lang": "en",
+    "cat": "tech",
+    "url": "https://www.pcworld.com/feed",
+    "plat": "web",
+    "calisma": "tekno",
+    "tip": "uzman teknoloji",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 20,
+      "ms": 352
+    }
+  },
+  {
+    "id": "analyticsindia",
+    "name": "Analytics India Magazine",
+    "lang": "en",
+    "cat": "tech",
+    "url": "https://analyticsindiamag.com/feed/",
+    "plat": "web",
+    "calisma": "yz",
+    "tip": "uzman teknoloji",
+    "ulke": "IN",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 2266
+    }
+  },
+  {
+    "id": "exponentialview",
+    "name": "Exponential View",
+    "lang": "en",
+    "cat": "tech",
+    "url": "https://www.exponentialview.co/feed",
+    "plat": "web",
+    "calisma": "yz",
+    "tip": "uzman teknoloji",
+    "ulke": "GB",
+    "oncelik": 2,
+    "nitelik": [
+      "uzman"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 20,
+      "ms": 1300
+    }
+  },
+  {
+    "id": "lastweekinai",
+    "name": "Last Week in AI",
+    "lang": "en",
+    "cat": "tech",
+    "url": "https://lastweekin.ai/feed",
+    "plat": "web",
+    "calisma": "yz",
+    "tip": "uzman teknoloji",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [
+      "uzman"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 20,
+      "ms": 343
+    }
+  },
+  {
+    "id": "oneusefulthing",
+    "name": "One Useful Thing",
+    "lang": "en",
+    "cat": "tech",
+    "url": "https://www.oneusefulthing.org/feed",
+    "plat": "web",
+    "calisma": "yz",
+    "tip": "uzman teknoloji",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [
+      "uzman"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 20,
+      "ms": 322
+    }
+  },
+  {
+    "id": "importai",
+    "name": "Import AI",
+    "lang": "en",
+    "cat": "tech",
+    "url": "https://importai.substack.com/feed",
+    "plat": "web",
+    "calisma": "yz",
+    "tip": "uzman teknoloji",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [
+      "uzman"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 20,
+      "ms": 313
+    }
+  },
+  {
+    "id": "batch",
+    "name": "The Batch",
+    "lang": "en",
+    "cat": "tech",
+    "url": "https://charonhub.deeplearning.ai/rss/",
+    "plat": "web",
+    "calisma": "yz",
+    "tip": "uzman teknoloji",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [
+      "uzman"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 15,
+      "ms": 1437
+    }
+  },
+  {
+    "id": "microsoft-ai",
+    "name": "Microsoft AI",
+    "lang": "en",
+    "cat": "tech",
+    "url": "https://news.microsoft.com/source/topics/ai/feed/",
+    "plat": "web",
+    "calisma": "yz",
+    "tip": "sirket duyurusu",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [
+      "sirket-haberi"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 10,
+      "ms": 308
+    }
+  },
+  {
+    "id": "destructoid",
+    "name": "Destructoid",
+    "lang": "en",
+    "cat": "ent",
+    "url": "https://www.destructoid.com/feed/",
+    "plat": "web",
+    "calisma": "oyun",
+    "tip": "ana akim",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 989
+    }
+  },
+  {
+    "id": "purexbox",
+    "name": "Pure Xbox",
+    "lang": "en",
+    "cat": "ent",
+    "url": "https://www.purexbox.com/feeds/latest",
+    "plat": "web",
+    "calisma": "oyun",
+    "tip": "ana akim",
+    "ulke": "GB",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 421
+    }
+  },
+  {
+    "id": "pcgamesn",
+    "name": "PCGamesN",
+    "lang": "en",
+    "cat": "ent",
+    "url": "https://www.pcgamesn.com/mainrss.xml",
+    "plat": "web",
+    "calisma": "oyun",
+    "tip": "ana akim",
+    "ulke": "GB",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 191
+    }
+  },
+  {
+    "id": "pocketgamer",
+    "name": "Pocket Gamer",
+    "lang": "en",
+    "cat": "ent",
+    "url": "https://www.pocketgamer.com/rss/",
+    "plat": "web",
+    "calisma": "oyun",
+    "tip": "ana akim",
+    "ulke": "GB",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 480
+    }
+  },
+  {
+    "id": "jp-4gamer",
+    "name": "4Gamer",
+    "lang": "ja",
+    "cat": "ent",
+    "url": "https://www.4gamer.net/rss/index.xml",
+    "plat": "web",
+    "calisma": "oyun",
+    "tip": "ana akim",
+    "ulke": "JP",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 1406
+    }
+  },
+  {
+    "id": "jp-gamewatch",
+    "name": "GAME Watch",
+    "lang": "ja",
+    "cat": "ent",
+    "url": "https://game.watch.impress.co.jp/data/rss/1.0/gmw/feed.rdf",
+    "plat": "web",
+    "calisma": "oyun",
+    "tip": "ana akim",
+    "ulke": "JP",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 1900
+    }
+  },
+  {
+    "id": "eurogamer-de",
+    "name": "Eurogamer Deutschland",
+    "lang": "de",
+    "cat": "ent",
+    "url": "https://www.eurogamer.de/feed",
+    "plat": "web",
+    "calisma": "oyun",
+    "tip": "ana akim",
+    "ulke": "DE",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 444
+    }
+  },
+  {
+    "id": "gameinformer",
+    "name": "Game Informer",
+    "lang": "en",
+    "cat": "ent",
+    "url": "https://www.gameinformer.com/rss.xml",
+    "plat": "web",
+    "calisma": "oyun",
+    "tip": "ana akim",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 590
+    }
+  },
+  {
+    "id": "comicbook",
+    "name": "ComicBook.com",
+    "lang": "en",
+    "cat": "ent",
+    "url": "https://comicbook.com/feed/",
+    "plat": "web",
+    "calisma": "eglence",
+    "tip": "ana akim",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 377
+    }
+  },
+  {
+    "id": "stereogum",
+    "name": "Stereogum",
+    "lang": "en",
+    "cat": "ent",
+    "url": "https://www.stereogum.com/feed/",
+    "plat": "web",
+    "calisma": "eglence",
+    "tip": "ana akim",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 1190
+    }
+  },
+  {
+    "id": "avclub",
+    "name": "The A.V. Club",
+    "lang": "en",
+    "cat": "ent",
+    "url": "https://www.avclub.com/rss",
+    "plat": "web",
+    "calisma": "eglence",
+    "tip": "ana akim",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 1448
+    }
+  },
+  {
+    "id": "whatsonnetflix",
+    "name": "What's on Netflix",
+    "lang": "en",
+    "cat": "ent",
+    "url": "https://www.whats-on-netflix.com/feed/",
+    "plat": "web",
+    "calisma": "eglence",
+    "tip": "ana akim",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 358
+    }
+  },
+  {
+    "id": "crunchyroll",
+    "name": "Crunchyroll News",
+    "lang": "en",
+    "cat": "ent",
+    "url": "https://cr-news-api-service.prd.crunchyrollsvc.com/v1/en-US/rss",
+    "plat": "web",
+    "calisma": "eglence",
+    "tip": "ana akim",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 1319
+    }
+  },
+  {
+    "id": "empire2",
+    "name": "Empire",
+    "lang": "en",
+    "cat": "ent",
+    "url": "https://rss.onebauer.media/api/feed-aggregator?hostname=https://www.empireonline.com",
+    "plat": "web",
+    "calisma": "eglence",
+    "tip": "ana akim",
+    "ulke": "GB",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 1817
+    }
+  },
+  {
+    "id": "rottentomatoes",
+    "name": "Rotten Tomatoes",
+    "lang": "en",
+    "cat": "ent",
+    "url": "https://editorial.rottentomatoes.com/feed/",
+    "plat": "web",
+    "calisma": "eglence",
+    "tip": "ana akim",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 614
+    }
+  },
+  {
+    "id": "slashfilm",
+    "name": "/Film",
+    "lang": "en",
+    "cat": "ent",
+    "url": "https://www.slashfilm.com/feed/",
+    "plat": "web",
+    "calisma": "eglence",
+    "tip": "ana akim",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 20,
+      "ms": 488
+    }
+  },
+  {
+    "id": "cbssports",
+    "name": "CBS Sports",
+    "lang": "en",
+    "cat": "sport",
+    "url": "https://www.cbssports.com/rss/headlines/",
+    "plat": "web",
+    "calisma": "spor",
+    "tip": "spor",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 325
+    }
+  },
+  {
+    "id": "yahoo-sports",
+    "name": "Yahoo Sports",
+    "lang": "en",
+    "cat": "sport",
+    "url": "https://sports.yahoo.com/rss/",
+    "plat": "web",
+    "calisma": "spor",
+    "tip": "spor",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 1645
+    }
+  },
+  {
+    "id": "mlb",
+    "name": "MLB.com",
+    "lang": "en",
+    "cat": "sport",
+    "url": "https://www.mlb.com/feeds/news/rss.xml",
+    "plat": "web",
+    "calisma": "spor",
+    "tip": "spor",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 735
+    }
+  },
+  {
+    "id": "as-es",
+    "name": "Diario AS",
+    "lang": "es",
+    "cat": "sport",
+    "url": "https://feeds.as.com/mrss-s/pages/as/site/as.com/section/futbol/portada",
+    "plat": "web",
+    "calisma": "spor",
+    "tip": "spor",
+    "ulke": "ES",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 948
+    }
+  },
+  {
+    "id": "cricinfo",
+    "name": "ESPNcricinfo",
+    "lang": "en",
+    "cat": "sport",
+    "url": "https://www.espncricinfo.com/rss/content/story/feeds/0.xml",
+    "plat": "web",
+    "calisma": "spor",
+    "tip": "spor",
+    "ulke": "IN",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 750
+    }
+  },
+  {
+    "id": "cyclingnews",
+    "name": "Cyclingnews",
+    "lang": "en",
+    "cat": "sport",
+    "url": "https://www.cyclingnews.com/feeds/all",
+    "plat": "web",
+    "calisma": "spor",
+    "tip": "spor",
+    "ulke": "GB",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 1163
+    }
+  },
+  {
+    "id": "crash-net",
+    "name": "Crash.net",
+    "lang": "en",
+    "cat": "sport",
+    "url": "https://www.crash.net/rss",
+    "plat": "web",
+    "calisma": "spor",
+    "tip": "spor",
+    "ulke": "GB",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 426
+    }
+  },
+  {
+    "id": "ufc",
+    "name": "UFC",
+    "lang": "en",
+    "cat": "sport",
+    "url": "https://www.ufc.com/rss/news",
+    "plat": "web",
+    "calisma": "spor",
+    "tip": "spor",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [
+      "resmi"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 362
+    }
+  },
+  {
+    "id": "carexpert",
+    "name": "CarExpert",
+    "lang": "en",
+    "cat": "auto",
+    "url": "https://www.carexpert.com.au/feed",
+    "plat": "web",
+    "calisma": "oto",
+    "tip": "ana akim",
+    "ulke": "AU",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 207
+    }
+  },
+  {
+    "id": "chinaevs",
+    "name": "CnEVPost",
+    "lang": "en",
+    "cat": "auto",
+    "url": "https://cnevpost.com/feed/",
+    "plat": "web",
+    "calisma": "oto",
+    "tip": "ana akim",
+    "ulke": "CN",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 755
+    }
+  },
+  {
+    "id": "motor-es",
+    "name": "Motor.es",
+    "lang": "es",
+    "cat": "auto",
+    "url": "https://www.motor.es/feed/",
+    "plat": "web",
+    "calisma": "oto",
+    "tip": "ana akim",
+    "ulke": "ES",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 1786
+    }
+  },
+  {
+    "id": "largus",
+    "name": "L'argus",
+    "lang": "fr",
+    "cat": "auto",
+    "url": "https://www.largus.fr/RSS",
+    "plat": "web",
+    "calisma": "oto",
+    "tip": "ana akim",
+    "ulke": "FR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 25,
+      "ms": 467
+    }
+  },
+  {
+    "id": "paultan",
+    "name": "Paul Tan",
+    "lang": "en",
+    "cat": "auto",
+    "url": "https://paultan.org/feed/",
+    "plat": "web",
+    "calisma": "oto",
+    "tip": "ana akim",
+    "ulke": "MY",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 20,
+      "ms": 219
+    }
+  },
+  {
+    "id": "whatcar",
+    "name": "What Car?",
+    "lang": "en",
+    "cat": "auto",
+    "url": "https://www.whatcar.com/rss.xml",
+    "plat": "web",
+    "calisma": "oto",
+    "tip": "ana akim",
+    "ulke": "GB",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 10,
+      "ms": 428
+    }
+  },
+  {
+    "id": "topspeed",
+    "name": "TopSpeed",
+    "lang": "en",
+    "cat": "auto",
+    "url": "https://www.topspeed.com/feed/",
+    "plat": "web",
+    "calisma": "oto",
+    "tip": "ana akim",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 10,
+      "ms": 844
+    }
+  },
+  {
+    "id": "carbuzz",
+    "name": "CarBuzz",
+    "lang": "en",
+    "cat": "auto",
+    "url": "https://carbuzz.com/feed",
+    "plat": "web",
+    "calisma": "oto",
+    "tip": "ana akim",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-06",
+      "n": 10,
+      "ms": 1376
     }
   }
 ]
