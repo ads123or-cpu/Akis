@@ -178,8 +178,9 @@ def test_t4_scenario5_full_data_and_repo_sanity(ctx):
     reels = load_json('site/data/reels.json')
     assert 'viral garantisi değildir' in reels.get('not_', '').lower()
     for c in reels['adaylar']:
-        assert not any('3 saniyede özet' in h.lower() or '?' in h for h in c['hooklar']), (
-            f"Baseline Reels hook defect on {c['id']}: {c['hooklar']}"
+        kancalar = list(c.get('hooklar', [])) + ([c['acilis']] if c.get('acilis') else [])   # araştırılmış konularda kanca = acilis
+        assert not any('3 saniyede özet' in h.lower() or '?' in h for h in kancalar), (
+            f"Baseline Reels hook defect on {c['id']}: {kancalar}"
         )
     # 6. git staged site/ empty
     rc, out, _ = git_cmd('diff', '--cached', '--name-only', '--', 'site/')
