@@ -112,26 +112,32 @@ def test_t3_sources_kume_dil_interaction(ctx):
     assert len(oz['alanlar']) >= 12
 
 
-@e2e_test('T3_10', 3, 'E8', 'Pairwise: reels.json x #/reels UI profile & sub-filter combinations')
+@e2e_test('T3_10', 3, 'E8', 'Pairwise: reels.json x #/reels UI kova, kaynak, sıra ve teyit süzgeci kombinasyonları')
 def test_t3_reels_ui_filter_pairs(ctx):
     b = ctx.browser
     b.set_desktop()
     nav = b.navigate('#/reels')
     assert_clean_nav(nav)
-    for prof, ralt in (('hepsi', ''), ('teknoloji', 'yabanci'), ('gundem', 'viral'), ('siyaset', ''), ('spor', '')):
-        b.click(f'[data-act="profil"][data-v="{prof}"]')
-        b.click(f'[data-act="ralt"][data-v="{ralt}"]')
+    for kova, kaynak, sira, teyit in (('', '', 'puan', False), ('yerli_cep', 'sec', 'puan', False), ('yabanci', 'kume', 'yeni', False),
+                                     ('panik', '', 'puan', True), ('gundem', 'kume', 'puan', False), ('yabanci', 'sec', 'yeni', True)):
+        b.click('[data-act="reelsSifirla"]') if b.eval("Boolean(document.querySelector('[data-act=reelsSifirla]'))") else None
+        b.click(f'[data-act="rkova"][data-v="{kova}"]')
+        b.click(f'[data-act="rkaynak"][data-v="{kaynak}"]')
+        b.click(f'[data-act="rsira"][data-v="{sira}"]')
+        if teyit != b.eval("document.querySelector('[data-act=rteyit]')?.getAttribute('aria-pressed')==='true'"):
+            b.click('[data-act="rteyit"]')
         st = b.eval("""(() => ({
-          cards: document.querySelectorAll('#ana [data-id]').length,
+          cards: document.querySelectorAll('#ana .rk[data-id]').length,
           empty: Boolean(document.querySelector('#ana .bosluk')),
           hasDisclaimer: /viral garantisi değildir/i.test(document.getElementById('ana')?.textContent || ''),
+          karne: Boolean(document.querySelector('#ana .rk-karne')),
         }))()""")
-        assert st['cards'] > 0 or st['empty'], f'Reels filter ({prof}, {ralt}) rendered blank'
-        assert st['hasDisclaimer'], f'Disclaimer disappeared on ({prof}, {ralt})'
-    # Reset and open first card drawer to inspect aci/dogrulama/risk
-    b.click('[data-act="profil"][data-v="hepsi"]')
-    b.click('[data-act="ralt"][data-v=""]')
-    b.click('#ana [data-id] h3 a')
+        assert st['cards'] > 0 or st['empty'], f'Reels filter ({kova}, {kaynak}, {sira}, {teyit}) rendered blank'
+        assert st['hasDisclaimer'] and st['karne'], f'Disclaimer/karne disappeared on ({kova}, {kaynak}, {sira}, {teyit})'
+    # Sıfırla, yalnız haber kümelerini göster ve ilk kartın çekmecesini aç (araştırılmış kartın başlığı dış bağlantıdır)
+    b.click('[data-act="reelsSifirla"]') if b.eval("Boolean(document.querySelector('[data-act=reelsSifirla]'))") else None
+    b.click('[data-act="rkaynak"][data-v="kume"]')
+    b.click('#ana .rk[data-id] h3 a')
     b.wait_for("document.getElementById('panel')?.open")
     panel_txt = b.eval("document.getElementById('panel')?.textContent || ''")
     for label in ('Açı', 'Doğrulama', 'Dikkat'):

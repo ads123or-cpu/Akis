@@ -206,20 +206,21 @@ class ReelsIddiali(unittest.TestCase):
         self.assertTrue(A.aci_uret(dict(c, alanlar=['spor']), dict(t='Galatasaray derbide kırmızı kart cezası aldı')).startswith('Büyük maç: '))
         self.assertEqual([A.guc_bul(p) for p in (90, A.REELS_GUC3, A.REELS_GUC2, A.REELS_GUC2 - .1, 0)], [3, 3, 2, 1, 1])
 
-    def test_profil_ve_toplam_siniri_kesin(self):
+    def test_kova_ve_toplam_siniri_kesin(self):
         import random
         rnd = random.Random(7); cikti = []
         for i in range(60):
             t = 'Yasak ' + ' '.join(''.join(rnd.choice('bcdfghklmnprstvz') + rnd.choice('aeiou') for _ in range(4)) for _ in range(5))   # birbirine benzemeyen sentetik başlıklar
             pr = ['gundem', 'siyaset'] if i < 25 else ['siyaset', 'spor']
-            c = dict(id=str(i), t=t, r=90 - i * .5, elen=None, kb=3, son=Z0, alanlar=['gundem'], gundem_alt=[], profil=pr, _kr={})
+            c = dict(id=str(i), t=t, r=90 - i * .5, elen=None, kb=3, son=Z0, alanlar=['gundem'], gundem_alt=[], profil=pr, _kr={}, sadece_yabanci=False, n_tr=3)
             cikti.append((c, [oge(t, org='o%d' % i)], dict(t=t)))
         son, disi = A.reels_sec(cikti, frozenset(), Z0)
         say = {}
-        for c, _, _ in son:
-            for p in c['_reels_profil']: say[p] = say.get(p, 0) + 1
-        self.assertLessEqual(len(son), A.REELS_TOPLAM); self.assertLessEqual(max(say.values()), A.REELS_PROFIL, say)
-        self.assertEqual(say, {'gundem': 15, 'siyaset': 15, 'spor': 15}); self.assertEqual(A.REELS_TOPLAM, 40); self.assertEqual(A.REELS_PROFIL, 15)
+        for c, _, _ in son: say[c['_kova']] = say.get(c['_kova'], 0) + 1
+        # Reels v3: profil kotası yok; kova kotası ve genel toplam kesin sınırdır
+        self.assertLessEqual(len(son), A.REELS_TOPLAM); self.assertTrue(son)
+        for k, n in say.items(): self.assertLessEqual(n, A.REELS_KOVA_KOTA[k], say)
+        self.assertEqual(A.REELS_TOPLAM, 150)
 
 class UcUca(unittest.TestCase):
     @classmethod
@@ -274,13 +275,28 @@ class UcUca(unittest.TestCase):
         self.assertGreaterEqual(self.R['elenen'].get('alisveris/indirim', 0), 1)
 
     def test_reels_alanlari(self):
-        r = self.R['adaylar'][0]
+        r = [x for x in self.R['adaylar'] if not x.get('secilmis')][0]
         for k in ['oneri_baslik', 'ozet', 'neden_gundemde', 'carpici_ayrinti', 'turk_onemi', 'dogrulama', 'gorsel_potansiyel', 'hooklar', 'aci', 'guc', 'anlatim', 'puan', 'puan_gerekce', 'risk', 'kriter']: self.assertIn(k, r)
         self.assertLessEqual(len(r['hooklar']), 3); self.assertEqual(sum(w for _, w, _ in A.KRITER), 100); self.assertIn('viral garantisi', self.R['not_'])
 
+    def test_reels_v3_sozlesme(self):
+        R = self.R
+        self.assertEqual([k['k'] for k in R['kovalar']], ['yerli_cep', 'panik', 'yabanci', 'gundem'])
+        self.assertEqual(sum(k['say'] for k in R['kovalar']), len(R['adaylar']))
+        self.assertTrue(R['hesap']['n'] > 50); self.assertIn('Instagram', R['hesap']['kaynak']); self.assertIn('garantisi değildir', R['not_'])
+        self.assertEqual({'kume', '72sa', 'ele', 'aday'}, set(R['huni']))
+        kova = {k['k'] for k in R['kovalar']}
+        for c in R['adaylar']:
+            self.assertIn(c['kova'], kova); self.assertTrue(0 <= c['okan_puan'] <= 100); self.assertIn('uyum', c); self.assertIsInstance(c['acilis_turleri'], list)
+            self.assertIsInstance(c['yerli'], bool); self.assertIsInstance(c['teyit'], bool)
+            if c.get('secilmis'): self.assertTrue(c['l'].startswith('http') and c['risk'] and c['neden'])
+            elif c['kb'] < 2: self.assertTrue(c['teyit'], c['t'])   # tek kaynaklı küme "teyit bekliyor" etiketi taşır
+        ops = [c['okan_puan'] for c in R['adaylar']]
+        self.assertEqual(ops, sorted(ops, reverse=True))
+
     def test_reels_aci_ve_guc(self):
         # her kartın açısı kısa ve yalnız başlık/özetteki sayıları içerir (özetler '70 bin TL rekor' dese de başlıkta yoksa 'Rekor' öneki gelmez)
-        for r in self.R['adaylar']:
+        for r in [x for x in self.R['adaylar'] if not x.get('secilmis')]:
             self.assertLessEqual(len(r['aci']), A.ACI_SINIR, r['aci']); self.assertIn(r['guc'], (1, 2, 3)); self.assertTrue(r['aci'].startswith(r['aci_etiket'] + ': '), r['aci'])
             for n in re.findall(r'\d+', r['aci']): self.assertIn(n, r['t'] + ' ' + r['ozet'], r['aci'])
             if 'rekor' not in r['t'].lower(): self.assertFalse(r['aci'].startswith(('Rekor', 'Kırılan eşik')), r['aci'])
@@ -808,8 +824,7 @@ class ReelsKaliteVeAdalet(unittest.TestCase):
             self.assertNotIn('siyaset', alanlar, ad)
             if 'spor' in alanlar:
                 self.assertIn(ad, SPOR_CEZA, ad)
-        self.assertEqual(A.REELS_TOPLAM, 40)
-        self.assertEqual(A.REELS_PROFIL, 15)
+        self.assertEqual(A.REELS_TOPLAM, 150)
 
 
 class ReelsR2Gerileme(unittest.TestCase):

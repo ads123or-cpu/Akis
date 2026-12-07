@@ -936,6 +936,15 @@ body.kat-var .kat-ray{box-shadow:0 0 0 1px var(--cz)}
  .haber-alani .akis-bar{margin-bottom:2px}
 }
 .rk-kop{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0}
+.op b{font-size:14px;font-weight:700}
+.rk-sec{border-left:3px solid var(--vr)}
+.rk-karne{margin:0 0 12px;padding:10px 14px;border:1px solid var(--cz);border-radius:12px;background:var(--yuz)}
+.rk-karne>summary{cursor:pointer;font-weight:600;font-size:14px;line-height:1.4}
+.rk-karne .kr{margin:6px 0}
+.rk-karne-iki{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:4px 20px;margin-top:8px}
+.rk-karne h4{margin:8px 0 2px;font-size:13px}
+.rk-karne ol{margin:0;padding-left:20px;font-size:13px;line-height:1.45}
+.rk-karne li{margin:2px 0;overflow-wrap:anywhere}
 /* ===== Okuma ayarları (tur10) ===== */
 :root{--oku-olcek:1;--oku-sa:1}
 html[data-yazi="-1"]{--oku-olcek:.94}
@@ -1643,7 +1652,7 @@ var KISI={piril:{ad:'Pırıl Cennet',kisa:'Pırıl'}};
 function kisiYukle(p){if(D.kisi[p])return Promise.resolve(D.kisi[p]);return getJ('kisisel/'+p).then(function(j){j.kumeler=j.kumeler.map(function(c){c.id='pc:'+c.id;c.kisi=p;return reg(c)});D.kisi[p]=j;return j})}
 
 /* ---------- durum ---------- */
-var S={sayfa:'',alan:'gundem',akisKaynak:'',alt:'',zaman:ayar.zaman,cok:ayar.cok,tr:ayar.dilSuz||'',dl:'',dalan:'',dsira:'onem',pdl:'',pkonu:'',psira:'onem',ptr:false,pkay:false,sira:ayar.sira,adet:40,pen:(['1','24','72'].indexOf(String(ayar.pen))>=0?String(ayar.pen):'6'),bsek:'',geo:'TR',tfil:'hepsi',urun:'',tur:'',dil:'',profil:'hepsi',ralt:'',radet:20,sos:'techturco',sosAlt:'',sosDil:'',sosCok:false,vtur:'',vdil:'',vgun:false,vkisa:false,vkanal:'',vadet:48,kdur:'',kq:'',kfil:'',kalan:'',ktip:'',kdil:'',konc:'',kalt:'',kgor:'grup',kadet:80,kSuzAcik:false,kAcik:{},sec:null,imlec:-1,geri:null,ver:0,suzAcik:false};
+var S={sayfa:'',alan:'gundem',akisKaynak:'',alt:'',zaman:ayar.zaman,cok:ayar.cok,tr:ayar.dilSuz||'',dl:'',dalan:'',dsira:'onem',pdl:'',pkonu:'',psira:'onem',ptr:false,pkay:false,sira:ayar.sira,adet:40,pen:(['1','24','72'].indexOf(String(ayar.pen))>=0?String(ayar.pen):'6'),bsek:'',geo:'TR',tfil:'hepsi',urun:'',tur:'',dil:'',profil:'hepsi',ralt:'',rkova:'',rsira:'puan',rkaynak:'',rteyit:false,radet:20,sos:'techturco',sosAlt:'',sosDil:'',sosCok:false,vtur:'',vdil:'',vgun:false,vkisa:false,vkanal:'',vadet:48,kdur:'',kq:'',kfil:'',kalan:'',ktip:'',kdil:'',konc:'',kalt:'',kgor:'grup',kadet:80,kSuzAcik:false,kAcik:{},sec:null,imlec:-1,geri:null,ver:0,suzAcik:false};
 /* Süzülmüş/sıralanmış liste önbelleği: veri sürümü + sayfa + süzgeç imzası + gizleme sayacı değişmedikçe yeniden hesaplanmaz.
    Seçim, okundu ve "daha fazla" adedi imzaya girmez. */
 var LB={};
@@ -1963,32 +1972,63 @@ function reelsKart(c){
   var cekim=c.cekim,asamalar=(cekim&&cekim.asamalar||[]).filter(function(a){return a.metin});
   var hooks=(c.hooklar||[]).filter(Boolean),acilis=asamalar.find(function(a){return a.baslik==='Açılış'});
   var hook=acilis?acilis.metin:hooks[0],digerHooks=cekim&&!cekim.alternatif?[]:hooks.filter(function(x){return x!==hook}).slice(0,2);
-  var pr=(c.profil||[]).map(function(p){return'<span class="et">'+esc((PROFIL.filter(function(x){return x[0]===p})[0]||[0,p])[1])+'</span>'}).join('');
-  return'<article class="rk'+(S.sec===c.id?' secili':'')+'" data-id="'+esc(c.id)+'"><div class="rk-u">'+gucEt(c.guc)+pr+(c.yabanci?'<span class="et vr">Türkçe kaynak bulunamadı</span>':'')+(cekim&&cekim.teyit?'<span class="et">Teyit gerekli</span>':'')+'<span class="num">'+c.kb+' kaynak · '+ago(c.son)+'</span>'+durumEt(c.id)+'</div>'+
+  var seck=!!c.secilmis,op=c.okan_puan,u=c.uyum&&typeof c.uyum==='object'?c.uyum:null;
+  if(seck&&c.acilis)hook=c.acilis;
+  var kv=(D.reels.kovalar||[]).filter(function(k){return k.k===c.kova})[0];
+  var bz=u&&u.benzer&&u.benzer[0],tr=c.acilis_turleri||[];
+  var ust='<div class="rk-u">'+(op!=null?'<span class="et op'+(op>=70?' vr':'')+'" title="Hesabına uyum %60 + editoryal puan %40. Tahmindir, viral garantisi değildir.">Okan puanı <b class="num">'+op+'</b></span>':'')+(kv?'<span class="et">'+esc(kv.ad)+'</span>':'')+
+    (seck?'<span class="et" title="Elle araştırılmış, kaynak bağlantılı konu">Araştırılmış</span>':'')+(c.yabanci&&!seck?'<span class="et vr">Türkçe kaynak bulunamadı</span>':'')+((c.teyit||(cekim&&cekim.teyit))?'<span class="et vr" title="Tek kaynak: yayından önce ikinci kaynakla doğrula">Teyit bekliyor</span>':'')+
+    '<span class="num">'+(seck?ago(c.son):c.kb+' kaynak · '+ago(c.son))+'</span>'+durumEt(c.id)+'</div>';
+  var baslikH=seck?'<h3 class="rk-t" dir="auto"><a href="'+esc(c.l)+'" target="_blank" rel="noopener">'+esc(c.t)+'</a></h3>':'<h3 class="rk-t" dir="auto"><a href="'+esc(secU(c.id))+'">'+vurgu(c.oneri_baslik||c.t)+'</a></h3>';
+  var ekBlok=(seck&&c.neden?'<p class="rk-neden" dir="auto"><b>Neden tutar:</b> '+esc(c.neden)+'</p>':'')+(seck&&c.risk?'<p class="rk-gor" dir="auto"><b>Risk:</b> '+esc(c.risk)+'</p>':'')+(seck&&c.orijinal?'<p class="rk-gor" dir="auto"><b>Orijinal:</b> '+esc(c.orijinal)+'</p>':'')+
+    (bz?'<p class="rk-gor" dir="auto"><b>Hesabında benzeri:</b> “'+esc(bz.t)+'” · '+izF(bz.iz)+' izlenme</p>':'');
+  var acilisH=tr.length?'<details><summary>Açılış türleri ('+tr.length+')</summary>'+tr.map(function(x){return'<p class="rk-gor" dir="auto"><b>'+esc(x.tur)+'</b><br>'+esc(x.ipucu)+'</p>'}).join('')+'</details>':'';
+  var uyumH=u?'<details><summary>Hesap uyumu '+u.puan+'/100</summary>'+(u.neden||[]).map(function(x){return'<p class="rk-gor" dir="auto">'+esc(x)+'</p>'}).join('')+(u.neden&&u.neden.length?'':'<p class="rk-gor">Bu konu hesabının geçmiş sınıflarından birine girmiyor; puan hesabın ortalamasına yakın.</p>')+'<p class="bilgi">Küçük örneklemde (hesapta '+((D.reels.hesap||{}).n||'?')+' Reels) korelasyondur, viral garantisi değildir.</p></details>':'';
+  return'<article class="rk'+(S.sec===c.id?' secili':'')+(seck?' rk-sec':'')+'" data-id="'+esc(c.id)+'">'+ust+
    (et||cekim?'<p class="rk-et">'+esc(cekim?cekim.format:et)+'</p>':'')+(aci&&aci!==et&&af&&!aciTekrar&&!c.yabanci&&aci.indexOf(' ')>0?'<p class="rk-aci" dir="auto">'+esc(aci)+'</p>':'')+
-   '<h3 class="rk-t" dir="auto"><a href="'+esc(secU(c.id))+'">'+vurgu(c.oneri_baslik||c.t)+'</a></h3>'+
+   baslikH+ekBlok+
    (c.carpici_ayrinti&&fold(c.t).indexOf(fold(c.carpici_ayrinti).replace(/[….!]+$/,'').trim())<0?'<p class="rk-ayr" dir="auto"><b>Ayrıntı:</b> '+esc(c.carpici_ayrinti)+'</p>':'')+
    (!asamalar.length&&c.gorsel_potansiyel?'<p class="rk-gor" dir="auto"><b>Çekim / görsel:</b> '+esc(c.gorsel_potansiyel)+'</p>':'')+
-   (hook&&fold(hook).replace(/[.!?… ]+$/,'')===fold(c.oneri_baslik||c.t).replace(/[.!?… ]+$/,'')?'<p class="rk-kop"><button type="button" class="dg" data-act="kop" data-v="'+esc(hook)+'">'+ik('kopya')+'Açılışı kopyala</button> <span class="bilgi">Açılış cümlesi başlıkla aynı</span></p>':hook?'<div class="hook"><span dir="auto">'+esc(hook)+'</span><button type="button" class="dg" data-act="kop" data-v="'+esc(hook)+'">'+ik('kopya')+'Açılışı kopyala</button></div>':c.yabanci&&c.l?'<p class="rk-gor"><a class="dg" href="'+esc(acU(c))+'" target="_blank" rel="noopener">'+ik('dis')+(cevrilir(c)?'Haberi Türkçe aç':'Kaynağı aç')+'</a></p>':'')+
-   '<div class="rk-ek">'+reelsPlan(asamalar)+
+   (hook&&fold(hook).replace(/[.!?… ]+$/,'')===fold(c.oneri_baslik||c.t).replace(/[.!?… ]+$/,'')?'<p class="rk-kop"><button type="button" class="dg" data-act="kop" data-v="'+esc(hook)+'">'+ik('kopya')+'Açılışı kopyala</button> <span class="bilgi">Açılış cümlesi başlıkla aynı</span></p>':hook?'<div class="hook"><span dir="auto">'+esc(hook)+'</span><button type="button" class="dg" data-act="kop" data-v="'+esc(hook)+'">'+ik('kopya')+'Açılışı kopyala</button></div>':(c.yabanci||seck)&&c.l?'<p class="rk-gor"><a class="dg" href="'+esc(acU(c))+'" target="_blank" rel="noopener">'+ik('dis')+(cevrilir(c)?'Haberi Türkçe aç':'Kaynağı aç')+'</a></p>':'')+
+   '<div class="rk-ek">'+acilisH+uyumH+reelsPlan(asamalar)+
    (cekim&&c.dogrulama?'<details><summary>Kaynak ve teyit</summary>'+(c.neden_gundemde?'<p class="rk-neden" dir="auto"><b>Neden şimdi:</b> '+esc(c.neden_gundemde)+'</p>':'')+'<p class="rk-gor" dir="auto">'+esc(c.dogrulama)+'</p>'+(c.risk||[]).map(function(r){return'<p class="rk-gor" dir="auto">'+esc(r)+'</p>'}).join('')+'<p><a href="'+esc(secU(c.id))+'">Haberin kaynaklarını aç</a></p></details>':'')+
    (digerHooks.length?'<details class="rk-hooks"><summary>Diğer kancalar ('+digerHooks.length+')</summary>'+digerHooks.map(function(x){return'<div class="hook" style="margin-top:6px"><span dir="auto">'+esc(x)+'</span><button type="button" class="dg" data-act="kop" data-v="'+esc(x)+'">'+ik('kopya')+'Kopyala</button></div>'}).join('')+'</details>':'')+
    '<details><summary>Puan ayrıntısı</summary>'+puanAyr(c)+'</details></div>'+
    (okx(c)?'<div class="rk-okx"><a class="dg" href="'+esc(okxReelsUrl(c))+'" target="_blank" rel="noopener">'+ik('reels')+'Reels şablonu</a><button type="button" class="dg" data-act="okxAc" data-id="'+esc(c.id)+'">'+ik('paylas')+'X’te aç</button></div>':'')+
    '<button type="button" class="ik-b kay-b'+(kayit[c.id]?' on':'')+'" data-act="kaydet" data-id="'+esc(c.id)+'" aria-pressed="'+!!kayit[c.id]+'" aria-label="Kaydet">'+ik('kayit')+'</button></article>';
 }
-function puanAyr(c){var h='<p class="bilgi" style="margin:6px 0">Editoryal puan '+Math.round(c.puan||0)+'/100 · kural tabanlı tahmindir, viral garantisi değildir.</p>';
-  if(c.kriter&&D.reels)h+=D.reels.kriterler.map(function(k){var v=c.kriter[k.k]||0;return'<div class="kr"><span>'+esc(k.ad)+'</span><i style="--w:'+(v*10)+'%"></i><span class="num">'+v+'</span></div>'}).join('');
+function izF(n){n=+n||0;return n>=1e6?(n/1e6).toFixed(1).replace('.',',')+' Mn':n>=1e4?Math.round(n/1e3)+' B':n>=1e3?(n/1e3).toFixed(1).replace('.',',')+' B':String(n)}
+function puanAyr(c){var u=c.uyum&&typeof c.uyum==='object'?c.uyum:null,h='<p class="bilgi" style="margin:6px 0">'+(c.okan_puan!=null&&u?'Okan puanı '+c.okan_puan+' = hesap uyumu '+u.puan+' (%60) + editoryal ≈'+Math.round((c.okan_puan-.6*u.puan)/.4)+' (%40). ':'Editoryal puan '+Math.round(c.puan||0)+'/100. ')+'Kural tabanlı tahmindir, viral garantisi değildir.</p>';
+  if(c.kriter&&Object.keys(c.kriter).length&&D.reels)h+=D.reels.kriterler.map(function(k){var v=c.kriter[k.k]||0;return'<div class="kr"><span>'+esc(k.ad)+'</span><i style="--w:'+(v*10)+'%"></i><span class="num">'+v+'</span></div>'}).join('');
   if((c.ceza||[]).length)h+='<p class="bilgi">Ceza: '+c.ceza.map(esc).join(', ')+'</p>';return h}
+function reelsKarne(hs){
+  if(!hs||!hs.n)return'';
+  var mx=Math.max.apply(null,(hs.siniflar||[]).map(function(x){return x.carpan}).concat([1.5]));
+  var sn=(hs.siniflar||[]).map(function(x){return'<div class="kr" title="'+esc(x.ad)+': '+x.n+' video, '+x.tutan+' tanesi 50 B+, medyan '+izF(x.medyan)+'"><span>'+esc(x.ad)+' <small class="num">'+x.tutan+'/'+x.n+'</small></span><i style="--w:'+Math.round(Math.min(100,x.carpan/mx*100))+'%"></i><span class="num">×'+String(x.carpan).replace('.',',')+'</span></div>'}).join('');
+  var li=function(a){return a.map(function(v){return'<li><span dir="auto">'+esc(v.t)+'</span> <span class="num">'+izF(v.iz)+'</span></li>'}).join('')};
+  return'<details class="rk-karne"><summary>Hesap karnesi · @okangulesofficial · '+hs.n+' Reels · medyan '+izF(hs.medyan)+' · '+hs.tutan+' tanesi 50 B+</summary>'+
+    '<p class="bilgi">Sınıf çarpanı: o konudaki videoların 50 B+ izlenme oranı ÷ hesabın genel oranı (küçük örnekte genele çekilir). Okan puanının %60’ı buradan gelir.</p>'+sn+
+    '<div class="rk-karne-iki"><div><h4>En çok izlenen</h4><ol>'+li((hs.en_iyi||[]).slice(0,5))+'</ol></div><div><h4>En az izlenen</h4><ol>'+li((hs.en_zayif||[]).slice(0,5))+'</ol></div></div>'+
+    '<p class="bilgi">Kaynak: '+esc(hs.kaynak||'')+'. Küçük örneklem; korelasyondur, nedensellik ya da viral garantisi değildir.</p></details>';
+}
 function sayfaReels(){
   var j=D.reels;
   if(!j){yukleCiz(reelsYukle(),'reels');return'<div class="sayfa">'+iskelet(8)+'</div>'}
-  var h='<div class="sayfa genis reels-masa"><div class="bas"><div><h1>Reels fikirleri</h1><p>Açılış metni, çekim planı ve kaynaklar</p></div></div>';
-  h+='<div class="arac"><span class="seg" role="group" aria-label="Profil">'+PROFIL.map(function(p){var on=S.profil===p[0];return'<button type="button" data-act="profil" data-v="'+p[0]+'" class="'+(on?'on':'')+'" aria-pressed="'+on+'">'+p[1]+'</button>'}).join('')+'</span></div>';
-  h+='<div class="serit" role="group" aria-label="Konu"><button type="button" class="cip'+(!S.ralt?' on':'')+'" data-act="ralt" data-v="">Tüm konular</button>'+Object.keys(RALT).map(function(k){return'<button type="button" class="cip'+(S.ralt===k?' on':'')+'" data-act="ralt" data-v="'+k+'">'+RALT[k]+'</button>'}).join('')+'</div>';
-  var l=onbellek('reels',[S.profil,S.ralt].join(','),function(){return j.adaylar.filter(function(c){return!gizli[c.id]&&(S.profil==='hepsi'||(c.profil||[]).indexOf(S.profil)>=0)&&(!S.ralt||(S.ralt==='yabanci'?c.yabanci:S.ralt==='viral'?(c.kriter||{}).viral>=6:(c.ral||[]).indexOf(S.ralt)>=0))}).slice(0,40)});
-  h+=l.length?'<div class="rk-liste">'+l.slice(0,S.radet).map(reelsKart).join('')+'</div>':'<div class="bosluk">Bu süzgeçte aday yok.'+(S.profil!=='hepsi'||S.ralt?'<div class="bosluk-eylem"><button type="button" class="dg" data-act="reelsSifirla">Süzgeçleri sıfırla</button></div>':'')+'</div>';
+  var hn=j.huni||{},kvs=j.kovalar||[];
+  var h='<div class="sayfa genis reels-masa"><div class="bas"><div><h1>Reels fikirleri</h1><p>Hesabına uyum puanıyla sıralı: yerli ve yabancı, araştırılmış ve haberden gelen konular</p></div></div>';
+  h+=reelsKarne(j.hesap);
+  var say={'':0};kvs.forEach(function(k){say[k.k]=0});
+  j.adaylar.forEach(function(c){if(gizli[c.id])return;if(S.rkaynak==='sec'&&!c.secilmis||S.rkaynak==='kume'&&c.secilmis)return;if(S.rteyit&&c.teyit)return;say['']++;if(say[c.kova]!=null)say[c.kova]++});
+  h+='<div class="serit" role="group" aria-label="Kova"><button type="button" class="cip'+(!S.rkova?' on':'')+'" data-act="rkova" data-v="">Tümü <small class="num">'+say['']+'</small></button>'+kvs.map(function(k){return'<button type="button" class="cip'+(S.rkova===k.k?' on':'')+'" data-act="rkova" data-v="'+esc(k.k)+'" title="'+esc(k.aciklama||'')+'">'+esc(k.ad)+' <small class="num">'+say[k.k]+'</small></button>'}).join('')+'</div>';
+  h+='<div class="arac"><span class="seg" role="group" aria-label="Kaynak"><button type="button" data-act="rkaynak" data-v="" class="'+(!S.rkaynak?'on':'')+'">Hepsi</button><button type="button" data-act="rkaynak" data-v="sec" class="'+(S.rkaynak==='sec'?'on':'')+'">Araştırılmış</button><button type="button" data-act="rkaynak" data-v="kume" class="'+(S.rkaynak==='kume'?'on':'')+'">Haber kümeleri</button></span>'+
+    '<span class="seg" role="group" aria-label="Sıra"><button type="button" data-act="rsira" data-v="puan" class="'+(S.rsira==='puan'?'on':'')+'">Okan puanı</button><button type="button" data-act="rsira" data-v="yeni" class="'+(S.rsira==='yeni'?'on':'')+'">En yeni</button></span>'+
+    '<button type="button" class="cip'+(S.rteyit?' on':'')+'" data-act="rteyit" aria-pressed="'+S.rteyit+'">Tek kaynaklıyı gizle</button></div>';
+  var l=onbellek('reels',[S.rkova,S.rsira,S.rkaynak,S.rteyit].join(','),function(){var r=j.adaylar.filter(function(c){return!gizli[c.id]&&(!S.rkova||c.kova===S.rkova)&&!(S.rkaynak==='sec'&&!c.secilmis)&&!(S.rkaynak==='kume'&&c.secilmis)&&!(S.rteyit&&c.teyit)});
+    r.sort(S.rsira==='yeni'?function(a,b){return b.son-a.son}:function(a,b){return(b.okan_puan||0)-(a.okan_puan||0)||b.son-a.son});return r});
+  h+=l.length?'<div class="rk-liste">'+l.slice(0,S.radet).map(reelsKart).join('')+'</div>':'<div class="bosluk">Bu süzgeçte aday yok.'+(S.rkova||S.rkaynak||S.rteyit?'<div class="bosluk-eylem"><button type="button" class="dg" data-act="reelsSifirla">Süzgeçleri sıfırla</button></div>':'')+'</div>';
   h+=dahaD(l.length-S.radet,'rdaha');
+  if(hn.kume)h+='<p class="bilgi" style="margin-top:22px">Süzgeç: '+hn.kume.toLocaleString('tr-TR')+' haber kümesi → son 72 saatte '+(hn['72sa']||0).toLocaleString('tr-TR')+' → ele takılmayan ve hesabına uyan '+(hn.aday||0)+' aday'+(j.adaylar.some(function(c){return c.secilmis})?' + elle araştırılmış konular (14 gün sonra düşer)':'')+'.</p>';
+  if(j.not_)h+='<p class="bilgi">'+esc(j.not_)+'</p>';
   return h+'</div>';
 }
 /* Videolar: kanalların YouTube videoları; kart videonun kendi sayfasını açar (içerik hakları kanallara aittir) */
@@ -2557,7 +2597,11 @@ document.addEventListener('click',function(e){
   case'guncSifirla':S.urun='';S.tur='';S.dil='';S.adet=40;S._anahtar=rotaAnahtar();history.replaceState(history.state,'','#/guncelleme');sayfaCiz();break;
   case'profil':S.profil=v;S.radet=20;sayfaCiz();break;
   case'ralt':S.ralt=v;S.radet=20;sayfaCiz();break;
-  case'reelsSifirla':S.profil='hepsi';S.ralt='';S.radet=20;sayfaCiz();break;
+  case'rkova':S.rkova=v;S.radet=20;sayfaCiz();break;
+  case'rsira':S.rsira=v;S.radet=20;sayfaCiz();break;
+  case'rkaynak':S.rkaynak=v;S.radet=20;sayfaCiz();break;
+  case'rteyit':S.rteyit=!S.rteyit;S.radet=20;sayfaCiz();break;
+  case'reelsSifirla':S.profil='hepsi';S.ralt='';S.rkova='';S.rkaynak='';S.rteyit=false;S.radet=20;sayfaCiz();break;
   case'vtur':S.vtur=v;S.vadet=48;sayfaCiz();break;
   case'vdil':S.vdil=v;S.vadet=48;sayfaCiz();break;
   case'vgun':S.vgun=!S.vgun;S.vadet=48;sayfaCiz();break;

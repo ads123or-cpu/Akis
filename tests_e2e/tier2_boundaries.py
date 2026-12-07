@@ -863,7 +863,7 @@ def test_e8_bva_lira_yuzde_hook_regex(ctx):
 def test_e8_bva_hook_conciseness(ctx):
     r = load_json('site/data/reels.json')
     too_long = []
-    for c in r['adaylar']:
+    for c in (x for x in r['adaylar'] if not x.get('secilmis')):  # araştırılmış konuların hooklar/aci alanı yok; kendi alanları ayrı denetlenir (E8_T1_03)
         if not c['hooklar']:
             continue
         h0 = c['hooklar'][0].strip()
@@ -876,11 +876,11 @@ def test_e8_bva_hook_conciseness(ctx):
 @e2e_test('E8_T2_03', 2, 'E8', 'Foreign-only items flag yabanci=True and kb<2 carries verification/risk warnings')
 def test_e8_bva_foreign_and_single_source_warnings(ctx):
     r = load_json('site/data/reels.json')
-    for c in r['adaylar']:
+    for c in (x for x in r['adaylar'] if not x.get('secilmis')):  # araştırılmış konuların hooklar/aci alanı yok; kendi alanları ayrı denetlenir (E8_T1_03)
         if c.get('yabanci'):
             assert c.get('dil') != 'tr' or c.get('turk_onemi'), f'Inconsistent yabanci flag on {c["id"]}'
         if c.get('kb', 0) < 2:
-            dog = c.get('dogrulama', '').lower()
+            dog = c.get('dogrulama', '').replace('I', 'ı').replace('İ', 'i').lower()   # Türkçe büyük harf: 'DOĞRULANMADI'
             risk_blob = ' '.join(c.get('risk', [])).lower()
             assert ('doğrulanmadı' in dog or 'resmî' in dog) and ('tek kaynak' in risk_blob or 'ikinci kaynak' in risk_blob), (
                 f"kb<2 card missing warning on {c['id']}: dog={c.get('dogrulama')!r} risk={c.get('risk')}"
@@ -891,7 +891,7 @@ def test_e8_bva_foreign_and_single_source_warnings(ctx):
 def test_e8_bva_aci_discipline(ctx):
     r = load_json('site/data/reels.json')
     orphan_rx = re.compile(r'\b(\d[\d.,]*|yüzde|bin|milyon|milyar)…$')
-    for c in r['adaylar']:
+    for c in (x for x in r['adaylar'] if not x.get('secilmis')):  # araştırılmış konuların hooklar/aci alanı yok; kendi alanları ayrı denetlenir (E8_T1_03)
         aci = c['aci']
         assert len(aci) <= 90, f'aci > 90 chars ({len(aci)}): {aci!r}'
         assert aci.startswith(c['aci_etiket'] + ': '), f"aci does not start with aci_etiket: {aci!r}"

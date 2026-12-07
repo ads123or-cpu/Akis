@@ -946,11 +946,26 @@ def test_e7_repo_boundary(ctx):
 # E8: Reels Quality, Hooks, Scoring Fairness & Disclaimers (5 tests)
 # ============================================================================
 
-@e2e_test('E8_T1_01', 1, 'E8', 'reels.json schema, total/profile caps, weights=100, required card fields')
+@e2e_test('E8_T1_01', 1, 'E8', 'reels.json v3 schema: kovalar, hesap, total/kova caps, weights=100, required card fields')
 def test_e8_reels_schema(ctx):
     r = load_json('site/data/reels.json')
-    adaylar = r['adaylar']
-    assert 0 < len(adaylar) <= 40, f'Expected 1..40 adaylar, got {len(adaylar)}'
+    tum = r['adaylar']
+    assert 0 < len(tum) <= 150 + 150, f'Expected 1..300 adaylar, got {len(tum)}'   # 150 küme + araştırılmış konular
+    assert [k['k'] for k in r['kovalar']] == ['yerli_cep', 'panik', 'yabanci', 'gundem'], r['kovalar']
+    assert r['hesap']['n'] > 50 and 'Instagram' in r['hesap']['kaynak'], r['hesap'].get('kaynak')
+    kova_say = {}
+    for c in tum:
+        for k in ('id', 't', 'kova', 'okan_puan', 'uyum', 'yerli', 'teyit', 'acilis_turleri'):
+            assert k in c, f"Reels card {c.get('id')} missing v3 field {k}"
+        assert 0 <= c['okan_puan'] <= 100, c['id']
+        kova_say[c['kova']] = kova_say.get(c['kova'], 0) + 1
+        if c.get('secilmis'):
+            assert c['l'].startswith('http') and c['neden'] and c['risk'], f"Araştırılmış konu kaynak/neden/risk eksik: {c['t']}"
+    assert [k['say'] for k in r['kovalar']] == [kova_say.get(k['k'], 0) for k in r['kovalar']], 'kova sayaçları kartlarla uyuşmuyor'
+    ops = [c['okan_puan'] for c in tum]
+    assert ops == sorted(ops, reverse=True), 'adaylar Okan puanına göre sıralı değil'
+    adaylar = [c for c in tum if not c.get('secilmis')]
+    assert adaylar, 'haber kümesi adayı yok'
     prof_counts = {}
     req_fields = {
         'id', 't', 'oneri_baslik', 'ozet', 'neden_gundemde', 'carpici_ayrinti',
@@ -965,7 +980,6 @@ def test_e8_reels_schema(ctx):
         assert c['guc'] in (1, 2, 3), f"Invalid guc on {c['id']}: {c['guc']}"
         for p in c['profil']:
             prof_counts[p] = prof_counts.get(p, 0) + 1
-    assert max(prof_counts.values()) <= 15, f'Profile cap > 15 exceeded: {prof_counts}'
     assert sum(k['w'] for k in r['kriterler']) == 100, 'Reels criteria weights do not sum to 100'
 
 
@@ -997,6 +1011,10 @@ def test_e8_no_question_hooks_or_filler(ctx):
                 q_hooks.append((c['id'], hs))
             if filler_rx.search(hs):
                 filler_hooks.append((c['id'], hs))
+    for c in r['adaylar']:
+        if c.get('secilmis') and c.get('acilis'):
+            if '?' in c['acilis']: q_hooks.append((c['id'], c['acilis']))
+            if filler_rx.search(c['acilis']): filler_hooks.append((c['id'], c['acilis']))
     assert not q_hooks, f'Found {len(q_hooks)} question hooks (forbidden by SENARYO.md), e.g.: {q_hooks[:3]}'
     assert not filler_hooks, f'Found forbidden filler in hooks: {filler_hooks[:3]}'
 
@@ -1052,14 +1070,12 @@ def test_e8_no_junk_misclassification_or_kb1_crowding(ctx):
     junk_leaks = [c['t'] for c in adaylar if junk_rx.search(c.get('t', ''))]
     assert not junk_leaks, f'Junk lottery/tax/SEO items leaked into Reels: {junk_leaks}'
 
-    kb1_non_official = [
+    # v3: tek kaynaklı küme elenmez ama 'teyit bekliyor' etiketi taşımak zorundadır (resmî kaynak hariç)
+    kb1_etiketsiz = [
         c for c in adaylar
-        if c.get('kb', 0) <= 1 and 'resmî kaynaktan' not in (c.get('dogrulama') or '').lower()
+        if not c.get('secilmis') and c.get('kb', 0) <= 1 and not c.get('teyit') and 'resmî kaynaktan' not in (c.get('dogrulama') or '').lower()
     ]
-    assert len(kb1_non_official) <= 2, (
-        f'Too many kb==1 non-official items ({len(kb1_non_official)}/{len(adaylar)}) in Reels: '
-        f"{[c['t'][:50] for c in kb1_non_official]}"
-    )
+    assert not kb1_etiketsiz, f"Tek kaynaklı ama teyit etiketsiz kartlar: {[c['t'][:50] for c in kb1_etiketsiz]}"
 
 
 @e2e_test('E5_T1_06', 1, 'E5', 'Akış summary opens inline with sharing in standard and Okan profiles')

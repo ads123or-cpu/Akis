@@ -1,0 +1,2238 @@
+[
+ {
+  "id": "snopes",
+  "name": "Snopes",
+  "lang": "en",
+  "cat": "viral",
+  "url": "https://www.snopes.com/feed/",
+  "plat": "web",
+  "calisma": "gundem",
+  "tip": "dogrulama",
+  "ulke": "US",
+  "oncelik": 3,
+  "nitelik": [
+   "dogrulama"
+  ],
+  "oneri": "ekle",
+  "tur": "rss",
+  "test": {
+   "tarih": "2026-12-07",
+   "kod": 200,
+   "ms": 325,
+   "bayt": 25573,
+   "n": 20,
+   "n_tarihli": 20,
+   "son_haber": "2026-12-07T00:00:00+00:00",
+   "son_gun": 0,
+   "ornek": [
+    "Did Trump sign executive order banning word 'Epstein'?",
+    "Snopes' holiday playlist: Fact-checking claims about Christmas tunes",
+    "What's in new Bigfoot files released by US government?"
+   ]
+  },
+  "zaten_kayitli": null,
+  "aktif": true,
+  "sinyal_alani": "Yok (viral sinyali başlığın kendisi: yaygın iddia/sahte video)",
+  "hiz_riski": "Düşük; 20 öğe, 308 ms",
+  "oneri_notu": "Yaygın dolaşan iddiaları çürütüyor; \"gerçek mi?\" Reels konusu. Siyasi ABD ağırlıklı, süzgeç gerekir.",
+  "dogrulama": {
+   "durum": "gecti",
+   "tarih": "2026-12-07",
+   "n": 20,
+   "ms": 325
+  }
+ },
+ {
+  "id": "leadstories",
+  "name": "Lead Stories",
+  "lang": "en",
+  "cat": "viral",
+  "url": "https://leadstories.com/atom.xml",
+  "plat": "web",
+  "calisma": "gundem",
+  "tip": "dogrulama",
+  "ulke": "US",
+  "oncelik": 3,
+  "nitelik": [
+   "dogrulama"
+  ],
+  "oneri": "ekle",
+  "tur": "rss",
+  "test": {
+   "tarih": "2026-12-07",
+   "kod": 200,
+   "ms": 483,
+   "bayt": 148764,
+   "n": 15,
+   "n_tarihli": 15,
+   "son_haber": "2026-12-04T22:29:07+00:00",
+   "son_gun": 2,
+   "ornek": [
+    "Fact Check: FAKE Image That Shows Nick Fuentes Getting Ground Beef Thrown At Him Outside R",
+    "Fact Check: NO Evidence FBI Raided Ilhan Omar's Home, Found Thousands Of Pre-Filled Minnes",
+    "Fact Check: Trump Did NOT Write Post Describing Warren Buffett As 'Wasted Life And Support"
+   ]
+  },
+  "zaten_kayitli": null,
+  "aktif": true,
+  "sinyal_alani": "Yok",
+  "hiz_riski": "Düşük; 15 öğe, 440 ms",
+  "oneri_notu": "Yapay zekâyla üretilmiş sahte ünlü/olay videolarını (ör. 04.12.2026) çürütüyor; TR'de de aynı kalıp dolaşır. ABD siyaseti çok.",
+  "dogrulama": {
+   "durum": "gecti",
+   "tarih": "2026-12-07",
+   "n": 15,
+   "ms": 483
+  }
+ },
+ {
+  "id": "fullfact",
+  "name": "Full Fact",
+  "lang": "en",
+  "cat": "viral",
+  "url": "https://fullfact.org/feed/all/",
+  "plat": "web",
+  "calisma": "gundem",
+  "tip": "dogrulama",
+  "ulke": "GB",
+  "oncelik": 3,
+  "nitelik": [
+   "dogrulama"
+  ],
+  "oneri": "ekle",
+  "tur": "rss",
+  "test": {
+   "tarih": "2026-12-07",
+   "kod": 200,
+   "ms": 749,
+   "bayt": 5360,
+   "n": 10,
+   "n_tarihli": 10,
+   "son_haber": "2026-12-04T16:45:25+00:00",
+   "son_gun": 2,
+   "ornek": [
+    "Health minister was wrong to claim the Conservatives didn’t produce an NHS workforce plan",
+    "Clip shared as recent LA earthquake footage is from 2024 Taiwan earthquake",
+    "There is no £500 winter fuel allowance for MPs"
+   ]
+  },
+  "zaten_kayitli": null,
+  "aktif": true,
+  "sinyal_alani": "Yok",
+  "hiz_riski": "Düşük; 10 öğe, 897 ms",
+  "oneri_notu": "Yanlış etiketli deprem/olay videosu kalıbı (Teyit ile aynı) ve sağlık iddiaları. İngiltere siyaseti süzülmeli.",
+  "dogrulama": {
+   "durum": "gecti",
+   "tarih": "2026-12-07",
+   "n": 10,
+   "ms": 749
+  }
+ },
+ {
+  "id": "politifact",
+  "name": "PolitiFact",
+  "lang": "en",
+  "cat": "viral",
+  "url": "https://politifact.com/feed/",
+  "plat": "web",
+  "calisma": "gundem",
+  "tip": "dogrulama",
+  "ulke": "US",
+  "oncelik": 3,
+  "nitelik": [
+   "dogrulama"
+  ],
+  "oneri": "ekle",
+  "tur": "rss",
+  "test": {
+   "tarih": "2026-12-07",
+   "kod": 200,
+   "ms": 728,
+   "bayt": 108589,
+   "n": 10,
+   "n_tarihli": 10,
+   "son_haber": "2026-12-04T18:04:21+00:00",
+   "son_gun": 2,
+   "ornek": [
+    "Do red light therapy face masks actually work?",
+    "Do adults need another measles vaccine? When was the vaccine less effective? Measles vacci",
+    "Un químico popular que mata malas hierbas, ¿causa cáncer?"
+   ]
+  },
+  "zaten_kayitli": null,
+  "aktif": true,
+  "sinyal_alani": "Yok",
+  "hiz_riski": "Düşük; 10 öğe, 431 ms (www. adresi 404 verdi, www'suz adres çalışıyor)",
+  "oneri_notu": "Sağlık/ürün iddiaları (glifosat, kırmızı ışık maskesi, kızamık aşısı) var; İspanyolca öğeler de karışık geliyor.",
+  "dogrulama": {
+   "durum": "gecti",
+   "tarih": "2026-12-07",
+   "n": 10,
+   "ms": 728
+  }
+ },
+ {
+  "id": "dogrulukpayi",
+  "name": "Doğruluk Payı",
+  "lang": "tr",
+  "cat": "tr",
+  "url": "https://www.dogrulukpayi.com/rss.xml",
+  "plat": "web",
+  "calisma": "gundem",
+  "tip": "dogrulama",
+  "ulke": "TR",
+  "oncelik": 3,
+  "nitelik": [
+   "dogrulama"
+  ],
+  "oneri": "ekle",
+  "tur": "rss",
+  "test": {
+   "tarih": "2026-12-07",
+   "kod": 200,
+   "ms": 334,
+   "bayt": 8804,
+   "n": 12,
+   "n_tarihli": 12,
+   "son_haber": "2026-12-04T14:09:28+00:00",
+   "son_gun": 2,
+   "ornek": [
+    "Video Ben Carroll’ın Seçim Gecesi Makyajla Konuştuğunu mu Gösteriyor?",
+    "Dünyanın Dokuz Gezegensel Sınırından Yedisi Aşıldı",
+    "İspanya’da Polise Saldıran Bir Göçmenin Kurşunlanarak Öldürüldüğü İddiası Doğru mu?"
+   ]
+  },
+  "zaten_kayitli": null,
+  "aktif": true,
+  "sinyal_alani": "Yok",
+  "hiz_riski": "Düşük; 12 öğe, 164 ms (/feed ve /rss 404; doğru adres /rss.xml)",
+  "oneri_notu": "Türkçe doğrulama; yurt dışı kaynaklı viral videoları da çürütüyor (LA seli, Arnavutluk videosu). Teyit zaten ekli, ikisi çakışabilir.",
+  "dogrulama": {
+   "durum": "gecti",
+   "tarih": "2026-12-07",
+   "n": 12,
+   "ms": 334
+  }
+ },
+ {
+  "id": "malumatfurus",
+  "name": "Malumatfuruş",
+  "lang": "tr",
+  "cat": "tr",
+  "url": "https://www.malumatfurus.org/feed/",
+  "plat": "web",
+  "calisma": "gundem",
+  "tip": "dogrulama",
+  "ulke": "TR",
+  "oncelik": 3,
+  "nitelik": [
+   "dogrulama"
+  ],
+  "oneri": "ekle",
+  "tur": "rss",
+  "test": {
+   "tarih": "2026-12-07",
+   "kod": 200,
+   "ms": 365,
+   "bayt": 32033,
+   "n": 20,
+   "n_tarihli": 20,
+   "son_haber": "2026-12-06T10:31:17+00:00",
+   "son_gun": 0,
+   "ornek": [
+    "Kars Kız Öğretmen Okulu Öğrencilerinin 19 Mayıs Gençlik ve Spor Bayramı Töreninden Fotoğra",
+    "Osmanlı Döneminden Kaldığı Sanılan “Diş Ağrısına Yol Açan Cin / Şeytan” Çizimleri",
+    "Yeni Parti Binasına Asılan “Ekrem İmamoğlu” Pankartı"
+   ]
+  },
+  "zaten_kayitli": null,
+  "aktif": true,
+  "sinyal_alani": "Yok (comments alanı hep 0)",
+  "hiz_riski": "Düşük; 20 öğe, 460 ms",
+  "oneri_notu": "Türkçe sahte/yanlış iddia arşivi; \"diş ağrısı cin çizimi\", \"buz tutan cama sıcak su\" gibi günlük hayat konuları.",
+  "dogrulama": {
+   "durum": "gecti",
+   "tarih": "2026-12-07",
+   "n": 20,
+   "ms": 365
+  }
+ },
+ {
+  "id": "afp-factcheck",
+  "name": "AFP Fact Check",
+  "lang": "en",
+  "cat": "viral",
+  "url": "https://factcheck.afp.com/rss.xml",
+  "plat": "web",
+  "calisma": "gundem",
+  "tip": "dogrulama",
+  "ulke": "FR",
+  "oncelik": 3,
+  "nitelik": [
+   "dogrulama"
+  ],
+  "oneri": "ekleme",
+  "tur": "rss",
+  "test": {
+   "tarih": "2026-12-07",
+   "kod": 403,
+   "hata": "HTTP Error 403: Forbidden",
+   "ms": 265
+  },
+  "zaten_kayitli": null,
+  "aktif": false,
+  "sinyal_alani": "Yok",
+  "hiz_riski": "Engelli: 403 Access Denied (yerelden)",
+  "oneri_notu": "Bot engeli var; aşmaya çalışılmadı."
+ },
+ {
+  "id": "checkyourfact",
+  "name": "Check Your Fact (Daily Caller)",
+  "lang": "en",
+  "cat": "viral",
+  "url": "https://checkyourfact.com/feed/",
+  "plat": "web",
+  "calisma": "gundem",
+  "tip": "dogrulama",
+  "ulke": "US",
+  "oncelik": 3,
+  "nitelik": [
+   "dogrulama"
+  ],
+  "oneri": "ekleme",
+  "tur": "rss",
+  "test": {
+   "tarih": "2026-12-07",
+   "kod": 200,
+   "ms": 1079,
+   "bayt": 179256,
+   "n": 25,
+   "n_tarihli": 25,
+   "son_haber": "2026-12-07T01:26:35+00:00",
+   "son_gun": 0,
+   "ornek": [
+    "Pentagon Draws Fire Over Move To Shelve ‘Friendly Fire’ After Probe Links Term To Downed U",
+    "Rep Lauren Boebert Calls It Quits, Won’t Seek Reelection",
+    "House China Chair Says Nvidia CEO ‘Didn’t Tell Us The Whole Truth’"
+   ]
+  },
+  "zaten_kayitli": null,
+  "aktif": false,
+  "sinyal_alani": "Yok",
+  "hiz_riski": "Düşük; 25 öğe",
+  "oneri_notu": "Akışta doğrulama dışı partizan haber ağırlıklı (Schumer, Boebert vb.); Snopes/Lead Stories yeterli."
+ },
+ {
+  "id": "nyt-mostshared",
+  "name": "NYT En Çok Paylaşılan",
+  "lang": "en",
+  "cat": "viral",
+  "url": "https://rss.nytimes.com/services/xml/rss/nyt/MostShared.xml",
+  "plat": "web",
+  "calisma": "gundem",
+  "tip": "topluluk/trend",
+  "ulke": "US",
+  "oncelik": 3,
+  "nitelik": [
+   "topluluk",
+   "erken-sinyal"
+  ],
+  "oneri": "ekle",
+  "tur": "rss",
+  "test": {
+   "tarih": "2026-12-07",
+   "kod": 200,
+   "ms": 1484,
+   "bayt": 41333,
+   "n": 20,
+   "n_tarihli": 20,
+   "son_haber": "2026-12-06T20:34:44+00:00",
+   "son_gun": 0,
+   "ornek": [
+    "Chuck Schumer, Senate Democratic Leader, Won’t Seek Re-Election in 2028, Ending a Nearly H",
+    "The Last Thing the Supreme Court Needs Is a Cold War",
+    "El Niño Is Weakening a Key Natural Defense Against Warming"
+   ]
+  },
+  "zaten_kayitli": null,
+  "aktif": true,
+  "sinyal_alani": "Sıra = popülerlik sırası; sayı yok (sıra feed sırasından çıkarım, doğrulanmadı)",
+  "hiz_riski": "Düşük; 20 öğe, 381 ms",
+  "oneri_notu": "Dünya genelinde paylaşılan hikâyeler (ör. 55+ yaş barı, Texas zehirli emisyon). Fikir yazıları karışık; opinion süzgeci gerekir.",
+  "dogrulama": {
+   "durum": "gecti",
+   "tarih": "2026-12-07",
+   "n": 20,
+   "ms": 1484
+  }
+ },
+ {
+  "id": "nyt-mostemailed",
+  "name": "NYT En Çok E-postalanan",
+  "lang": "en",
+  "cat": "cool",
+  "url": "https://rss.nytimes.com/services/xml/rss/nyt/MostEmailed.xml",
+  "plat": "web",
+  "calisma": "eglence",
+  "tip": "topluluk/trend",
+  "ulke": "US",
+  "oncelik": 3,
+  "nitelik": [
+   "topluluk"
+  ],
+  "oneri": "ekle",
+  "tur": "rss",
+  "test": {
+   "tarih": "2026-12-07",
+   "kod": 200,
+   "ms": 1250,
+   "bayt": 40622,
+   "n": 19,
+   "n_tarihli": 19,
+   "son_haber": "2026-12-06T20:30:16+00:00",
+   "son_gun": 0,
+   "ornek": [
+    "After Four Messy Years, Kohl’s Finally Picks Up the Clutter",
+    "For Trump, Bipartisan Eruption Over Huang Underscores Painful New Reality",
+    "The Last Thing the Supreme Court Needs Is a Cold War"
+   ]
+  },
+  "zaten_kayitli": null,
+  "aktif": true,
+  "sinyal_alani": "Sıra = popülerlik sırası; sayı yok",
+  "hiz_riski": "Düşük; 19 öğe, 234 ms",
+  "oneri_notu": "Yaşam/ilginç ağırlıklı (Uncrustables paniği, 10 dk karın antrenmanı); \"insan hikâyesi\" için iyi.",
+  "dogrulama": {
+   "durum": "gecti",
+   "tarih": "2026-12-07",
+   "n": 19,
+   "ms": 1250
+  }
+ },
+ {
+  "id": "nyt-mostviewed",
+  "name": "NYT En Çok Okunan",
+  "lang": "en",
+  "cat": "viral",
+  "url": "https://rss.nytimes.com/services/xml/rss/nyt/MostViewed.xml",
+  "plat": "web",
+  "calisma": "gundem",
+  "tip": "topluluk/trend",
+  "ulke": "US",
+  "oncelik": 3,
+  "nitelik": [
+   "topluluk"
+  ],
+  "oneri": "ekle",
+  "tur": "rss",
+  "test": {
+   "tarih": "2026-12-07",
+   "kod": 200,
+   "ms": 1207,
+   "bayt": 43752,
+   "n": 19,
+   "n_tarihli": 19,
+   "son_haber": "2026-12-06T16:33:32+00:00",
+   "son_gun": 0,
+   "ornek": [
+    "Nidal Hasan, Fort Hood Shooter, Is Executed by Firing Squad",
+    "Man Dies A Week After Subway Attack, Family Says",
+    "The Key Moment in Jensen Huang’s Senate Testimony"
+   ]
+  },
+  "zaten_kayitli": null,
+  "aktif": true,
+  "sinyal_alani": "Sıra = popülerlik sırası; sayı yok",
+  "hiz_riski": "Düşük; 19 öğe, 1196 ms",
+  "oneri_notu": "Ölüm ilanı ve ABD siyaseti ağır basıyor (Caine, Hasan, Schumer); yalnız gündem sinyali olarak.",
+  "dogrulama": {
+   "durum": "gecti",
+   "tarih": "2026-12-07",
+   "n": 19,
+   "ms": 1207
+  }
+ },
+ {
+  "id": "guardian-mostviewed",
+  "name": "Guardian En Çok Okunan",
+  "lang": "en",
+  "cat": "viral",
+  "url": "https://www.theguardian.com/most-viewed/rss",
+  "plat": "web",
+  "calisma": "gundem",
+  "tip": "topluluk/trend",
+  "ulke": "GB",
+  "oncelik": 3,
+  "nitelik": [
+   "topluluk"
+  ],
+  "oneri": "ekleme",
+  "tur": "rss",
+  "test": {
+   "tarih": "2026-12-07",
+   "kod": 200,
+   "ms": 1267,
+   "bayt": 467827,
+   "n": 25,
+   "n_tarihli": 25,
+   "son_haber": "2026-12-07T00:49:47+00:00",
+   "son_gun": 0,
+   "ornek": [
+    "NFL roundup: DeVito leads Pats to thrilling win over Bills; Cardinals clinch wild victory ",
+    "Ukraine war briefing: Kyiv and Moscow in ‘strategic stalemate’ but Putin poised to fight t",
+    "BT engineers face surge in abuse and assault cases, data shows"
+   ]
+  },
+  "zaten_kayitli": null,
+  "aktif": false,
+  "sinyal_alani": "Belirsiz: 139 öğe döndü, gerçek sıralı liste olduğu doğrulanmadı",
+  "hiz_riski": "Düşük ama 467 KB; 1201 ms",
+  "oneri_notu": "Sıralı en çok okunan liste mi tüm akış mı doğrulanmadı; guardian zaten ekli."
+ },
+ {
+  "id": "bbc-health",
+  "name": "BBC Sağlık",
+  "lang": "en",
+  "cat": "sci",
+  "url": "https://feeds.bbci.co.uk/news/health/rss.xml",
+  "plat": "web",
+  "calisma": "bilim",
+  "tip": "ana akim",
+  "ulke": "GB",
+  "oncelik": 3,
+  "nitelik": [],
+  "oneri": "ekle",
+  "tur": "rss",
+  "test": {
+   "tarih": "2026-12-07",
+   "kod": 200,
+   "ms": 276,
+   "bayt": 41865,
+   "n": 25,
+   "n_tarihli": 25,
+   "son_haber": "2026-12-07T00:56:27+00:00",
+   "son_gun": 0,
+   "ornek": [
+    "Hospital bosses given one month to draw up plans to end corridor care",
+    "Why reading to kids can boost their life chances",
+    "NI Children's Hospice to get £600,000 annual funding boost"
+   ]
+  },
+  "zaten_kayitli": null,
+  "aktif": true,
+  "sinyal_alani": "Yok",
+  "hiz_riski": "Düşük; 57 öğe, 364 ms",
+  "oneri_notu": "BBC Teknoloji ve Bilim ekli, Sağlık eksik; grip/aşı/NHS skandalı haberleri.",
+  "dogrulama": {
+   "durum": "gecti",
+   "tarih": "2026-12-07",
+   "n": 25,
+   "ms": 276
+  }
+ },
+ {
+  "id": "upworthy",
+  "name": "Upworthy",
+  "lang": "en",
+  "cat": "cool",
+  "url": "https://www.upworthy.com/feed",
+  "plat": "web",
+  "calisma": "eglence",
+  "tip": "ana akim",
+  "ulke": "US",
+  "oncelik": 3,
+  "nitelik": [],
+  "oneri": "ekle",
+  "tur": "rss",
+  "test": {
+   "tarih": "2026-12-07",
+   "kod": 200,
+   "ms": 657,
+   "bayt": 146329,
+   "n": 10,
+   "n_tarihli": 10,
+   "son_haber": "2026-12-07T00:28:06+00:00",
+   "son_gun": 0,
+   "ornek": [
+    "13 everyday idioms that make zero sense until you know where they come from",
+    "13-year-old’s unique ‘Bohemian Rhapsody’ rendition was so impressive it even wowed Queen",
+    "Man builds the ‘world’s smallest tiny house’ and somehow makes it work in 19 square feet"
+   ]
+  },
+  "zaten_kayitli": null,
+  "aktif": true,
+  "sinyal_alani": "Yok",
+  "hiz_riski": "Düşük; 10 öğe, 1044 ms",
+  "oneri_notu": "İnsan hikâyesi kalıbı (kuyudaki çocuk, evsiz sanılan baba). Tek kaynaklı, derleme ağırlıklı: doğrulama şart.",
+  "dogrulama": {
+   "durum": "gecti",
+   "tarih": "2026-12-07",
+   "n": 10,
+   "ms": 657
+  }
+ },
+ {
+  "id": "healthline",
+  "name": "Healthline Haberler",
+  "lang": "en",
+  "cat": "sci",
+  "url": "https://www.healthline.com/rss/health-news",
+  "plat": "web",
+  "calisma": "bilim",
+  "tip": "ana akim",
+  "ulke": "US",
+  "oncelik": 3,
+  "nitelik": [],
+  "oneri": "ekleme",
+  "tur": "rss",
+  "test": {
+   "tarih": "2026-12-07",
+   "kod": 200,
+   "ms": 1518,
+   "bayt": 571242,
+   "n": 25,
+   "n_tarihli": 0,
+   "ornek": [
+    "3 Therapies That May Help Reduce Breast Cancer Recurrence Risk",
+    "Dangerous ‘Heightmaxxing’ Trend Has Teen Boys Turning to Cancer Drugs to Grow Taller",
+    "How the Hemp Ban Will Affect CBD, THC Access in States Where Cannabis Is Illegal"
+   ]
+  },
+  "zaten_kayitli": null,
+  "aktif": false,
+  "sinyal_alani": "Yok",
+  "hiz_riski": "Düşük; 50 öğe, 597 ms; tarih alanı boş geldi (aşağıdaki testte n_tarihli ile bak)",
+  "oneri_notu": "Projenin ayrıştırıcısıyla 25 öğenin 0'ında tarih çıkıyor (RSS'te tarih alanı yok); tarihsiz öğe sıralama/tazelik süzgecini bozar. Sağlık konusu için BBC Sağlık + Politifact yeterli. Tarih sorunu çözülürse yeniden değerlendir."
+ },
+ {
+  "id": "cpsc-recalls",
+  "name": "CPSC Geri Çağırma",
+  "lang": "en",
+  "cat": "viral",
+  "url": "https://www.cpsc.gov/Newsroom/CPSC-RSS-Feed/Recalls-RSS",
+  "plat": "web",
+  "calisma": "eglence",
+  "tip": "resmi kurum",
+  "ulke": "US",
+  "oncelik": 3,
+  "nitelik": [
+   "resmi"
+  ],
+  "oneri": "koşullu ekle",
+  "tur": "rss",
+  "test": {
+   "tarih": "2026-12-07",
+   "kod": 200,
+   "ms": 247,
+   "bayt": 44156,
+   "n": 25,
+   "n_tarihli": 0,
+   "ornek": [
+    "Teton Outfitters Recalls 509 and 509 for Polaris Youth Tactical 2.0 Helmets Due to Risk of",
+    "Harppa Expands Recall of Convertible High Chairs Due to Risk of Serious Injury or Death fr",
+    "Yucenan Recalls Sonew Hair Dryers Due to Risk of Serious Injury or Death from Shock and El"
+   ]
+  },
+  "zaten_kayitli": null,
+  "aktif": true,
+  "sinyal_alani": "Yok",
+  "hiz_riski": "Düşük; 40 öğe, 514 ms; tarih biçimi \"December 03, 2026\" (RFC 822 değil)",
+  "oneri_notu": "Projenin pdate() işlevi \"December 03, 2026\" biçimini çözemiyor (25 öğenin 0'ı tarihli). fetch_feeds.pdate'e \"%B %d, %Y\" yedeği eklenirse eklenebilir. Ürün krizi için iyi ama TR'de satılan model azdır."
+ },
+ {
+  "id": "gn-us-tech",
+  "name": "Google Haberler ABD Teknoloji",
+  "lang": "en",
+  "cat": "tech",
+  "url": "https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=en-US&gl=US&ceid=US:en",
+  "plat": "gnews",
+  "calisma": "tekno",
+  "tip": "toplayici",
+  "ulke": "US",
+  "oncelik": 3,
+  "nitelik": [
+   "toplayici"
+  ],
+  "oneri": "ekle",
+  "tur": "rss",
+  "test": {
+   "tarih": "2026-12-07",
+   "kod": 200,
+   "ms": 677,
+   "bayt": 190520,
+   "n": 25,
+   "n_tarihli": 25,
+   "son_haber": "2026-12-06T21:44:26+00:00",
+   "son_gun": 0,
+   "ornek": [
+    "Grand Theft Auto VI may receive a massive story DLC with a return to Liberty City.",
+    "Why Do TVs Use HDMI Instead Of DisplayPort?",
+    "Video games may prevent violence now: North Carolina police discloses steep crime rate dro"
+   ]
+  },
+  "zaten_kayitli": null,
+  "aktif": true,
+  "sinyal_alani": "Yok; Google'ın öne çıkarma sırası (çoklu yayıncı = yaygınlık sinyali)",
+  "hiz_riski": "Düşük; 66-70 öğe, ~600 ms; bağlantı Google yönlendirmesi",
+  "oneri_notu": "Çok yayıncılı öne çıkan haberler (ör. ABD kızamık 7 bin vaka, süper bakteri CDC uyarısı, en yakın kara delik).",
+  "dogrulama": {
+   "durum": "gecti",
+   "tarih": "2026-12-07",
+   "n": 25,
+   "ms": 677
+  }
+ },
+ {
+  "id": "gn-us-science",
+  "name": "Google Haberler ABD Bilim",
+  "lang": "en",
+  "cat": "sci",
+  "url": "https://news.google.com/rss/headlines/section/topic/SCIENCE?hl=en-US&gl=US&ceid=US:en",
+  "plat": "gnews",
+  "calisma": "bilim",
+  "tip": "toplayici",
+  "ulke": "US",
+  "oncelik": 3,
+  "nitelik": [
+   "toplayici"
+  ],
+  "oneri": "ekle",
+  "tur": "rss",
+  "test": {
+   "tarih": "2026-12-07",
+   "kod": 200,
+   "ms": 601,
+   "bayt": 160638,
+   "n": 25,
+   "n_tarihli": 25,
+   "son_haber": "2026-12-06T22:45:35+00:00",
+   "son_gun": 0,
+   "ornek": [
+    "A fossil hunter walking a beach in southern England picked up the tip of a giant snout. Th",
+    "What A Clear-Cut Looks Like After 50 Years",
+    "Rare Texas bison jump shows Southern Plains hunters drove herds off the same cliff for 3,0"
+   ]
+  },
+  "zaten_kayitli": null,
+  "aktif": true,
+  "sinyal_alani": "Yok; Google'ın öne çıkarma sırası (çoklu yayıncı = yaygınlık sinyali)",
+  "hiz_riski": "Düşük; 66-70 öğe, ~600 ms; bağlantı Google yönlendirmesi",
+  "oneri_notu": "Çok yayıncılı öne çıkan haberler (ör. ABD kızamık 7 bin vaka, süper bakteri CDC uyarısı, en yakın kara delik).",
+  "dogrulama": {
+   "durum": "gecti",
+   "tarih": "2026-12-07",
+   "n": 25,
+   "ms": 601
+  }
+ },
+ {
+  "id": "gn-us-health",
+  "name": "Google Haberler ABD Sağlık",
+  "lang": "en",
+  "cat": "sci",
+  "url": "https://news.google.com/rss/headlines/section/topic/HEALTH?hl=en-US&gl=US&ceid=US:en",
+  "plat": "gnews",
+  "calisma": "bilim",
+  "tip": "toplayici",
+  "ulke": "US",
+  "oncelik": 3,
+  "nitelik": [
+   "toplayici"
+  ],
+  "oneri": "ekle",
+  "tur": "rss",
+  "test": {
+   "tarih": "2026-12-07",
+   "kod": 200,
+   "ms": 1080,
+   "bayt": 175555,
+   "n": 25,
+   "n_tarihli": 25,
+   "son_haber": "2026-12-07T00:33:21+00:00",
+   "son_gun": 0,
+   "ornek": [
+    "CDC issues urgent warning over 4 superbugs killing thousands of Americans each year",
+    "My Ailing Mother Is Against Antidepressants. Can We Slip Them to Her Anyway?",
+    "The rare trait that lets people get by on 4-6 hours of sleep — and not be tired"
+   ]
+  },
+  "zaten_kayitli": null,
+  "aktif": true,
+  "sinyal_alani": "Yok; Google'ın öne çıkarma sırası (çoklu yayıncı = yaygınlık sinyali)",
+  "hiz_riski": "Düşük; 66-70 öğe, ~600 ms; bağlantı Google yönlendirmesi",
+  "oneri_notu": "Çok yayıncılı öne çıkan haberler (ör. ABD kızamık 7 bin vaka, süper bakteri CDC uyarısı, en yakın kara delik).",
+  "dogrulama": {
+   "durum": "gecti",
+   "tarih": "2026-12-07",
+   "n": 25,
+   "ms": 1080
+  }
+ },
+ {
+  "id": "gn-us-world",
+  "name": "Google Haberler ABD Dünya",
+  "lang": "en",
+  "cat": "world",
+  "url": "https://news.google.com/rss/headlines/section/topic/WORLD?hl=en-US&gl=US&ceid=US:en",
+  "plat": "gnews",
+  "calisma": "gundem",
+  "tip": "toplayici",
+  "ulke": "US",
+  "oncelik": 3,
+  "nitelik": [
+   "toplayici"
+  ],
+  "oneri": "ekle",
+  "tur": "rss",
+  "test": {
+   "tarih": "2026-12-07",
+   "kod": 200,
+   "ms": 549,
+   "bayt": 225297,
+   "n": 25,
+   "n_tarihli": 25,
+   "son_haber": "2026-12-07T00:00:00+00:00",
+   "son_gun": 0,
+   "ornek": [
+    "A Wartime Middle East Is Learning the Limits of American Power",
+    "Gadi Eisenkot Says He Is Ready to Form New Government in Israel",
+    "Chinese Cuisine Is Now an Intangible Cultural Heritage"
+   ]
+  },
+  "zaten_kayitli": null,
+  "aktif": true,
+  "sinyal_alani": "Yok; Google'ın öne çıkarma sırası (çoklu yayıncı = yaygınlık sinyali)",
+  "hiz_riski": "Düşük; 66-70 öğe, ~600 ms; bağlantı Google yönlendirmesi",
+  "oneri_notu": "Çok yayıncılı öne çıkan haberler (ör. ABD kızamık 7 bin vaka, süper bakteri CDC uyarısı, en yakın kara delik).",
+  "dogrulama": {
+   "durum": "gecti",
+   "tarih": "2026-12-07",
+   "n": 25,
+   "ms": 549
+  }
+ },
+ {
+  "id": "gnq-us-scam",
+  "name": "Dolandırıcılık Uyarısı (GN ABD)",
+  "lang": "en",
+  "cat": "viral",
+  "url": "https://news.google.com/rss/search?q=scam+warning+when:1d&hl=en-US&gl=US&ceid=US:en",
+  "plat": "gnews",
+  "calisma": "siber",
+  "tip": "toplayici",
+  "ulke": "US",
+  "oncelik": 3,
+  "nitelik": [
+   "toplayici"
+  ],
+  "oneri": "ekle",
+  "tur": "rss",
+  "test": {
+   "tarih": "2026-12-07",
+   "kod": 200,
+   "ms": 523,
+   "bayt": 72208,
+   "n": 25,
+   "n_tarihli": 25,
+   "son_haber": "2026-12-07T01:43:13+00:00",
+   "son_gun": 0,
+   "ornek": [
+    "SA watchdog warns public about Mahramas over alleged used-car odometer scam",
+    "Hackers list data of 10.3 million Woolworths customers for up to $200,000 on dark web, ABC",
+    "EasyEquities Shuts Platform After Cyber Intrusion"
+   ]
+  },
+  "zaten_kayitli": null,
+  "aktif": true,
+  "sinyal_alani": "Yok",
+  "hiz_riski": "Düşük; 45-100 öğe, ~550 ms",
+  "oneri_notu": "FBI/polis adıyla arama gibi kalıplar TR'deki \"savcı/polis arıyor\" dolandırıcılığına benzer; ama çoğu ABD yerel haber.",
+  "dogrulama": {
+   "durum": "gecti",
+   "tarih": "2026-12-07",
+   "n": 25,
+   "ms": 523
+  }
+ },
+ {
+  "id": "gnq-us-ban",
+  "name": "Yasak/Düzenleme (GN ABD)",
+  "lang": "en",
+  "cat": "viral",
+  "url": "https://news.google.com/rss/search?q=banned+OR+ban+smartphone+OR+social+media+when:2d&hl=en-US&gl=US&ceid=US:en",
+  "plat": "gnews",
+  "calisma": "gundem",
+  "tip": "toplayici",
+  "ulke": "US",
+  "oncelik": 3,
+  "nitelik": [
+   "toplayici"
+  ],
+  "oneri": "ekle",
+  "tur": "rss",
+  "test": {
+   "tarih": "2026-12-07",
+   "kod": 200,
+   "ms": 635,
+   "bayt": 94537,
+   "n": 25,
+   "n_tarihli": 25,
+   "son_haber": "2026-12-07T00:44:55+00:00",
+   "son_gun": 0,
+   "ornek": [
+    "Meta removes over 1.5 million underage accounts in Australia amid social media age ban com",
+    "750k teen social media accounts scrapped in major Meta AI move",
+    "Social media sites will get chance to avoid under-16s ban"
+   ]
+  },
+  "zaten_kayitli": null,
+  "aktif": true,
+  "sinyal_alani": "Yok",
+  "hiz_riski": "Düşük; 45-100 öğe, ~550 ms",
+  "oneri_notu": "Avustralya'nın 16 yaş altı sosyal medya yasağı Meta rakamı gibi yasa/yasak haberleri.",
+  "dogrulama": {
+   "durum": "gecti",
+   "tarih": "2026-12-07",
+   "n": 25,
+   "ms": 635
+  }
+ },
+ {
+  "id": "gnq-us-recall",
+  "name": "Ürün Geri Çağırma (GN ABD)",
+  "lang": "en",
+  "cat": "viral",
+  "url": "https://news.google.com/rss/search?q=recall+safety+warning+when:2d&hl=en-US&gl=US&ceid=US:en",
+  "plat": "gnews",
+  "calisma": "eglence",
+  "tip": "toplayici",
+  "ulke": "US",
+  "oncelik": 3,
+  "nitelik": [
+   "toplayici"
+  ],
+  "oneri": "ekle",
+  "tur": "rss",
+  "test": {
+   "tarih": "2026-12-07",
+   "kod": 200,
+   "ms": 547,
+   "bayt": 60278,
+   "n": 25,
+   "n_tarihli": 25,
+   "son_haber": "2026-12-07T01:09:00+00:00",
+   "son_gun": 0,
+   "ornek": [
+    "Recalls grow for cars prone to catching fire",
+    "Coroner Urges Apricot Kernel Warnings After Cyanide Death",
+    "Popular snack company announces recall after allergic reaction reported"
+   ]
+  },
+  "zaten_kayitli": null,
+  "aktif": true,
+  "sinyal_alani": "Yok",
+  "hiz_riski": "Düşük; 45-100 öğe, ~550 ms",
+  "oneri_notu": "Araç ve gıda geri çağırmaları; çoğu ABD pazarına özgü, TR bağı öğe başına kontrol edilmeli.",
+  "dogrulama": {
+   "durum": "gecti",
+   "tarih": "2026-12-07",
+   "n": 25,
+   "ms": 547
+  }
+ },
+ {
+  "id": "gnq-us-viral",
+  "name": "Viral Video (GN ABD)",
+  "lang": "en",
+  "cat": "viral",
+  "url": "https://news.google.com/rss/search?q=viral+video+when:1d&hl=en-US&gl=US&ceid=US:en",
+  "plat": "gnews",
+  "calisma": "eglence",
+  "tip": "toplayici",
+  "ulke": "US",
+  "oncelik": 3,
+  "nitelik": [
+   "toplayici"
+  ],
+  "oneri": "ekleme",
+  "tur": "rss",
+  "test": {
+   "tarih": "2026-12-07",
+   "kod": 200,
+   "ms": 627,
+   "bayt": 176077,
+   "n": 25,
+   "n_tarihli": 25,
+   "son_haber": "2026-12-07T01:30:30+00:00",
+   "son_gun": 0,
+   "ornek": [
+    "Mai Kaanp Raha Hu: Sourav Joshi Apologises Over Viral Video Showing Grandfather Being Push",
+    "Ageless Rick Springfield, 77, Goes Shirtless in Performance Video",
+    "TooFunnyToScroll Cucumber prank goes wrong 😭😂🤣🤣😂 Like, comment, share, follow me for more "
+   ]
+  },
+  "zaten_kayitli": null,
+  "aktif": false,
+  "sinyal_alani": "Yok",
+  "hiz_riski": "Düşük; 45-100 öğe, ~550 ms",
+  "oneri_notu": "Gürültülü: reklam/ünlü dedikodusu ve ABD yerel içerik fazla; yalnız süzgeçle."
+ },
+ {
+  "id": "lemmy-technology",
+  "name": "Lemmy r/technology benzeri (technology@lemmy.world)",
+  "lang": "en",
+  "cat": "tech",
+  "url": "https://lemmy.world/feeds/c/technology.xml?sort=TopDay",
+  "plat": "web",
+  "calisma": "tekno",
+  "tip": "topluluk/trend",
+  "ulke": "US",
+  "oncelik": 3,
+  "nitelik": [
+   "topluluk",
+   "erken-sinyal"
+  ],
+  "oneri": "ekle",
+  "tur": "rss",
+  "test": {
+   "tarih": "2026-12-07",
+   "kod": 200,
+   "ms": 266,
+   "bayt": 24032,
+   "n": 16,
+   "n_tarihli": 16,
+   "son_haber": "2026-12-06T20:38:36+00:00",
+   "son_gun": 0,
+   "ornek": [
+    "Project Gutenberg has been offline for more than 2 weeks after an intruder used credential",
+    "Why a 19-Country Coalition Is Planning Global Protests Against AI Data Centers on January ",
+    "No More ‘Addictive Feeds’? How California Plans to Restrict Social Media for Teens in 2027"
+   ]
+  },
+  "zaten_kayitli": null,
+  "aktif": true,
+  "sinyal_alani": "RSS'te puan yok; JSON API'de score ve comments var (12 saatlik üst: 260-446 puan)",
+  "hiz_riski": "Orta belirsiz; hız sınırı dokümantasyondan doğrulanmadı; Cache-Control max-age=60",
+  "oneri_notu": "Reddit engeline karşı çalışan eşdeğer: Etsy YZ politikası (260), CIA/Alice Huang (446), YouTube YZ müziği (312) gibi ortak konular.",
+  "dogrulama": {
+   "durum": "gecti",
+   "tarih": "2026-12-07",
+   "n": 16,
+   "ms": 266
+  }
+ },
+ {
+  "id": "lemmy-news",
+  "name": "Lemmy news@lemmy.world",
+  "lang": "en",
+  "cat": "world",
+  "url": "https://lemmy.world/feeds/c/news.xml?sort=TopDay",
+  "plat": "web",
+  "calisma": "gundem",
+  "tip": "topluluk/trend",
+  "ulke": "US",
+  "oncelik": 3,
+  "nitelik": [
+   "topluluk"
+  ],
+  "oneri": "ekleme",
+  "tur": "rss",
+  "test": {
+   "tarih": "2026-12-07",
+   "kod": 200,
+   "ms": 220,
+   "bayt": 21132,
+   "n": 10,
+   "n_tarihli": 10,
+   "son_haber": "2026-12-07T00:13:39+00:00",
+   "son_gun": 0,
+   "ornek": [
+    "Lucy Letby appeal: Met asked to look at part of original investigation",
+    "F-16 fighter jet went down after ‘incorrect targeting’ by US aircraft, military says",
+    "Southern California beaches close after storm-related sewage spills into ocean"
+   ]
+  },
+  "zaten_kayitli": null,
+  "aktif": false,
+  "sinyal_alani": "RSS'te puan yok; JSON'da var (193/161/123 puan)",
+  "hiz_riski": "Aynı",
+  "oneri_notu": "ABD siyaseti ağır; technology ve science yeterli."
+ },
+ {
+  "id": "lemmy-science",
+  "name": "Lemmy science@lemmy.world",
+  "lang": "en",
+  "cat": "sci",
+  "url": "https://lemmy.world/feeds/c/science.xml?sort=TopDay",
+  "plat": "web",
+  "calisma": "bilim",
+  "tip": "topluluk/trend",
+  "ulke": "US",
+  "oncelik": 3,
+  "nitelik": [
+   "topluluk"
+  ],
+  "oneri": "ekle",
+  "tur": "rss",
+  "test": {
+   "tarih": "2026-12-07",
+   "kod": 200,
+   "ms": 245,
+   "bayt": 6447,
+   "n": 4,
+   "n_tarihli": 4,
+   "son_haber": "2026-12-06T22:56:39+00:00",
+   "son_gun": 0,
+   "ornek": [
+    "Popular dairy alternatives could leave you short on four essential nutrients",
+    "Scientists finally crack the secret code of a 400-year-old shipwreck lock",
+    "COVID-19 immunity may offer protection against related bat coronaviruses"
+   ]
+  },
+  "zaten_kayitli": null,
+  "aktif": true,
+  "sinyal_alani": "RSS'te puan yok; JSON'da var (87/49/29 puan)",
+  "hiz_riski": "Aynı; hacim düşük (6 KB)",
+  "oneri_notu": "Düşük hacimli ama temiz bilim.",
+  "dogrulama": {
+   "durum": "gecti",
+   "tarih": "2026-12-07",
+   "n": 4,
+   "ms": 245
+  }
+ },
+ {
+  "id": "tildes",
+  "name": "Tildes",
+  "lang": "en",
+  "cat": "viral",
+  "url": "https://tildes.net/topics.rss",
+  "plat": "web",
+  "calisma": "eglence",
+  "tip": "topluluk/trend",
+  "ulke": "US",
+  "oncelik": 3,
+  "nitelik": [
+   "topluluk"
+  ],
+  "oneri": "ekleme",
+  "tur": "rss",
+  "test": {
+   "tarih": "2026-12-07",
+   "kod": 200,
+   "ms": 866,
+   "bayt": 81198,
+   "n": 25,
+   "n_tarihli": 25,
+   "son_haber": "2026-12-07T00:58:00+00:00",
+   "son_gun": 0,
+   "ornek": [
+    "Women Wear High Heels Because We Are Idiots, Says History",
+    "U.S. stock exchanges begin 23/5 trading, moving closer to continuous equity market",
+    "$414 million of the earliest bitcoin ever mined started moving for the first time this wee"
+   ]
+  },
+  "zaten_kayitli": null,
+  "aktif": false,
+  "sinyal_alani": "Yok",
+  "hiz_riski": "Düşük; 50 öğe, 857 ms",
+  "oneri_notu": "Kalite iyi ama sinyal yok, geliştirici/ekonomi ağır; kitlesi küçük."
+ },
+ {
+  "id": "hnrss-best",
+  "name": "Hacker News Best (hnrss)",
+  "lang": "en",
+  "cat": "tech",
+  "url": "https://hnrss.org/best",
+  "plat": "web",
+  "calisma": "tekno",
+  "tip": "topluluk/trend",
+  "ulke": "US",
+  "oncelik": 3,
+  "nitelik": [
+   "topluluk"
+  ],
+  "oneri": "ekleme",
+  "tur": "rss",
+  "test": {
+   "tarih": "2026-12-07",
+   "kod": 200,
+   "ms": 856,
+   "bayt": 23318,
+   "n": 25,
+   "n_tarihli": 25,
+   "son_haber": "2026-12-06T20:21:36+00:00",
+   "son_gun": 0,
+   "ornek": [
+    "Lutnick Meddled in Nvidia Probes So Much That His Deputies Went to FBI",
+    "Cracking the cryptogram in a Zürich law firm's window",
+    "Making open-source models reliable research assistants for mathematicians"
+   ]
+  },
+  "zaten_kayitli": "hn-best",
+  "aktif": false,
+  "sinyal_alani": "Açıklama içinde \"Points: N\" ve \"# Comments: N\" metni (RSS alanı değil, HTML içinde)",
+  "hiz_riski": "Düşük; Cache-Control max-age=3300 (saatlik yenilenir); 30 öğe",
+  "oneri_notu": "Zaten pasif (geliştirici haberi kararı); en yüksek puanlılar çoğunlukla YZ/kod (773, 726, 565, 518 puan)."
+ },
+ {
+  "id": "producthunt",
+  "name": "Product Hunt",
+  "lang": "en",
+  "cat": "tech",
+  "url": "https://www.producthunt.com/feed",
+  "plat": "web",
+  "calisma": "tekno",
+  "tip": "topluluk/trend",
+  "ulke": "US",
+  "oncelik": 3,
+  "nitelik": [
+   "topluluk"
+  ],
+  "oneri": "ekleme",
+  "tur": "rss",
+  "test": {
+   "tarih": "2026-12-07",
+   "kod": 200,
+   "ms": 323,
+   "bayt": 44108,
+   "n": 25,
+   "n_tarihli": 25,
+   "son_haber": "2026-12-05T21:10:38+00:00",
+   "son_gun": 1,
+   "ornek": [
+    "Spyfolio",
+    "Naksa",
+    "Quantum Guard for Mac"
+   ]
+  },
+  "zaten_kayitli": "producthunt",
+  "aktif": false,
+  "sinyal_alani": "Yok (oy sayısı RSS'te yok)",
+  "hiz_riski": "Düşük; 50 öğe, 319 ms",
+  "oneri_notu": "Zaten pasif; ürün lansmanları dev araç ağırlıklı, tarihler 3 Aralık'ta kalmış."
+ },
+ {
+  "id": "kym-memes",
+  "name": "Know Your Meme (memes/trending)",
+  "lang": "en",
+  "cat": "viral",
+  "url": "https://knowyourmeme.com/memes/trending.rss",
+  "plat": "web",
+  "calisma": "eglence",
+  "tip": "topluluk/trend",
+  "ulke": "US",
+  "oncelik": 3,
+  "nitelik": [
+   "topluluk"
+  ],
+  "oneri": "ekleme",
+  "tur": "rss",
+  "test": {
+   "tarih": "2026-12-07",
+   "kod": 404,
+   "hata": "HTTP Error 404: Not Found",
+   "ms": 337
+  },
+  "zaten_kayitli": null,
+  "aktif": false,
+  "sinyal_alani": "Yok",
+  "hiz_riski": "Engelli değil, adres 404",
+  "oneri_notu": "newsfeed.rss zaten ekli ve çalışıyor (7 öğe); memes.rss sayfa keşfinde görüldü, test edilmedi."
+ },
+ {
+  "id": "yt-wendover",
+  "name": "Wendover Productions",
+  "lang": "en",
+  "cat": "viral",
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC9RM-iSvTu1uPJb8X5yp3EQ",
+  "plat": "youtube",
+  "calisma": "eglence",
+  "tip": "video (YouTube)",
+  "ulke": "US",
+  "oncelik": 3,
+  "nitelik": [
+   "video"
+  ],
+  "oneri": "ekle",
+  "tur": "rss",
+  "test": {
+   "tarih": "2026-12-07",
+   "kod": 200,
+   "ms": 329,
+   "bayt": 26705,
+   "n": 15,
+   "n_tarihli": 15,
+   "son_haber": "2026-12-01T17:43:19+00:00",
+   "son_gun": 5,
+   "ornek": [
+    "The Decay of the National Park Service",
+    "The Airport Lounge Race",
+    "Why There Are So Many Different Hotel Brands"
+   ]
+  },
+  "zaten_kayitli": null,
+  "aktif": true,
+  "sinyal_alani": "RSS içinde izlenme (media:statistics views) ve beğeni sayısı (starRating count) var; fetch_feeds şu an okumuyor",
+  "hiz_riski": "Actions'ta zaten 91 YouTube kaynağı çalışıyor; ek risk düşük",
+  "oneri_notu": "Son 3 video 0,8-1,3 M izlenme; ulaşım/ekonomi, \"hayatımıza bağlanan sistem\" anlatıları.",
+  "dogrulama": {
+   "durum": "gecti",
+   "tarih": "2026-12-07",
+   "n": 15,
+   "ms": 329
+  }
+ },
+ {
+  "id": "yt-johnnyharris",
+  "name": "Johnny Harris",
+  "lang": "en",
+  "cat": "viral",
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCmGSJVG3mCRXVOP4yZrU1Dw",
+  "plat": "youtube",
+  "calisma": "gundem",
+  "tip": "video (YouTube)",
+  "ulke": "US",
+  "oncelik": 3,
+  "nitelik": [
+   "video"
+  ],
+  "oneri": "ekle",
+  "tur": "rss",
+  "test": {
+   "tarih": "2026-12-07",
+   "kod": 200,
+   "ms": 254,
+   "bayt": 29845,
+   "n": 15,
+   "n_tarihli": 15,
+   "son_haber": "2026-12-06T16:00:37+00:00",
+   "son_gun": 0,
+   "ornek": [
+    "We've got rats",
+    "The REAL reason the ocean is rising",
+    "How I made The Human Element with @Slackhq #slackpartner"
+   ]
+  },
+  "zaten_kayitli": null,
+  "aktif": true,
+  "sinyal_alani": "RSS içinde izlenme (media:statistics views) ve beğeni sayısı (starRating count) var; fetch_feeds şu an okumuyor",
+  "hiz_riski": "Actions'ta zaten 91 YouTube kaynağı çalışıyor; ek risk düşük",
+  "oneri_notu": "Dünya/sınır/ekonomi anlatıları; 15 videonun en yükseği 6,5 M.",
+  "dogrulama": {
+   "durum": "gecti",
+   "tarih": "2026-12-07",
+   "n": 15,
+   "ms": 254
+  }
+ },
+ {
+  "id": "yt-scishow",
+  "name": "SciShow",
+  "lang": "en",
+  "cat": "sci",
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCZYTClx2T1of7BRZ86-8fow",
+  "plat": "youtube",
+  "calisma": "bilim",
+  "tip": "video (YouTube)",
+  "ulke": "US",
+  "oncelik": 3,
+  "nitelik": [
+   "video"
+  ],
+  "oneri": "ekle",
+  "tur": "rss",
+  "test": {
+   "tarih": "2026-12-07",
+   "kod": 200,
+   "ms": 216,
+   "bayt": 43450,
+   "n": 15,
+   "n_tarihli": 15,
+   "son_haber": "2026-12-04T18:00:28+00:00",
+   "son_gun": 2,
+   "ornek": [
+    "Everything You Know About Volcanoes Is Wrong",
+    "How Gambling Led to Quantum Mechanics",
+    "Were the Enhanced Games Safe?"
+   ]
+  },
+  "zaten_kayitli": null,
+  "aktif": true,
+  "sinyal_alani": "RSS içinde izlenme (media:statistics views) ve beğeni sayısı (starRating count) var; fetch_feeds şu an okumuyor",
+  "hiz_riski": "Actions'ta zaten 91 YouTube kaynağı çalışıyor; ek risk düşük",
+  "oneri_notu": "Bilim-sağlık; son videolar 116-263 bin; düşük-orta.",
+  "dogrulama": {
+   "durum": "gecti",
+   "tarih": "2026-12-07",
+   "n": 15,
+   "ms": 216
+  }
+ },
+ {
+  "id": "yt-coffeezilla",
+  "name": "Coffeezilla",
+  "lang": "en",
+  "cat": "viral",
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCFQMnBA3CS502aghlcr0_aw",
+  "plat": "youtube",
+  "calisma": "siber",
+  "tip": "video (YouTube)",
+  "ulke": "US",
+  "oncelik": 3,
+  "nitelik": [
+   "video"
+  ],
+  "oneri": "ekle",
+  "tur": "rss",
+  "test": {
+   "tarih": "2026-12-07",
+   "kod": 200,
+   "ms": 206,
+   "bayt": 53028,
+   "n": 15,
+   "n_tarihli": 15,
+   "son_haber": "2026-11-12T16:34:42+00:00",
+   "son_gun": 24,
+   "ornek": [
+    "Investigating The President",
+    "I Investigated $100 Billion in Healthcare Fraud",
+    "UFC Fighter Accidentally Exposes a Huge Scam"
+   ]
+  },
+  "zaten_kayitli": null,
+  "aktif": true,
+  "sinyal_alani": "RSS içinde izlenme (media:statistics views) ve beğeni sayısı (starRating count) var; fetch_feeds şu an okumuyor",
+  "hiz_riski": "Actions'ta zaten 91 YouTube kaynağı çalışıyor; ek risk düşük",
+  "oneri_notu": "Dolandırıcılık/kripto araştırmaları; son 3 video 5,5-10,7 M (son: 12.11.2026, aralıklı yayın).",
+  "dogrulama": {
+   "durum": "gecti",
+   "tarih": "2026-12-07",
+   "n": 15,
+   "ms": 206
+  }
+ },
+ {
+  "id": "yt-tomscott",
+  "name": "Tom Scott",
+  "lang": "en",
+  "cat": "cool",
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCBa659QWEk1AI4Tg--mrJ2A",
+  "plat": "youtube",
+  "calisma": "eglence",
+  "tip": "video (YouTube)",
+  "ulke": "US",
+  "oncelik": 3,
+  "nitelik": [
+   "video"
+  ],
+  "oneri": "ekle",
+  "tur": "rss",
+  "test": {
+   "tarih": "2026-12-07",
+   "kod": 200,
+   "ms": 201,
+   "bayt": 34313,
+   "n": 15,
+   "n_tarihli": 15,
+   "son_haber": "2026-11-30T16:00:06+00:00",
+   "son_gun": 6,
+   "ornek": [
+    "This hasn't been made in Britain since World War 2.",
+    "Old trams waste power on purpose. Here's why (*this is mostly an excuse for a tram driving",
+    "The chances of being surprised by a giant are low, but not zero."
+   ]
+  },
+  "zaten_kayitli": null,
+  "aktif": true,
+  "sinyal_alani": "RSS içinde izlenme (media:statistics views) ve beğeni sayısı (starRating count) var; fetch_feeds şu an okumuyor",
+  "hiz_riski": "Actions'ta zaten 91 YouTube kaynağı çalışıyor; ek risk düşük",
+  "oneri_notu": "Merak/bilim-teknik; son 3 video 0,9-1,2 M.",
+  "dogrulama": {
+   "durum": "gecti",
+   "tarih": "2026-12-07",
+   "n": 15,
+   "ms": 201
+  }
+ },
+ {
+  "id": "yt-smartereveryday",
+  "name": "Smarter Every Day",
+  "lang": "en",
+  "cat": "sci",
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC6107grRI4m0o2-emgoDnAA",
+  "plat": "youtube",
+  "calisma": "bilim",
+  "tip": "video (YouTube)",
+  "ulke": "US",
+  "oncelik": 3,
+  "nitelik": [
+   "video"
+  ],
+  "oneri": "ekleme",
+  "tur": "rss",
+  "test": {
+   "tarih": "2026-12-07",
+   "kod": 200,
+   "ms": 195,
+   "bayt": 38802,
+   "n": 15,
+   "n_tarihli": 15,
+   "son_haber": "2026-11-23T15:00:07+00:00",
+   "son_gun": 13,
+   "ornek": [
+    "New Weather Balloons Are MINDBLOWING - Smarter Every Day 318",
+    "INSIDE a Nuclear Reactor Core - Smarter Every Day 317",
+    "The PROBLEM with Capitalism - Smarter Every Day 316"
+   ]
+  },
+  "zaten_kayitli": null,
+  "aktif": false,
+  "sinyal_alani": "RSS içinde izlenme (media:statistics views) ve beğeni sayısı (starRating count) var; fetch_feeds şu an okumuyor",
+  "hiz_riski": "Actions'ta zaten 91 YouTube kaynağı çalışıyor; ek risk düşük",
+  "oneri_notu": "Bilim; son video 1,3 M ama yayın seyrek (son 23.11.2026)."
+ },
+ {
+  "id": "yt-aljazeera",
+  "name": "Al Jazeera English",
+  "lang": "en",
+  "cat": "world",
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCNye-wNBqNL5ZzHSJj3l8Bg",
+  "plat": "youtube",
+  "calisma": "gundem",
+  "tip": "video (YouTube)",
+  "ulke": "US",
+  "oncelik": 3,
+  "nitelik": [
+   "video"
+  ],
+  "oneri": "ekleme",
+  "tur": "rss",
+  "test": {
+   "tarih": "2026-12-07",
+   "kod": 200,
+   "ms": 213,
+   "bayt": 28778,
+   "n": 15,
+   "n_tarihli": 15,
+   "son_haber": "2026-12-07T01:19:44+00:00",
+   "son_gun": 0,
+   "ornek": [
+    "Context as Eisenkot says he has formed a new government in Israel | AJ Shorts",
+    "Eisenkot wants to be different from Netanyahu | #AJ shorts",
+    "The Gambia’s incumbent Barrow re-elected for third presidential term"
+   ]
+  },
+  "zaten_kayitli": null,
+  "aktif": false,
+  "sinyal_alani": "RSS içinde izlenme (media:statistics views) ve beğeni sayısı (starRating count) var; fetch_feeds şu an okumuyor",
+  "hiz_riski": "Actions'ta zaten 91 YouTube kaynağı çalışıyor; ek risk düşük",
+  "oneri_notu": "Haber videosu; izlenme sinyali taze videolarda sıfıra yakın (74-153); yayın saatinde yüksek değil."
+ },
+ {
+  "id": "yt-dwnews",
+  "name": "DW News",
+  "lang": "en",
+  "cat": "world",
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCknLrEdhRCp1aegoMqRaCZg",
+  "plat": "youtube",
+  "calisma": "gundem",
+  "tip": "video (YouTube)",
+  "ulke": "US",
+  "oncelik": 3,
+  "nitelik": [
+   "video"
+  ],
+  "oneri": "ekleme",
+  "tur": "rss",
+  "test": {
+   "tarih": "2026-12-07",
+   "kod": 200,
+   "ms": 199,
+   "bayt": 31442,
+   "n": 15,
+   "n_tarihli": 15,
+   "son_haber": "2026-12-06T23:57:14+00:00",
+   "son_gun": 0,
+   "ornek": [
+    "Marine Le Pen wants France, Italy and Spain to reform Europe | DW News",
+    "Fighting erupts between rival forces in Somalia | DW News",
+    "Israel has a new coalition government – now what? | DW News"
+   ]
+  },
+  "zaten_kayitli": null,
+  "aktif": false,
+  "sinyal_alani": "RSS içinde izlenme (media:statistics views) ve beğeni sayısı (starRating count) var; fetch_feeds şu an okumuyor",
+  "hiz_riski": "Actions'ta zaten 91 YouTube kaynağı çalışıyor; ek risk düşük",
+  "oneri_notu": "dw-en zaten ekli; ek değer yok."
+ },
+ {
+  "id": "masto-links",
+  "name": "Mastodon Trend Bağlantıları (mastodon.social)",
+  "lang": "en",
+  "cat": "viral",
+  "url": "https://mastodon.social/api/v1/trends/links?limit=20",
+  "plat": "json-api",
+  "calisma": "gundem",
+  "tip": "topluluk/trend",
+  "ulke": "US",
+  "oncelik": 3,
+  "nitelik": [
+   "topluluk",
+   "erken-sinyal"
+  ],
+  "oneri": "ekle",
+  "tur": "json",
+  "test": {
+   "tarih": "2026-12-07",
+   "kod": 200,
+   "ms": 639,
+   "bayt": 3932,
+   "ornek": [
+    "Etsy YZ politikası (Guardian) dün 468 paylaşım",
+    "SpaceX 1 milyon uydu (CBC) dün 86",
+    "Schumer emeklilik (NYT) dün 97"
+   ],
+   "ratelimit": "X-RateLimit-Limit 300 (5 dk penceresi)"
+  },
+  "zaten_kayitli": null,
+  "aktif": true,
+  "sinyal_alani": "history[].uses ve history[].accounts: günlük paylaşım ve hesap sayısı (ör. Guardian Etsy haberi dünkü 468 paylaşım)",
+  "hiz_riski": "Yanıt başlığında X-RateLimit-Limit 300 / 5 dk görüldü (300 istek/5 dk); saatte bir sorgu çok altında",
+  "oneri_notu": "En iyi sinyal/maliyet oranı: gerçek haber bağlantıları, başlık+yayıncı+sosyal sayı. Kullanıcı tabanı teknoloji/bilim/liberal-ABD eğilimli. 2 örnek instance birbirine büyük ölçüde benzer (mastodon.social + mstdn.social)."
+ },
+ {
+  "id": "masto-statuses",
+  "name": "Mastodon Trend Gönderiler",
+  "lang": "en",
+  "cat": "viral",
+  "url": "https://mastodon.social/api/v1/trends/statuses?limit=20",
+  "plat": "json-api",
+  "calisma": "eglence",
+  "tip": "topluluk/trend",
+  "ulke": "US",
+  "oncelik": 3,
+  "nitelik": [
+   "topluluk",
+   "erken-sinyal"
+  ],
+  "oneri": "ekleme",
+  "tur": "json",
+  "test": {
+   "tarih": "2026-12-07",
+   "kod": 200,
+   "ms": 582,
+   "bayt": 13774,
+   "ornek": [
+    "2217 beğeni / 511 yeniden paylaşım (gerçek suç podcast şakası)",
+    "4426 / 1031 (metinsiz medya)"
+   ]
+  },
+  "zaten_kayitli": null,
+  "aktif": false,
+  "sinyal_alani": "favourites_count, reblogs_count (ör. 4426 / 1031)",
+  "hiz_riski": "Aynı sınır (300/5 dk)",
+  "oneri_notu": "Çoğu gönderi metinsiz medya/kedi/sanat; haber bağlamı yok, Reels için kullanışsız."
+ },
+ {
+  "id": "bsky-trends",
+  "name": "Bluesky Trendler",
+  "lang": "en",
+  "cat": "viral",
+  "url": "https://public.api.bsky.app/xrpc/app.bsky.unspecced.getTrends?limit=25",
+  "plat": "json-api",
+  "calisma": "gundem",
+  "tip": "topluluk/trend",
+  "ulke": "US",
+  "oncelik": 3,
+  "nitelik": [
+   "topluluk",
+   "erken-sinyal"
+  ],
+  "oneri": "ekle",
+  "tur": "json",
+  "test": {
+   "tarih": "2026-12-07",
+   "kod": 200,
+   "ms": 491,
+   "bayt": 16707,
+   "ornek": [
+    "ICE sosyal medya izleme: 6402 gönderi",
+    "Toby Fox'un eşi ve çocuğu: 1890",
+    "AI üretimi oyunlar Steam'i dolduruyor: 916"
+   ]
+  },
+  "zaten_kayitli": null,
+  "aktif": true,
+  "sinyal_alani": "postCount (saatlik/günlük gönderi, ör. 6402, 1890, 1368), status (saturating vb.), category (politics/culture/science-tech/entertainment)",
+  "hiz_riski": "Cache-Control max-age=30; oran sınırı başlığı görülmedi (doğrulanmadı); anahtarsız public.api.bsky.app",
+  "oneri_notu": "Hazır konu başlığı + açıklama + kategori + gönderi sayısı: \"erken konu radarı\". Haber URL'si yok (konunun Bluesky akış adresi var). ABD siyaseti ağır; science-tech/culture süzülebilir."
+ },
+ {
+  "id": "bsky-whatshot",
+  "name": "Bluesky What's Hot akışı",
+  "lang": "en",
+  "cat": "viral",
+  "url": "https://public.api.bsky.app/xrpc/app.bsky.feed.getFeed?feed=at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.generator/whats-hot&limit=30",
+  "plat": "json-api",
+  "calisma": "eglence",
+  "tip": "topluluk/trend",
+  "ulke": "US",
+  "oncelik": 3,
+  "nitelik": [
+   "topluluk",
+   "erken-sinyal"
+  ],
+  "oneri": "ekleme",
+  "tur": "json",
+  "test": {
+   "tarih": "2026-12-07",
+   "kod": 200,
+   "ms": 493,
+   "bayt": 5372,
+   "ornek": [
+    "likeCount ve repostCount alanları var; gönderi düzeyinde"
+   ]
+  },
+  "zaten_kayitli": null,
+  "aktif": false,
+  "sinyal_alani": "likeCount, repostCount",
+  "hiz_riski": "Aynı; doğrulanmadı",
+  "oneri_notu": "Gönderi düzeyinde (görsel/şaka ağırlıklı); getTrends daha temiz."
+ },
+ {
+  "id": "wm-pageviews-en",
+  "name": "Wikipedia en çok okunan (pageviews top)",
+  "lang": "en",
+  "cat": "viral",
+  "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/top/en.wikipedia/all-access/2026/12/05",
+  "plat": "json-api",
+  "calisma": "gundem",
+  "tip": "topluluk/trend",
+  "ulke": "US",
+  "oncelik": 3,
+  "nitelik": [
+   "topluluk",
+   "erken-sinyal"
+  ],
+  "oneri": "koşullu ekle",
+  "tur": "json",
+  "test": {
+   "tarih": "2026-12-07",
+   "kod": 200,
+   "ms": 399,
+   "bayt": 56202,
+   "ornek": [
+    "Nidal_Hasan 525 694",
+    "Michael_Caine 153 230",
+    "Warren_Buffett 134 235",
+    "Grand_Theft_Auto_VI 56 109"
+   ],
+   "not_": "2026/12/06 için 404 (veri bir gün gecikmeli); browser UA ile api.wikimedia.org/feed 429, tanımlayıcı UA ile 200"
+  },
+  "zaten_kayitli": null,
+  "aktif": true,
+  "sinyal_alani": "views, rank (ör. Nidal Hasan 525 694; Michael Caine 153 230; GTA VI 56 109); veri bir gün gecikmeli (bugünün tarihi 404 döndü)",
+  "hiz_riski": "Tanımlayıcı User-Agent ile 200; tarayıcı benzeri UA ile feed uçları (api.wikimedia.org/feed) 429 verdi; cache 4 saat",
+  "oneri_notu": "Konu tespiti için: sayfa=konu, ölüm/film/spor ağır; \"neden\" bilgisi yok, eşleştirme gerekir. Koşullu: yalnız isim eşleşmesi için yardımcı sinyal."
+ },
+ {
+  "id": "wm-pageviews-tr",
+  "name": "Vikipedi (tr) en çok okunan",
+  "lang": "tr",
+  "cat": "tr",
+  "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/top/tr.wikipedia/all-access/2026/12/05",
+  "plat": "json-api",
+  "calisma": "gundem",
+  "tip": "topluluk/trend",
+  "ulke": "TR",
+  "oncelik": 3,
+  "nitelik": [
+   "topluluk",
+   "erken-sinyal"
+  ],
+  "oneri": "ekleme",
+  "tur": "json",
+  "test": {
+   "tarih": "2026-12-07",
+   "kod": 200,
+   "ms": 453,
+   "bayt": 54806,
+   "ornek": [
+    "Birleşmiş_Milletler_üyesi_devletler 4 787",
+    "Susuz_Yaz 4 353",
+    "Nidal_Malik_Hasan 3 180"
+   ]
+  },
+  "zaten_kayitli": null,
+  "aktif": false,
+  "sinyal_alani": "views (ör. 4787 en yüksek; hacim küçük)",
+  "hiz_riski": "Aynı",
+  "oneri_notu": "Listede yetişkin içerik sayfaları var; hacim küçük, sinyal zayıf."
+ },
+ {
+  "id": "hn-algolia",
+  "name": "Hacker News front_page (Algolia)",
+  "lang": "en",
+  "cat": "tech",
+  "url": "https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=30",
+  "plat": "json-api",
+  "calisma": "tekno",
+  "tip": "topluluk/trend",
+  "ulke": "US",
+  "oncelik": 3,
+  "nitelik": [
+   "topluluk",
+   "erken-sinyal"
+  ],
+  "oneri": "ekleme",
+  "tur": "json",
+  "test": {
+   "tarih": "2026-12-07",
+   "kod": 200,
+   "ms": 709,
+   "bayt": 4579,
+   "ornek": [
+    "Making open-source models reliable... 773 puan",
+    "LLM UI smells 726",
+    "Lutnick Nvidia 436"
+   ]
+  },
+  "zaten_kayitli": null,
+  "aktif": false,
+  "sinyal_alani": "points, num_comments (773/289 en yüksek)",
+  "hiz_riski": "Dokümandan hatırlanan ~10 000 istek/saat/IP (bu oturumda doğrulanmadı)",
+  "oneri_notu": "Geliştirici/YZ ağırlıklı; Okan istemiyor."
+ },
+ {
+  "id": "lemmy-json",
+  "name": "Lemmy API (technology/science)",
+  "lang": "en",
+  "cat": "tech",
+  "url": "https://lemmy.world/api/v3/post/list?community_name=technology@lemmy.world&sort=TopDay&limit=20",
+  "plat": "json-api",
+  "calisma": "tekno",
+  "tip": "topluluk/trend",
+  "ulke": "US",
+  "oncelik": 3,
+  "nitelik": [
+   "topluluk",
+   "erken-sinyal"
+  ],
+  "oneri": "ekle",
+  "tur": "json",
+  "test": {
+   "tarih": "2026-12-07",
+   "kod": 200,
+   "ms": 495,
+   "bayt": 12869,
+   "ornek": [
+    "technology@lemmy.world TopDay: CIA Ratcliffe Alice Huang 446",
+    "YouTube AI müziği 312",
+    "Etsy YZ politikası 260"
+   ],
+   "not_": "All/Hot meme dolu; community_name ile süzülmeli"
+  },
+  "zaten_kayitli": null,
+  "aktif": true,
+  "sinyal_alani": "counts.score, counts.comments",
+  "hiz_riski": "Cache-Control max-age=60; hız sınırı doğrulanmadı",
+  "oneri_notu": "RSS yerine JSON kullanılırsa puan gelir; all/Hot meme dolu (kullanma), community_name ile süz."
+ },
+ {
+  "id": "reddit-rss",
+  "name": "Reddit alt forum .rss (todayilearned, technology, worldnews)",
+  "lang": "en",
+  "cat": "viral",
+  "url": "https://www.reddit.com/r/todayilearned/top.rss?t=day",
+  "plat": "reddit",
+  "calisma": "eglence",
+  "tip": "topluluk/trend",
+  "ulke": "US",
+  "oncelik": 3,
+  "nitelik": [
+   "topluluk"
+  ],
+  "oneri": "ekleme",
+  "tur": "rss",
+  "zaten_kayitli": null,
+  "test": {
+   "tarih": "2026-12-07",
+   "kod": 429,
+   "ms": 300,
+   "ornek": []
+  },
+  "aktif": false,
+  "sinyal_alani": "RSS'te upvote yok; JSON'da score var ama JSON da engelli",
+  "hiz_riski": "Yerelden 429 (gövde boş); /top/.rss?t=day biçimi de 429, /.rss de 429; old.reddit.com 302 yönlendirme. sources.json'da 13 Reddit kaynağı Actions IP'sinde 429 nedeniyle zaten kapatılmış",
+  "oneri_notu": "Yerel IP'den bile engelli: Actions'ta çalışması beklenmez. r/interestingasfuck, r/Damnthatsinteresting, r/mildlyinfuriating, r/personalfinance, r/privacy, r/Android, r/iphone, r/space, r/science, r/nextfuckinglevel, r/UpliftingNews, r/news tek tek DENENMEDİ (aynı engel beklenir; doğrulanmadı). Engeli aşmak için istemci kimliği taklidi yapılmadı."
+ },
+ {
+  "id": "reddit-json",
+  "name": "Reddit .json / api.reddit.com",
+  "lang": "en",
+  "cat": "viral",
+  "url": "https://www.reddit.com/r/todayilearned/top.json?t=day&limit=3",
+  "plat": "reddit",
+  "calisma": "eglence",
+  "tip": "topluluk/trend",
+  "ulke": "US",
+  "oncelik": 3,
+  "nitelik": [
+   "topluluk"
+  ],
+  "oneri": "ekleme",
+  "tur": "rss",
+  "zaten_kayitli": null,
+  "test": {
+   "tarih": "2026-12-07",
+   "kod": 403,
+   "ms": 420,
+   "ornek": []
+  },
+  "aktif": false,
+  "sinyal_alani": "score, num_comments (erişilemedi)",
+  "hiz_riski": "403 + 189 KB HTML engel sayfası (www.reddit.com ve api.reddit.com); old.reddit.com 302",
+  "oneri_notu": "Anahtarsız JSON da kapalı. Resmî OAuth API anahtar ister (anahtarsız şartına uymuyor)."
+ },
+ {
+  "id": "africacheck",
+  "name": "Africa Check",
+  "lang": "en",
+  "cat": "viral",
+  "url": "https://africacheck.org/feed",
+  "plat": "web",
+  "calisma": "gundem",
+  "tip": "dogrulama",
+  "ulke": "ZA",
+  "oncelik": 3,
+  "nitelik": [
+   "topluluk"
+  ],
+  "oneri": "ekleme",
+  "tur": "rss",
+  "zaten_kayitli": null,
+  "test": {
+   "tarih": "2026-12-07",
+   "kod": 403,
+   "ms": 214,
+   "ornek": []
+  },
+  "aktif": false,
+  "sinyal_alani": "Yok",
+  "hiz_riski": "403 Cloudflare \"Just a moment\"",
+  "oneri_notu": "Bot doğrulaması; aşılmadı."
+ },
+ {
+  "id": "ap-factcheck",
+  "name": "AP Fact Check",
+  "lang": "en",
+  "cat": "viral",
+  "url": "https://apnews.com/hub/ap-fact-check.rss",
+  "plat": "web",
+  "calisma": "gundem",
+  "tip": "dogrulama",
+  "ulke": "US",
+  "oncelik": 3,
+  "nitelik": [
+   "topluluk"
+  ],
+  "oneri": "ekleme",
+  "tur": "rss",
+  "zaten_kayitli": null,
+  "test": {
+   "tarih": "2026-12-07",
+   "kod": 403,
+   "ms": 127,
+   "ornek": []
+  },
+  "aktif": false,
+  "sinyal_alani": "Yok",
+  "hiz_riski": "403 Cloudflare",
+  "oneri_notu": "Bot doğrulaması; aşılmadı."
+ },
+ {
+  "id": "mse",
+  "name": "MoneySavingExpert",
+  "lang": "en",
+  "cat": "eco",
+  "url": "https://www.moneysavingexpert.com/news/feed/",
+  "plat": "web",
+  "calisma": "ekonomi",
+  "tip": "ana akim",
+  "ulke": "GB",
+  "oncelik": 3,
+  "nitelik": [
+   "topluluk"
+  ],
+  "oneri": "ekleme",
+  "tur": "rss",
+  "zaten_kayitli": null,
+  "test": {
+   "tarih": "2026-12-07",
+   "kod": 403,
+   "ms": 267,
+   "ornek": []
+  },
+  "aktif": false,
+  "sinyal_alani": "Yok",
+  "hiz_riski": "403 Cloudflare",
+  "oneri_notu": "Bot doğrulaması; aşılmadı."
+ },
+ {
+  "id": "medicalnewstoday",
+  "name": "Medical News Today",
+  "lang": "en",
+  "cat": "sci",
+  "url": "https://www.medicalnewstoday.com/rss/news.xml",
+  "plat": "web",
+  "calisma": "bilim",
+  "tip": "ana akim",
+  "ulke": "US",
+  "oncelik": 3,
+  "nitelik": [
+   "topluluk"
+  ],
+  "oneri": "ekleme",
+  "tur": "rss",
+  "zaten_kayitli": null,
+  "test": {
+   "tarih": "2026-12-07",
+   "kod": 403,
+   "ms": 856,
+   "ornek": []
+  },
+  "aktif": false,
+  "sinyal_alani": "Yok",
+  "hiz_riski": "403 AccessDenied",
+  "oneri_notu": "Bot engeli."
+ },
+ {
+  "id": "dmm",
+  "name": "Dezenformasyonla Mücadele Merkezi",
+  "lang": "tr",
+  "cat": "tr",
+  "url": "https://www.dmm.gov.tr/rss",
+  "plat": "web",
+  "calisma": "gundem",
+  "tip": "dogrulama",
+  "ulke": "TR",
+  "oncelik": 3,
+  "nitelik": [
+   "topluluk"
+  ],
+  "oneri": "ekleme",
+  "tur": "rss",
+  "zaten_kayitli": null,
+  "test": {
+   "tarih": "2026-12-07",
+   "kod": 522,
+   "ms": 19945,
+   "ornek": []
+  },
+  "aktif": false,
+  "sinyal_alani": "Yok",
+  "hiz_riski": "522 zaman aşımı (20 sn)",
+  "oneri_notu": "Erişilemiyor; resmî kurum, bağımsız doğrulama değil."
+ },
+ {
+  "id": "reuters-fc",
+  "name": "Reuters Fact Check",
+  "lang": "en",
+  "cat": "viral",
+  "url": "https://www.reuters.com/arc/outboundfeeds/rss/?outputType=xml",
+  "plat": "web",
+  "calisma": "gundem",
+  "tip": "dogrulama",
+  "ulke": "US",
+  "oncelik": 3,
+  "nitelik": [
+   "topluluk"
+  ],
+  "oneri": "ekleme",
+  "tur": "rss",
+  "zaten_kayitli": null,
+  "test": {
+   "tarih": "2026-12-07",
+   "kod": 404,
+   "ms": 684,
+   "ornek": []
+  },
+  "aktif": false,
+  "sinyal_alani": "Yok",
+  "hiz_riski": "404",
+  "oneri_notu": "RSS kapalı."
+ },
+ {
+  "id": "cnn-top-rss",
+  "name": "CNN RSS (rss.cnn.com)",
+  "lang": "en",
+  "cat": "world",
+  "url": "http://rss.cnn.com/rss/edition.rss",
+  "plat": "web",
+  "calisma": "gundem",
+  "tip": "ana akim",
+  "ulke": "US",
+  "oncelik": 3,
+  "nitelik": [
+   "topluluk"
+  ],
+  "oneri": "ekleme",
+  "tur": "rss",
+  "zaten_kayitli": null,
+  "test": {
+   "tarih": "2026-12-07",
+   "kod": 200,
+   "ms": 654,
+   "ornek": []
+  },
+  "aktif": false,
+  "sinyal_alani": "Yok",
+  "hiz_riski": "200 ama içerik bayat: Nisan 2023 haberleri (Trump iddianamesi)",
+  "oneri_notu": "Kullanılmaz: eski/ölü akış."
+ },
+ {
+  "id": "yt-popular-playlist",
+  "name": "YouTube popüler çalma listesi",
+  "lang": "en",
+  "cat": "viral",
+  "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=PLrEnWoR732-BHrPp_Pm8_VleD68f9s14-",
+  "plat": "youtube",
+  "calisma": "eglence",
+  "tip": "video (YouTube)",
+  "ulke": "US",
+  "oncelik": 3,
+  "nitelik": [
+   "topluluk"
+  ],
+  "oneri": "ekleme",
+  "tur": "rss",
+  "zaten_kayitli": null,
+  "test": {
+   "tarih": "2026-12-07",
+   "kod": 200,
+   "ms": 619,
+   "ornek": []
+  },
+  "aktif": false,
+  "sinyal_alani": "Yok",
+  "hiz_riski": "200 ama son video 2024 başı",
+  "oneri_notu": "Bayat; YouTube \"trending\" için anahtarsız RSS yok."
+ },
+ {
+  "id": "digg",
+  "name": "Digg",
+  "lang": "en",
+  "cat": "viral",
+  "url": "https://digg.com/rss/index.xml",
+  "plat": "web",
+  "calisma": "eglence",
+  "tip": "topluluk/trend",
+  "ulke": "US",
+  "oncelik": 3,
+  "nitelik": [
+   "topluluk"
+  ],
+  "oneri": "ekleme",
+  "tur": "rss",
+  "zaten_kayitli": null,
+  "test": {
+   "tarih": "2026-12-07",
+   "kod": 404,
+   "ms": 331,
+   "ornek": []
+  },
+  "aktif": false,
+  "sinyal_alani": "Yok",
+  "hiz_riski": "404",
+  "oneri_notu": "RSS kapalı."
+ },
+ {
+  "id": "iflscience",
+  "name": "IFLScience",
+  "lang": "en",
+  "cat": "sci",
+  "url": "https://www.iflscience.com/feed",
+  "plat": "web",
+  "calisma": "bilim",
+  "tip": "ana akim",
+  "ulke": "GB",
+  "oncelik": 3,
+  "nitelik": [
+   "topluluk"
+  ],
+  "oneri": "ekleme",
+  "tur": "rss",
+  "zaten_kayitli": null,
+  "test": {
+   "tarih": "2026-12-07",
+   "kod": 404,
+   "ms": 435,
+   "ornek": []
+  },
+  "aktif": false,
+  "sinyal_alani": "Yok",
+  "hiz_riski": "404 (/rss ve /rss.xml de 404; ana sayfada RSS bağlantısı yok)",
+  "oneri_notu": "RSS bulunamadı."
+ },
+ {
+  "id": "euronews-truthorfake",
+  "name": "Euronews Truth or Fake",
+  "lang": "en",
+  "cat": "viral",
+  "url": "https://www.euronews.com/rss?format=mrss&level=theme&name=my-europe",
+  "plat": "web",
+  "calisma": "gundem",
+  "tip": "dogrulama",
+  "ulke": "FR",
+  "oncelik": 3,
+  "nitelik": [
+   "topluluk"
+  ],
+  "oneri": "ekleme",
+  "tur": "rss",
+  "zaten_kayitli": null,
+  "test": {
+   "tarih": "2026-12-07",
+   "kod": 404,
+   "ms": 387,
+   "ornek": []
+  },
+  "aktif": false,
+  "sinyal_alani": "Yok",
+  "hiz_riski": "404/406",
+  "oneri_notu": "Adres bulunamadı; euronews-en zaten ekli."
+ },
+ {
+  "id": "trends-extra-geos",
+  "name": "Google Trends ek bölgeler (IN BR MX CA AU ES IT NL PL ID NG SA EG AE RU UA ZA SE IE PH SG)",
+  "lang": "en",
+  "cat": "viral",
+  "url": "https://trends.google.com/trending/rss?geo=CA",
+  "plat": "web",
+  "calisma": "gundem",
+  "tip": "topluluk/trend",
+  "ulke": "US",
+  "oncelik": 3,
+  "nitelik": [
+   "topluluk"
+  ],
+  "oneri": "ekleme",
+  "tur": "rss",
+  "zaten_kayitli": null,
+  "test": {
+   "tarih": "2026-12-07",
+   "kod": 200,
+   "ms": 763,
+   "ornek": [
+    "cam heyward",
+    "nfl standings",
+    "rosario central x boca juniors"
+   ]
+  },
+  "aktif": false,
+  "sinyal_alani": "ht:approx_traffic (\"2000+\", \"100+\") ve her konuda 3 haber bağlantısı (news_item)",
+  "hiz_riski": "Hepsi 200, her biri 10 öğe, 20-25 KB; hız sınırı doğrulanmadı",
+  "oneri_notu": "Hepsi çalışıyor ama bölge başına yalnız 10 konu ve ağırlık spor/dizi/maç (örn. Thunder-Lakers 5 bölgede aynı). US/GB/DE/FR/JP/KR/TR zaten ekli; ek bölge yeni konu getirmiyor. Not: &hours=24 ve &category= parametreleri yok sayıldı (aynı çıktı)."
+ }
+]

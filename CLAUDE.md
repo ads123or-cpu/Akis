@@ -50,5 +50,12 @@ Okan'ın haber merkezi: ~770 RSS kaynağı, çok dilli kümeleme, 12 çalışma 
 - **Okuma seçenekleri (Ayarlar > Okuma):** görünüm Akış / **Yoğun** (`basliklar`) / Izgara (`kartlar`) / **Sakin** (`okuma`), yazı boyu (`yazi`), satır aralığı (`satirAra`), okuma genişliği (`genislik`), yazı tipi (`yaziTipi`), özet (`ozet`), görsel boyu, hareketi azalt (`hareket`), rozetleri sadeleştir (`rozetSade`), zamana göre gruplama (`grupla`), okunanları soluklaştırma (`okSoluk`). Hepsi `akis2-ayar` içinde; yeni alan adlarında `okx` geçmez. `.liste` `overflow:hidden` olduğundan grup başlığı (`.zgrup`) sticky yapılmaz.
 - **Renk:** dolgu düğmeleri `--vr-d`/`--vr-dy` (koyu temada koyu dolgu + beyaz metin), vurgu "Mercan" artık "Ahududu" (`data-vurgu=mercan` anahtarı aynı). Kontrast ölçümü: `inceleme-raporlari/tur10/renk-denetim.md`. Yeşil vurgu başarı yeşiline çok yakın (Okan kararı bekliyor).
 
+## Reels v3 (07.12.2026)
+- **Okan puanı** = hesap uyumu (%60) + editoryal puan (%40) (`okan_puan` `akis2.py`). Hesap uyumu `hesap_uyum.py`: `hesap/okangulesofficial-reels.json` (Instagram herkese açık profilden 68 Reels, okuma 07.12.2026) sınıf bazlı "50 B+ oranı" çarpanı + en yakın geçmiş video benzerliği. **Tahmindir, viral garantisi değildir**; örneklem küçük, korelasyon. Sayı uydurulmaz: yalnız ölçülmüş izlenme kullanılır. Hesap verisi yenilenmedikçe eskir (Instagram'dan yeniden okuyup `hesap/` güncelle).
+- Eski kapı (REELS_ESIK=52) adayların %99,7'sini eliyordu; v3'te aday = son 72 sa, ele takılmayan, editoryal ≥25, içerik kapısı ya da uyum ≥62, Okan puanı ≥50. Tek kaynaklı yerli konu `teyit` etiketiyle girer. Kovalar: `yerli_cep`, `panik`, `yabanci`, `gundem` (kota `REELS_KOVA_KOTA`, toplam 150). Yabancı kökenli konu Türk basınında çıksa da yerli sayılmaz (`YABANCI_ISARET`).
+- **Araştırılmış konular** `hesap/secilmis-konular.json` (ajanla, kaynak bağlantılı; her öğede `kaynak_url`, `risk`, tarih). Tarihi 14 günden eski (`SECILMIS_OMUR`) ya da tarihi doğrulanamayan öğe listeden düşer; liste elle yenilenir. `acilis_onerisi` soru olamaz (SENARYO.md).
+- Arayüz: Reels sayfasında hesap karnesi, kova şeridi, kaynak (Hepsi/Araştırılmış/Haber kümeleri), sıra (Okan puanı/En yeni), "tek kaynaklıyı gizle". Durum anahtarları `S.rkova/rkaynak/rsira/rteyit` (kalıcı değil). `reels.json` ~650 KB (yalnız Reels sayfasında yüklenir).
+- Testler: `tests/test_reels_v3.py`, `tests/test_akis2.py` (v3 sözleşmesi), e2e E8 + T3_10.
+
 ## Dersler
 (Okan aynı hatayı ikinci kez söylerse kural buraya eklenir.)

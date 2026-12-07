@@ -7,7 +7,7 @@ Haber merkezi + Google Trends + güncelleme radarı + Reels konu keşfi. GitHub 
 - **Akış:** 13 çalışma alanı. Zaman, dil, kaynak, bağımsız kaynak sayısı ve alt konu süzgeçleri. Önemli / En yeni sıralama. Satırdaki özet düğmesi metni yerinde açar. Ayrıntılar ve kaynak bağlantısı bu alandan erişilebilir.
 - **Trendler:** Google Trends (TR, ABD, BK, Almanya, Fransa, Japonya, Kore). Hacim, başlangıç saati, hacim seyri, Google'ın gösterdiği haberler, Akış'taki eşleşen konu, "Bizde yok / az" süzgeci, son 48 saatte sönenler.
 - **Güncellemeler:** iOS, Android, One UI, HyperOS, Windows, WhatsApp, Instagram, Chrome, ChatGPT, Gemini, Claude… ürün bazında; tür: Yayında / Yeni özellik / Arayüz / Beta / Güvenlik / Sızıntı.
-- **Reels:** Teknoloji / Gündem / Siyaset / Spor profilleri, alt kategoriler, 10 ölçütlü puan, hook kopyalama.
+- **Reels:** hesap karnesi (@okangulesofficial ölçülmüş geçmişi), kovalar (yerli cebe dokunan / panik / yabancı / gündem), Okan puanı (hesap uyumu + editoryal), elle araştırılmış konular, açılış türü önerisi, hook kopyalama.
 - **Kayıtlı:** iş akışı durumu (Yeni konu … Yayınlandı), notlar, JSON dışa/içe aktarma. **Kaynaklar:** durum, süzgeç, yeni kaynak taslağı.
 - **Ayarlar:** sistem/açık/koyu tema, yüzey paleti ve vurgu rengi, liste görünümü, görseller ve takip kelimeleri. Görünüm menüsünden tema da değiştirilebilir.
 - Kişisel her şey tarayıcıda (localStorage); eski anahtarlar korunur (`akis-kayit/okundu/gizli/ziyaret`, `akis2-not/durum/ayar`).
@@ -22,6 +22,7 @@ Haber satırı, özet ve ayrıntıdan X veya Facebook taslağı açılır. Okan 
 | `masa.py` | **Eski** kümeleme/Reels çıktısı (`site/masa.json`). TechTurco paneli okur; davranışı değişmedi. |
 | `ekler.py` | Google Trends (ht: alanları, `site/trend-gecmis.json` ile ilk görülme/tepe/seri, haber kümesiyle eşleştirme, "bizde yok") ve Güncelleme Radarı (ürün + güncelleme ifadesi aynı başlıkta yakın geçmeli). → `site/data/trendler.json`, `guncellemeler.json` |
 | `akis2.py` | **Yeni** hat: çok dilli kümeleme, bağımsız kaynak sayımı, çalışma alanları, sıcak/yükselen, Reels v2, kaynak durumları. → `site/data/*.json` |
+| `hesap_uyum.py` + `hesap/` | Reels hesap uyumu: `okangulesofficial-reels.json` (ölçülmüş 68 Reels) ve `secilmis-konular.json` (araştırılmış konular, 14 gün ömürlü). |
 | `index.tpl.html`, `build.py` | Arayüz. `site/index.html` içindeki `id="snap"` bloğu **yalnız TechTurco paneli içindir**; arayüz onu okumaz, `data/*.json` dosyalarını yükler. |
 | `tools/kaynak_test.py` | Aday kaynağı gerçekten sınar (HTTP, RSS/Atom ayrıştırma, ≥3 tarihli kayıt, ≤45 gün, mevcutlarla kopya oranı). |
 | `tools/kaynak_birlestir.py`, `tools/adaylar*.py` | Test sonucuna göre `sources.json`'a ekleme. |
