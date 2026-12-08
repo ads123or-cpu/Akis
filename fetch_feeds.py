@@ -202,15 +202,22 @@ def _classify(it, s):
     if best and bn >= 1 and not GENERAL.search(text): return best
     return 'tr' if s['lang'] == 'tr' else 'world'
 
-def fix_future(items):
+ESKI_TARIH = {}   # main() doldurur: link -> onceki d tarihi (gelecek tarihli haberler her turda one ziplamasin)
+
+def fix_future(items, eski_tarih=None):
     """Yerel saati GMT diye işaretleyen kaynakları (ör. CNN Türk) düzelt."""
     now = datetime.now(timezone.utc)
+    et = ESKI_TARIH if eski_tarih is None else eski_tarih
     for it in items:
         if not it.get('d'): continue
         d = datetime.fromisoformat(it['d'])
         if d > now + timedelta(minutes=2):
             sh = d - timedelta(hours=3)
-            it['d'] = (sh if sh <= now + timedelta(minutes=2) else now).isoformat()
+            if sh <= now + timedelta(minutes=2):
+                it['d'] = sh.isoformat()
+            else:
+                prev = et.get(it.get('l', ''))
+                it['d'] = prev if prev else (now - timedelta(hours=3)).isoformat()
     return items
 
 def parse(data, base_url=''):
@@ -231,7 +238,7 @@ def fetch(url, etag=None, lm=None):
     if lm: basl['If-Modified-Since'] = lm
     req = urllib.request.Request(url, headers=basl)
     try:
-        r = urllib.request.urlopen(req, timeout=25)
+        r = urllib.request.urlopen(req, timeout=15)
     except urllib.error.HTTPError as e:
         if e.code == 304: raise DegismedI()
         raise
@@ -244,7 +251,7 @@ def fetch_x(handle):
     """X (Twitter) herkese açık gömme zaman tünelinden gönderileri çeker (giriş gerektirmez; X engellerse boş döner)."""
     u = 'https://syndication.twitter.com/srv/timeline-profile/screen-name/' + handle
     req = urllib.request.Request(u, headers={'User-Agent': UA, 'Accept-Language': 'en-US,en;q=0.9'})
-    raw = urllib.request.urlopen(req, timeout=25).read().decode('utf-8', 'ignore')
+    raw = urllib.request.urlopen(req, timeout=15).read().decode('utf-8', 'ignore')
     m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', raw, re.S)
     if not m: return []
     j = json.loads(m.group(1)); out = []
@@ -288,7 +295,7 @@ def go(s):
         except urllib.error.HTTPError as e:
             err = str(e)[:80]; kod = e.code
             bekle = retry_after(e.headers.get('Retry-After') if e.headers else None)
-            if e.code == 429: break   # hemen tekrar denemek yalnizca sinirin uzamasina yol acar
+            if e.code in (403, 404, 410, 429): break   # 403/404/410/429'da ikinci deneme yapilmaz
         except Exception as e:
             err = str(e)[:80]
     return s, [], err, kod, bekle, ek
@@ -396,9 +403,12 @@ def og_gorsel(url):
     u = html.unescape(m.group(1)) if m else ''
     return urllib.parse.urljoin(url, u) if u else ''
 
+GORSEL_FAIL_TTL = 12 * 3600
+
 def gorselleri_doldur(feeds):
     try: on = json.load(open(GORSEL_DOSYA))
     except Exception: on = {}
+    now_ts = time.time()
     sinir = (datetime.now(timezone.utc) - timedelta(hours=72)).isoformat()
     bos = []
     for f in feeds.values():
@@ -406,9 +416,16 @@ def gorselleri_doldur(feeds):
             if it.get('i') and KOTU_GORSEL.search(it['i']): it.pop('i')
             if it.get('i'): continue
             l = it.get('l', '')
-            if on.get(l):
-                it['i'] = on[l]
-            elif f.get('plat') in ('web', 'hn') and (it.get('d') or '') >= sinir and 'news.google.com' not in l and f.get('cat') != 'viral':
+            val = on.get(l)
+            if isinstance(val, str) and val.startswith(('http://', 'https://')):
+                it['i'] = val
+                continue
+            if isinstance(val, str) and val.startswith('__fail:'):
+                try: ts = int(val.split(':', 1)[1])
+                except Exception: ts = 0
+                if now_ts - ts < GORSEL_FAIL_TTL:
+                    continue
+            if f.get('plat') in ('web', 'hn') and (it.get('d') or '') >= sinir and 'news.google.com' not in l and f.get('cat') != 'viral':
                 bos.append((it, l))
     bos.sort(key=lambda x: x[0].get('d') or '', reverse=True)
     def al(p):
@@ -422,10 +439,22 @@ def gorselleri_doldur(feeds):
             if u:
                 on[l] = u
                 it['i'] = u
-            elif l in on and not on[l]:
-                on.pop(l, None)
-    temiz = [(k, v) for k, v in on.items() if v]
-    json.dump(dict(temiz[-4000:]), open(GORSEL_DOSYA, 'w'), ensure_ascii=False, separators=(',', ':'))
+            else:
+                on[l] = "__fail:%d" % int(now_ts)
+    gecerli, negatif = [], []
+    for k, v in on.items():
+        if not isinstance(v, str) or not v: continue
+        if v.startswith(('http://', 'https://')):
+            gecerli.append((k, v))
+        elif v.startswith('__fail:'):
+            try: ts = int(v.split(':', 1)[1])
+            except Exception: continue
+            if now_ts - ts < GORSEL_FAIL_TTL:
+                negatif.append((k, v))
+    gecerli = gecerli[-4000:]
+    kalan = 4000 - len(gecerli)
+    kayit = dict(gecerli + (negatif[-kalan:] if kalan > 0 else []))
+    json.dump(kayit, open(GORSEL_DOSYA, 'w'), ensure_ascii=False, separators=(',', ':'))
     print('og:image denendi', len(bos[:GORSEL_TUR]))
 
 # Kaynak olarak yasak yayincilar (kullanici karari): haber karti ve kaynak listesinde gorunmez.
@@ -458,6 +487,10 @@ def main(profil=None):
         if d.get('son_kod') in YT_GECICI or d.get('bekle_kadar', '') > uc_sa: d.pop('bekle_kadar', None)
         if d.get('ardisik_basarisiz', 0) > 3: d['ardisik_basarisiz'] = 3
     ESKI_DURUM.update(durum)
+    ESKI_TARIH.clear()
+    for f in old.values():
+        for it in f.get('items', []):
+            if it.get('l') and it.get('d'): ESKI_TARIH[it['l']] = it['d']
     now = simdi.isoformat(); feeds = {}; failed = []
     # Beklemedeki kaynaklar bu tur cekilmez; eski verisi asagidaki 12 saat kuralina tabidir.
     # aktif=false kaynaklar (devre disi) hic cekilmez ve hata sayilmaz.
@@ -486,8 +519,15 @@ def main(profil=None):
         yt_is = ex.submit(yt_sirali)          # YouTube tek iş parçacığında sırayla, diğerleriyle paralel
         sonuclar += list(ex.map(go, diger))
         sonuclar += yt_is.result()
-    beklemede = beklemede | ertelenen | atlanan   # aşağıda: durum güncellenmez, eski kopya kuralına girer
+    beklemede = beklemede | atlanan   # aşağıda: durum güncellenmez, eski kopya kuralına girer (ertelenen YT ayrı tutulur)
     for s, items, err, kod, retry_sn, ek in sonuclar:
+            if s['id'] in ertelenen:
+                if s['id'] in old:
+                    lim_yt = (datetime.now(timezone.utc) - timedelta(hours=YT_BAYAT_SA)).isoformat()
+                    taze = [i for i in old[s['id']].get('items', []) if i.get('d') and i['d'] >= lim_yt and not yasak_mi(i)]
+                    if taze:
+                        feeds[s['id']] = {**{a: b for a, b in old[s['id']].items() if a != 'bayat'}, 'items': taze}
+                continue
             if ek.get('degismedi') and s['id'] in old:
                 # 304: kaynak degismedi. Eski haberler 30 gun kuralina tabi, "bayat" sayilmaz.
                 lim = (datetime.now(timezone.utc) - timedelta(days=30)).isoformat()
