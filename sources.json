@@ -181,7 +181,8 @@
     "ulke": "TR",
     "oncelik": 2,
     "nitelik": [],
-    "aktif": true
+    "aktif": false,
+    "pasif_neden": "GitHub Actions IP sinden 403; yerine gn-site-birgun (Google Haberler)"
   },
   {
     "id": "gazeteduvar",
@@ -1537,7 +1538,7 @@
     "name": "IGN",
     "lang": "en",
     "cat": "ent",
-    "url": "https://feeds.feedburner.com/ign/all",
+    "url": "https://www.ign.com/rss/articles/feed",
     "plat": "web",
     "calisma": "oyun",
     "tip": "ana akim",
@@ -6299,7 +6300,8 @@
     "ulke": "US",
     "oncelik": 2,
     "nitelik": [],
-    "aktif": true
+    "aktif": false,
+    "pasif_neden": "Akista 19.11.2026 sonrasi kayit yok (canlida bos); denenen alternatif adreslerde de yok (10.12.2026)"
   },
   {
     "id": "y-kaspersky",
@@ -21630,6 +21632,2495 @@
       "tarih": "2026-12-09",
       "n": 20,
       "ms": 344
+    }
+  },
+  {
+    "id": "gn-yz-tr-sirket",
+    "name": "Yapay zekâ şirket ve model (Google Haberler)",
+    "lang": "tr",
+    "cat": "tech",
+    "url": "https://news.google.com/rss/search?q=%22yapay%20zeka%22%20%C5%9Firket%20OR%20model%20when%3A3d&hl=tr&gl=TR&ceid=TR:tr",
+    "plat": "gnews",
+    "calisma": "yz",
+    "tip": "toplayici",
+    "ulke": "TR",
+    "oncelik": 3,
+    "nitelik": [
+      "toplayici"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 25,
+      "ms": 658
+    }
+  },
+  {
+    "id": "gn-yz-tr-meslek",
+    "name": "Yapay zekâ iş ve eğitim (Google Haberler)",
+    "lang": "tr",
+    "cat": "tech",
+    "url": "https://news.google.com/rss/search?q=%22yapay%20zeka%22%20i%C5%9F%20OR%20meslek%20OR%20okul%20when%3A3d&hl=tr&gl=TR&ceid=TR:tr",
+    "plat": "gnews",
+    "calisma": "yz",
+    "tip": "toplayici",
+    "ulke": "TR",
+    "oncelik": 3,
+    "nitelik": [
+      "toplayici"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 25,
+      "ms": 598
+    }
+  },
+  {
+    "id": "gn-yz-tr-chatgpt",
+    "name": "OpenAI ve ChatGPT (Google Haberler)",
+    "lang": "tr",
+    "cat": "tech",
+    "url": "https://news.google.com/rss/search?q=ChatGPT%20OR%20OpenAI%20when:2d&hl=tr&gl=TR&ceid=TR:tr",
+    "plat": "gnews",
+    "calisma": "yz",
+    "tip": "toplayici",
+    "ulke": "TR",
+    "oncelik": 3,
+    "nitelik": [
+      "toplayici"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 25,
+      "ms": 691
+    }
+  },
+  {
+    "id": "gn-yz-tr-gemini",
+    "name": "Gemini ve Claude (Google Haberler)",
+    "lang": "tr",
+    "cat": "tech",
+    "url": "https://news.google.com/rss/search?q=%22Google%20Gemini%22%20OR%20Anthropic%20OR%20Claude%20yapay%20zeka%20when:3d&hl=tr&gl=TR&ceid=TR:tr",
+    "plat": "gnews",
+    "calisma": "yz",
+    "tip": "toplayici",
+    "ulke": "TR",
+    "oncelik": 3,
+    "nitelik": [
+      "toplayici"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 25,
+      "ms": 809
+    }
+  },
+  {
+    "id": "marktechpost",
+    "name": "MarkTechPost",
+    "lang": "en",
+    "cat": "tech",
+    "url": "https://www.marktechpost.com/feed/",
+    "plat": "web",
+    "calisma": "yz",
+    "tip": "uzman teknoloji",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 10,
+      "ms": 184
+    }
+  },
+  {
+    "id": "interconnects",
+    "name": "Interconnects",
+    "lang": "en",
+    "cat": "tech",
+    "url": "https://www.interconnects.ai/feed",
+    "plat": "web",
+    "calisma": "yz",
+    "tip": "uzman teknoloji",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 20,
+      "ms": 186
+    }
+  },
+  {
+    "id": "algorithmicbridge",
+    "name": "The Algorithmic Bridge",
+    "lang": "en",
+    "cat": "tech",
+    "url": "https://www.thealgorithmicbridge.com/feed",
+    "plat": "web",
+    "calisma": "yz",
+    "tip": "uzman teknoloji",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 20,
+      "ms": 177
+    }
+  },
+  {
+    "id": "siliconangle-ai",
+    "name": "SiliconANGLE AI",
+    "lang": "en",
+    "cat": "tech",
+    "url": "https://siliconangle.com/category/ai/feed/",
+    "plat": "web",
+    "calisma": "yz",
+    "tip": "uzman teknoloji",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 25,
+      "ms": 1591
+    }
+  },
+  {
+    "id": "actuia",
+    "name": "ActuIA",
+    "lang": "fr",
+    "cat": "tech",
+    "url": "https://www.actuia.com/feed/",
+    "plat": "web",
+    "calisma": "yz",
+    "tip": "uzman teknoloji",
+    "ulke": "FR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 15,
+      "ms": 667
+    }
+  },
+  {
+    "id": "gn-siber-veri-ihlali",
+    "name": "Veri ihlali (Google Haberler)",
+    "lang": "tr",
+    "cat": "tech",
+    "url": "https://news.google.com/rss/search?q=%22veri%20ihlali%22%20OR%20%22veri%20s%C4%B1z%C4%B1nt%C4%B1s%C4%B1%22%20when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
+    "plat": "gnews",
+    "calisma": "siber",
+    "tip": "toplayici",
+    "ulke": "TR",
+    "oncelik": 3,
+    "nitelik": [
+      "toplayici"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 25,
+      "ms": 531
+    }
+  },
+  {
+    "id": "gn-siber-baskanligi",
+    "name": "Siber Güvenlik Başkanlığı (Google Haberler)",
+    "lang": "tr",
+    "cat": "tech",
+    "url": "https://news.google.com/rss/search?q=%22Siber%20G%C3%BCvenlik%20Ba%C5%9Fkanl%C4%B1%C4%9F%C4%B1%22%20when:7d&hl=tr&gl=TR&ceid=TR:tr",
+    "plat": "gnews",
+    "calisma": "siber",
+    "tip": "toplayici",
+    "ulke": "TR",
+    "oncelik": 3,
+    "nitelik": [
+      "toplayici"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 25,
+      "ms": 579
+    }
+  },
+  {
+    "id": "gn-siber-oltalama",
+    "name": "Oltalama ve zararlı yazılım (Google Haberler)",
+    "lang": "tr",
+    "cat": "tech",
+    "url": "https://news.google.com/rss/search?q=%22oltalama%22%20OR%20%22hesap%20%C3%A7alma%22%20OR%20%22zararl%C4%B1%20yaz%C4%B1l%C4%B1m%22%20when:7d&hl=tr&gl=TR&ceid=TR:tr",
+    "plat": "gnews",
+    "calisma": "siber",
+    "tip": "toplayici",
+    "ulke": "TR",
+    "oncelik": 3,
+    "nitelik": [
+      "toplayici"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 25,
+      "ms": 497
+    }
+  },
+  {
+    "id": "socradar",
+    "name": "SOCRadar",
+    "lang": "en",
+    "cat": "tech",
+    "url": "https://socradar.io/feed/",
+    "plat": "web",
+    "calisma": "siber",
+    "tip": "sirket duyurusu",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [
+      "sirket-haberi",
+      "uzman"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 10,
+      "ms": 353
+    }
+  },
+  {
+    "id": "cyberscoop",
+    "name": "CyberScoop",
+    "lang": "en",
+    "cat": "tech",
+    "url": "https://cyberscoop.com/feed/",
+    "plat": "web",
+    "calisma": "siber",
+    "tip": "uzman teknoloji",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 10,
+      "ms": 303
+    }
+  },
+  {
+    "id": "cyberexpress",
+    "name": "The Cyber Express",
+    "lang": "en",
+    "cat": "tech",
+    "url": "https://thecyberexpress.com/feed/",
+    "plat": "web",
+    "calisma": "siber",
+    "tip": "uzman teknoloji",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 10,
+      "ms": 1144
+    }
+  },
+  {
+    "id": "securityaffairs",
+    "name": "Security Affairs",
+    "lang": "en",
+    "cat": "tech",
+    "url": "https://securityaffairs.com/feed",
+    "plat": "web",
+    "calisma": "siber",
+    "tip": "uzman teknoloji",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 10,
+      "ms": 394
+    }
+  },
+  {
+    "id": "recordedfuture",
+    "name": "Recorded Future",
+    "lang": "en",
+    "cat": "tech",
+    "url": "https://www.recordedfuture.com/feed",
+    "plat": "web",
+    "calisma": "siber",
+    "tip": "sirket duyurusu",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [
+      "sirket-haberi",
+      "uzman"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 25,
+      "ms": 174
+    }
+  },
+  {
+    "id": "securelist",
+    "name": "Securelist",
+    "lang": "en",
+    "cat": "tech",
+    "url": "https://securelist.com/feed/",
+    "plat": "web",
+    "calisma": "siber",
+    "tip": "uzman teknoloji",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 10,
+      "ms": 984
+    }
+  },
+  {
+    "id": "crowdstrike-blog",
+    "name": "CrowdStrike Blog",
+    "lang": "en",
+    "cat": "tech",
+    "url": "https://www.crowdstrike.com/en-us/blog/feed/",
+    "plat": "web",
+    "calisma": "siber",
+    "tip": "sirket duyurusu",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [
+      "sirket-haberi",
+      "uzman"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 10,
+      "ms": 438
+    }
+  },
+  {
+    "id": "m5dergi",
+    "name": "M5 Dergi",
+    "lang": "tr",
+    "cat": "tech",
+    "url": "https://m5dergi.com/feed/",
+    "plat": "web",
+    "calisma": "savunma",
+    "tip": "uzman teknoloji",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 10,
+      "ms": 622
+    }
+  },
+  {
+    "id": "havayolu101",
+    "name": "Havayolu 101",
+    "lang": "tr",
+    "cat": "eco",
+    "url": "https://www.havayolu101.com/feed/",
+    "plat": "web",
+    "calisma": "ekonomi",
+    "tip": "uzman teknoloji",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 10,
+      "ms": 1338
+    }
+  },
+  {
+    "id": "airlinehaber",
+    "name": "AirlineHaber",
+    "lang": "tr",
+    "cat": "eco",
+    "url": "https://www.airlinehaber.com/feed/",
+    "plat": "web",
+    "calisma": "ekonomi",
+    "tip": "uzman teknoloji",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 10,
+      "ms": 450
+    }
+  },
+  {
+    "id": "denizhaber",
+    "name": "DenizHaber",
+    "lang": "tr",
+    "cat": "eco",
+    "url": "https://www.denizhaber.net/rss",
+    "plat": "web",
+    "calisma": "ekonomi",
+    "tip": "uzman teknoloji",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 25,
+      "ms": 132
+    }
+  },
+  {
+    "id": "gn-sav-ssb",
+    "name": "Savunma Sanayii Başkanlığı (Google Haberler)",
+    "lang": "tr",
+    "cat": "tech",
+    "url": "https://news.google.com/rss/search?q=%22Savunma%20Sanayii%20Ba%C5%9Fkanl%C4%B1%C4%9F%C4%B1%22%20when:3d&hl=tr&gl=TR&ceid=TR:tr",
+    "plat": "gnews",
+    "calisma": "savunma",
+    "tip": "toplayici",
+    "ulke": "TR",
+    "oncelik": 3,
+    "nitelik": [
+      "toplayici"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 25,
+      "ms": 603
+    }
+  },
+  {
+    "id": "gn-sav-havelsan",
+    "name": "HAVELSAN, MKE ve TÜMOSAN (Google Haberler)",
+    "lang": "tr",
+    "cat": "tech",
+    "url": "https://news.google.com/rss/search?q=MKE%20OR%20T%C3%9CMOSAN%20OR%20%22Havelsan%22%20savunma%20when:7d&hl=tr&gl=TR&ceid=TR:tr",
+    "plat": "gnews",
+    "calisma": "savunma",
+    "tip": "toplayici",
+    "ulke": "TR",
+    "oncelik": 3,
+    "nitelik": [
+      "toplayici"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 25,
+      "ms": 664
+    }
+  },
+  {
+    "id": "gn-sav-aselsan",
+    "name": "ASELSAN (Google Haberler)",
+    "lang": "tr",
+    "cat": "tech",
+    "url": "https://news.google.com/rss/search?q=ASELSAN%20when%3A3d&hl=tr&gl=TR&ceid=TR:tr",
+    "plat": "gnews",
+    "calisma": "savunma",
+    "tip": "toplayici",
+    "ulke": "TR",
+    "oncelik": 3,
+    "nitelik": [
+      "toplayici"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 25,
+      "ms": 558
+    }
+  },
+  {
+    "id": "gn-sav-tusas",
+    "name": "TUSAŞ ve KAAN (Google Haberler)",
+    "lang": "tr",
+    "cat": "tech",
+    "url": "https://news.google.com/rss/search?q=TUSA%C5%9E%20OR%20KAAN%20u%C3%A7ak%20when%3A3d&hl=tr&gl=TR&ceid=TR:tr",
+    "plat": "gnews",
+    "calisma": "savunma",
+    "tip": "toplayici",
+    "ulke": "TR",
+    "oncelik": 3,
+    "nitelik": [
+      "toplayici"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 25,
+      "ms": 529
+    }
+  },
+  {
+    "id": "thedefensepost",
+    "name": "The Defense Post",
+    "lang": "en",
+    "cat": "world",
+    "url": "https://thedefensepost.com/feed/",
+    "plat": "web",
+    "calisma": "savunma",
+    "tip": "uzman teknoloji",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 10,
+      "ms": 379
+    }
+  },
+  {
+    "id": "army-technology",
+    "name": "Army Technology",
+    "lang": "en",
+    "cat": "world",
+    "url": "https://www.army-technology.com/feed/",
+    "plat": "web",
+    "calisma": "savunma",
+    "tip": "uzman teknoloji",
+    "ulke": "GB",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 10,
+      "ms": 402
+    }
+  },
+  {
+    "id": "naval-technology",
+    "name": "Naval Technology",
+    "lang": "en",
+    "cat": "world",
+    "url": "https://www.naval-technology.com/feed/",
+    "plat": "web",
+    "calisma": "savunma",
+    "tip": "uzman teknoloji",
+    "ulke": "GB",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 10,
+      "ms": 296
+    }
+  },
+  {
+    "id": "airforce-technology",
+    "name": "Airforce Technology",
+    "lang": "en",
+    "cat": "world",
+    "url": "https://www.airforce-technology.com/feed/",
+    "plat": "web",
+    "calisma": "savunma",
+    "tip": "uzman teknoloji",
+    "ulke": "GB",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 10,
+      "ms": 408
+    }
+  },
+  {
+    "id": "defensescoop",
+    "name": "DefenseScoop",
+    "lang": "en",
+    "cat": "world",
+    "url": "https://defensescoop.com/feed/",
+    "plat": "web",
+    "calisma": "savunma",
+    "tip": "uzman teknoloji",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 10,
+      "ms": 258
+    }
+  },
+  {
+    "id": "militarytimes",
+    "name": "Military Times",
+    "lang": "en",
+    "cat": "world",
+    "url": "https://www.militarytimes.com/arc/outboundfeeds/rss/?outputType=xml",
+    "plat": "web",
+    "calisma": "savunma",
+    "tip": "uzman teknoloji",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 10,
+      "ms": 611
+    }
+  },
+  {
+    "id": "sipri",
+    "name": "SIPRI",
+    "lang": "en",
+    "cat": "world",
+    "url": "https://www.sipri.org/rss/combined.xml",
+    "plat": "web",
+    "calisma": "savunma",
+    "tip": "uzman teknoloji",
+    "ulke": "SE",
+    "oncelik": 2,
+    "nitelik": [
+      "dusunce-kurulusu"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 10,
+      "ms": 522
+    }
+  },
+  {
+    "id": "zonamilitar-en",
+    "name": "Zona Militar (EN)",
+    "lang": "en",
+    "cat": "world",
+    "url": "https://www.zona-militar.com/en/feed/",
+    "plat": "web",
+    "calisma": "savunma",
+    "tip": "uzman teknoloji",
+    "ulke": "IT",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 20,
+      "ms": 503
+    }
+  },
+  {
+    "id": "gn-adana-iha",
+    "name": "İHA Adana (Google Haberler)",
+    "lang": "tr",
+    "cat": "tr",
+    "url": "https://news.google.com/rss/search?q=site:iha.com.tr%2Fadana%20when:7d&hl=tr&gl=TR&ceid=TR:tr",
+    "plat": "gnews",
+    "calisma": "adana",
+    "tip": "toplayici",
+    "ulke": "TR",
+    "oncelik": 3,
+    "nitelik": [
+      "toplayici",
+      "yerel"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 25,
+      "ms": 499
+    }
+  },
+  {
+    "id": "gn-adana-belediyeler",
+    "name": "Adana belediyeleri ve meclis (Google Haberler)",
+    "lang": "tr",
+    "cat": "tr",
+    "url": "https://news.google.com/rss/search?q=Adana%20belediye%20ba%C5%9Fkan%C4%B1%20OR%20meclis%20when%3A3d&hl=tr&gl=TR&ceid=TR:tr",
+    "plat": "gnews",
+    "calisma": "adana",
+    "tip": "toplayici",
+    "ulke": "TR",
+    "oncelik": 3,
+    "nitelik": [
+      "toplayici",
+      "yerel"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 25,
+      "ms": 558
+    }
+  },
+  {
+    "id": "gn-adana-asayis",
+    "name": "Adana asayiş (GN)",
+    "lang": "tr",
+    "cat": "tr",
+    "url": "https://news.google.com/rss/search?q=Adana%20kaza%20OR%20operasyon%20OR%20yang%C4%B1n%20when%3A2d&hl=tr&gl=TR&ceid=TR:tr",
+    "plat": "gnews",
+    "calisma": "adana",
+    "tip": "toplayici",
+    "ulke": "TR",
+    "oncelik": 3,
+    "nitelik": [
+      "toplayici",
+      "yerel"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 25,
+      "ms": 604
+    }
+  },
+  {
+    "id": "gn-adana-cukurovabel",
+    "name": "Çukurova Belediyesi (GN)",
+    "lang": "tr",
+    "cat": "tr",
+    "url": "https://news.google.com/rss/search?q=%22%C3%87ukurova%20Belediyesi%22%20when:7d&hl=tr&gl=TR&ceid=TR:tr",
+    "plat": "gnews",
+    "calisma": "adana",
+    "tip": "toplayici",
+    "ulke": "TR",
+    "oncelik": 3,
+    "nitelik": [
+      "toplayici",
+      "yerel"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 9,
+      "ms": 395
+    }
+  },
+  {
+    "id": "gn-adana-spor",
+    "name": "Adanaspor ve Demirspor (GN)",
+    "lang": "tr",
+    "cat": "tr",
+    "url": "https://news.google.com/rss/search?q=Adanaspor%20OR%20%22Adana%20Demirspor%22%20when:7d&hl=tr&gl=TR&ceid=TR:tr",
+    "plat": "gnews",
+    "calisma": "adana",
+    "tip": "toplayici",
+    "ulke": "TR",
+    "oncelik": 3,
+    "nitelik": [
+      "toplayici",
+      "yerel"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 25,
+      "ms": 733
+    }
+  },
+  {
+    "id": "gn-adana-ceyhan-kozan",
+    "name": "Ceyhan ve Kozan (Google Haberler)",
+    "lang": "tr",
+    "cat": "tr",
+    "url": "https://news.google.com/rss/search?q=%22Ceyhan%22%20OR%20%22Kozan%22%20Adana%20when:3d&hl=tr&gl=TR&ceid=TR:tr",
+    "plat": "gnews",
+    "calisma": "adana",
+    "tip": "toplayici",
+    "ulke": "TR",
+    "oncelik": 3,
+    "nitelik": [
+      "toplayici",
+      "yerel"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 25,
+      "ms": 684
+    }
+  },
+  {
+    "id": "gn-adana-yuregir-saricam",
+    "name": "Yüreğir ve Sarıçam (Google Haberler)",
+    "lang": "tr",
+    "cat": "tr",
+    "url": "https://news.google.com/rss/search?q=%22Y%C3%BCre%C4%9Fir%22%20OR%20%22Sar%C4%B1%C3%A7am%22%20when:3d&hl=tr&gl=TR&ceid=TR:tr",
+    "plat": "gnews",
+    "calisma": "adana",
+    "tip": "toplayici",
+    "ulke": "TR",
+    "oncelik": 3,
+    "nitelik": [
+      "toplayici",
+      "yerel"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 25,
+      "ms": 776
+    }
+  },
+  {
+    "id": "otomobilhaber",
+    "name": "Otomobil Haberleri",
+    "lang": "tr",
+    "cat": "auto",
+    "url": "https://www.otomobilhaber.com.tr/feed/",
+    "plat": "web",
+    "calisma": "oto",
+    "tip": "uzman teknoloji",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 10,
+      "ms": 1767
+    }
+  },
+  {
+    "id": "motorsport-tr",
+    "name": "Motorsport.com Türkiye",
+    "lang": "tr",
+    "cat": "auto",
+    "url": "https://tr.motorsport.com/rss/all/news/",
+    "plat": "web",
+    "calisma": "oto",
+    "tip": "uzman teknoloji",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 25,
+      "ms": 193
+    }
+  },
+  {
+    "id": "motosikletnet",
+    "name": "Motosiklet.net",
+    "lang": "tr",
+    "cat": "auto",
+    "url": "https://www.motosiklet.net/feed/",
+    "plat": "web",
+    "calisma": "oto",
+    "tip": "uzman teknoloji",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 10,
+      "ms": 1392
+    }
+  },
+  {
+    "id": "otoajanda",
+    "name": "Oto Ajanda",
+    "lang": "tr",
+    "cat": "auto",
+    "url": "https://www.otoajanda.com/feed/",
+    "plat": "web",
+    "calisma": "oto",
+    "tip": "uzman teknoloji",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 10,
+      "ms": 417
+    }
+  },
+  {
+    "id": "tasimadunyasi",
+    "name": "Taşıma Dünyası",
+    "lang": "tr",
+    "cat": "auto",
+    "url": "https://www.tasimadunyasi.com/rss",
+    "plat": "web",
+    "calisma": "oto",
+    "tip": "uzman teknoloji",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 25,
+      "ms": 514
+    }
+  },
+  {
+    "id": "otonomhaber",
+    "name": "Otonom Haber",
+    "lang": "tr",
+    "cat": "auto",
+    "url": "https://otonomhaber.com/feed/",
+    "plat": "web",
+    "calisma": "oto",
+    "tip": "uzman teknoloji",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 25,
+      "ms": 375
+    }
+  },
+  {
+    "id": "autoclubtr",
+    "name": "AutoClub Türkiye",
+    "lang": "tr",
+    "cat": "auto",
+    "url": "https://www.autoclub.com.tr/feed/",
+    "plat": "web",
+    "calisma": "oto",
+    "tip": "uzman teknoloji",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 10,
+      "ms": 713
+    }
+  },
+  {
+    "id": "gn-oto-togg",
+    "name": "Togg (Google Haberler)",
+    "lang": "tr",
+    "cat": "auto",
+    "url": "https://news.google.com/rss/search?q=Togg%20when%3A3d&hl=tr&gl=TR&ceid=TR:tr",
+    "plat": "gnews",
+    "calisma": "oto",
+    "tip": "toplayici",
+    "ulke": "TR",
+    "oncelik": 3,
+    "nitelik": [
+      "toplayici"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 25,
+      "ms": 545
+    }
+  },
+  {
+    "id": "gn-oto-otv",
+    "name": "ÖTV, MTV ve araç muayenesi (Google Haberler)",
+    "lang": "tr",
+    "cat": "auto",
+    "url": "https://news.google.com/rss/search?q=%C3%96TV%20otomobil%20OR%20%22ara%C3%A7%20muayene%22%20OR%20%22motorlu%20ta%C5%9F%C4%B1tlar%20vergisi%22%20when:7d&hl=tr&gl=TR&ceid=TR:tr",
+    "plat": "gnews",
+    "calisma": "oto",
+    "tip": "toplayici",
+    "ulke": "TR",
+    "oncelik": 3,
+    "nitelik": [
+      "toplayici"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 25,
+      "ms": 489
+    }
+  },
+  {
+    "id": "autopian",
+    "name": "The Autopian",
+    "lang": "en",
+    "cat": "auto",
+    "url": "https://www.theautopian.com/feed/",
+    "plat": "web",
+    "calisma": "oto",
+    "tip": "uzman teknoloji",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 10,
+      "ms": 1815
+    }
+  },
+  {
+    "id": "carnewschina",
+    "name": "CarNewsChina",
+    "lang": "en",
+    "cat": "auto",
+    "url": "https://carnewschina.com/feed/",
+    "plat": "web",
+    "calisma": "oto",
+    "tip": "uzman teknoloji",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 10,
+      "ms": 494
+    }
+  },
+  {
+    "id": "therace",
+    "name": "The Race",
+    "lang": "en",
+    "cat": "auto",
+    "url": "https://www.the-race.com/rss/",
+    "plat": "web",
+    "calisma": "oto",
+    "tip": "uzman teknoloji",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 15,
+      "ms": 392
+    }
+  },
+  {
+    "id": "rideapart",
+    "name": "RideApart",
+    "lang": "en",
+    "cat": "auto",
+    "url": "https://www.rideapart.com/rss/news/all/",
+    "plat": "web",
+    "calisma": "oto",
+    "tip": "uzman teknoloji",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 20,
+      "ms": 342
+    }
+  },
+  {
+    "id": "esporgazetesi",
+    "name": "Espor Gazetesi",
+    "lang": "tr",
+    "cat": "tech",
+    "url": "https://www.esporgazetesi.com/feed/",
+    "plat": "web",
+    "calisma": "oyun",
+    "tip": "uzman teknoloji",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 5,
+      "ms": 222
+    }
+  },
+  {
+    "id": "thegamer",
+    "name": "TheGamer",
+    "lang": "en",
+    "cat": "tech",
+    "url": "https://www.thegamer.com/feed/",
+    "plat": "web",
+    "calisma": "oyun",
+    "tip": "uzman teknoloji",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 10,
+      "ms": 679
+    }
+  },
+  {
+    "id": "gamingonlinux",
+    "name": "GamingOnLinux",
+    "lang": "en",
+    "cat": "tech",
+    "url": "https://www.gamingonlinux.com/article_rss.php",
+    "plat": "web",
+    "calisma": "oyun",
+    "tip": "uzman teknoloji",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 25,
+      "ms": 856
+    }
+  },
+  {
+    "id": "siliconera",
+    "name": "Siliconera",
+    "lang": "en",
+    "cat": "tech",
+    "url": "https://www.siliconera.com/feed/",
+    "plat": "web",
+    "calisma": "oyun",
+    "tip": "uzman teknoloji",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 15,
+      "ms": 371
+    }
+  },
+  {
+    "id": "psu-com",
+    "name": "PSU.com",
+    "lang": "en",
+    "cat": "tech",
+    "url": "https://www.psu.com/feed/",
+    "plat": "web",
+    "calisma": "oyun",
+    "tip": "uzman teknoloji",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 10,
+      "ms": 1087
+    }
+  },
+  {
+    "id": "matematiksel",
+    "name": "Matematiksel",
+    "lang": "tr",
+    "cat": "sci",
+    "url": "https://www.matematiksel.org/feed/",
+    "plat": "web",
+    "calisma": "bilim",
+    "tip": "uzman teknoloji",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 12,
+      "ms": 1078
+    }
+  },
+  {
+    "id": "iklimhaber",
+    "name": "İklim Haber",
+    "lang": "tr",
+    "cat": "sci",
+    "url": "https://www.iklimhaber.org/feed/",
+    "plat": "web",
+    "calisma": "bilim",
+    "tip": "uzman teknoloji",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 10,
+      "ms": 269
+    }
+  },
+  {
+    "id": "medikalakademi",
+    "name": "Medikal Akademi",
+    "lang": "tr",
+    "cat": "sci",
+    "url": "https://www.medikalakademi.com.tr/feed/",
+    "plat": "web",
+    "calisma": "bilim",
+    "tip": "uzman teknoloji",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 20,
+      "ms": 286
+    }
+  },
+  {
+    "id": "gn-bilim-arkeoloji",
+    "name": "Arkeoloji kazıları (Google Haberler)",
+    "lang": "tr",
+    "cat": "sci",
+    "url": "https://news.google.com/rss/search?q=arkeoloji%20kaz%C4%B1%20ke%C5%9Fif%20when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
+    "plat": "gnews",
+    "calisma": "bilim",
+    "tip": "toplayici",
+    "ulke": "TR",
+    "oncelik": 3,
+    "nitelik": [
+      "toplayici"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 11,
+      "ms": 383
+    }
+  },
+  {
+    "id": "gn-bilim-tubitak",
+    "name": "TÜBİTAK (GN)",
+    "lang": "tr",
+    "cat": "sci",
+    "url": "https://news.google.com/rss/search?q=T%C3%9CB%C4%B0TAK%20when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
+    "plat": "gnews",
+    "calisma": "bilim",
+    "tip": "toplayici",
+    "ulke": "TR",
+    "oncelik": 3,
+    "nitelik": [
+      "toplayici"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 25,
+      "ms": 576
+    }
+  },
+  {
+    "id": "gn-bilim-gokbilim",
+    "name": "Gökbilim ve teleskop (Google Haberler)",
+    "lang": "tr",
+    "cat": "sci",
+    "url": "https://news.google.com/rss/search?q=g%C3%B6kbilim%20OR%20meteor%20OR%20teleskop%20when:7d&hl=tr&gl=TR&ceid=TR:tr",
+    "plat": "gnews",
+    "calisma": "bilim",
+    "tip": "toplayici",
+    "ulke": "TR",
+    "oncelik": 3,
+    "nitelik": [
+      "toplayici"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 25,
+      "ms": 541
+    }
+  },
+  {
+    "id": "sciencenews",
+    "name": "Science News",
+    "lang": "en",
+    "cat": "sci",
+    "url": "https://www.sciencenews.org/feed",
+    "plat": "web",
+    "calisma": "bilim",
+    "tip": "bilimsel",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 20,
+      "ms": 464
+    }
+  },
+  {
+    "id": "eos-agu",
+    "name": "Eos",
+    "lang": "en",
+    "cat": "sci",
+    "url": "https://eos.org/feed",
+    "plat": "web",
+    "calisma": "bilim",
+    "tip": "bilimsel",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 15,
+      "ms": 161
+    }
+  },
+  {
+    "id": "scitechdaily",
+    "name": "SciTechDaily",
+    "lang": "en",
+    "cat": "sci",
+    "url": "https://scitechdaily.com/feed/",
+    "plat": "web",
+    "calisma": "bilim",
+    "tip": "bilimsel",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 24,
+      "ms": 1795
+    }
+  },
+  {
+    "id": "nautilus",
+    "name": "Nautilus",
+    "lang": "en",
+    "cat": "sci",
+    "url": "https://nautil.us/feed/",
+    "plat": "web",
+    "calisma": "bilim",
+    "tip": "bilimsel",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 10,
+      "ms": 780
+    }
+  },
+  {
+    "id": "statnews",
+    "name": "STAT News",
+    "lang": "en",
+    "cat": "sci",
+    "url": "https://www.statnews.com/feed/",
+    "plat": "web",
+    "calisma": "bilim",
+    "tip": "bilimsel",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 20,
+      "ms": 299
+    }
+  },
+  {
+    "id": "carbonbrief",
+    "name": "Carbon Brief",
+    "lang": "en",
+    "cat": "sci",
+    "url": "https://www.carbonbrief.org/feed/",
+    "plat": "web",
+    "calisma": "bilim",
+    "tip": "bilimsel",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 12,
+      "ms": 585
+    }
+  },
+  {
+    "id": "nasaspaceflight",
+    "name": "NASASpaceflight",
+    "lang": "en",
+    "cat": "sci",
+    "url": "https://www.nasaspaceflight.com/feed/",
+    "plat": "web",
+    "calisma": "bilim",
+    "tip": "bilimsel",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 10,
+      "ms": 904
+    }
+  },
+  {
+    "id": "archaeologymag",
+    "name": "Archaeology Magazine News",
+    "lang": "en",
+    "cat": "sci",
+    "url": "https://archaeologymag.com/feed/",
+    "plat": "web",
+    "calisma": "bilim",
+    "tip": "bilimsel",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 25,
+      "ms": 1097
+    }
+  },
+  {
+    "id": "insideclimatenews",
+    "name": "Inside Climate News",
+    "lang": "en",
+    "cat": "sci",
+    "url": "https://insideclimatenews.org/feed/",
+    "plat": "web",
+    "calisma": "bilim",
+    "tip": "bilimsel",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 10,
+      "ms": 272
+    }
+  },
+  {
+    "id": "serbestiyet",
+    "name": "Serbestiyet",
+    "lang": "tr",
+    "cat": "tr",
+    "url": "https://serbestiyet.com/feed/",
+    "plat": "web",
+    "calisma": "siyaset",
+    "tip": "ana akim",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 20,
+      "ms": 1080
+    }
+  },
+  {
+    "id": "solhaber",
+    "name": "soL Haber",
+    "lang": "tr",
+    "cat": "tr",
+    "url": "https://haber.sol.org.tr/rss.xml",
+    "plat": "web",
+    "calisma": "siyaset",
+    "tip": "ana akim",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 10,
+      "ms": 777
+    }
+  },
+  {
+    "id": "12punto",
+    "name": "12punto",
+    "lang": "tr",
+    "cat": "tr",
+    "url": "https://12punto.com.tr/rss",
+    "plat": "web",
+    "calisma": "siyaset",
+    "tip": "ana akim",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 20,
+      "ms": 295
+    }
+  },
+  {
+    "id": "daktilo1984",
+    "name": "Daktilo1984",
+    "lang": "tr",
+    "cat": "tr",
+    "url": "https://daktilo1984.com/feed/",
+    "plat": "web",
+    "calisma": "siyaset",
+    "tip": "ana akim",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 10,
+      "ms": 871
+    }
+  },
+  {
+    "id": "perspektif",
+    "name": "Perspektif",
+    "lang": "tr",
+    "cat": "tr",
+    "url": "https://www.perspektif.online/feed/",
+    "plat": "web",
+    "calisma": "siyaset",
+    "tip": "ana akim",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 10,
+      "ms": 1798
+    }
+  },
+  {
+    "id": "gercekgundem",
+    "name": "Gerçek Gündem",
+    "lang": "tr",
+    "cat": "tr",
+    "url": "https://www.gercekgundem.com/rss",
+    "plat": "web",
+    "calisma": "gundem",
+    "tip": "ana akim",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 25,
+      "ms": 203
+    }
+  },
+  {
+    "id": "malumatfurus",
+    "name": "Malumatfuruş",
+    "lang": "tr",
+    "cat": "tr",
+    "url": "https://www.malumatfurus.org/feed/",
+    "plat": "web",
+    "calisma": "siyaset",
+    "tip": "dogrulama",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [
+      "dogrulama"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 20,
+      "ms": 398
+    }
+  },
+  {
+    "id": "tele1",
+    "name": "Tele1",
+    "lang": "tr",
+    "cat": "tr",
+    "url": "https://www.tele1.com.tr/rss",
+    "plat": "web",
+    "calisma": "siyaset",
+    "tip": "ana akim",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 25,
+      "ms": 223
+    }
+  },
+  {
+    "id": "yetkinreport",
+    "name": "Yetkin Report",
+    "lang": "tr",
+    "cat": "tr",
+    "url": "https://yetkinreport.com/feed/",
+    "plat": "web",
+    "calisma": "siyaset",
+    "tip": "ana akim",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 10,
+      "ms": 1703
+    }
+  },
+  {
+    "id": "agos",
+    "name": "Agos",
+    "lang": "tr",
+    "cat": "tr",
+    "url": "https://www.agos.com.tr/tr/rss",
+    "plat": "web",
+    "calisma": "gundem",
+    "tip": "ana akim",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 25,
+      "ms": 298
+    }
+  },
+  {
+    "id": "korkusuz",
+    "name": "Korkusuz",
+    "lang": "tr",
+    "cat": "tr",
+    "url": "https://www.korkusuz.com.tr/rss",
+    "plat": "web",
+    "calisma": "gundem",
+    "tip": "ana akim",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 25,
+      "ms": 317
+    }
+  },
+  {
+    "id": "ilketv",
+    "name": "İlke TV",
+    "lang": "tr",
+    "cat": "tr",
+    "url": "https://ilketv.com.tr/feed/",
+    "plat": "web",
+    "calisma": "siyaset",
+    "tip": "ana akim",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 10,
+      "ms": 825
+    }
+  },
+  {
+    "id": "gn-site-anka",
+    "name": "ANKA (Google Haberler)",
+    "lang": "tr",
+    "cat": "tr",
+    "url": "https://news.google.com/rss/search?q=site:ankahaber.net%20when:7d&hl=tr&gl=TR&ceid=TR:tr",
+    "plat": "gnews",
+    "calisma": "siyaset",
+    "tip": "toplayici",
+    "ulke": "TR",
+    "oncelik": 3,
+    "nitelik": [
+      "toplayici"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 25,
+      "ms": 628
+    }
+  },
+  {
+    "id": "gn-site-nefes",
+    "name": "Nefes (Google Haberler)",
+    "lang": "tr",
+    "cat": "tr",
+    "url": "https://news.google.com/rss/search?q=site:nefes.com.tr%20when:7d&hl=tr&gl=TR&ceid=TR:tr",
+    "plat": "gnews",
+    "calisma": "siyaset",
+    "tip": "toplayici",
+    "ulke": "TR",
+    "oncelik": 3,
+    "nitelik": [
+      "toplayici"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 25,
+      "ms": 647
+    }
+  },
+  {
+    "id": "gn-site-dogrulukpayi",
+    "name": "Doğruluk Payı (Google Haberler)",
+    "lang": "tr",
+    "cat": "tr",
+    "url": "https://news.google.com/rss/search?q=site:dogrulukpayi.com%20when:7d&hl=tr&gl=TR&ceid=TR:tr",
+    "plat": "gnews",
+    "calisma": "siyaset",
+    "tip": "toplayici",
+    "ulke": "TR",
+    "oncelik": 3,
+    "nitelik": [
+      "toplayici",
+      "dogrulama"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 25,
+      "ms": 415
+    }
+  },
+  {
+    "id": "gn-siy-meclis",
+    "name": "Meclis ve yasa teklifi (GN)",
+    "lang": "tr",
+    "cat": "tr",
+    "url": "https://news.google.com/rss/search?q=TBMM%20yasa%20teklifi%20when:2d&hl=tr&gl=TR&ceid=TR:tr",
+    "plat": "gnews",
+    "calisma": "siyaset",
+    "tip": "toplayici",
+    "ulke": "TR",
+    "oncelik": 3,
+    "nitelik": [
+      "toplayici"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 25,
+      "ms": 601
+    }
+  },
+  {
+    "id": "thehill",
+    "name": "The Hill",
+    "lang": "en",
+    "cat": "world",
+    "url": "https://thehill.com/homenews/feed/",
+    "plat": "web",
+    "calisma": "siyaset",
+    "tip": "ana akim",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 15,
+      "ms": 259
+    }
+  },
+  {
+    "id": "semafor",
+    "name": "Semafor",
+    "lang": "en",
+    "cat": "world",
+    "url": "https://www.semafor.com/rss.xml",
+    "plat": "web",
+    "calisma": "siyaset",
+    "tip": "ana akim",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 25,
+      "ms": 706
+    }
+  },
+  {
+    "id": "propublica",
+    "name": "ProPublica",
+    "lang": "en",
+    "cat": "world",
+    "url": "https://www.propublica.org/feeds/propublica/main",
+    "plat": "web",
+    "calisma": "siyaset",
+    "tip": "ana akim",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 20,
+      "ms": 456
+    }
+  },
+  {
+    "id": "foreignaffairs",
+    "name": "Foreign Affairs",
+    "lang": "en",
+    "cat": "world",
+    "url": "https://www.foreignaffairs.com/rss.xml",
+    "plat": "web",
+    "calisma": "siyaset",
+    "tip": "ana akim",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 20,
+      "ms": 177
+    }
+  },
+  {
+    "id": "vox",
+    "name": "Vox",
+    "lang": "en",
+    "cat": "world",
+    "url": "https://www.vox.com/rss/index.xml",
+    "plat": "web",
+    "calisma": "siyaset",
+    "tip": "ana akim",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 10,
+      "ms": 313
+    }
+  },
+  {
+    "id": "pbsnewshour",
+    "name": "PBS NewsHour",
+    "lang": "en",
+    "cat": "world",
+    "url": "https://www.pbs.org/newshour/feeds/rss/headlines",
+    "plat": "web",
+    "calisma": "siyaset",
+    "tip": "ana akim",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 20,
+      "ms": 322
+    }
+  },
+  {
+    "id": "theafricareport",
+    "name": "The Africa Report",
+    "lang": "en",
+    "cat": "world",
+    "url": "https://www.theafricareport.com/feed/",
+    "plat": "web",
+    "calisma": "siyaset",
+    "tip": "ana akim",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 10,
+      "ms": 263
+    }
+  },
+  {
+    "id": "mercopress",
+    "name": "MercoPress",
+    "lang": "en",
+    "cat": "world",
+    "url": "https://en.mercopress.com/rss/",
+    "plat": "web",
+    "calisma": "siyaset",
+    "tip": "ana akim",
+    "ulke": "GB",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 10,
+      "ms": 7452
+    }
+  },
+  {
+    "id": "africanews",
+    "name": "Africanews",
+    "lang": "en",
+    "cat": "world",
+    "url": "https://www.africanews.com/feed/rss",
+    "plat": "web",
+    "calisma": "siyaset",
+    "tip": "ana akim",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 25,
+      "ms": 348
+    }
+  },
+  {
+    "id": "iranintl",
+    "name": "Iran International",
+    "lang": "en",
+    "cat": "world",
+    "url": "https://www.iranintl.com/en/feed",
+    "plat": "web",
+    "calisma": "siyaset",
+    "tip": "ana akim",
+    "ulke": "IR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 25,
+      "ms": 380
+    }
+  },
+  {
+    "id": "ocmedia",
+    "name": "OC Media",
+    "lang": "en",
+    "cat": "world",
+    "url": "https://oc-media.org/feed/",
+    "plat": "web",
+    "calisma": "siyaset",
+    "tip": "ana akim",
+    "ulke": "AM",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 16,
+      "ms": 503
+    }
+  },
+  {
+    "id": "ekonomidunya",
+    "name": "Ekonomi Dünya",
+    "lang": "tr",
+    "cat": "eco",
+    "url": "https://www.ekonomidunya.com/rss",
+    "plat": "web",
+    "calisma": "ekonomi",
+    "tip": "ana akim",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 20,
+      "ms": 251
+    }
+  },
+  {
+    "id": "borsagundem",
+    "name": "Borsa Gündem",
+    "lang": "tr",
+    "cat": "eco",
+    "url": "https://www.borsagundem.com.tr/rss",
+    "plat": "web",
+    "calisma": "ekonomi",
+    "tip": "ana akim",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 25,
+      "ms": 223
+    }
+  },
+  {
+    "id": "rotaborsa",
+    "name": "Rota Borsa",
+    "lang": "tr",
+    "cat": "eco",
+    "url": "https://rotaborsa.com/feed/",
+    "plat": "web",
+    "calisma": "ekonomi",
+    "tip": "ana akim",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 20,
+      "ms": 285
+    }
+  },
+  {
+    "id": "tarimdunyasi",
+    "name": "Tarım Dünyası",
+    "lang": "tr",
+    "cat": "eco",
+    "url": "https://www.tarimdunyasi.net/feed/",
+    "plat": "web",
+    "calisma": "ekonomi",
+    "tip": "ana akim",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 10,
+      "ms": 222
+    }
+  },
+  {
+    "id": "tarimdanhaber",
+    "name": "Tarımdan Haber",
+    "lang": "tr",
+    "cat": "eco",
+    "url": "https://www.tarimdanhaber.com/rss",
+    "plat": "web",
+    "calisma": "ekonomi",
+    "tip": "ana akim",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 25,
+      "ms": 276
+    }
+  },
+  {
+    "id": "sigortacigazetesi",
+    "name": "Sigortacı Gazetesi",
+    "lang": "tr",
+    "cat": "eco",
+    "url": "https://www.sigortacigazetesi.com.tr/feed/",
+    "plat": "web",
+    "calisma": "ekonomi",
+    "tip": "ana akim",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 25,
+      "ms": 2624
+    }
+  },
+  {
+    "id": "turizmekonomi",
+    "name": "Turizm Ekonomi",
+    "lang": "tr",
+    "cat": "eco",
+    "url": "https://www.turizmekonomi.com/rss",
+    "plat": "web",
+    "calisma": "ekonomi",
+    "tip": "ana akim",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 20,
+      "ms": 250
+    }
+  },
+  {
+    "id": "yesilekonomi",
+    "name": "Yeşil Ekonomi",
+    "lang": "tr",
+    "cat": "eco",
+    "url": "https://yesilekonomi.com/feed/",
+    "plat": "web",
+    "calisma": "ekonomi",
+    "tip": "ana akim",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 21,
+      "ms": 697
+    }
+  },
+  {
+    "id": "gn-eko-emekli",
+    "name": "Emekli ve asgari ücret (Google Haberler)",
+    "lang": "tr",
+    "cat": "eco",
+    "url": "https://news.google.com/rss/search?q=emekli%20maa%C5%9F%20zamm%C4%B1%20OR%20%22asgari%20%C3%BCcret%22%20when%3A2d&hl=tr&gl=TR&ceid=TR:tr",
+    "plat": "gnews",
+    "calisma": "ekonomi",
+    "tip": "toplayici",
+    "ulke": "TR",
+    "oncelik": 3,
+    "nitelik": [
+      "toplayici"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 25,
+      "ms": 640
+    }
+  },
+  {
+    "id": "gn-eko-akaryakit",
+    "name": "Akaryakıt fiyatları (Google Haberler)",
+    "lang": "tr",
+    "cat": "eco",
+    "url": "https://news.google.com/rss/search?q=benzin%20OR%20motorin%20zam%20OR%20indirim%20when:3d&hl=tr&gl=TR&ceid=TR:tr",
+    "plat": "gnews",
+    "calisma": "ekonomi",
+    "tip": "toplayici",
+    "ulke": "TR",
+    "oncelik": 3,
+    "nitelik": [
+      "toplayici"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 25,
+      "ms": 694
+    }
+  },
+  {
+    "id": "gn-eko-mb",
+    "name": "Merkez Bankası ve faiz (Google Haberler)",
+    "lang": "tr",
+    "cat": "eco",
+    "url": "https://news.google.com/rss/search?q=%22Merkez%20Bankas%C4%B1%22%20faiz%20OR%20enflasyon%20when:2d&hl=tr&gl=TR&ceid=TR:tr",
+    "plat": "gnews",
+    "calisma": "ekonomi",
+    "tip": "toplayici",
+    "ulke": "TR",
+    "oncelik": 3,
+    "nitelik": [
+      "toplayici"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 25,
+      "ms": 576
+    }
+  },
+  {
+    "id": "gn-site-capital",
+    "name": "Capital (Google Haberler)",
+    "lang": "tr",
+    "cat": "eco",
+    "url": "https://news.google.com/rss/search?q=site:capital.com.tr%20when:7d&hl=tr&gl=TR&ceid=TR:tr",
+    "plat": "gnews",
+    "calisma": "ekonomi",
+    "tip": "toplayici",
+    "ulke": "TR",
+    "oncelik": 3,
+    "nitelik": [
+      "toplayici"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 25,
+      "ms": 578
+    }
+  },
+  {
+    "id": "oilprice",
+    "name": "OilPrice",
+    "lang": "en",
+    "cat": "eco",
+    "url": "https://oilprice.com/rss/main",
+    "plat": "web",
+    "calisma": "ekonomi",
+    "tip": "ana akim",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 15,
+      "ms": 1072
+    }
+  },
+  {
+    "id": "gn-site-dha",
+    "name": "DHA (Google Haberler)",
+    "lang": "tr",
+    "cat": "tr",
+    "url": "https://news.google.com/rss/search?q=site:dha.com.tr%20when:7d&hl=tr&gl=TR&ceid=TR:tr",
+    "plat": "gnews",
+    "calisma": "gundem",
+    "tip": "toplayici",
+    "ulke": "TR",
+    "oncelik": 3,
+    "nitelik": [
+      "toplayici"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 25,
+      "ms": 619
+    }
+  },
+  {
+    "id": "gn-site-iha",
+    "name": "İHA (Google Haberler)",
+    "lang": "tr",
+    "cat": "tr",
+    "url": "https://news.google.com/rss/search?q=site:iha.com.tr%20when:7d&hl=tr&gl=TR&ceid=TR:tr",
+    "plat": "gnews",
+    "calisma": "gundem",
+    "tip": "toplayici",
+    "ulke": "TR",
+    "oncelik": 3,
+    "nitelik": [
+      "toplayici"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 25,
+      "ms": 572
+    }
+  },
+  {
+    "id": "gazetepencere",
+    "name": "Gazete Pencere",
+    "lang": "tr",
+    "cat": "tr",
+    "url": "https://www.gazetepencere.com/rss",
+    "plat": "web",
+    "calisma": "gundem",
+    "tip": "ana akim",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 25,
+      "ms": 416
+    }
+  },
+  {
+    "id": "hukukihaber",
+    "name": "Hukuki Haber",
+    "lang": "tr",
+    "cat": "tr",
+    "url": "https://www.hukukihaber.net/rss",
+    "plat": "web",
+    "calisma": "gundem",
+    "tip": "ana akim",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 25,
+      "ms": 245
+    }
+  },
+  {
+    "id": "gn-site-birgun",
+    "name": "BirGün (GN)",
+    "lang": "tr",
+    "cat": "tr",
+    "url": "https://news.google.com/rss/search?q=site:birgun.net%20when:3d&hl=tr&gl=TR&ceid=TR:tr",
+    "plat": "gnews",
+    "calisma": "gundem",
+    "tip": "toplayici",
+    "ulke": "TR",
+    "oncelik": 3,
+    "nitelik": [
+      "toplayici"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 25,
+      "ms": 700
     }
   }
 ]
