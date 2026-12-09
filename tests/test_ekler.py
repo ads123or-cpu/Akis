@@ -54,6 +54,25 @@ class TrendEslestirme(unittest.TestCase):
     def test_tek_sozcuk(self):
         self.assertEqual(E.trend_eslestir(dict(t='tatil', hn=[]), self.k)[0]['id'], 'c')
 
+    def test_kisa_trend_teyitsiz_eslesmez(self):
+        # F8: 'cl' (Şili alan adı) Otomobil konusuna bağlanmamalı; 2 harfli trend tam sözcük olsa da teyitsiz eşlenmez
+        k = [kume('e', 'Mercedes CL yeni nesil coupe tanıtıldı', alanlar=('oto',)), kume('f', 'Ev fiyatları kasımda yükseldi', alanlar=('ekonomi',))]
+        for c in k: c['_otok'] = [E._tok(o['t']) for o in c['og']]; c['_kel'] = {w for o in c['og'] for w in E.M.sozcuk(o['t'])}
+        hn = [dict(t='Chile compite y recibe: tres calendarios que no avanzan')]
+        self.assertEqual(E.trend_eslestir(dict(t='cl', hn=hn), k), (None, 0))
+        self.assertEqual(E.trend_eslestir(dict(t='ev', hn=[]), k), (None, 0))
+        # açıklayıcı başlık kümeyle örtüşürse kısa trend tam sözcükle eşlenir
+        self.assertEqual(E.trend_eslestir(dict(t='ev', hn=[dict(t='Ev fiyatları kasımda yükseldi')]), k)[0]['id'], 'f')
+        # önekle (evlilik, evde) eşleşmez
+        k2 = [kume('g', 'Evlilik kredisi başvuruları başladı')]
+        k2[0]['_otok'] = [E._tok(k2[0]['t'])]; k2[0]['_kel'] = set(E.M.sozcuk(k2[0]['t']))
+        self.assertIsNone(E.trend_eslestir(dict(t='ev', hn=[dict(t='Evlilik kredisi başvuruları başladı')]), k2)[0])
+
+    def test_https_gorsel(self):
+        self.assertEqual(E._https('http://img.test/a.jpg'), 'https://img.test/a.jpg')
+        self.assertEqual(E._https('https://img.test/a.jpg'), 'https://img.test/a.jpg')
+        self.assertIsNone(E._https(None))
+
     def test_kok_carpismasi_eslesmez(self):
         # "ağaçlandırma" ile "ağaçların" kökü aynı 6 harf; tam sözcük önekiyle eşleşmemeli
         k = [kume('d', 'Ağaçların yaprakları neden farklı yönlere uzanıyor')]

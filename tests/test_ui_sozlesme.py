@@ -25,10 +25,11 @@ class UiSozlesmeTest(unittest.TestCase):
         self.assertIsNotNone(alan_m)
         alanlar = set(re.findall(r"([a-z]+):'[^']+'", alan_m.group(1)))
         self.assertEqual(len(alanlar), 13)
-        grup_m = re.search(r"var GRUP=(\[.*?\]);", s)
+        # K1 (10.12.2026): tek kategori düzeni RAY_GRUP; her alan gezinmede tam bir kez yer alır.
+        grup_m = re.search(r"var RAY_GRUP=(\[.*?\]);", s)
         self.assertIsNotNone(grup_m)
         for a in alanlar:
-            self.assertIn("'" + a + "'", grup_m.group(1), a)
+            self.assertEqual(grup_m.group(1).count("'" + a + "'"), 1, a)
         sayfalar_m = re.search(r"var SAYFALAR=(\[.*?\]);", s)
         self.assertIsNotNone(sayfalar_m)
         for sid in ('bugun', 'akis', 'reels', 'trend', 'guncelleme', 'dunya', 'videolar', 'kayit', 'kaynak'):

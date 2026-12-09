@@ -1494,8 +1494,22 @@ def secilmis_konular(simdi):
     return out
 
 # ------------------------------------------------------------------ ana akış
+SESSIZ_GUN = 14   # etkin kaynak bu kadar gündür yeni öğe getirmiyorsa 'sessiz'
+
+
+def https_yap(u):
+    """Görsel adresi: http:// ve // ile başlayanlar https:// olur (karışık içerik uyarısı, F9). Boş/başka değer aynen döner."""
+    if not u or not isinstance(u, str): return u
+    if u.startswith('http://'): return 'https://' + u[7:]
+    if u.startswith('//'): return 'https:' + u
+    return u
+
+
 def durum_hesapla(s, d, simdi_iso, simdi, n72):
-    """Kaynak durum etiketi: aktif | yavas | hata | guncellenmiyor | erisim-engelli | devre-disi | beklemede | bekliyor"""
+    """Kaynak durum etiketi: aktif | yavas | sessiz | hata | guncellenmiyor | erisim-engelli | devre-disi | beklemede | bekliyor
+    sessiz (2026-12-10, K-3): akış okunuyor ama en yeni öğesi SESSIZ_GUN günden eski ('guncellenmiyor' eşiğine henüz varmamış).
+    Gün bilgisi kaynak-durum.json 'son_haber'dan (akıştaki en yeni öğe tarihi) gelir; son_haber yoksa sessizlik ölçülemez, durum değişmez.
+    Google Trends kaynakları (trends-*) haber değil arama sinyali olduğu için sessiz sayılmaz."""
     if s.get('aktif') is False: return 'devre-disi'
     dog = (s.get('dogrulama') or {}).get('durum')
     if not d or (not d.get('son_basari') and not d.get('son_kod')):
@@ -1509,6 +1523,7 @@ def durum_hesapla(s, d, simdi_iso, simdi, n72):
         try:
             gun = (simdi - datetime.fromisoformat(sh).timestamp()) / 86400
             if gun > (14 if s.get('plat') in ('web', 'gnews') and s.get('oncelik', 2) <= 2 else 30): return 'guncellenmiyor'
+            if gun > SESSIZ_GUN and not str(s.get('id', '')).startswith('trends-'): return 'sessiz'
         except Exception: pass
     if (d.get('ms') or 0) > 3000: return 'yavas'
     return 'aktif'
@@ -1574,7 +1589,7 @@ def ogeler_kur(j, src, simdi):
             cat = it.get('c') or f['cat']
             ozet = ozet_temiz(it.get('s'), metin_temiz(it.get('t')), p)
             metin = t + ' ' + ozet[:120]
-            o = dict(id=hashlib.md5(l.encode()).hexdigest()[:10], t=t, l=l, z=z, s=ozet[:220], i=it.get('i'), cat=cat, dil=f['lang'], kaynak=p, sid=sid, org=org,
+            o = dict(id=hashlib.md5(l.encode()).hexdigest()[:10], t=t, l=l, z=z, s=ozet[:220], i=https_yap(it.get('i')), cat=cat, dil=f['lang'], kaynak=p, sid=sid, org=org,
                      plat=f.get('plat', 'web'), n=it.get('n'), tip=s.get('tip', 'ana akim'), nit=set(s.get('nitelik') or []), cal=s.get('calisma') or 'gundem', ulke=s.get('ulke', ''))
             o['tok'] = tok2(t); o['ent'] = canon_bul(t); o['var'] = M.varlik(t) | {'@' + e for e in o['ent']}
             if o['cal'] == 'tekno' and o['plat'] == 'gnews':
@@ -1892,6 +1907,16 @@ def main():
             sec_b = sorted(band[:sinir], key=lambda c: -c['son'])
             sonuc[ad] = (sec_b, len(band))
         return sonuc
+    def pencere_sayim(a, lst, eski_say):
+        """F1 (2026-12-10): arayüz 'gösterilen / toplam' yazabilsin. Pencere (24/72/168 sa) başına
+        n = ana dosyada + ilgili bant dosyalarında gerçekten bulunan konu, toplam = alandaki tüm konu (bant sınırından önce).
+        Bant sınırları değişmez; yalnız sayı dürüstleşir. Yaş, üretim anına (simdi) göre."""
+        out = {}
+        for saat, bantlar in ((24, 'a'), (72, 'ab'), (168, 'abc')):
+            ana_n = sum(1 for c in lst if simdi - c['son'] < saat * 3600)
+            out[str(saat)] = dict(n=ana_n + sum(eski_say.get(b, {}).get('n', 0) for b in bantlar),
+                                  toplam=sum(1 for c, _, _ in cikti if a in c['alanlar'] and simdi - c['son'] < saat * 3600))
+        return out
     def yaz(ad, nesne):
         with open(os.path.join(CIKTI, ad), 'w', encoding='utf-8') as f: json.dump(nesne, f, ensure_ascii=False, separators=(',', ':'))
     for basamak, kapaklar in paylasim_kapaklari(cikti).items():
@@ -1903,7 +1928,8 @@ def main():
             while kl and len(json.dumps(kl, ensure_ascii=False, separators=(',', ':')).encode('utf-8')) > ESKI_BAYT: kl = kl[:int(len(kl) * .9)]
             yaz('eski-%s-%s.json' % (a, ad), dict(generated=j['generated'], alan=a, bant=ad, toplam=toplam_b, kumeler=kl))
             eski_say[ad] = dict(n=len(kl), toplam=toplam_b)
-        yaz('kume-%s.json' % a, dict(generated=j['generated'], alan=a, ad=ALAN_AD[a], toplam=sum(1 for c, _, _ in cikti if a in c['alanlar']), eski=eski_say, kumeler=[sade(c) for c in lst]))
+        yaz('kume-%s.json' % a, dict(generated=j['generated'], alan=a, ad=ALAN_AD[a], toplam=sum(1 for c, _, _ in cikti if a in c['alanlar']), eski=eski_say,
+                                     pencere=pencere_sayim(a, lst, eski_say), kumeler=[sade(c) for c in lst]))
     yaz('reels.json', dict(generated=j['generated'], adaylar=reels_json, elenen=dict(elenen_say),
                            kovalar=kovalar, hesap=(H.ozet() if H else None),
                            huni={k[6:]: v for k, v in reels_disi.items() if k.startswith('_huni_')},
@@ -1928,7 +1954,7 @@ def main():
     yuk = [tam(c) for c in one_cikanlar(sorted([c for c in tum if c['yuk']['puan'] > 0 and c['yuk']['ilk_saat'] <= 48], key=lambda c: -c['yuk']['puan']))]
     son = [ozet_kume(c) for c in son_gelenler(cikti)]   # Bugün ekranı 24 gösterir; arama indeksi tüm konuları zaten içerir
     # sayılar
-    sayim = {a: dict(toplam=sum(1 for c in tum if a in c['alanlar']), son6=sum(1 for c in tum if a in c['alanlar'] and simdi - c['son'] < 6 * 3600), cok_kaynakli=sum(1 for c in tum if a in c['alanlar'] and c['kb'] >= 3)) for a in ALANLAR}
+    sayim = {a: dict(toplam=sum(1 for c in tum if a in c['alanlar']), son6=sum(1 for c in tum if a in c['alanlar'] and simdi - c['son'] < 6 * 3600), son24=sum(1 for c in tum if a in c['alanlar'] and simdi - c['son'] < 24 * 3600), cok_kaynakli=sum(1 for c in tum if a in c['alanlar'] and c['kb'] >= 3)) for a in ALANLAR}
     # kaynaklar
     # Kaynak görünümü genel önem/dil sınırından önceki kümeleri kullanır. Kartın başlığı ve bağlantısı seçili kurumundur.
     kaynak_akisi = defaultdict(list)

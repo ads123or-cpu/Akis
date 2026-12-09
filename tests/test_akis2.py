@@ -302,6 +302,23 @@ class UcUca(unittest.TestCase):
             if 'rekor' not in r['t'].lower(): self.assertFalse(r['aci'].startswith(('Rekor', 'Kırılan eşik')), r['aci'])
         self.assertLessEqual(len(self.R['adaylar']), A.REELS_TOPLAM)
 
+    def test_sayim_son24(self):
+        # F2: ray sayısı Akış'ın varsayılan penceresiyle (24 sa) aynı olsun; son6 geriye uyum için kalır
+        for a, v in self.O['sayim'].items():
+            self.assertIn('son24', v, a); self.assertIn('son6', v, a)
+            self.assertLessEqual(v['son6'], v['son24']); self.assertLessEqual(v['son24'], v['toplam'])
+        self.assertTrue(any(v['son24'] for v in self.O['sayim'].values()))
+
+    def test_kume_pencere_sayilari(self):
+        # F1: 'gösterilen / toplam' için pencere başına n (dosyalarda bulunan) ve toplam (alandaki tüm konu)
+        for a in A.ALANLAR:
+            k = json.load(open('site/data/kume-%s.json' % a))
+            p = k['pencere']; self.assertEqual(set(p), {'24', '72', '168'}, a)
+            for w in ('24', '72', '168'): self.assertLessEqual(p[w]['n'], p[w]['toplam'], (a, w))
+            self.assertLessEqual(p['24']['toplam'], p['72']['toplam']); self.assertLessEqual(p['72']['toplam'], p['168']['toplam'])
+            self.assertEqual(p['168']['toplam'], k['toplam'], a)
+            self.assertEqual(p['24']['toplam'], self.O['sayim'][a]['son24'], a)
+
     def test_kaynak_durumlari(self):
         d = {k['id']: k['durum'] for k in self.K['kaynaklar']}
         self.assertEqual(d[self.K['kaynaklar'][0]['id']], 'aktif')
@@ -344,6 +361,38 @@ class KaynakDurumu(unittest.TestCase):
         self.assertEqual(self.d(s, dict(ok, son_haber='2026-10-01T00:00:00+00:00')), 'guncellenmiyor')
         self.assertEqual(self.d(dict(s, aktif=False), ok), 'devre-disi')
         self.assertEqual(self.d(s, dict(ok, ardisik_basarisiz=1, son_kod=429, bekle_kadar='2027-01-01')), 'beklemede')
+
+    def test_sessiz(self):
+        # K-3: etkin ve okunuyor ama 14 günden uzun süredir yeni öğe yok -> 'sessiz' ('guncellenmiyor' eşiği 30 gün olan kaynakta)
+        ok = {'son_basari': 'x', 'ardisik_basarisiz': 0, 'son_kod': 200, 'ms': 400}
+        yt = {'id': 'yt-x', 'plat': 'youtube', 'oncelik': 2}
+        self.assertEqual(self.d(yt, dict(ok, son_haber='2026-10-20T00:00:00+00:00')), 'sessiz')         # 19 gün
+        self.assertEqual(self.d(yt, dict(ok, son_haber='2026-10-01T00:00:00+00:00')), 'guncellenmiyor')  # 38 gün
+        self.assertEqual(self.d(yt, dict(ok, son_haber='2026-10-30T00:00:00+00:00')), 'aktif')           # 9 gün
+        self.assertEqual(self.d(yt, dict(ok, son_haber='2026-10-20T00:00:00+00:00', ms=4500)), 'sessiz')
+        self.assertEqual(self.d(dict(plat='web', oncelik=3, id='w'), dict(ok, son_haber='2026-10-20T00:00:00+00:00')), 'sessiz')
+        # önceliği yüksek web/gnews: 14 gün eşiği zaten 'guncellenmiyor'
+        self.assertEqual(self.d(dict(plat='web', oncelik=2, id='w'), dict(ok, son_haber='2026-10-20T00:00:00+00:00')), 'guncellenmiyor')
+        # Google Trends hiçbir zaman sessiz sayılmaz; son_haber yoksa sessizlik ölçülemez
+        self.assertEqual(self.d(dict(plat='web', oncelik=3, id='trends-tr'), dict(ok, son_haber='2026-10-20T00:00:00+00:00')), 'aktif')
+        self.assertEqual(self.d(yt, ok), 'aktif')
+        # hata durumu sessizden önce gelir
+        self.assertEqual(self.d(yt, dict(ok, ardisik_basarisiz=5, son_kod=500, son_haber='2026-10-20T00:00:00+00:00')), 'hata')
+
+
+class GorselHttps(unittest.TestCase):
+    def test_https_yap(self):
+        self.assertEqual(A.https_yap('http://a.test/x.jpg'), 'https://a.test/x.jpg')
+        self.assertEqual(A.https_yap('//a.test/x.jpg'), 'https://a.test/x.jpg')
+        self.assertEqual(A.https_yap('https://a.test/x.jpg'), 'https://a.test/x.jpg')
+        self.assertIsNone(A.https_yap(None)); self.assertEqual(A.https_yap(''), '')
+
+    def test_ogeler_kur_http_gorseli_cevirir(self):
+        simdi = datetime(2026, 11, 8, 12, tzinfo=timezone.utc)
+        it = dict(t='Belediye yeni otobüs hattını hizmete açtı', l='https://h.test/1', d=(simdi - timedelta(hours=2)).isoformat(), i='http://img.test/a.jpg', s='Ayrıntı')
+        j = dict(feeds={'k1': dict(name='Kaynak', lang='tr', cat='gundem', plat='web', items=[it])})
+        og, _ = A.ogeler_kur(j, {'k1': dict(id='k1', name='Kaynak', lang='tr', cat='gundem', plat='web')}, simdi.timestamp())
+        self.assertEqual([o['i'] for o in og], ['https://img.test/a.jpg'])
 
 
 class ReelsViralVeServis(unittest.TestCase):

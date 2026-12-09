@@ -174,7 +174,7 @@
     "name": "BirGün",
     "lang": "tr",
     "cat": "tr",
-    "url": "https://www.birgun.net/rss/home",
+    "url": "https://www.birgun.net/xml/rss.xml",
     "plat": "web",
     "calisma": "gundem",
     "tip": "ana akim",
@@ -1537,7 +1537,7 @@
     "name": "IGN",
     "lang": "en",
     "cat": "ent",
-    "url": "https://feeds.ign.com/ign/all",
+    "url": "https://feeds.feedburner.com/ign/all",
     "plat": "web",
     "calisma": "oyun",
     "tip": "ana akim",
@@ -3208,7 +3208,8 @@
     "ulke": "TR",
     "oncelik": 2,
     "nitelik": [],
-    "aktif": true
+    "aktif": false,
+    "pasif_neden": "RSS adresi HTTP 404, denenen adreslerde de akış yok (10.12.2026)"
   },
   {
     "id": "onedio",
@@ -6291,7 +6292,7 @@
     "name": "ESET WeLiveSecurity",
     "lang": "en",
     "cat": "tech",
-    "url": "https://www.welivesecurity.com/en/rss/feed/",
+    "url": "https://www.welivesecurity.com/en/feed/",
     "plat": "web",
     "calisma": "siber",
     "tip": "uzman teknoloji",
@@ -15538,13 +15539,14 @@
     "ulke": "UA",
     "oncelik": 2,
     "nitelik": [],
-    "aktif": true,
+    "aktif": false,
     "dogrulama": {
       "durum": "gecti",
       "tarih": "2026-11-19",
       "n": 10,
       "ms": 819
-    }
+    },
+    "pasif_neden": "İngilizce RSS yalnız 1 kayıt döndürüyor, İngilizce yeni adres bulunamadı (10.12.2026)"
   },
   {
     "id": "5ocakgazetesi",
@@ -18562,13 +18564,14 @@
     "ulke": "TR",
     "oncelik": 2,
     "nitelik": [],
-    "aktif": true,
+    "aktif": false,
     "dogrulama": {
       "durum": "gecti",
       "tarih": "2026-12-06",
       "n": 25,
       "ms": 2620
-    }
+    },
+    "pasif_neden": "Actions 403/404, hiç haber gelmedi (10.12.2026)"
   },
   {
     "id": "gamereactor-tr",
@@ -18602,13 +18605,14 @@
     "ulke": "TR",
     "oncelik": 2,
     "nitelik": [],
-    "aktif": true,
+    "aktif": false,
     "dogrulama": {
       "durum": "gecti",
       "tarih": "2026-12-06",
       "n": 25,
       "ms": 178
-    }
+    },
+    "pasif_neden": "Actions 403/404, hiç haber gelmedi (10.12.2026)"
   },
   {
     "id": "saglikaktuel",
@@ -18622,13 +18626,14 @@
     "ulke": "TR",
     "oncelik": 2,
     "nitelik": [],
-    "aktif": true,
+    "aktif": false,
     "dogrulama": {
       "durum": "gecti",
       "tarih": "2026-12-06",
       "n": 14,
       "ms": 288
-    }
+    },
+    "pasif_neden": "RSS boş dönüyor, yeni adres bulunamadı (10.12.2026)"
   },
   {
     "id": "cnbce",
@@ -19626,13 +19631,14 @@
     "ulke": "CH",
     "oncelik": 2,
     "nitelik": [],
-    "aktif": true,
+    "aktif": false,
     "dogrulama": {
       "durum": "gecti",
       "tarih": "2026-12-06",
       "n": 25,
       "ms": 191
-    }
+    },
+    "pasif_neden": "Actions 403/404, hiç haber gelmedi (10.12.2026)"
   },
   {
     "id": "technode",
@@ -19710,13 +19716,14 @@
     "ulke": "SA",
     "oncelik": 2,
     "nitelik": [],
-    "aktif": true,
+    "aktif": false,
     "dogrulama": {
       "durum": "gecti",
       "tarih": "2026-12-06",
       "n": 25,
       "ms": 257
-    }
+    },
+    "pasif_neden": "Actions 403/404, hiç haber gelmedi (10.12.2026)"
   },
   {
     "id": "dawn",
@@ -20363,13 +20370,14 @@
     "nitelik": [
       "resmi"
     ],
-    "aktif": true,
+    "aktif": false,
     "dogrulama": {
       "durum": "gecti",
       "tarih": "2026-12-06",
       "n": 20,
       "ms": 1438
-    }
+    },
+    "pasif_neden": "Actions 403/404, hiç haber gelmedi (10.12.2026)"
   },
   {
     "id": "eso",
@@ -20757,13 +20765,14 @@
     "nitelik": [
       "uzman"
     ],
-    "aktif": true,
+    "aktif": false,
     "dogrulama": {
       "durum": "gecti",
       "tarih": "2026-12-06",
       "n": 20,
       "ms": 313
-    }
+    },
+    "pasif_neden": "Actions 403/404, hiç haber gelmedi (10.12.2026)"
   },
   {
     "id": "batch",
@@ -20779,13 +20788,14 @@
     "nitelik": [
       "uzman"
     ],
-    "aktif": true,
+    "aktif": false,
     "dogrulama": {
       "durum": "gecti",
       "tarih": "2026-12-06",
       "n": 15,
       "ms": 1437
-    }
+    },
+    "pasif_neden": "Actions 403/404, hiç haber gelmedi (10.12.2026)"
   },
   {
     "id": "microsoft-ai",
@@ -21403,13 +21413,14 @@
     "ulke": "GB",
     "oncelik": 2,
     "nitelik": [],
-    "aktif": true,
+    "aktif": false,
     "dogrulama": {
       "durum": "gecti",
       "tarih": "2026-12-06",
       "n": 10,
       "ms": 428
-    }
+    },
+    "pasif_neden": "Actions 403/404, hiç haber gelmedi (10.12.2026)"
   },
   {
     "id": "topspeed",
@@ -21449,6 +21460,176 @@
       "tarih": "2026-12-06",
       "n": 10,
       "ms": 1376
+    }
+  },
+  {
+    "id": "webrazzi-openai",
+    "name": "Webrazzi OpenAI",
+    "lang": "tr",
+    "cat": "tech",
+    "url": "https://webrazzi.com/etiket/openai/feed/",
+    "plat": "web",
+    "calisma": "yz",
+    "tip": "ana akim",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 15,
+      "ms": 294
+    }
+  },
+  {
+    "id": "teknoblog-openai",
+    "name": "Teknoblog OpenAI",
+    "lang": "tr",
+    "cat": "tech",
+    "url": "https://www.teknoblog.com/tag/openai/feed/",
+    "plat": "web",
+    "calisma": "yz",
+    "tip": "ana akim",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 10,
+      "ms": 594
+    }
+  },
+  {
+    "id": "antivirus-tr",
+    "name": "Antivirus.com.tr",
+    "lang": "tr",
+    "cat": "tech",
+    "url": "https://www.antivirus.com.tr/feed/",
+    "plat": "web",
+    "calisma": "siber",
+    "tip": "uzman teknoloji",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [
+      "sirket-haberi"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 15,
+      "ms": 660
+    }
+  },
+  {
+    "id": "kaspersky-tr",
+    "name": "Kaspersky Blog (TR)",
+    "lang": "tr",
+    "cat": "tech",
+    "url": "https://www.kaspersky.com.tr/blog/feed/",
+    "plat": "web",
+    "calisma": "siber",
+    "tip": "sirket duyurusu",
+    "ulke": "TR",
+    "oncelik": 3,
+    "nitelik": [
+      "sirket-haberi"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 10,
+      "ms": 681
+    }
+  },
+  {
+    "id": "teknoblog-siber",
+    "name": "Teknoblog Siber Güvenlik",
+    "lang": "tr",
+    "cat": "tech",
+    "url": "https://www.teknoblog.com/tag/siber-guvenlik/feed/",
+    "plat": "web",
+    "calisma": "siber",
+    "tip": "ana akim",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 10,
+      "ms": 470
+    }
+  },
+  {
+    "id": "adanaulus",
+    "name": "Adana Ulus",
+    "lang": "tr",
+    "cat": "tr",
+    "url": "https://www.adanaulus.com/rss.xml",
+    "plat": "web",
+    "calisma": "adana",
+    "tip": "ana akim",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [
+      "yerel"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 25,
+      "ms": 486
+    }
+  },
+  {
+    "id": "cukurovapress",
+    "name": "Çukurova Press",
+    "lang": "tr",
+    "cat": "tr",
+    "url": "https://www.cukurovapress.com/rss",
+    "plat": "web",
+    "calisma": "adana",
+    "tip": "ana akim",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [
+      "yerel"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 25,
+      "ms": 310
+    }
+  },
+  {
+    "id": "adananinsesi",
+    "name": "Adana'nın Sesi",
+    "lang": "tr",
+    "cat": "tr",
+    "url": "https://www.adananinsesi.com/rss.xml",
+    "plat": "web",
+    "calisma": "adana",
+    "tip": "ana akim",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [
+      "yerel"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-09",
+      "n": 20,
+      "ms": 344
     }
   }
 ]

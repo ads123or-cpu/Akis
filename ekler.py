@@ -10,6 +10,17 @@ ULKE_AD = {'TR': 'Türkiye', 'US': 'ABD', 'GB': 'Birleşik Krallık', 'DE': 'Alm
 SPOR_TREND = re.compile(r"\s(vs\.?|–|-)\s|\bmaçı?\b|\bfc\b|\bspor\b|galatasaray|fenerbahçe|beşiktaş|trabzonspor|uefa|şampiyonlar ligi|uluslar ligi|süper lig|nba|nfl|premier league|la liga|serie a|bundesliga|f1|formula", re.I)
 
 
+def _https(u):
+    """Görsel adresi http:// ise https:// (F9; akis2.https_yap ile aynı kural, döngüsel içe aktarma olmasın diye burada)."""
+    if isinstance(u, str) and u.startswith('http://'): return 'https://' + u[7:]
+    if isinstance(u, str) and u.startswith('//'): return 'https:' + u
+    return u
+
+
+KISA_TREND = 3          # harf sayısı (boşluksuz) bundan azsa kısa trend: 'cl', 'ev', 'tv'
+KISA_TEYIT = .3         # kısa trendin kümeye bağlanması için açıklayıcı haber başlığıyla en az bu Jaccard benzerliği
+
+
 def _tok(t):
     return {M.kok(w) for w in M.sozcuk(t) if len(w) > 1}
 
@@ -30,13 +41,18 @@ def trend_eslestir(trend, kumeler):
     kel = [w for w in M.sozcuk(trend['t']) if len(w) > 1]
     if not kel: return None, 0
     hn = [_tok(h['t']) for h in trend.get('hn') or []]
+    # F8 (2026-12-10): 3 harften kısa trend ('cl' = Şili alan adı, 'ev') tam sözcük olarak bile başka konulara düşüyordu
+    # ('cl' -> Otomobil). Kısa trend yalnız tam sözcük eşleşir VE Google'ın verdiği açıklayıcı başlıklardan biri kümedeki bir
+    # başlığa benzemelidir; aksi halde hiç eşlenmez (alan varsayılana düşer).
+    kisa = len(re.sub(r'\W', '', trend['t'])) < KISA_TREND
     gerek = len(kel) if len(kel) <= 2 else max(2, len(kel) - 1)
     en, en_p = None, 0
     for c in kumeler:
         ck = c['_kel']
         # Terimin sözcükleri kümenin başlıklarında geçmeli (Türkçe ek için en çok 5 harflik uzantıya izin)
-        ortak = sum(1 for w in kel if w in ck or (len(w) >= 4 and any(x.startswith(w) and len(x) - len(w) <= 5 for x in ck)))
+        ortak = sum(1 for w in kel if w in ck or (not kisa and len(w) >= 4 and any(x.startswith(w) and len(x) - len(w) <= 5 for x in ck)))
         if ortak < gerek: continue
+        if kisa and not any(h and len(h & o) / max(1, len(h | o)) >= KISA_TEYIT for h in hn for o in c['_otok']): continue
         p = .7 + .3 * ortak / len(kel)
         # Trendi anlatan haber başlıkları kümedeki başlıklara benziyorsa güven artar
         for h in hn:
@@ -68,7 +84,7 @@ def trendler_uret(feeds, kumeler, simdi, temizle=None):
             except Exception: bas_z = simdi
             h = g.get(k) or dict(t=it['t'], ilk=int(min(bas_z, simdi)), tepe=0, seri=[])
             n = it.get('n') or 0
-            h.update(son=int(simdi), hn=(it.get('hn') or [])[:4], i=it.get('i'), tr=it.get('tr', ''), l=it['l'])
+            h.update(son=int(simdi), hn=(it.get('hn') or [])[:4], i=_https(it.get('i')), tr=it.get('tr', ''), l=it['l'])
             h['tepe'] = max(h['tepe'], n)
             if not h['seri'] or h['seri'][-1][1] != n or simdi - h['seri'][-1][0] > 3 * 3600: h['seri'].append([int(simdi), n])
             h['seri'] = h['seri'][-24:]
@@ -83,7 +99,7 @@ def trendler_uret(feeds, kumeler, simdi, temizle=None):
             alan = (c['alanlar'][0] if c and c.get('alanlar') else ('spor' if SPOR_TREND.search(h['t'] + ' ' + ' '.join(x['t'] for x in h['hn'][:2])) else 'gundem'))
             onceki = h['seri'][-2][1] if len(h['seri']) > 1 else 0
             lst.append(dict(t=h['t'], tr=h.get('tr', ''), n=h['seri'][-1][1] if h['seri'] else 0, tepe=h['tepe'], ilk=h['ilk'], son=h['son'], aktif=k in aktif,
-                            artis=(h['seri'][-1][1] > onceki > 0), seri=h['seri'][-12:], l=h['l'], i=h.get('i'), alan=alan,
+                            artis=(h['seri'][-1][1] > onceki > 0), seri=h['seri'][-12:], l=h['l'], i=_https(h.get('i')), alan=alan,
                             hn=[dict(x, t=temizle(x['t'])) for x in h['hn']] if temizle else h['hn'],
                             kume=dict(id=c['id'], t=c['t'], kb=c['kb'], son=c['son'], alanlar=c['alanlar']) if c else None, eslesme=puan,
                             firsat=(c is None or c['kb'] <= 1) if denendi else None))
