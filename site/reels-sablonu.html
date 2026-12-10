@@ -1746,7 +1746,7 @@ header p{display:none}header h1{font-size:24px}
       (S.sonuc.toplam ? " Tekrarlanan kare: %" + Math.round(S.sonuc.tutulan / S.sonuc.toplam * 100) + "." : "");
     $("kaydetIpucu").textContent = S.sonuc.uzanti === "webm"
       ? "Bu tarayıcı WebM üretti. Instagram/X/Facebook MP4 ister; Safari ya da güncel Chrome'da MP4 çıkar."
-      : "Kaydettikten sonra " + pf().ad + " üzerinden yükleyebilirsin.";
+      : (telefonMu() ? "Kaydet'e dokun, açılan ekrandan \"Videoyu Kaydet\"i seç." : "Kaydettikten sonra " + pf().ad + " üzerinden yükleyebilirsin.");
     durum("Video hazır. Aşağı kaydır, izle ve kaydet.");
     $("sonuc").scrollIntoView({ behavior: "smooth", block: "start" });
     $("kaydet").dataset.u = u;
@@ -1754,6 +1754,13 @@ header p{display:none}header h1{font-size:24px}
 
   var indirme = null;
   window.claude && window.claude.use && window.claude.use("downloads").then(function (d) { indirme = d; }, function () {});
+  function telefonMu() { return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent)); }
+  function uygulamaIci() { return /Instagram|FBAN|FBAV|Twitter|TikTok|musical_ly|Line\/|; wv\)/i.test(navigator.userAgent); }
+  function indirmeBaglantisi(ad, not) {
+    var p = $("kaydetIpucu"), a = document.createElement("a");
+    a.href = $("kaydet").dataset.u; a.download = ad; a.textContent = "Videoyu indirmek için buraya dokun";
+    p.textContent = not; p.appendChild(a);
+  }
   $("kaydet").addEventListener("click", function () {
     if (!S.sonuc) { return; }
     // 20.11.2026: Facebook açıklama boş kalırsa Reels başlığı olarak dosya adını gösteriyor
@@ -1763,7 +1770,20 @@ header p{display:none}header h1{font-size:24px}
     cumle = Array.from(cumle).slice(0, 90).join("").trim();
     var ad = (cumle || ("reels-" + S.marka + "-" + S.tasarim + "-" + tarih)) + "." + S.sonuc.uzanti;
     if (!indirme) {
-      // Akış'ta (Claude dışı) normal tarayıcı indirmesi
+      // Telefonda dosya indirme güvenilir değil (iOS Fotoğraflar'a koymaz): sistemin paylaş ekranı açılır.
+      // share() dokunuşla aynı anda çağrılmalı ve yalnız dosya taşımalı.
+      var dosya = null;
+      try { if (telefonMu() && navigator.canShare) { dosya = new File([S.sonuc.blob], ad, { type: S.sonuc.blob.type || "video/mp4" }); if (!navigator.canShare({ files: [dosya] })) { dosya = null; } } } catch (e) { dosya = null; }
+      if (dosya) {
+        navigator.share({ files: [dosya] }).then(function () { $("kaydetIpucu").textContent = "Tamam. Videoyu Kaydet'i seçtiysen Fotoğraflar'da."; })
+          .catch(function (e) {
+            if (e && e.name === "AbortError") { return; }
+            indirmeBaglantisi(ad, "Paylaş ekranı açılamadı. ");
+          });
+        return;
+      }
+      if (telefonMu() && uygulamaIci()) { indirmeBaglantisi(ad, "Uygulama içi tarayıcı videoyu kaydedemeyebilir: sağ üstteki menüden Safari ya da Chrome'da aç. "); return; }
+      // normal tarayıcı indirmesi
       try { var u = URL.createObjectURL(S.sonuc.blob), a = document.createElement("a"); a.href = u; a.download = ad; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 60000); $("kaydetIpucu").textContent = "İndirme başlatıldı: " + ad; }
       catch (e) { $("kaydetIpucu").textContent = "Kaydedilemedi. Videoya sağ tıklayıp (telefonda uzun basıp) kaydedebilirsin."; }
       return;
