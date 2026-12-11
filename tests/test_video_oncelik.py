@@ -11,7 +11,8 @@ class VideoOncelik(unittest.TestCase):
 
     def test_rutin_haberler(self):
         for t in ['Telefon dolandırıcılığı operasyonunda gözaltı', 'Android Game Launches via Steam',
-                  'Turkcell iki ödül aldı', 'Android 17 QPR3 Beta 5.1 rolls out', 'Fenomen oldu']:
+                  'Turkcell iki ödül aldı', 'Turkcell sponsorluk yaptı',
+                  'En çok indirilen ücretsiz iPhone uygulaması ChatGPT oldu', 'Android 17 QPR3 Beta 5.1 rolls out', 'Fenomen oldu']:
             self.assertIsNone(self.pot(t), t)
 
     def test_hiz_ve_kanit(self):

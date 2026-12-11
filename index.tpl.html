@@ -1137,6 +1137,8 @@ body.g-akis{--t-fs:17px;--t-lh:1.44;--o-fs:15px}
  .haber-masasi .manset>div,.reels-masa .rk-liste>.rk{padding:15px}
  .manset-gec button{width:44px;height:44px}
  .bugun-akis .seg button{min-width:44px}
+ .haber-alani .alan-nav-dar,.haber-alani .alan-bas{margin-bottom:0}
+ .haber-alani .alan-bas p{text-wrap:pretty}
  .bugun-akis .bolum-b{flex-wrap:wrap}
  .haber-masasi .manset h2{font-size:calc(21px*var(--oku-olcek))}
  .reels-masa .rk-t{font-size:calc(19px*var(--oku-olcek))}
@@ -1959,7 +1961,7 @@ function sayfaAkis(){
   if(!ks&&bantlar&&(j.eski||j.pencere)&&!S.cok&&!S.okunmamis&&!S.alt&&!S.tr){
     var pw=j.pencere&&j.pencere[{'24':'24','72':'72','0':'168'}[S.zaman]];
     var disari=pw&&pw.toplam!=null?Math.max(0,pw.toplam-pw.n):bantlar.reduce(function(s,b){var e=(j.eski||{})[b];return s+(e&&e.toplam>e.n?e.toplam-e.n:0)},0);
-    if(disari>0)sayiMetin='<span title="Boyut sınırı yüzünden yalnız en önemli konular yüklenir; kalan '+disari.toLocaleString('tr')+' konu burada gösterilmiyor.">'+l.length.toLocaleString('tr')+' / '+(l.length+disari).toLocaleString('tr')+' konu (en önemlileri)</span>';
+    if(disari>0)sayiMetin='<span title="Boyut sınırı yüzünden yalnız en önemli konular yüklenir; kalan '+disari.toLocaleString('tr')+' konu burada gösterilmiyor.">'+l.length.toLocaleString('tr')+' / '+(l.length+disari).toLocaleString('tr')+' konu</span>';
   }
   var cnBeta=a==='tekno'&&!ks&&kaynaklar.find(function(k){return k.id==='cnbeta'});
   var kaynakKisayol=cnBeta?'<a class="kaynak-akis" href="#/akis/tekno?dil=hepsi&kaynak=cnbeta">cnBeta</a>':'';

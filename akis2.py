@@ -1449,7 +1449,7 @@ def reels_potansiyel(c, op, simdi):
     kr = c.get('_kr', {})
     kanit = c['kb'] >= 2 or c.get('resmi')
     if not aci: return None
-    if re.search(r'\b(odul\w*|mkyk|beta \d|qpr\d|game launches|via steam|gameplay|trailer|oyunu|oyun duyuru|en iyi telefon|fiyat listesi|hediye rehberi|buying guide|satin alma rehberi|ilcesine|ilcesinde)\b', t): return None
+    if re.search(r'\b(sponsor\w*|en cok indirilen|most downloaded|istifa etti|odul\w*|mkyk|beta \d|qpr\d|game launches|via steam|gameplay|trailer|oyunu|oyun duyuru|en iyi telefon|fiyat listesi|hediye rehberi|buying guide|satin alma rehberi|ilcesine|ilcesinde)\b', t): return None
     if c.get('sadece_yabanci') and not TURKIYE.search(c['t']):
         # Yerel yabancı gündem ve ürün tanıtımı yerine doğrudan kullanılabilecek özellikler.
         if not re.search(r'privacy|security|breach|recording|settings|feature|phishing|spyware|scam|password|accounts|rolls out|subscription', t): return None
