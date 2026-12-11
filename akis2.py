@@ -384,7 +384,7 @@ _BAS_BOLGE = re.compile(r"^[^-–—|:]{2,30}?\s+haberler[iİı]\s*[-–—|]\s+
 def baslik_temiz(t):
     """Gösterim başlığı: son dakika öneki ve site künyesi atılır; sözcük eklenmez, harfler küçültülmez. Geriye anlamlı başlık kalmazsa özgün başlık döner."""
     t = re.sub(r'\s+', ' ', t or '').strip()
-    s = t
+    s = re.sub(r'^Haberi Yapay Zeka ile Özetinden Okuyun\s*[-–:]*\s*', '', t, flags=re.I)
     for _ in range(2): s = _BAS_ONEK.sub('', s)
     onek = s != t
     if _BAS_YEREL.search(s): s = _BAS_BOLGE.sub('', _BAS_YEREL.sub('', s))
@@ -1325,7 +1325,10 @@ def reels_kart(c, og, bas, simdi):
         xt = {M.kok(w) for w in M.sozcuk(x)}
         if not xt: return False
         ort = len(xt & bt)
-        if tr_dil and ort < 1: return False
+        if tr_dil:
+            # Tarih, fiyat ve ölçü birimleri bağımsız bir konu eşleşmesi değildir.
+            genel = {M.kok(w) for w in M.sozcuk('ocak şubat mart nisan mayıs haziran temmuz ağustos eylül ekim kasım aralık güncel fiyatları lira milyon yeni bugün geldi son')}
+            if not any(k not in genel and len(k) >= 3 and k.isalpha() for k in xt & bt): return False
         return ort / max(1, len(xt | bt)) < .5          # başlığı tekrarlayan cümle ayrıntı değildir
     # yalnız Türkçe haberlerin özet cümlesi; yoksa tam cümle biçimindeki farklı bir Türkçe başlık; o da yoksa boş (dolgu metni yazılmaz)
     ozetler = [(o, ayrinti_cumle(o)) for o in og if o.get('dil', 'tr') == 'tr' and o['s']]
@@ -1422,9 +1425,62 @@ def reels_kova(c, sk, yerli):
     if not yerli: return 'yabanci'
     return 'gundem'
 
+# Başlıktaki somut izleyici etkisi. Özetlerdeki ilgisiz etiketler tek başına kapıyı açmaz.
+REELS_ACILAR = [
+    ('Veri ve hesap güvenliği', r'kimlik av|veri (?:ihlal|siz|cal)|kaydi .*siz|sifre|casus yazilim|hesap.*calin|sahte (?:mesaj|site|uygulama)|dolandiricilik (?:yontem|tuzag)|data breach|scam|spyware|phishing'),
+    ('Telefonda gösterilebilir', r'\b(?:ime[iı]|btk|5g|esim|sim kart|whatsapp|instagram|iphone|android|ios \d|telefon|galaxy|tiktok|youtube|app store|google play|e-devlet|turkcell|vodafone|turk telekom)'),
+    ('Yapay zekâ ve günlük kullanım', r'\b(?:chatgpt|gemini|claude|yapay zeka|deepfake|gpt-\d)'),
+    ('Bütçeye etkisi', r'\b(?:akaryakit|benzin|motorin|asgari ucret|emekli|maas|kredi kart|vergi|otv|fatura|hgs|mtv|harc\b|kira |iban|abonelik|tazminat|elektri[kg]\w* .{0,28}(?:zam|tarife|fiyat|indirim)|dolar/tl.{0,36}rekor|dogal gaz|dogalgaz)'),
+    ('Yeni kural veya hak', r'\b(?:zorunlu|yasak|yonetmelik|yururlu|resmi gazete|iade hak|ehliyet|tuketici|pasaport|vize muaf)'),
+    ('Enerji anlaşması', r'\benerji anlasma'),
+    ('Derbi', r'\bderbi'),
+    ('Hava uyarısı', r'\b(?:sari|turuncu|kirmizi) kod'),
+    ('Görsel keşif', r'\b(?:robot|uzay|astronot|meteor\b|rekor kir|ilk kez goruntulen|kesfedil|kameraya yansi|timelapse|footage|caught on camera)'),
+]
+REELS_ACILAR = [(ad, re.compile(rx)) for ad, rx in REELS_ACILAR]
+REELS_RUTIN = re.compile(r'\b(?:gozalti|tutuklan|firari|hapis|yakalandi|fet[oö]|operasyon|sorusturmasi|trafik cezas[ıi] kesildi|ceza kesildi|ceza aldi|ceza yazildi|makas atan|motosikletliye|transfer|mac sonucu|burc yorum|gunluk burc|haberleri son dakika|canli izle|indirim kod|kupon|en ucuz|best deals|black friday|sponsored|gift guide|how to buy)')
+REELS_DEGISIM = re.compile(r'\b(?:zam\b|zammi|indirim|degis|kalk|kapan|acil|getir|basl|artik|yeni |ucretsiz|yasak|zorunlu|son gun|sildi|kaldir|sizi|uyari|iptal|tehlike|risk|calin|sizdi|ilk kez|hack|ban\b|rolls out|launch|free\b|warning|leak)')
+
+def reels_potansiyel(c, op, simdi):
+    """Kısa video için göreli öncelik. İzlenme ya da olasılık tahmini değildir."""
+    t = HU.kat(c['t'])
+    if REELS_RUTIN.search(t) or KURUMSAL_B2B.search(c['t']): return None
+    aci = next((ad for ad, rx in REELS_ACILAR if rx.search(t)), '')
+    kr = c.get('_kr', {})
+    kanit = c['kb'] >= 2 or c.get('resmi')
+    if not aci: return None
+    if re.search(r'\b(odul\w*|mkyk|beta \d|qpr\d|game launches|via steam|gameplay|trailer|oyunu|oyun duyuru|en iyi telefon|fiyat listesi|hediye rehberi|buying guide|satin alma rehberi|ilcesine|ilcesinde)\b', t): return None
+    if c.get('sadece_yabanci') and not TURKIYE.search(c['t']):
+        # Yerel yabancı gündem ve ürün tanıtımı yerine doğrudan kullanılabilecek özellikler.
+        if not re.search(r'privacy|security|breach|recording|settings|feature|phishing|spyware|scam|password|accounts|rolls out|subscription', t): return None
+    degisim = bool(REELS_DEGISIM.search(t))
+    yas = max(0, (simdi - c['son']) / 3600)
+    neden = [aci]
+    puan = op * .46 + min(10, kr.get('ilk3', 0)) + kr.get('gorsel', 0) * .7
+    puan += min(10, kr.get('viral', 0) + kr.get('saskin', 0) * .5)
+    if degisim: puan += 7; neden.append('Değişim veya uyarı')
+    if kanit:
+        puan += min(9, 3 + c['kb'] * 1.5)
+        if c['kb'] >= 2: neden.append('%d bağımsız kaynak' % c['kb'])
+        else: neden.append('Resmî kaynak')
+    else: puan -= 9
+    if yas <= 6 and c.get('h6', 0) >= 2:
+        puan += min(8, c['h6'] * 2); neden.append('Son 6 saatte %d haber' % c['h6'])
+    puan += max(0, 10 - yas / 3)
+    if IDDIA.search(c['t']) or HASSAS.search(c['t']) or re.search(r'gelebilir|olabilir|soylenti|bekleniyor|rumou?r|\bmay\b|could|202[89]', t): puan -= 12
+    if aci == 'Telefonda gösterilebilir': puan += 6
+    if aci == 'Veri ve hesap güvenliği': puan += 10
+    return dict(puan=max(0, min(100, round(puan))), neden=neden)
+
+def reels_olay(t):
+    t = HU.kat(t)
+    if re.search(r'\b(benzin|motorin|akaryakit)', t):
+        if re.search(r'\bzam|\bartis', t): return 'yakit-artis'
+        if 'indirim' in t: return 'yakit-indirim'
+    return ''
+
 def reels_sec(cikti, havuz, simdi):
-    """Reels v3: aday = son 72 saatte ELE'ye takılmayan küme; Okan puanı (hesap uyumu + editoryal) sıralar; tek kaynaklı yerli konu 'teyit bekliyor' etiketiyle girer;
-    yabancı haber yalnız Türkiye bağlantısı varsa; tekrar/konu sınırı korunur; kovalara kota. Sayaçlar reels_disi'ndadır (arayüze yazılır)."""
+    """Son 72 saatin video adaylarını konu tekrarı ve kategori kotasıyla sınırla."""
     H = hesap()
     reels_son = []
     gorulen = []; konu_say = Counter(); reels_disi = Counter(); kova_say = Counter(); huni = Counter()
@@ -1440,13 +1496,18 @@ def reels_sec(cikti, havuz, simdi):
         yerli = bool(TURKIYE.search(bas['t'])) or (c.get('n_tr', 0) >= 2 and not YABANCI_ISARET.search(bas['t']))   # yabancı kökenli konu Türk basınında çıksa da yerli sayılmaz
         if c['sadece_yabanci'] and not TURKIYE.search(metin) and not (set(u['sk']) & {'telefon', 'para', 'yasa', 'guvenlik', 'panik'}):
             reels_disi['yabanci Turkiye baglantisiz'] += 1; continue
-        if not (icerik_kapisi(c) or u['puan'] >= 62): reels_disi['icerik kapisi'] += 1; continue
+        pot = reels_potansiyel(c, okan_puan(c['r'], u['puan']), simdi)
+        if not pot: reels_disi['video acisi yok'] += 1; continue
+        kesif = pot['puan'] >= 60 and c['kb'] >= 2
+        if not (icerik_kapisi(c) or u['puan'] >= 62 or kesif): reels_disi['icerik kapisi'] += 1; continue
         op = okan_puan(c['r'], u['puan'])
-        if op < REELS_OKAN_ESIK: reels_disi['okan puani'] += 1; continue
+        if op < REELS_OKAN_ESIK and not kesif: reels_disi['okan puani'] += 1; continue
         c['_uyum'] = u; c['_okan'] = op; c['_yerli'] = yerli
-        adaylar.append((op, c, og, bas))
+        c['_pot'] = pot
+        adaylar.append((pot['puan'], c, og, bas))
     huni['aday'] = len(adaylar)
-    for op, c, og, bas in sorted(adaylar, key=lambda x: (-x[0], -x[1]['son'])):
+    olaylar = set()
+    for _, c, og, bas in sorted(adaylar, key=lambda x: (-x[0], -x[1]['son'])):
         kova = reels_kova(c, c['_uyum']['sk'], c['_yerli'])
         if kova_say[kova] >= REELS_KOVA_KOTA[kova]: reels_disi['kova dolu'] += 1; continue
         toks = [{M.kok(w) for w in M.sozcuk(o['t'])} for o in og[:6]]
@@ -1459,9 +1520,11 @@ def reels_sec(cikti, havuz, simdi):
             kavram = any(x.startswith('#') or y.startswith('#') for x, y in oc)
             return (jmax >= .4 or kavram or (bool(oc) and jmax >= .2) or (bool(ad & qad) and jmax >= .25)
                     or (len(lider & qlider) >= 2 and (bool(ad & qad) or jmax >= .2)))
-        if any(ayni(q) for q in gorulen): reels_disi['tekrar'] += 1; continue
+        olay = reels_olay(c['t'])
+        if olay in olaylar or any(ayni(q) for q in gorulen): reels_disi['tekrar'] += 1; continue
         modeller = {v for v in ad if re.search(r'\d', v) or ' ' in v}
         if any(konu_say[v] >= 2 for v in modeller): reels_disi['konu siniri'] += 1; continue
+        if olay: olaylar.add(olay)
         gorulen.append((toks, ad, cift, lider))
         for v in modeller: konu_say[v] += 1
         c['_reels_profil'] = c['profil']; c['_kova'] = kova; kova_say[kova] += 1
@@ -1840,12 +1903,19 @@ def main():
         u = c['_uyum']
         reels_json.append(dict(id=c['id'], t=c['t'], i=c['i'], l=c['l'], profil=c.get('_reels_profil', c['profil']), alt=c['reels_alt'], alanlar=c['alanlar'], kb=c['kb'], ks=c['ks'], son=c['son'], ilk=c['ilk'], h6=c['h6'],
                                puan=c['r'], kriter=c['_kr'], yabanci=c['sadece_yabanci'], ceza=c['_ceza'], diller=c['diller'], kanit=c['kanit'], **d,
-                               kova=c['_kova'], yerli=c['_yerli'], okan_puan=c['_okan'], teyit=(c['kb'] < 2 and not c['resmi']),
+                               kova=c['_kova'], yerli=c['_yerli'], okan_puan=c['_okan'], potansiyel=c['_pot'], teyit=(c['kb'] < 2 and not c['resmi']),
                                uyum=dict(puan=u['puan'], siniflar=u['siniflar'], benzer=u['benzer'], neden=u['neden']),
                                acilis_turleri=acilis_turleri(c['t'], c['alanlar']),
                                og=[dict(t=o['t'], l=o['l'], p=o['p'], z=o['z'], d=o['d']) for o in c['og'][:8]]))
     secilmis = secilmis_konular(simdi)
+    for x in secilmis:
+        yas = max(0, (simdi - x['son']) / 86400)
+        x['potansiyel'] = dict(puan=max(0, round(.65*x['okan_puan'] + 2*x['ajan_uyum'] + max(0, 12-2*yas) - 2*yas - 10*x['teyit'])),
+                               neden=['Editör seçimi', 'Hesap uyumu ve araştırma tarihi'])
     reels_json = sorted(reels_json + [dict(x, secilmis=True) for x in secilmis], key=lambda r: -r.get('okan_puan', 0))
+    for r in reels_json:
+        if (r.get('cekim') or {}).get('teyit') and not r['teyit']:
+            r['potansiyel']['puan'] = max(0, r['potansiyel']['puan'] - 8)
     kova_ad = [('yerli_cep', 'Yerli · cebe dokunan', 'Para, telefon, yasa, güvenlik: hesabının en çok izlenen damarı'),
                ('panik', 'Panik · gizem', 'Kriz, tehlike, gizem: yüksek tavan, yüksek risk (teyit şart)'),
                ('yabanci', 'Yabancı · Türkiye bağlantılı', 'Dünyada konuşulan, Türkiye izleyicisinin hayatına bağlanan'),
@@ -2016,7 +2086,7 @@ def main():
                 trend_tr=[{k: v for k, v in x.items() if k not in ('hn', 'i')} | dict(hn=x['hn'][:1]) for x in tr_tr if x['aktif']][:15],
                 guncelleme_ozet=[dict(k=u['k'], ad=u['ad'], n=u['n'], n24=u['n24'], son=u['son'], ilk=u['ogeler'][0]['t']) for u in gunc['urunler'][:12]],
                 diller=[{k: v for k, v in x.items() if k != 'alanlar'} for x in dil_ozet],
-                reels_ilk=[dict(id=r['id'], t=r['t'], puan=r.get('okan_puan', r['puan']), profil=r['profil'], kb=r['kb']) for r in [x for x in reels_json if not x.get('secilmis')][:6]],
+                reels_ilk=[dict(id=r['id'], t=r['t'], puan=r.get('okan_puan', r['puan']), profil=r['profil'], kb=r['kb']) for r in sorted((x for x in reels_json if not x.get('secilmis') and not x.get('teyit') and not (x.get('cekim') or {}).get('teyit')), key=lambda x: -x['potansiyel']['puan'])[:6]],
                 toplam=dict(haber=len(ogeler), kume=len(cikti), cok_kaynakli=sum(1 for c in tum if c['kb'] >= 3)),
                 yontem=dict(
                     sicak='Sıcak konu: son 1/6/24 saatte haber yazan bağımsız kurum sayısı × 3 + o penceredeki haber sayısı × 0,7. En az 2 bağımsız kaynak şart; tek haberle konu sıcak sayılmaz. Ajans kopyaları ve aynı bültenden türeyen haberler tek kaynak sayılır.',

@@ -17,13 +17,13 @@ YUMUSAT = 4              # sınıf oranına eklenen sahte gözlem sayısı (n k�
 # Sınıf = (anahtar, ad, regex). Sınıflar çakışabilir (bir başlık birden çok sınıfa girer). Regex katlanmış (ascii, küçük harf) metinde aranır.
 SINIFLAR = [
     ('telefon', 'Telefon / hat / IMEI / 5G / uygulama', r'telefon|imei|btk|\bhat\b|iphone|apple|android|\b5g\b|whatsapp|instagram|sim kart|turkcell|vodafone|turk telekom'),
-    ('para', 'Cebe dokunan: para, vergi, zam, borç, kira', r'\btl\b|lira|vergi|maas|borc|\bgss\b|\bhgs\b|kira|fatura|odeme|\bzam\b|zamm|emekli|asgari|faiz|kredi|\$|dolar|ucret'),
-    ('yasa', 'Yasa / yasak / zorunluluk / karar', r'yasak|yasakl|zorunlu|yururluk|lisans|yasal|resmi gazete|yonetmelik|kanun|duzenleme|ceza'),
-    ('panik', 'Panik / gizem / ölüm / kriz', r'oldu\b|olum|siren|mahsur|kiyamet|salgin|silah|savas|kesildi|kelepce|gizem|esrarengiz|ufo|uzayli|nukleer|alarm|tehlike|felaket'),
-    ('guvenlik', 'Dolandırıcılık / gözetim / gizlilik', r'dolandir|casus|gozetim|gizlilik|kimlik|dijital|hack|sizdi|sizinti|stalk'),
-    ('savunma', 'Savunma / silah sanayii', r'tusas|savunma|aselsan|baykar|kara kartal|f-35|s-400|saha 20|ordu\b|fuze|\bsiha\b|\bi?ha\b'),
+    ('para', 'Cebe dokunan: para, vergi, zam, borç, kira', r'\btl\b|lira|vergi|maas|borc|\bgss\b|\bhgs\b|\bkira\b|fatura|odeme|\bzam\b|zamm|emekli|asgari|faiz|kredi|\$|dolar|ucret'),
+    ('yasa', 'Yasa / yasak / zorunluluk / karar', r'yasak|yasakl|zorunlu|yururluk|\blisans\b|yasal|resmi gazete|yonetmelik|kanun|duzenleme|ceza'),
+    ('panik', 'Panik / gizem / ölüm / kriz', r'\b(?:olum|vefat)|siren|mahsur|kiyamet|salgin|silah|savas|kesildi|kelepce|gizem|esrarengiz|ufo|uzayli|nukleer|alarm|tehlike|felaket'),
+    ('guvenlik', 'Dolandırıcılık / gözetim / gizlilik', r'dolandir|casus|gozetim|gizlilik|kimlik|dijital guvenlik|hack|sizdi|sizinti|stalk'),
+    ('savunma', 'Savunma / silah sanayii', r'tusas|savunma|aselsan|baykar|kara kartal|f-35|s-400|saha 20|\bordu\b|fuze|\bsiha\b|\bi?ha\b'),
     ('sirket', 'Yabancı şirket / ürün / teknoloji', r'nvidia|openai|anthropic|xiaomi|sony|musk|tesla|byd|samsung|google|microsoft|meta\b|zuckerberg|pokemon|gta\b|playstation|xbox|chatgpt|gemini|ios 2\d'),
-    ('dis', 'Dış politika / İsrail / Rusya / Çin', r'netanyahu|israil|putin|rusya|\bcin\b|trump|iran|ukrayna|gazze|suriye'),
+    ('dis', 'Dış politika / İsrail / Rusya / Çin', r'netanyahu|israil|putin|rusya|\bcin\b|trump|\biran\b|ukrayna|gazze|suriye'),
     ('spor', 'Spor', r'\bmac\b|gol\b|lig\b|transfer|futbol|galatasaray|fenerbahce|besiktas|milli takim|olimpiyat|paralimpik'),
 ]
 _SINIF_RE = [(k, ad, re.compile(p)) for k, ad, p in SINIFLAR]

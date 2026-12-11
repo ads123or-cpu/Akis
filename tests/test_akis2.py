@@ -1041,6 +1041,11 @@ class CarpiciAyrinti(unittest.TestCase):
         uzak = oge('Suç örgütü elebaşı Türkiye’ye getirildi', org='c', s='Hakkında 11 yakalama kaydı bulunan suç örgütü elebaşı Alaettin Onur Çavuşoğlu Sırbistan’da yakalandı.')
         self.assertIn('Bahçeci', A.reels_kart(c, [bas, uzak, yakin], bas, Z0)['carpici_ayrinti'])
 
+    def test_ayrinti_tarih_fiyat_tek_basina_yetmez(self):
+        k = self._kart('Benzine 2 lira zam geldi 11 Aralık 2026 güncel benzin fiyatları',
+                       '10 Aralık 2026 Perşembe güncel altın fiyatları ve piyasa verileri netleşti.')
+        self.assertEqual(k['carpici_ayrinti'], '')
+
     def test_html_ve_entity_temizlenir(self):
         ham = '<p>MindsEye&#39;ın geliştiricisi Build a Rocket Boy, bir YouTuber&#39;a 200 milyon dolarlık dava açtı.</p> <p>Bir'
         for s in (ham, ham.replace('<', '&lt;').replace('>', '&gt;')):
