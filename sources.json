@@ -11506,10 +11506,10 @@
   },
   {
     "id": "googleblog-pixel",
-    "name": "Google Blog: Pixel",
+    "name": "Google Blog: Pixel ve cihazlar",
     "lang": "en",
     "cat": "tech",
-    "url": "https://blog.google/products/pixel/rss/",
+    "url": "https://blog.google/products-and-platforms/devices/rss/",
     "plat": "web",
     "calisma": "tekno",
     "tip": "sirket duyurusu",
@@ -11521,9 +11521,9 @@
     "aktif": true,
     "dogrulama": {
       "durum": "gecti",
-      "tarih": "2026-11-11",
+      "tarih": "2026-12-11",
       "n": 20,
-      "ms": 786
+      "ms": 525
     }
   },
   {

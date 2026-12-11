@@ -1135,11 +1135,13 @@ body.g-akis{--t-fs:17px;--t-lh:1.44;--o-fs:15px}
 }
 @media(max-width:860px){
  .haber-masasi .manset>div,.reels-masa .rk-liste>.rk{padding:15px}
- .manset-gec button{width:40px;height:40px}
+ .manset-gec button{width:44px;height:44px}
+ .bugun-akis .seg button{min-width:44px}
+ .bugun-akis .bolum-b{flex-wrap:wrap}
  .haber-masasi .manset h2{font-size:calc(21px*var(--oku-olcek))}
  .reels-masa .rk-t{font-size:calc(19px*var(--oku-olcek))}
  .reels-masa .arac .seg{max-width:100%;flex-wrap:wrap}
- .reels-masa .arac .seg button{min-height:42px;font-size:13px;padding-inline:8px}
+ .reels-masa .arac .seg button{min-height:44px;font-size:13px;padding-inline:8px}
 }
 </style>
 </head>
@@ -2424,8 +2426,8 @@ function kabukCiz(){
   }
 }
 /* F7: alt çubuktaki 4 sayfa tekrar edilmez; yerine kategoriler (RAY_GRUP sırası) gelir. */
-function dahaAc(){var d=$('dahaSayfa'),n=Object.keys(kayit).length,alt=SAYFALAR.slice(0,4).map(function(p){return p[0]});
-  var h=kisiSekme().concat(SAYFALAR).filter(function(p){return alt.indexOf(p[0])<0}).map(function(p){return'<a href="#/'+p[0]+'"'+(S.sayfa===p[0]?' aria-current="page"':'')+'>'+ik(p[2]||'akis')+'<span>'+p[1]+(p[0]==='kayit'&&n?' <small class="bilgi num">'+n+'</small>':'')+'</span></a>'}).join('')+'<button type="button" data-act="ayar">'+ik('ayar')+'<span>Ayarlar</span></button>';
+function dahaAc(){var d=$('dahaSayfa'),n=Object.keys(kayit).length;
+  var h=kisiSekme().concat(SAYFALAR).map(function(p){return'<a href="#/'+p[0]+'"'+(S.sayfa===p[0]?' aria-current="page"':'')+'>'+ik(p[2]||'akis')+'<span>'+p[1]+(p[0]==='kayit'&&n?' <small class="bilgi num">'+n+'</small>':'')+'</span></a>'}).join('')+'<button type="button" data-act="ayar">'+ik('ayar')+'<span>Ayarlar</span></button>';
   h+='<h3 class="daha-bas">Kategoriler</h3>'+ALANLAR.map(function(a){var on=S.sayfa==='akis'&&S.alan===a;return'<a class="daha-alan" href="#/akis/'+a+'"'+(on?' aria-current="page"':'')+'>'+an(a)+'<span>'+esc(ALAN[a])+'</span></a>'}).join('');
   $('dahaL').innerHTML=h;
   if(!d.open)d.showModal()}
