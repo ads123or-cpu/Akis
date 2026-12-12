@@ -1183,3 +1183,52 @@ def test_akis_lead(ctx):
         b.wait_for("document.querySelector('[data-act=sira][data-v=kaynak]')?.ariaPressed === 'true'")
         b.click('[data-act=sira][data-v=onem]')
         b.wait_for("!!document.querySelector('#ana .ilk-haber')")
+
+
+@e2e_test('E3_T1_07', 1, 'E3', 'Unsaving clears only the automatic badge while preserving workflow and notes')
+def test_unsave_badge(ctx):
+    b = ctx.browser
+    b.set_desktop()
+    assert_clean_nav(b.navigate('#/akis/gundem'))
+    ensure_akis_rows(b)
+    lead = '#ana .ilk-haber '
+    save = lead + '[data-act=kaydet]'
+    badge = "document.querySelector('.ilk-haber .sd')"
+    storage = "localStorage.getItem('akis2-durum')"
+    b.click(save)
+    original = b.eval(storage)
+    assert b.eval(badge + ".textContent") == 'Kaydedildi'
+    b.click(save)
+    assert b.eval(storage) == original
+    assert b.eval(badge + ".hidden")
+    assert_clean_nav(b.reload())
+    assert b.eval(badge + ".hidden")
+    assert_clean_nav(b.set_hash('#/kayit'))
+    assert not b.eval("document.querySelector('#ana article') !== null")
+    assert_clean_nav(b.set_hash('#/akis/gundem'))
+    b.click(save)
+    assert b.eval(badge + ".textContent") == 'Kaydedildi'
+    b.click(lead + 'h3 a')
+    b.wait_for("document.querySelector('#panel')?.open")
+    b.eval("""(() => {
+      const note = document.querySelector('#panel [data-not]');
+      note.value = 'Bağlam';
+      note.dispatchEvent(new Event('input', {bubbles:true}));
+    })()""")
+    b.wait_for("localStorage.getItem('akis2-not')?.includes('Bağlam')")
+    b.click('#panel [data-act=kaydet]')
+    assert_clean_nav(b.navigate('#/kayit', reset_storage=False))
+    assert b.eval("document.querySelector('#ana article').textContent.includes('Bağlam')")
+    assert b.eval("document.querySelector('#ana [data-act=kaydet]').textContent") == 'Kaydet'
+    b.eval("""(() => {
+      const select = document.querySelector('#ana select[data-act=durum]');
+      select.value = 'senaryo-hazir';
+      select.dispatchEvent(new Event('change', {bubbles:true}));
+    })()""")
+    before = b.eval(storage)
+    b.click('#ana [data-act=kaydet]')
+    assert b.eval(storage) == before
+    assert b.eval("document.querySelector('#ana [data-act=kaydet]').textContent") == 'Kaydet'
+    assert_clean_nav(b.set_hash('#/akis/gundem'))
+    assert b.eval(badge + ".textContent") == 'Senaryo hazır'
+    assert b.eval("localStorage.getItem('akis2-not').includes('Bağlam')")
