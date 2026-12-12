@@ -1151,3 +1151,35 @@ def test_e5_x_multiple_photos(ctx):
     b.wait_for("document.querySelector('#okxBildirim:not([hidden])')?.textContent.includes('İlk fotoğraf kopyalandı')")
     assert b.eval("new URL(window.__openedUrls[0].url).searchParams.get('text')") == 'Güncel teknoloji haberi'
     b.click('#okxD [data-act=okxKapat]')
+
+
+@e2e_test('E1_T1_07', 1, 'E1', 'Akış lead actions, topic expansion and independent source sorting')
+def test_akis_lead(ctx):
+    b = ctx.browser
+    for viewport in (b.set_mobile, b.set_desktop):
+        viewport()
+        assert_clean_nav(b.navigate('#/akis/gundem'))
+        ensure_akis_rows(b)
+        lead = '#ana .ilk-haber'
+        b.wait_for("document.querySelectorAll('#ana .ilk-haber').length === 1")
+        assert not b.inspect_layout()['horizontalOverflow']
+        b.click(lead + ' .hizli-ozet')
+        b.wait_for("!!document.querySelector('.ilk-haber .hizli-icerik')")
+        b.click(lead + ' .hizli-ozet')
+        b.click(lead + ' [data-act=kaydet]')
+        assert b.eval("document.querySelector('.ilk-haber [data-act=kaydet]').ariaPressed") == 'true'
+        if b.eval("!!document.querySelector('.konu-ac:not([hidden])')"):
+            b.click('.konu-ac')
+            assert b.eval("document.querySelector('#akisKonular').scrollWidth <= document.querySelector('#akisKonular').clientWidth+1")
+            b.click('.konu-ac')
+        b.click('[data-act=sira][data-v=kaynak]')
+        assert b.eval("""(() => {
+          const rows = [...document.querySelectorAll('#ana article.sat')];
+          const counts = rows.map(el => parseInt(el.querySelector('.ks')?.textContent || '1', 10));
+          return rows.length > 0 && !document.querySelector('.ilk-haber') &&
+            counts.every((n,i) => !i || n <= counts[i-1]);
+        })()""")
+        b.reload()
+        b.wait_for("document.querySelector('[data-act=sira][data-v=kaynak]')?.ariaPressed === 'true'")
+        b.click('[data-act=sira][data-v=onem]')
+        b.wait_for("!!document.querySelector('#ana .ilk-haber')")
