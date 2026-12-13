@@ -62,7 +62,7 @@ def kanonik(url):
 # Google Haberler "Teknoloji" konu akışları (gnt-*) Google'ın kendi sınıflandırmasıdır ve her dilde teknoloji dışı haber de taşır
 # (savaş, günlük yaşam, ekonomi...). Bu akıştan gelen haber, başlığında/özetinde teknoloji belirtisi yoksa teknoloji sayılmaz.
 # Sözlük yabancı dilleri de kapsar (arayüz dili Türkçe/İngilizce dışındaki gerçek teknoloji haberi elenmesin).
-TEKNO_COK = re.compile(r"smartphone|\bphone\b|\bpc\b|laptop|notebook|processor|\bcpu\b|\bgpu\b|chip|semiconductor|software|firmware|\bapp\b|\bapps\b|android|\bios\b|iphone|ipad|macbook|apple|samsung|galaxy|pixel|xiaomi|huawei|oppo|vivo|nvidia|\bamd\b|intel|qualcomm|tsmc|microsoft|windows|google|\bai\b|(?-i:(?<![A-Za-z])(?:AI|KI)(?![A-Za-z]))|\bllm\b|chatgpt|openai|gemini|claude|anthropic|robot|gadget|router|\bkvm\b|data ?center|rechenzentrum|datacenter|power ?station|power bank|projector|proyector|zero-day|vulnerab|kwetsbaarheid|exploit|sicherheitsl|robotaxi|waymo|dram\b|\bhbm\b|memory chip|\bmem[oó]ria|内存|記憶體|存储|ドローン|無人|无人驾驶|自動運転|하이닉스|wi-?fi|bluetooth|5g|battery|\bssd\b|keyboard|headphone|earbuds|smartwatch|vpn|hack|cyber|malware|ransomware|startup|tesla|spacex|starlink|electric (car|vehicle)|\bev\b|console|playstation|xbox|nintendo|steam|gaming|\bgta\b|streaming|netflix|youtube|tiktok|instagram|whatsapp|\bos\b|\bupdate\b|review|teardown|"
+TEKNO_COK = re.compile(r"smartphone|\bphone\b|\bpc\b|laptop|notebook|processor|\bcpu\b|\bgpu\b|chip|semiconductor|software|firmware|\bapp\b|\bapps\b|android|\bios\b|iphone|ipad|macbook|apple|samsung|galaxy|pixel|xiaomi|huawei|oppo|vivo|nvidia|\bamd\b|intel|qualcomm|tsmc|microsoft|windows|google|\bai\b|(?-i:(?<![A-Za-z])(?:AI|KI)(?![A-Za-z]))|\bllm\b|chatgpt|openai|\bgemini\b|claude|anthropic|robot|gadget|router|\bkvm\b|data ?center|rechenzentrum|datacenter|power ?station|power bank|projector|proyector|zero-day|vulnerab|kwetsbaarheid|exploit|sicherheitsl|robotaxi|waymo|dram\b|\bhbm\b|memory chip|\bmem[oó]ria|内存|記憶體|存储|ドローン|無人|无人驾驶|自動運転|하이닉스|wi-?fi|bluetooth|5g|battery|\bssd\b|keyboard|headphone|earbuds|smartwatch|vpn|hack|cyber|malware|ransomware|startup|tesla|spacex|starlink|electric (car|vehicle)|\bev\b|console|playstation|xbox|nintendo|steam|gaming|\bgta\b|streaming|netflix|youtube|tiktok|instagram|whatsapp|\bos\b|\bupdate\b|review|teardown|"
     r"telefon|akıllı|bilgisayar|işlemci|yazılım|uygulama|teknoloji|yapay zek|telekom|turkcell|vodafone|şarj|batarya|kulaklık|oyun|"
     r"téléphone|ordinateur|processeur|logiciel|écran|numérique|"
     r"handy|prozessor|rechner|computer|bildschirm|kamera|"
@@ -107,6 +107,8 @@ ORG_ALIAS = [  # (desen, kurum) — aynı kuruluşun farklı bölüm akışları
     (r'euronews', 'euronews'), (r'^(the )?independent\b', 'independent'), (r'daily sabah', 'dailysabah'), (r'9to5mac|9to5google', '9to5'),
     (r'ars technica|arstechnica|ars$', 'ars'), (r'the verge|theverge|^verge', 'verge'), (r'google', 'googlehaber'), (r'youtube|^yt-', 'youtube'),
     (r'fanatik|^a ?spor\b', 'sabah'),
+    (r'^android central\b', 'androidcentral'), (r'^techturco\b', 'techturco'),
+    (r'^apple (developer|newsroom)\b', 'apple'), (r'^microsoft windows\b|^windows insider\b', 'microsoft'),
 ]
 ORG_RX = [(re.compile(a, re.I), b) for a, b in ORG_ALIAS]
 AJANS_ISARET = re.compile(r'\((aa|dha|iha|ihlas|anka|reuters|afp|ap|apa|epa)\)|^(aa|dha|iha|reuters|afp|ap)\b|\b(reuters|afp|associated press)\b.{0,12}(reported|dedi|aktardı)', re.I)
@@ -134,7 +136,7 @@ CANON = {
  'trump': r'trump|特朗普|ترامب|トランプ|트럼프', 'biden': r'biden|拜登|بايدن', 'putin': r'putin|普京|بوتين|プーチン|푸틴', 'zelenski': r'zelen[sc]k|泽连斯基|زيلينسكي',
  'erdogan': r'erdoğan|erdogan|埃尔多安|أردوغان', 'netanyahu': r'netanyahu|内塔尼亚胡|نتنياهو', 'macron': r'macron|马克龙|ماكرون', 'xi': r'şi cinping|xi jinping|习近平|شي جين',
  'nato': r'\bnato\b|北约|الناتو', 'bm': r'\bbm\b|birleşmiş milletler|united nations|\bun\b|nations unies|联合国|الأمم المتحدة|国連', 'ab': r'avrupa birliği|european union|\beu\b|\bab\b|union européenne|欧盟|الاتحاد الأوروبي',
- 'apple': r'\bapple\b|iphone|ipad|macbook|苹果|أبل|アップル', 'samsung': r'samsung|galaxy|三星|سامسونج|サムスン|삼성', 'google': r'\bgoogle\b|pixel|gemini|谷歌|جوجل|グーグル|구글',
+ 'apple': r'\bapple\b|iphone|ipad|macbook|苹果|أبل|アップル', 'samsung': r'samsung|galaxy|三星|سامسونج|サムスン|삼성', 'google': r'\bgoogle\b|pixel|\bgemini\b|谷歌|جوجل|グーグル|구글',
  'microsoft': r'microsoft|windows|copilot|微软|مايكروسوفت', 'openai': r'openai|chatgpt|sam altman', 'anthropic': r'anthropic|\bclaude\b', 'meta': r'\bmeta\b|facebook|instagram|whatsapp',
  'nvidia': r'nvidia|英伟达|엔비디아', 'tesla': r'tesla|特斯拉|تسلا', 'musk': r'\bmusk\b|马斯克', 'spacex': r'spacex|starship', 'nasa': r'\bnasa\b',
  'xiaomi': r'xiaomi|小米', 'huawei': r'huawei|华为|هواوي', 'tiktok': r'tiktok|抖音', 'togg': r'\btogg\b', 'bitcoin': r'bitcoin|比特币|بيتكوين', 'altin': r'\baltın|\bgold price|goldpreis|黄金',
@@ -178,11 +180,11 @@ KURAL = {
  'siber': re.compile(r"siber(?!ia)|güvenlik açığ|veri sızıntı|veri ihlali|fidye|ransomware|zero-?day|malware|zararlı yazılım|oltalama|phishing|hacker|(?:cyber|data|account|phone|iphone|android|server|website|system|crypto|bank|wifi|cloud|email|network|app|software)\s+hack\b|\bhack(?:ed|ers?|ing|len\w*|led\w*)\b|saldırgan|cve-\d|vulnerab|data breach|botnet|exploit|backdoor|apt\d|cyberattack|cyber attack|ddos|kimlik avı|(?:siber|dijital|internet|online|yapay zek[aâ]|kripto|iban|kart|hesap|whatsapp|sms|oltalama|telefon.{0,25}(?:uygulama|yazılım|link|sms|casus|hack)).{0,25}dolandırıcı|dolandırıcı\w*.{0,25}(?:yazılım|uygulama|site|link|bağlantı|yapay zek|siber|hesap|kart|kripto)", re.I),
  'spor_guclu': re.compile(r"maç|gol\b|futbol|basketbol|voleybol|süper lig|şampiyonlar ligi|teknik direktör|hakem|transfer|milli takım|\bnba\b|euroleague|uefa|fifa|olimpiyat|formula ?1|\bf1\b|motogp|tenis|wimbledon|grand slam|\batp\b|\bwta\b|ufc|boks|güreş|espor|e-spor|premier league|la liga|serie a|bundesliga|champions league|football|soccer|basketball|volleyball|tennis|coach|goal\b|stadium|tournament|athlete|olympic|grand prix|galatasaray|fenerbahçe|beşiktaş|trabzonspor|başakşehir|real madrid|barcelona|atletico|manchester (united|city)|liverpool|bayern|juventus|inter milan|\binter['’](in|e|i)\b|ac milan|\bpsg\b|arsenal|chelsea|tottenham|sözleşmesini uzattı|futbolcu|kaleci|forvet|stoper", re.I),
  'ekonomi_guclu': re.compile(r"dolar|euro\b(?!\s?(20\d\d|cup|kupa|league|lig|elemeler))|altın(?!\s?(madalya|top\b|gol|eldiven|krampon|küre|kelebek|portakal|yaş|kız|çocuk))|borsa|bist|enflasyon|faiz|merkez bankası|ekonomi|asgari ücret|emekli maaş|vergi|ihracat|ithalat|bütçe|petrol|akaryakıt|benzin|motorin|konut|kira artış|bitcoin|kripto|\bfed\b|inflation|interest rate|stocks?\b|wall street|gdp|tariff|oil price|currency|ticaret|piyasa|cari açık|işsizlik|unemployment|central bank|recession|ipo\b|nasdaq|s&p", re.I),
- 'bilim_guclu': re.compile(r"nasa\b|uzay|gezegen|astronom|teleskop|asteroid|fosil|keşfetti|araştırmacılar|bilim insanları|genetik|\bdna\b|kanser tedavi|iklim değişikliği|kuantum|fizik|evren|mars\b|ay'a|space station|scientists|researchers|study finds|astronomers|physics|biology|quantum|exoplanet|(?<!samsung )galax(y|ies)(?!\s?([szamf]\d|z (fold|flip)|tab|buds|watch|fold|flip|ring|book|ai\b|xr\b|unpacked|store|phone|series|ultra|edge|\d))|black hole|climate|vaccine|clinical trial|peer-reviewed", re.I),
+ 'bilim_guclu': re.compile(r"nasa\b|uzay|gezegen|astronom|teleskop|asteroid|meteor yağmuru|meteor shower|fosil|keşfetti|araştırmacılar|bilim insanları|genetik|\bdna\b|kanser tedavi|iklim değişikliği|kuantum|fizik|evren|mars\b|ay'a|space station|scientists|researchers|study finds|astronomers|physics|biology|quantum|exoplanet|(?<!samsung )galax(y|ies)(?!\s?([szamf]\d|z (fold|flip)|tab|buds|watch|fold|flip|ring|book|ai\b|xr\b|unpacked|store|phone|series|ultra|edge|\d))|black hole|climate|vaccine|clinical trial|peer-reviewed", re.I),
  'oto_guclu': re.compile(r"otomobil|araba\b|otomotiv|elektrikli (araç|otomobil|araba|suv)|togg|tesla|bmw|mercedes|audi|volkswagen|porsche|ferrari|ford\b|fiat|renault|hyundai|toyota|byd\b|şarj istasyon|sürücüsüz|otonom|suv\b|sedan|electric vehicle|\bevs\b|\bev (charging|charger|battery|sales|maker|market|startup|range|tax|subsid)|self-driving|autonomous|car maker|automaker|recall|lamborghini|mclaren|yeni model|raylı sistem|metro hattı|hızlı tren|havalimanı|thy\b|pegasus|ulaşım|trafik|köprü|otoyol|airline|flight", re.I),
- 'tekno_guclu': re.compile(r"iphone|ipad|macbook|android|samsung|galaxy|xiaomi|huawei|google|pixel|microsoft|windows|openai|chatgpt|claude|gemini|anthropic|yapay zek|artificial intelligence|\bai\b|işlemci|ekran kart|nvidia|intel\b|amd\b|qualcomm|snapdragon|telefon|akıllı|bilgisayar|laptop|yazılım|uygulama|siber(?!ia)|robot|drone|oyun|playstation|xbox|steam|nintendo|teknoloji|whatsapp|instagram|tiktok|youtube|netflix|starlink|spacex|çip|yarı iletken|chip|startup|giyilebilir|akıllı saat|kulaklık|tablet|5g|bulut|veri merkezi|ios \d|one ui|oneplus|motorola|\boppo\b|realme|\bhonor\b|smartphone|akıllı telefon", re.I),
+ 'tekno_guclu': re.compile(r"iphone|ipad|macbook|android|samsung|galaxy|xiaomi|huawei|google|pixel|microsoft|windows|openai|chatgpt|claude|\bgemini\b|anthropic|yapay zek|artificial intelligence|\bai\b|işlemci|ekran kart|nvidia|intel\b|amd\b|qualcomm|snapdragon|telefon|akıllı|bilgisayar|laptop|yazılım|uygulama|siber(?!ia)|robot|drone|oyun|playstation|xbox|steam|nintendo|teknoloji|whatsapp|instagram|tiktok|youtube|netflix|starlink|spacex|çip|yarı iletken|chip|startup|giyilebilir|akıllı saat|kulaklık|tablet|5g|bulut|veri merkezi|ios \d|one ui|oneplus|motorola|\boppo\b|realme|\bhonor\b|smartphone|akıllı telefon", re.I),
  # Yapay zekâ ve oyun 2026-11-18'de ayrı alan oldu (Teknoloji ve Eğlence içindeki en kalabalık iki konu); oyun artık Eğlence'ye girmez.
- 'yz_guclu': re.compile(r"yapay zek|chatgpt|openai|claude|anthropic|gemini|grok\b|deepseek|\bllm|büyük dil model|language model|\bai\b|artificial intelligence|midjourney|\bsora\b|copilot|mistral|perplexity|\bgpt-?\d|\bagi\b|chatbot|sohbet robotu|deepfake|künstliche intelligenz|intelligence artificielle|inteligencia artificial|人工智能|生成式|人工知能|인공지능", re.I),
+ 'yz_guclu': re.compile(r"yapay zek|chatgpt|openai|claude|anthropic|\bgemini\b|grok\b|deepseek|\bllm|büyük dil model|language model|\bai\b|artificial intelligence|midjourney|\bsora\b|copilot|mistral|perplexity|\bgpt-?\d|\bagi\b|chatbot|sohbet robotu|deepfake|künstliche intelligenz|intelligence artificielle|inteligencia artificial|人工智能|生成式|人工知能|인공지능", re.I),
  'oyun_guclu': re.compile(r"playstation|\bps5\b|\bps6\b|xbox|nintendo|switch 2|\bsteam\b|\bgta\b|video ?game|videogame|gaming|oyun (dünyası|severler|sektörü|stüdyosu|konsolu)|bilgisayar oyunu|mobil oyun|oyunu\b|oyunun\b|game awards|game pass|epic games|ubisoft|rockstar|bethesda|blizzard|riot games|valorant|fortnite|minecraft|call of duty|battlefield|zelda|pokemon|pokémon|elden ring|\bdlc\b|game (studio|developer|update|trailer|release|director)|games? (industry|studio)|(new|upcoming|indie|mobile|pc|console) games?\b|\bgamers?\b", re.I),
  'eglence_guclu': re.compile(r"dizi|film|sinema|oyuncu|şarkıcı|ünlü|konser|albüm|festival|oscar|gişe|fragman|yönetmen|survivor|masterchef|sanatçı|netflix dizisi|trailer|box office|movie|series|actor|singer|album|anime|hollywood|billboard|grammy|emmy|viral|fenomen|tiktok", re.I),
  # Savunma sanayi (2026-11-20). İki katman: ÖZEL (şirket, ürün, program, "savunma sanayi") tek başına yeter;
@@ -209,7 +211,7 @@ ALT = {
            ('ekonomi-adana', r'pamuk|narenciye|mandalina|portakal|çiftçi|üretici|hasat|tarım|\bosb\b|aosb|organize sanayi|fabrika|ihracat|yatırım'),
            ('spor-adana', r'adanaspor|demirspor|futbol|\bmaç|\bgol\b|turnuva|basketbol|voleybol|\blig\b')],
  'tekno': [('apple', r'iphone|ipad|macbook|\bmac\b|ios \d|apple|airpods|vision pro|watchos|苹果|蘋果'), ('samsung', r'samsung|galaxy|one ?ui|exynos|三星'), ('android', r'android|pixel|xiaomi|redmi|huawei|honor|oneplus|oppo|realme|motorola|nothing phone|snapdragon|小米|华为|華為|安卓'),
-          ('google', r'\bgoogle\b|gemini|chrome|youtube|deepmind|waymo'), ('microsoft', r'microsoft|windows|copilot|xbox|azure|surface'), ('yz', r'yapay zek|chatgpt|openai|claude|anthropic|gemini|grok|deepseek|llm|\bai\b|artificial intelligence|midjourney|sora|copilot|mistral|perplexity'),
+          ('google', r'\bgoogle\b|\bgemini\b|chrome|youtube|deepmind|waymo'), ('microsoft', r'microsoft|windows|copilot|xbox|azure|surface'), ('yz', r'yapay zek|chatgpt|openai|claude|anthropic|\bgemini\b|grok|deepseek|llm|\bai\b|artificial intelligence|midjourney|sora|copilot|mistral|perplexity'),
           ('telefon', r'telefon|smartphone|iphone|galaxy|pixel|katlanabilir|foldable|手机|手機'), ('bilgisayar', r'bilgisayar|laptop|macbook|notebook|\bpc\b|masaüstü|monitör|电脑|電腦|键盘|鍵盤'), ('cip', r'işlemci|yarı iletken|\bçip|chip|nvidia|\bamd\b|intel\b|qualcomm|tsmc|gpu|rtx|ryzen|snapdragon|dimensity|ASML|光刻机|光刻機|芯片|晶片|半導體|半导体|显卡|顯卡|处理器|處理器|台积电|台積電|英伟达|輝達|锐龙|銳龍'),
           ('siber', r'siber|güvenlik açığ|hack|ransomware|veri ihlali|malware|phishing'), ('sosyal', r'instagram|whatsapp|tiktok|x\.com|twitter|facebook|threads|snapchat|telegram|reddit|bluesky|sosyal medya|youtube'), ('uygulama', r'uygulama|\bapp\b|play store|app store|güncelleme|özellik|feature'),
           ('yazilim', r'yazılım|software|windows|macos|işletim sistemi'), ('oyun', r'oyun|playstation|xbox|nintendo|steam|gta|game|gaming|epic games'), ('oto-tekno', r'otonom|sürücüsüz|tesla|togg|elektrikli|autopilot|self-driving'),
@@ -226,7 +228,7 @@ ALT = {
  'bilim': [('uzay', r'nasa|uzay|gezegen|astronom|teleskop|asteroid|mars\b|ay\b|spacex|esa\b|space|planet|(?<!samsung )galax(y|ies)(?!\s?([szamf]\d|z (fold|flip)|tab|buds|watch|fold|flip|ring|book|ai\b|xr\b|unpacked|store|phone|series|ultra|edge|\d))|exoplanet|rocket|artemis|iss\b'), ('saglik', r'sağlık|kanser|aşı|ilaç|tedavi|virüs|salgın|health|cancer|vaccine|drug|disease|clinical|medicine|who\b'), ('iklim', r'iklim|küresel ısınma|sera gazı|buzul|kuraklık|climate|warming|emission|glacier|drought'), ('fizik', r'fizik|kuantum|parçacık|cern|physics|quantum|particle'), ('biyoloji', r'biyoloji|genetik|\bdna\b|fosil|evrim|hayvan|bitki|biology|genetic|fossil|species|evolution'), ('yz-arastirma', r'yapay zek|makine öğren|nöral|machine learning|neural|deep learning|arxiv|llm')],
  'siber': [('acik', r'güvenlik açığ|cve-\d|zero-?day|vulnerab|exploit|patch|yama'), ('fidye', r'fidye|ransomware'), ('veri-ihlali', r'veri ihlali|sızıntı|sızdı|data breach|leak'), ('oltalama', r'oltalama|phishing|dolandırıcı|scam|kimlik avı|smishing'), ('devlet-aktoru', r'apt\d|devlet destekli|state-sponsored|nation-state|lazarus|sandworm|çin bağlantılı|rus bağlantılı'), ('zararli', r'malware|zararlı|trojan|botnet|backdoor|stealer|spyware|casus yazılım')],
  'oto': [('elektrikli', r'elektrikli|\bevs\b|\bev (charging|charger|battery|sales|maker|market|startup|range|tax|subsid)|şarj|batarya|tesla|byd|togg|electric'), ('marka', r'bmw|mercedes|audi|volkswagen|porsche|ferrari|ford\b|fiat|renault|hyundai|toyota|honda|volvo|skoda|lamborghini|mclaren|nissan'), ('otonom', r'otonom|sürücüsüz|autopilot|fsd|self-driving|robotaxi|waymo'), ('ulasim', r'havalimanı|hızlı tren|metro|köprü|otoyol|thy\b|pegasus|havayolu|airline|flight|railway|airport|ulaşım'), ('yeni-model', r'yeni model|tanıtıldı|unveil|launch|debut|concept|facelift'), ('motorsporu', r'formula ?1|\bf1\b|motogp|ralli')],
- 'yz': [('sohbet', r'chatgpt|claude|gemini|grok|copilot|perplexity|deepseek|chatbot|sohbet robotu'), ('yz-sirket', r'openai|anthropic|google deepmind|deepmind|xai\b|meta ai|mistral|nvidia|microsoft'),
+ 'yz': [('sohbet', r'chatgpt|claude|\bgemini\b|grok|copilot|perplexity|deepseek|chatbot|sohbet robotu'), ('yz-sirket', r'openai|anthropic|google deepmind|deepmind|xai\b|meta ai|mistral|nvidia|microsoft'),
         ('model', r'\bgpt-?\d|model|llm|dil modeli|benchmark|reasoning'), ('gorsel-video', r'sora|midjourney|\bveo\b|görsel üret|video üret|image gen|video gen|deepfake|nano banana'),
         ('duzenleme', r'yasa|düzenleme|regulation|ai act|telif|copyright|lawsuit|dava|yasak|ban\b|privacy|gizlilik'), ('donanim-yz', r'nvidia|gpu|çip|chip|veri merkez|data center|tpu'),
         ('is-hayati', r'işsiz|işten çıkar|layoff|jobs?\b|istihdam|meslek|workers?'), ('ajan', r'\bagent|ajan|otonom asistan|browser agent')],
@@ -664,9 +666,9 @@ def birlestir_akis(kumeler, havuz, pencere=36):
     return sonuc
 
 # Sürüm notu akışlarının başlıkları birbirine çok benzer ("Stable Channel Update for Desktop" / "Chrome Beta for iOS Update") ama her biri ayrı duyurudur.
-SURUM_NOTU_AKIS = {'chrome-releases'}
+SURUM_NOTU_AKIS = {'chrome-releases', 'apple-dev-releases'}
 def surum_notu_ayir(kumeler):
-    """Aynı kümeye düşen birden çok Chrome sürüm notundan yalnız biri (diğer haberlere en yakın, yoksa en yeni) kalır; ötekiler tek başına konu olur."""
+    """Aynı kümeye düşen birden çok resmî sürüm notundan yalnız biri (diğer haberlere en yakın, yoksa en yeni) kalır; ötekiler tek başına konu olur."""
     out = []
     for k in kumeler:
         notlar = [o for o in k['ogeler'] if o.get('sid') in SURUM_NOTU_AKIS]
@@ -703,11 +705,28 @@ def bagimsiz_say(og):
         gor[k] = True; grup[k] = k
     return len(grup), kopya
 
-def alan_bul(og, bas_metin, say_cal):
+TEKNO_URUN = re.compile(
+    r"\b(?:iphone|ipad|macbook|android|hyperos|miui|one ui|windows|macos|linux|chromebook|samsung|xiaomi|redmi|poco|"
+    r"pixel\s?\d|chatgpt|claude|\bgemini\b|grok|openai|anthropic|whatsapp|instagram|tiktok|youtube|spotify|"
+    r"nvidia|intel|amd|qualcomm|snapdragon|işlemci|ekran kartı|çip|akıllı telefon|smartphone|"
+    r"li-ion|firmware|yazılım güncellemesi|security patch|güvenlik yaması|konsol güncellemesi|system update)\b", re.I)
+TELEFON_GORUSMESI = re.compile(r"telefon(?:da|la)? (?:görüş|konuş)|phone (?:call|conversation)|(?:call|spoke) on the phone", re.I)
+YAPIM_HABERI = re.compile(r"senaryo|script\b|cast\b|filmin|filmi\b|movie\b|yönetmen|director\b|gişe|box office", re.I)
+YAPIM_ARACI = re.compile(r"\b(?:wrote|writing|write)\b.{0,55}\bscript\b.{0,45}\busing (?:ai|artificial intelligence)\b|\bsenaryo\w*\b.{0,45}yapay zek.{0,35}\byaz", re.I)
+OYUN_HABERI = re.compile(r"remake\b|game awards|gta\s?\d|game pass|dlc\b|oyunu|game (?:trailer|release)|pc gaming", re.I)
+GOK_OLAY = re.compile(r"meteor yağmuru|meteor shower|güneş tutulması|ay tutulması|(?:solar|lunar) eclipse", re.I)
+SIBER_OLAY = re.compile(r"siber saldır|veri ihlal|fidye saldır|veri sız|cyber[ -]?attack|data breach|ransomware attack", re.I)
+
+
+def alan_bul(og, bas_metin, say_cal, baslik=None):
     """Bir kümenin çalışma alanları: kaynak türü + içerik kuralı. Dönüş: sıralı alan listesi."""
     a = set()
     m = bas_metin
     kay = say_cal
+    if baslik is None: baslik = og[0]['t'] if og else ''
+    yapim_araci = bool(YAPIM_ARACI.search(baslik))
+    if GOK_OLAY.search(baslik): a.add('bilim')
+    if yapim_araci: a.add('eglence')
     zh_basliklar = [o['t'] for o in og[:12] if o.get('dil') == 'zh' and o.get('cal') in ('tekno', 'yz', 'siber', 'bilim', 'oto', 'oyun', 'eglence')]
     a.update(alan for alan, rx in ZH_ALAN.items() if any(rx.search(t) for t in zh_basliklar))
     if a & {'siber', 'oyun'} and kay.get('tekno'): a.add('tekno')
@@ -764,6 +783,20 @@ def alan_bul(og, bas_metin, say_cal):
     a |= katman
     if 'yz' in a and not a & {'tekno', 'bilim'}: a.add('tekno')   # yapay zekâ haberi Teknoloji'de de görünür
     if 'oyun' in a and a == {'oyun', 'eglence'} and not KURAL['eglence_guclu'].search(m): a.discard('eglence')
+    # Başka bir masanın haberi, özetindeki 'telefon/AI/Windows' gibi yan terimlerle Teknoloji'ye taşınmasın.
+    # Somut cihaz, işletim sistemi veya yazılım başlığı varsa gerçek konu örtüşmesi korunur.
+    if yapim_araci: a.difference_update({'tekno', 'yz'})
+    if 'tekno' in a and a - {'tekno'} and not TEKNO_URUN.search(baslik):
+        if a & {'gundem', 'siyaset'} and TELEFON_GORUSMESI.search(baslik):
+            a.discard('tekno')
+        if 'oyun' in a and OYUN_HABERI.search(baslik):
+            a.discard('tekno')
+        if 'eglence' in a and YAPIM_HABERI.search(baslik):
+            a.difference_update({'tekno', 'yz'})
+        if 'bilim' in a and GOK_OLAY.search(baslik):
+            a.discard('tekno')
+        if 'siber' in a and SIBER_OLAY.search(baslik):
+            a.discard('tekno')
     return [x for x in ALANLAR if x in a]
 
 def alt_etiket(alan, m):
@@ -1429,7 +1462,7 @@ def reels_kova(c, sk, yerli):
 REELS_ACILAR = [
     ('Veri ve hesap güvenliği', r'kimlik av|veri (?:ihlal|siz|cal)|kaydi .*siz|sifre|casus yazilim|hesap.*calin|sahte (?:mesaj|site|uygulama)|dolandiricilik (?:yontem|tuzag)|data breach|scam|spyware|phishing'),
     ('Telefonda gösterilebilir', r'\b(?:ime[iı]|btk|5g|esim|sim kart|whatsapp|instagram|iphone|android|ios \d|telefon|galaxy|tiktok|youtube|app store|google play|e-devlet|turkcell|vodafone|turk telekom)'),
-    ('Yapay zekâ ve günlük kullanım', r'\b(?:chatgpt|gemini|claude|yapay zeka|deepfake|gpt-\d)'),
+    ('Yapay zekâ ve günlük kullanım', r'\b(?:chatgpt|\bgemini\b|claude|yapay zeka|deepfake|gpt-\d)'),
     ('Bütçeye etkisi', r'\b(?:akaryakit|benzin|motorin|asgari ucret|emekli|maas|kredi kart|vergi|otv|fatura|hgs|mtv|harc\b|kira |iban|abonelik|tazminat|elektri[kg]\w* .{0,28}(?:zam|tarife|fiyat|indirim)|dolar/tl.{0,36}rekor|dogal gaz|dogalgaz)'),
     ('Yeni kural veya hak', r'\b(?:zorunlu|yasak|yonetmelik|yururlu|resmi gazete|iade hak|ehliyet|tuketici|pasaport|vize muaf)'),
     ('Enerji anlaşması', r'\benerji anlasma'),
@@ -1685,7 +1718,7 @@ def kumeler_kur(kumeler, simdi):
         kaynaklar = list(dict.fromkeys([bas['kaynak']] + [o['kaynak'] for o in og]))
         metin_bas = bas['t'] + ' ' + bas['s']
         m_tum = ' '.join(o['t'] for o in og[:12]) + ' ' + bas['s']
-        alanlar = alan_bul(og, m_tum, say_cal)
+        alanlar = alan_bul(og, m_tum, say_cal, bas['t'])
         ent_tum = set().union(*(o['ent'] for o in og))
         h1 = zaman_pencere(og, simdi, 1); h6 = zaman_pencere(og, simdi, 6); h24 = zaman_pencere(og, simdi, 24); h72 = zaman_pencere(og, simdi, 72)
         yog = int(round(100 * (h6[0] - h6[2]) / max(1, h6[2]))) if (h6[0] or h6[2]) else 0
@@ -2084,7 +2117,7 @@ def main():
                 sicak=sicak, yukselen=yuk, son=son, sayim=sayim, alanlar=[dict(k=a, ad=ALAN_AD[a]) for a in ALANLAR],
                 alt_ad=dict(ALT_AD, **dict(GUNDEM_ALT)),
                 trend_tr=[{k: v for k, v in x.items() if k not in ('hn', 'i')} | dict(hn=x['hn'][:1]) for x in tr_tr if x['aktif']][:15],
-                guncelleme_ozet=[dict(k=u['k'], ad=u['ad'], n=u['n'], n24=u['n24'], son=u['son'], ilk=u['ogeler'][0]['t']) for u in gunc['urunler'][:12]],
+                guncelleme_ozet=[dict(k=u['k'], ad=u['ad'], n=u['n'], n24=u['n24'], son=u['son'], ilk=u['ogeler'][0]['t']) for u in sorted(gunc['urunler'], key=lambda u: u['k'] not in E.TELEFON_URUNLERI)[:12]],
                 diller=[{k: v for k, v in x.items() if k != 'alanlar'} for x in dil_ozet],
                 reels_ilk=[dict(id=r['id'], t=r['t'], puan=r.get('okan_puan', r['puan']), profil=r['profil'], kb=r['kb']) for r in sorted((x for x in reels_json if not x.get('secilmis') and not x.get('teyit') and not (x.get('cekim') or {}).get('teyit')), key=lambda x: -x['potansiyel']['puan'])[:6]],
                 toplam=dict(haber=len(ogeler), kume=len(cikti), cok_kaynakli=sum(1 for c in tum if c['kb'] >= 3)),

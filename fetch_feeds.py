@@ -521,6 +521,7 @@ def main(profil=None):
         sonuclar += yt_is.result()
     beklemede = beklemede | atlanan   # aşağıda: durum güncellenmez, eski kopya kuralına girer (ertelenen YT ayrı tutulur)
     for s, items, err, kod, retry_sn, ek in sonuclar:
+            desen = re.compile(s["baslik_deseni"], re.I) if s.get("baslik_deseni") else None
             if s['id'] in ertelenen:
                 if s['id'] in old:
                     lim_yt = (datetime.now(timezone.utc) - timedelta(hours=YT_BAYAT_SA)).isoformat()
@@ -531,7 +532,8 @@ def main(profil=None):
             if ek.get('degismedi') and s['id'] in old:
                 # 304: kaynak degismedi. Eski haberler 30 gun kuralina tabi, "bayat" sayilmaz.
                 lim = (datetime.now(timezone.utc) - timedelta(days=30)).isoformat()
-                items = [i for i in old[s['id']].get('items', []) if not i.get('d') or i['d'] >= lim]
+                items = [i for i in old[s['id']].get('items', [])
+                         if (not i.get('d') or i['d'] >= lim) and (not desen or desen.search(i.get('t', '')))]
                 if items:
                     durum_guncelle(durum, s['id'], True, 304, None, None, simdi, ek, len(items), max((i.get('d') or '' for i in items), default=''))
                     feeds[s['id']] = {**{a: b for a, b in old[s['id']].items() if a != 'bayat'}, 'items': items}
@@ -544,7 +546,8 @@ def main(profil=None):
             ham = bool(items)     # kaynak yanıt verdi; süzgeçten boş çıkması hata değildir
             if items:
                 lim = (datetime.now(timezone.utc) - timedelta(days=30)).isoformat()
-                items = [i for i in items if not i.get('d') or i['d'] >= lim]
+                items = [i for i in items if (not i.get('d') or i['d'] >= lim)
+                         and (not desen or desen.search(i.get('t', '')))]
                 for i in items:
                     c = classify(i, s)
                     if c != s['cat']: i['c'] = c
@@ -563,7 +566,8 @@ def main(profil=None):
                 # eski haber 'yeni' gibi akisa dolmasin.
                 lim12 = (datetime.now(timezone.utc) - timedelta(hours=YT_BAYAT_SA if youtube_mu(s['url']) else 12)).isoformat()
                 if s['id'] in old:
-                    taze = [i for i in old[s['id']].get('items', []) if i.get('d') and i['d'] >= lim12 and not yasak_mi(i)]
+                    taze = [i for i in old[s['id']].get('items', []) if i.get('d') and i['d'] >= lim12 and not yasak_mi(i)
+                            and (not desen or desen.search(i.get('t', '')))]
                     if taze: feeds[s['id']] = {**old[s['id']], 'items': taze, 'bayat': True}
     import os; os.makedirs('site', exist_ok=True)
     gorselleri_doldur(feeds)

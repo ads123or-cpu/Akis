@@ -147,6 +147,32 @@ class Guncelleme(unittest.TestCase):
         self.assertEqual(self.tur('Weekly platform notes', 'WhatsApp update adds new tab', 'WhatsApp new feature rolling out'), [])
         self.assertEqual(self.tur('Chrome Stable for iOS Update'), [('chrome', 'yayinda')])
 
+    def test_telefon_guncellemesinde_urun_ve_durum(self):
+        for baslik, sonuc in (
+            ('Android 17 tabanlı HyperOS 4 Türkiye paketi çıktı', [('hyperos', 'paket')]),
+            ('Redmi Note 17 4G’ye HyperOS 4 ile aralık güvenlik yaması', [('hyperos', 'guvenlik')]),
+            ('Samsung One UI 9.5 güncelleme takvimi: Hangi Galaxy alacak?', [('oneui', 'takvim')]),
+            ('Chrome Dev for Android Update', [('chrome', 'beta')]),
+            ('Google Starts Rolling Out Android 17 QPR2 Update', [('android', 'yayinda')]),
+            ('macOS 27.3 RC sürümü yayınlandı', [('macos', 'beta')]),
+            ('HyperOS 4 review: features and device limits explained', []),
+            ('HyperOS 4 System Launcher update released', []),
+            ('OpenAI, Riemann ve abc kanıtı iddiasındaki 12 makaleyi ekledi', []),
+        ):
+            with self.subTest(baslik=baslik):
+                self.assertEqual(self.tur(baslik), sonuc)
+
+    def test_ozeti_baslatici_olan_haber_isletim_sistemi_guncellemesi_degil(self):
+        k = kume('k', 'Xiaomi HyperOS 4 December 2026 update released')
+        k['s'] = 'Xiaomi’s HyperOS 4 System Launcher has a new December 2026 build.'
+        self.assertEqual(E.guncellemeler_uret([k], time.time())['urunler'], [])
+
+    def test_apple_resmi_surum_kaydi(self):
+        k = kume('k', 'iOS 27.3 RC (24C65)')
+        k['l'] = 'https://developer.apple.com/news/releases/release-20261207g'
+        r = E.guncellemeler_uret([k], time.time())
+        self.assertEqual((r['urunler'][0]['k'], r['urunler'][0]['ogeler'][0]['tur']), ('ios', 'beta'))
+
     def test_eski_konu_girmez(self):
         r = E.guncellemeler_uret([kume('k', 'iOS 27.2 update released', son=int(time.time()) - 9 * 86400)], time.time())
         self.assertEqual(r['urunler'], [])

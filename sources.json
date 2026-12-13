@@ -9950,14 +9950,13 @@
       "resmi",
       "surum-notu"
     ],
-    "aktif": false,
+    "aktif": true,
     "dogrulama": {
       "durum": "gecti",
-      "tarih": "2026-11-10",
-      "n": 25,
-      "ms": 354
+      "tarih": "2026-12-13",
+      "n": 25
     },
-    "pasif_neden": "Geliştirici/kod haberi: kullanıcı isteğiyle kapatıldı (2026-11-18)"
+    "baslik_deseni": "^(?:iOS|iPadOS|macOS|watchOS|visionOS|tvOS)\\s+\\d"
   },
   {
     "id": "apple-dev-news",
@@ -26193,6 +26192,127 @@
       "tarih": "2026-12-11",
       "n": 25,
       "ms": 201
+    }
+  },
+  {
+    "id": "techturco-guncelleme",
+    "name": "TechTurco · Telefon Güncellemeleri",
+    "lang": "tr",
+    "cat": "tech",
+    "url": "https://www.techturco.com/rss",
+    "plat": "web",
+    "calisma": "tekno",
+    "tip": "uzman teknoloji",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-13",
+      "n": 25
+    },
+    "baslik_deseni": "\\b(?:HyperOS|One\\s?UI|iOS\\s+\\d+|iPadOS\\s+\\d+|Android\\s+\\d+|OxygenOS|ColorOS|Galaxy|Redmi|POCO|iPhone)\\b.*(?:güncelle|yama|sürüm|pilot|beta|dağıtım|paket)|\\b(?:güvenlik yaması|yazılım güncellemesi)\\b"
+  },
+  {
+    "id": "xiaomifirmware-news",
+    "name": "Xiaomi Firmware · Güncellemeler",
+    "lang": "en",
+    "cat": "tech",
+    "url": "https://xiaomifirmware.com/category/news/feed/",
+    "plat": "web",
+    "calisma": "tekno",
+    "tip": "uzman teknoloji",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-13",
+      "n": 10
+    }
+  },
+  {
+    "id": "google-android-blog",
+    "name": "Google Android Blog",
+    "lang": "en",
+    "cat": "tech",
+    "url": "https://blog.google/products-and-platforms/platforms/android/rss/",
+    "plat": "web",
+    "calisma": "tekno",
+    "tip": "sirket duyurusu",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [
+      "resmi"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-13",
+      "n": 20
+    }
+  },
+  {
+    "id": "androidcentral-pixel",
+    "name": "Android Central · Pixel Güncellemeleri",
+    "lang": "en",
+    "cat": "tech",
+    "url": "https://www.androidcentral.com/feeds/tag/google-pixel",
+    "plat": "web",
+    "calisma": "tekno",
+    "tip": "uzman teknoloji",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-13",
+      "n": 25
+    },
+    "baslik_deseni": "\\b(?:updates?|patch(?:es)?|beta|stable|roll(?:s|ing)? out|drop|changelog|qpr\\d?)\\b"
+  },
+  {
+    "id": "androidcentral-galaxy",
+    "name": "Android Central · Galaxy Güncellemeleri",
+    "lang": "en",
+    "cat": "tech",
+    "url": "https://www.androidcentral.com/feeds/tag/samsung-galaxy",
+    "plat": "web",
+    "calisma": "tekno",
+    "tip": "uzman teknoloji",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-13",
+      "n": 25
+    },
+    "baslik_deseni": "\\b(?:one\\s?ui|updates?|patch(?:es)?|beta|roll(?:s|ing)? out|changelog)\\b"
+  },
+  {
+    "id": "microsoft-windows-experience",
+    "name": "Microsoft Windows Blog",
+    "lang": "en",
+    "cat": "tech",
+    "url": "https://blogs.windows.com/windowsexperience/feed/",
+    "plat": "web",
+    "calisma": "tekno",
+    "tip": "sirket duyurusu",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [
+      "resmi"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-13",
+      "n": 10
     }
   }
 ]

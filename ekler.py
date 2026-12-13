@@ -120,7 +120,7 @@ URUN = [  # (anahtar, ad, grup, desen)
     ('ios', 'iOS / iPadOS', 'Apple', r"\bi(?:pad)?os\s?\d{2}|\bi(?:pad)?os (?:update|güncelle|beta)|iphone (?:update|güncelle)"),
     ('macos', 'macOS', 'Apple', r"\bmacos\b"),
     ('watchos', 'watchOS / visionOS', 'Apple', r"\bwatchos\b|\bvisionos\b|\btvos\b"),
-    ('android', 'Android', 'Google', r"\bandroid\s?1\d\b|\bandroid (?:update|güncelle|beta|qpr)|pixel (?:drop|update|feature)|\bandroid'?(?:e|a|in|ın|un)? (?:yeni|gelen)"),
+    ('android', 'Android', 'Google', r"\bandroid\s?1\d\b|\bandroid (?:drop|update|güncelle|beta|qpr)|pixel (?:drop|update|feature)|\bandroid'?(?:e|a|in|ın|un)? (?:yeni|gelen)"),
     ('oneui', 'Samsung One UI', 'Samsung', r"\bone ?ui\b|galaxy (?:update|güncelle)"),
     ('hyperos', 'Xiaomi HyperOS', 'Xiaomi', r"\bhyperos\b|\bmiui\b"),
     ('oxygenos', 'OnePlus / OPPO', 'Diğer Android', r"\boxygenos\b|\bcoloros\b|\bfuntouch\b|\borigin ?os\b|\bharmonyos\b|\bmagicos\b"),
@@ -151,30 +151,70 @@ TUR = [  # ilk eşleşen kazanır
     ('sizinti', 'Sızıntı / iddia', re.compile(r"sızdı|sızıntı|iddia|leak|rumou?r|reportedly|could|might|may (?:get|soon)|kodda|code (?:reveals|hints)|apk teardown|spotted", re.I)),
     ('beta', 'Beta / test', re.compile(r"\bbeta\b|preview|insider|canary|dev channel|test ediyor|testing|tests?\b|deneme sürümü|developer", re.I)),
     ('tasarim', 'Arayüz / tasarım', re.compile(r"redesign|yeni (?:arayüz|tasarım|görünüm)|new (?:look|design|interface|ui|layout)|arayüz|tasarım|interface|\bui\b|dark mode|karanlık mod|icon|ikon|widget", re.I)),
-    ('yayinda', 'Yayında', re.compile(r"rolling out|rolls? out|kullanıma sun|yayınlandı|released?|now available|available now|is out|arrives|çıktı|stable|kararlı|indirmeye açıldı|herkese", re.I)),
+    ('yayinda', 'Yayında', re.compile(r"rolling out|rolls? out|kullanıma sun|yayınlandı|released?|now available|available now|is out|arrives|çıktı|stable|kararlı|dağıtılıyor|erişime açıldı|indirmeye açıldı|herkese", re.I)),
     ('ozellik', 'Yeni özellik', re.compile(r"özellik|feature|adds?\b|ekledi|ekleniyor|geliyor|getiriyor|gets?\b|option|seçenek", re.I)),
 ]
+TUR_RX = {k: rx for k, _, rx in TUR}
 
-
-CHROME_IOS = re.compile(r"\bchrome\b.{0,30}\bfor i(?:pad)?os\b", re.I)    # "Chrome Stable for iOS Update": tarayıcı sürümü, iOS güncellemesi değil
+TELEFON_URUNLERI = ('hyperos', 'oneui', 'android', 'ios', 'oxygenos')
+# Üretici arayüzünün adı, aynı başlıkta geçen Android numarasından daha belirleyici.
+URUN_RX.sort(key=lambda u: 0 if u[0] in ('hyperos', 'oneui', 'oxygenos') else 1)
+CHROME_TEST = re.compile(r"\bchrome (?:dev|beta|canary)\b", re.I)
+CHROME_MOBIL = re.compile(r"\bchrome\b.{0,30}\bfor (?:i(?:pad)?os|android)\b", re.I)
+TELEFON_SURUM = re.compile(
+    r"güncelle|update[sd]?\b|upgrade|sürüm|patch|yama|dağıt|roll(?:s|ing)? out|firmware|\bota\b|\bbeta\b|\bqpr\d*\b|"
+    r"\brc\b|release candidate|release[sd]?\b|çıkış|yayınla|yayımla|\bstable\b|kararlı|\b(?:alacak|almayacak)\b|"
+    r"\bOS\d+(?:\.\d+){2}|(?:kabul|izleyecek).{0,8}takvim|paket(?:i|leri)?\b", re.I)
+INCELEME = re.compile(
+    r"\b(?:review|comparison|versus|compared|vs\.?|launcher|twrp|root module|custom rom|how to (?:install|leave|downgrade))\b|"
+    r"^top stories:|^poll:|in (?:desperate )?need of an update|android.{0,25}ios.{0,25}çalıştıran|inceleme(si)?\b|karşılaştırma|denedik|başlatıcı|(?:sürümü|beta)[a-zçğıöşü]* (?:nasıl yüklenir|nasıl kaldırılır)", re.I)
+HYPEROS_BASLATICI = re.compile(r"^(?:.{0,80}\b)?(?:system launcher|sistem başlatıcısı)\b", re.I)
+URUN_DISI = re.compile(r"\b(?:riemann|abc kanıtı|abc conjecture|makaleleri?|papers?)\b", re.I)
+APPLE_SURUM = re.compile(
+    r"^(?:iOS|iPadOS|macOS|watchOS|visionOS|tvOS)\s+\d+(?:\.\d+)*(?:\s+(beta\s+\d+|RC(?:\s+\d+)?))?\s+\([A-Z0-9]+\)$", re.I)
+BETA_TERIM = re.compile(r"\brc\b|release candidate|sürüm adayı", re.I)
+PAKET_TERIM = re.compile(r"\b(?:rom|firmware) (?:paketi|package)\b|\b(?:Türkiye|küresel|Avrupa|China|global) (?:paketi|package)\b|\bOS\d+(?:\.\d+){3}\.[A-Z0-9]+", re.I)
+TAKVIM_TERIM = re.compile(r"\b(?:release date|rollout (?:plan|schedule)|takvim[iu]?|çıkış tarihi|(?:ne zaman )?alacak|almayacak|eligible devices|next week|önümüzdeki hafta|year-end release|ahead of (?:its |the )?release)\b", re.I)
+BULTEN_KAYNAK = 'developer.apple.com/news/releases/'
 
 
 def guncellemeler_uret(kumeler, simdi, gun=7):
     out = {}
     for c in kumeler:
         if simdi - c['son'] > gun * 86400: continue
-        basliklar = [c['t']] + [o['t'] for o in c['og'][:8]]
+        baslik = c['t']
+        if INCELEME.search(baslik) or URUN_DISI.search(baslik): continue
+        basliklar = [baslik] + [o['t'] for o in c['og'][:8]]
         metin = ' '.join(basliklar)
-        # Ürün: gösterilen ana başlıkta ürün adı şart; ürün adının 60 karakter çevresinde güncelleme ifadesi (ana başlıkta ya da en az 2 başka başlıkta)
+        apple = APPLE_SURUM.fullmatch(baslik) if BULTEN_KAYNAK in c['l'] else None
         urun = None
-        for k, ad, g, rx in URUN_RX:
+        for k, ad, grup, rx in URUN_RX:
+            isaret = TELEFON_SURUM if k in TELEFON_URUNLERI else GUNCEL
             def yakin(b):
                 m = rx.search(b)
-                return bool(m) and bool(GUNCEL.search(b[max(0, m.start() - 60):m.end() + 60]))
-            if not rx.search(c['t']) or (k == 'ios' and CHROME_IOS.search(c['t'])): continue
-            if yakin(c['t']) or sum(1 for b in basliklar[1:] if yakin(b)) >= 2: urun = (k, ad, g); break
+                return bool(m) and bool(isaret.search(b[max(0, m.start() - 60):m.end() + 60]))
+            if not rx.search(baslik) or (k in ('ios', 'android') and CHROME_MOBIL.search(baslik)): continue
+            if apple or yakin(baslik) or sum(1 for b in basliklar[1:] if yakin(b)) >= 2:
+                urun = (k, ad, grup)
+                break
         if not urun: continue
-        tur = next((k for k, ad, rx in TUR if rx.search(c['t'])), None) or next((k for k, ad, rx in TUR if rx.search(metin)), 'ozellik')
+        if urun[0] == 'hyperos' and HYPEROS_BASLATICI.search((c.get('s') or '')[:100]): continue
+        if apple:
+            tur = 'beta' if apple[1] else 'yayinda'
+        elif urun[0] == 'chrome' and CHROME_TEST.search(baslik):
+            tur = 'beta'
+        elif urun[0] in ('macos', 'watchos') and BETA_TERIM.search(baslik):
+            tur = 'beta'
+        elif urun[0] in TELEFON_URUNLERI:
+            # Sürüm iddiası veya çıkış takvimi, kararlı dağıtım gibi gösterilmez.
+            tur = next((k for k in ('sizinti', 'beta', 'guvenlik') if TUR_RX[k].search(baslik)), None)
+            if not tur and BETA_TERIM.search(baslik): tur = 'beta'
+            if not tur and TAKVIM_TERIM.search(baslik): tur = 'takvim'
+            if not tur and PAKET_TERIM.search(baslik): tur = 'paket'
+            if not tur and TUR_RX['yayinda'].search(baslik): tur = 'yayinda'
+            tur = tur or 'ozellik'
+        else:
+            tur = next((k for k, ad, rx in TUR if rx.search(baslik)), None) or next((k for k, ad, rx in TUR if rx.search(metin)), 'ozellik')
         out.setdefault(urun[0], dict(k=urun[0], ad=urun[1], grup=urun[2], ogeler=[]))['ogeler'].append(dict(
             id=c['id'], t=c['t'], s=(c.get('s') or '')[:180], l=c['l'], i=c.get('i'), son=c['son'], ilk=c['ilk'], kb=c['kb'], ks=c['ks'], tur=tur,
             dil=c['dil'], kaynaklar=c['kaynaklar'][:5], og=[dict(t=o['t'], l=o['l'], p=o['p'], z=o['z'], d=o['d']) for o in c['og'][:6]]))
@@ -185,5 +225,5 @@ def guncellemeler_uret(kumeler, simdi, gun=7):
         u['son'] = u['ogeler'][0]['son']; u['n'] = len(u['ogeler']); u['n24'] = sum(1 for x in u['ogeler'] if simdi - x['son'] < 86400)
         urunler.append(u)
     urunler.sort(key=lambda u: (-u['n24'], -u['son']))
-    return dict(urunler=urunler, turler=[dict(k=k, ad=ad) for k, ad, _ in TUR], gun=gun,
+    return dict(urunler=urunler, turler=[dict(k=k, ad=ad) for k, ad, _ in TUR] + [dict(k='paket', ad='Paket kaydı'), dict(k='takvim', ad='Takvim')], gun=gun,
                 not_='Son %d günde işletim sistemi, uygulama ve arayüz güncellemesi anlatan konular. Tür, başlıktaki ifadelerden kural tabanlı çıkarılır.' % gun)

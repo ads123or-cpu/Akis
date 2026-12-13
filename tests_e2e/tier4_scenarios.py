@@ -65,10 +65,12 @@ def test_t4_scenario2_desktop_akis_recovery_and_panel(ctx):
     b.click('[data-act="cok"]')
     if b.eval("document.querySelectorAll('#ana [data-id]').length > 0"):
         b.eval("""(() => {
-          document.querySelectorAll('#ana [data-id]').forEach(el => {
-            const btn = el.querySelector('[data-act="gizle"]');
-            if (btn) btn.click();
-          });
+          // Each click rebuilds the list. Query the next mounted button after the rebuild.
+          for (let i = 0; i < 200; i++) {
+            const btn = document.querySelector('#ana article[data-id] [data-act="gizle"]');
+            if (!btn) break;
+            btn.click();
+          }
         })()""")
         b.wait_for("document.querySelectorAll('#ana [data-id]').length === 0")
 

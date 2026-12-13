@@ -614,6 +614,31 @@ class YanlisAlan(unittest.TestCase):
         for t in ('EURO 2028 kurası çekildi', 'Milli sporcumuz altın madalya kazandı', 'Altın top ödülü sahibini buldu'):
             self.assertFalse(A.KURAL['ekonomi_guclu'].search(t), t); self.assertNotIn('ekonomi', ab(t, {'spor': 2, 'gundem': 1}))
         for t in ('Euro rekor kırdı', 'Gram altın 3 bin lirayı aştı'): self.assertTrue(A.KURAL['ekonomi_guclu'].search(t), t)
+    def test_genel_haber_telefon_sozcugu_ile_teknolojiye_girmez(self):
+        t = "Trump, Zelenski ile telefon görüşmesinde Moskova'ya gitmesini istedi"
+        alanlar = ab(t, {'gundem': 8, 'tekno': 1}, "Telefon konuşmasının ardından başkan tekrar telefon görüşmesi yaptı.")
+        self.assertIn('siyaset', alanlar)
+        self.assertNotIn('tekno', alanlar)
+
+    def test_yapim_haberi_teknolojide_tekrarlanmaz(self):
+        t = 'Joe Carnahan Says He Wrote a Bad Boys 5 Script in Three Weeks Using AI'
+        alanlar = ab(t, {'tekno': 2}, 'He wrote the Bad Boys 5 script with AI.')
+        self.assertIn('eglence', alanlar)
+        self.assertNotIn('tekno', alanlar)
+        self.assertNotIn('yz', alanlar)
+
+    def test_geminid_google_gemini_degil(self):
+        t = 'Geminid meteor yağmuru Türkiye’den izlenebilecek'
+        alanlar = ab(t, {'gundem': 3, 'tekno': 1}, 'Geminid meteor yağmuru Türkiye’den izlenebilecek.')
+        self.assertIn('bilim', alanlar)
+        self.assertNotIn('tekno', alanlar)
+        self.assertFalse(A.KURAL['yz_guclu'].search(t))
+
+    def test_urun_ve_diger_alanin_gercek_kesisimi_kalir(self):
+        alanlar = ab('Google, Android telefonlar için güvenlik yaması yayınladı', {'tekno': 2, 'siber': 1})
+        self.assertIn('tekno', alanlar)
+        self.assertIn('tekno', ab('Türkiye’nin yapay zekâ modeli BİLGE erişime açıldı', {'tekno': 2, 'yz': 2}))
+
     def test_spor_kaynakli_real_madrid(self):
         t = "Real Madrid, Tchouaméni'nin sözleşmesini 30 Haziran 2032'ye uzattı"
         s = 'Oyun kurucu akıllı oyunu ve uygulama gücüyle öne çıktı. Apple TV yayınında maçın oyun planı konuşuldu.'
