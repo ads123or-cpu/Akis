@@ -1468,24 +1468,41 @@ REELS_ACILAR = [
     ('Enerji anlaşması', r'\benerji anlasma'),
     ('Derbi', r'\bderbi'),
     ('Hava uyarısı', r'\b(?:sari|turuncu|kirmizi) kod'),
-    ('Görsel keşif', r'\b(?:robot|uzay|astronot|meteor\b|rekor kir|ilk kez goruntulen|kesfedil|kameraya yansi|timelapse|footage|caught on camera)'),
+    ('Görsel keşif', r'\b(?:robot|uzay|astronot|meteor\b|rekor kir|ilk kez goruntulen|kesfedil|kameraya yansi|timelapse|footage|caught on camera|first (?:image|images|footage)|telescope captures)'),
 ]
 REELS_ACILAR = [(ad, re.compile(rx)) for ad, rx in REELS_ACILAR]
 REELS_RUTIN = re.compile(r'\b(?:gozalti|tutuklan|firari|hapis|yakalandi|fet[oö]|operasyon|sorusturmasi|trafik cezas[ıi] kesildi|ceza kesildi|ceza aldi|ceza yazildi|makas atan|motosikletliye|transfer|mac sonucu|burc yorum|gunluk burc|haberleri son dakika|canli izle|indirim kod|kupon|en ucuz|best deals|black friday|sponsored|gift guide|how to buy)')
 REELS_DEGISIM = re.compile(r'\b(?:zam\b|zammi|indirim|degis|kalk|kapan|acil|getir|basl|artik|yeni |ucretsiz|yasak|zorunlu|son gun|sildi|kaldir|sizi|uyari|iptal|tehlike|risk|calin|sizdi|ilk kez|hack|ban\b|rolls out|launch|free\b|warning|leak)')
 
+def reels_donanim_aci(t):
+    return (bool(re.search(r'\b(?:smartphone|telefon\w*)\b', t))
+            and bool(re.search(r'\b(?:ultra[- ]?(?:slim|thin)|ince\w* govde\w*|widescreen|rear display|arka ekran|e-paper)\b', t))
+            and len(re.findall(r'\d\s*(?:mah|mp|mm|inch|inc)\b', t)) >= 2)
+
+
+def reels_kuresel_aci(c):
+    """Türkiye adı geçmese de uygulamalı anlatılabilen özellik veya kaynaklı yeni görüntü."""
+    if c['kb'] < 2:
+        return False
+    t = HU.kat(c['t'])
+    urun = re.search(r'\b(?:whatsapp|instagram|iphone|android|ios|tiktok|youtube|chatgpt|gemini|claude)\b', t)
+    degisim = re.search(r'\b(?:rolls out|adds|now lets|brings back|removes|changes|gets a new|starts showing)\b', t)
+    goruntu = re.search(r'\b(?:first (?:image|images|footage)|telescope captures|first time captured)\b', t)
+    return bool((urun and degisim) or reels_donanim_aci(t) or (goruntu and c.get('i') and set(c['alanlar']) & {'bilim', 'tekno'}))
+
+
 def reels_potansiyel(c, op, simdi):
     """Kısa video için göreli öncelik. İzlenme ya da olasılık tahmini değildir."""
     t = HU.kat(c['t'])
     if REELS_RUTIN.search(t) or KURUMSAL_B2B.search(c['t']): return None
-    aci = next((ad for ad, rx in REELS_ACILAR if rx.search(t)), '')
+    aci = 'Cihaz tasarımı' if reels_donanim_aci(t) else next((ad for ad, rx in REELS_ACILAR if rx.search(t)), '')
     kr = c.get('_kr', {})
     kanit = c['kb'] >= 2 or c.get('resmi')
     if not aci: return None
     if re.search(r'\b(sponsor\w*|en cok indirilen|most downloaded|istifa etti|odul\w*|mkyk|beta \d|qpr\d|game launches|via steam|gameplay|trailer|oyunu|oyun duyuru|en iyi telefon|fiyat listesi|hediye rehberi|buying guide|satin alma rehberi|ilcesine|ilcesinde)\b', t): return None
     if c.get('sadece_yabanci') and not TURKIYE.search(c['t']):
         # Yerel yabancı gündem ve ürün tanıtımı yerine doğrudan kullanılabilecek özellikler.
-        if not re.search(r'privacy|security|breach|recording|settings|feature|phishing|spyware|scam|password|accounts|rolls out|subscription', t): return None
+        if not re.search(r'privacy|security|breach|recording|settings|feature|phishing|spyware|scam|password|accounts|rolls out|subscription', t) and not reels_kuresel_aci(c): return None
     degisim = bool(REELS_DEGISIM.search(t))
     yas = max(0, (simdi - c['son']) / 3600)
     neden = [aci]
@@ -1527,7 +1544,8 @@ def reels_sec(cikti, havuz, simdi):
         metin = bas['t'] + ' ' + ' '.join(o['t'] for o in og[:4])
         u = H.uyum(bas['t'] + ' ' + (bas.get('s') or '')[:160]) if H else dict(puan=50, siniflar=[], sk=[], benzer=[], neden=[], z=0)
         yerli = bool(TURKIYE.search(bas['t'])) or (c.get('n_tr', 0) >= 2 and not YABANCI_ISARET.search(bas['t']))   # yabancı kökenli konu Türk basınında çıksa da yerli sayılmaz
-        if c['sadece_yabanci'] and not TURKIYE.search(metin) and not (set(u['sk']) & {'telefon', 'para', 'yasa', 'guvenlik', 'panik'}):
+        if (c['sadece_yabanci'] and not TURKIYE.search(metin)
+                and not (set(u['sk']) & {'telefon', 'para', 'yasa', 'guvenlik', 'panik'}) and not reels_kuresel_aci(c)):
             reels_disi['yabanci Turkiye baglantisiz'] += 1; continue
         pot = reels_potansiyel(c, okan_puan(c['r'], u['puan']), simdi)
         if not pot: reels_disi['video acisi yok'] += 1; continue
@@ -1588,6 +1606,148 @@ def secilmis_konular(simdi):
                         acilis_turleri=acilis_turleri(x['baslik'], ()), sinyal=x.get('skor_sinyali', ''),
                         teyit=bool(re.search(r'tek kaynak|doğrulanmad|teyit|doğrulanamad', x.get('risk', ''), re.I))))
     return out
+
+
+# Reels radarı, üretim kararı için basın ilgisini ve çekim açısını ayrı değerlendirir.
+RADAR_PENCERE = 6 * 3600
+RADAR_IZLE = re.compile(r'\b(?:ihtimal\w*|tahmin\w*|bekleniyor|gundemde|olabilir|gelebilir|olas\w*|kulislere|may|might|could|expected|reportedly)\b')
+RADAR_ASAYIS = re.compile(r'\b(?:zanli\w*|tutuklan\w*|gozalti\w*|cinayet\w*|katil\w*|ifadesinde|supheli\w*|arrest\w*|suspect\w*|murder\w*)\b')
+RADAR_KORUNMA = re.compile(r'\b(?:uyari\w*|korun\w*|tuzag\w*|yontem\w*|guvenlik acig\w*|phishing|scam alert)\b')
+RADAR_TRAFIK_VAKA = re.compile(r'\b(?:surucunun|surucusunun|soforun|soforunun)\b.{0,35}\b(?:ehliyeti iptal edildi|ehliyetine el konuldu|cezasi kesildi)\b|\b(?:makas atan|alkollu|drift yapan|plakasini gizleyen)\b.{0,50}\b(?:surucuye|sofore)\b.{0,25}\bceza\w*')
+RADAR_BASIN = {'ana akim', 'uzman teknoloji', 'ajans', 'spor', 'dogrulama'}
+RADAR_DIS_KURUM = {'bbc': 'GB', 'dw': 'DE', 'euronews': 'EU', 'aljazeera': 'QA', 'france24': 'FR'}
+RADAR_EKRAN = re.compile(r'\b(izleme geçmişi|arama geçmişi|sohbet geçmişi|bildirim geçmişi|geçici sohbet|mesaj istekleri|pil sağlığı|uygulama kilidi|hesap kurtarma|arka ekran|piksel ekran|eSIM)(?:n[ei]|nin|[ıiuü])?\b', re.I)
+RADAR_URUN = re.compile(r'\b(?:ChatGPT|Gemini|Claude|WhatsApp|Instagram|TikTok|YouTube|Android|iPhone|HyperOS|One UI|Windows)\b', re.I)
+RADAR_OLCU = re.compile(r'\b\d[\d.,]*\s*(?:mAh|MP|mm|W|GB|TB|Hz|kWh|TL)\b', re.I)
+
+
+def reels_radar_kanit(og, simdi):
+    """Yayın ülkesi doğrudan basın kaydından gelir. Bir RSS toplayıcısının ülkesi, yayıncının ülkesi değildir."""
+    og = [o for o in og if simdi - 72 * 3600 <= o['z'] <= simdi]
+    yayinlar = [o for o in og if o['plat'] == 'web' and o['tip'] in RADAR_BASIN
+                and o.get('ulke')]
+    _, kopya = bagimsiz_say(yayinlar)
+    kopya_kurum = {o['org'] for o in yayinlar if o['id'] in kopya}
+    gruplar = {'tr': {}, 'dis': {}}
+    son6, once6, kurum_grup = set(), set(), {}
+    for o in sorted(yayinlar, key=lambda x: -x['z']):
+        if o['org'] in kopya_kurum:
+            continue
+        ulke = RADAR_DIS_KURUM.get(o['org'], o['ulke'])
+        grup = kurum_grup.setdefault(o['org'], 'tr' if ulke == 'TR' else 'dis')
+        gruplar[grup].setdefault(o['org'], dict(ad=o['kaynak'], url=o['l']))
+        if simdi - o['z'] < RADAR_PENCERE:
+            son6.add(o['org'])
+        elif simdi - o['z'] < 2 * RADAR_PENCERE:
+            once6.add(o['org'])
+    resmi = next((dict(ad=o['kaynak'], url=o['l']) for o in og if 'resmi' in o['nit']), None)
+    baglar = {k: list(v.values())[:2] for k, v in gruplar.items()}
+    if resmi:
+        baglar['resmi'] = [resmi]
+    return dict(tr=len(gruplar['tr']), dis=len(gruplar['dis']), toplam=len(kurum_grup), son6=len(son6), once6=len(once6), kaynaklar=baglar)
+
+
+def reels_radar_risk(c, aday, kanit):
+    metin = aday['t']
+    if RADAR_IZLE.search(HU.kat(metin)):
+        return 'İhtimal veya beklenti. Resmî karar ya da duyuru çıktığında yeniden değerlendir.'
+    if c['kanit'] == 'on-calisma':
+        return 'Ön çalışma. Araştırmanın örneklemini ve hakem değerlendirmesinin durumunu kontrol et.'
+    if c['kanit'] == 'basin-bulteni' and kanit['toplam'] < 3:
+        return 'Kurum duyurusu. Kaynağın açıkladığı ayrıntıyı basının bağımsız olarak doğruladığı bilgiden ayır.'
+    if c['plat_topluluk'] or (aday['cekim']['teyit'] and c['kb'] >= 2):
+        return 'İlk bilgi, iddia veya topluluk paylaşımı. Doğrudan kaynağı teyit et.'
+    if HASSAS.search(metin) and not ('siber' in aday['alanlar'] and IDDIALI_RX['guvenlik'].search(metin)):
+        return 'Hassas olay. Görüntü yerine doğrulanmış, saatli gelişmeleri kullan.'
+    if kanit['toplam'] < 2:
+        return 'Bağımsız basın takibi sınırlı. İkinci bağımsız yayını veya doğrudan duyuruyu kontrol et.'
+    if aday['cekim']['teyit']:
+        return 'Açılıştaki iddiayı kaynaklarla teyit et.'
+    return ''
+
+
+def reels_radar_acilis(aday):
+    """Önce gösterilecek kanıt, ardından izleyiciye etkisi. Yabancı kaynakta çevrilmiş olgu üretilmez."""
+    plan = {a['baslik']: a['metin'] for a in aday['cekim']['asamalar']}
+    ilk = plan['Görüntü'].split('. ', 1)[0].rstrip('.') + '.'
+    format_ad = aday['cekim']['format']
+    baslik = aday['t']
+    ayrinti = aday['carpici_ayrinti']
+    metin = baslik + ' ' + ayrinti
+    rakam = _hook_sayi_bul(baslik) if format_ad == 'Cebe etkisi' else None
+    olcu = RADAR_OLCU.search(metin)
+    if format_ad in ('Ekranda göster', 'Kim etkileniyor?'):
+        ekran = RADAR_EKRAN.search(metin)
+        urun = RADAR_URUN.search(baslik)
+        if ekran:
+            ilk = '“%s” bölümünü kendi ekran kaydında veya kaynak görselinde göster.' % ekran.group(1)
+        elif olcu:
+            ilk = '“%s” bilgisini kaynak duyuruda işaretleyip ürünü aynı karede göster.' % olcu.group()
+        elif urun:
+            ilk = '“%s” için değişen ayrıntıyı kendi ekran kaydında veya kaynak duyuruda işaretle.' % urun.group()
+    elif rakam:
+        ilk = 'Kaynakta verilen “%s” rakamını, kimin için geçerli olduğunu belirterek ekrana al.' % rakam
+    acilis = plan.get('Açılış') or ''
+    if '?' in acilis:
+        acilis = ''
+    return dict(ilk=ilk, acilis=acilis, ayrinti=ayrinti or plan['Kapanış'])
+
+
+def reels_radari(reels_son, adaylar, trend, simdi, hesap_var):
+    indeks = {c['id']: c for c in adaylar if not c.get('secilmis')}
+    trendler = {}
+    for geo, ulke in trend['ulkeler'].items():
+        for t in ulke['trendler']:
+            if t['aktif'] and t.get('kume') and t.get('eslesme', 0) >= 1.18:
+                trendler.setdefault(t['kume']['id'], []).append(dict(ad=t['t'], ulke=geo, url=t['l']))
+    havuz = []
+    for c, og, _ in reels_son:
+        if not 0 <= simdi - c['son'] <= 24 * 3600:
+            continue
+        aday = indeks[c['id']]
+        baslik = HU.kat(aday['t'])
+        if RADAR_TRAFIK_VAKA.search(baslik) or (RADAR_ASAYIS.search(baslik) and not RADAR_KORUNMA.search(baslik)):
+            continue
+        kanit = reels_radar_kanit(og, simdi)
+        if not kanit['toplam'] and not kanit['kaynaklar'].get('resmi'):
+            continue
+        eslesmeler = trendler.get(c['id'], [])[:2]
+        yas = (simdi - c['son']) / 3600
+        nabiz = ('Yükseliyor' if kanit['son6'] >= 2 and kanit['once6'] and kanit['son6'] > kanit['once6']
+                 else 'Son 6 saatte yayılıyor' if kanit['son6'] >= 2
+                 else 'Basında izleniyor' if kanit['toplam'] >= 2
+                 else 'Erken sinyal')
+        puan = min(6, kanit['toplam']) * 2 + min(4, kanit['son6']) * 3 + (3 if eslesmeler else 0) + (24 - yas) / 6
+        aci = aday['potansiyel']['neden'][0]
+        uyum = aday['uyum']['puan'] if hesap_var else None
+        kr = aday['kriter']
+        cekim = (kr.get('ilk3', 0) + kr.get('gorsel', 0) + kr.get('etki', 0)) * .6 + (uyum or 0) / 10
+        risk = reels_radar_risk(c, aday, kanit)
+        if not risk and cekim < 17:
+            continue
+        havuz.append((puan + cekim, dict(id=c['id'], aci=aci, nabiz=nabiz, uyum=uyum, kanit=kanit,
+                                       eslesmeler=eslesmeler, risk=risk, plan=reels_radar_acilis(aday) if not risk else None)))
+    havuz.sort(key=lambda x: -x[0])
+
+    def kisaliste(sec, risk, sinir):
+        acilar = set()
+        sonuc = []
+        for _, r in havuz:
+            if not sec(r['kanit']) or bool(r['risk']) != risk or r['aci'] in acilar:
+                continue
+            acilar.add(r['aci'])
+            sonuc.append(r)
+            if len(sonuc) == sinir:
+                break
+        return sonuc
+
+    bolumler = (
+        ('hepsi', 'Tümü', lambda k: True),
+        ('tr', 'Türkiye basını', lambda k: k['tr'] > 0),
+        ('dis', 'Dış basın', lambda k: k['dis'] > 0),
+        ('ortak', 'Her iki basında', lambda k: k['tr'] > 0 and k['dis'] > 0 and k['toplam'] >= 2),
+    )
+    return [dict(k=k, ad=ad, hazir=kisaliste(sec, False, 4), takip=kisaliste(sec, True, 3)) for k, ad, sec in bolumler]
 
 # ------------------------------------------------------------------ ana akış
 SESSIZ_GUN = 14   # etkin kaynak bu kadar gündür yeni öğe getirmiyorsa 'sessiz'
@@ -2033,12 +2193,6 @@ def main():
             eski_say[ad] = dict(n=len(kl), toplam=toplam_b)
         yaz('kume-%s.json' % a, dict(generated=j['generated'], alan=a, ad=ALAN_AD[a], toplam=sum(1 for c, _, _ in cikti if a in c['alanlar']), eski=eski_say,
                                      pencere=pencere_sayim(a, lst, eski_say), kumeler=[sade(c) for c in lst]))
-    yaz('reels.json', dict(generated=j['generated'], adaylar=reels_json, elenen=dict(elenen_say),
-                           kovalar=kovalar, hesap=(H.ozet() if H else None),
-                           huni={k[6:]: v for k, v in reels_disi.items() if k.startswith('_huni_')},
-                           reels_disi={k: v for k, v in reels_disi.items() if not k.startswith('_huni_')},
-                           kriterler=[dict(k=k, w=w, ad=a) for k, w, a in KRITER],
-                           not_='Okan puanı: hesabının ölçülmüş geçmişine benzerlik (%60) + editoryal puan (%40). Tahmindir, viral garantisi değildir.'))
     yaz('sosyal.json', sosyal_uret(cikti, simdi, j['generated']))
     yaz('surum.json', dict(generated=j['generated']))   # arayüz tazelik yoklaması için (ozet.json 300 KB yerine birkaç bayt)
     yaz('videolar.json', videolar_uret(cikti, simdi, j['generated'], video_saglik(src, dur, simdi)))
@@ -2110,6 +2264,13 @@ def main():
     # Akış 3 ekleri: Google Trends ve Güncelleme Radarı
     trend = E.trendler_uret(j['feeds'], tum, simdi, temizle=lambda t: baslik_temiz(metin_temiz(t)))
     yaz('trendler.json', dict(generated=j['generated'], **trend))
+    yaz('reels.json', dict(generated=j['generated'], adaylar=reels_json, elenen=dict(elenen_say),
+                           radar=reels_radari(reels_son, reels_json, trend, simdi, bool(H)),
+                           kovalar=kovalar, hesap=(H.ozet() if H else None),
+                           huni={k[6:]: v for k, v in reels_disi.items() if k.startswith('_huni_')},
+                           reels_disi={k: v for k, v in reels_disi.items() if not k.startswith('_huni_')},
+                           kriterler=[dict(k=k, w=w, ad=a) for k, w, a in KRITER],
+                           not_='Okan puanı: hesabının ölçülmüş geçmişine benzerlik (%60) + editoryal puan (%40). Tahmindir, viral garantisi değildir.'))
     gunc = E.guncellemeler_uret(tum, simdi)
     yaz('guncellemeler.json', dict(generated=j['generated'], **gunc))
     tr_tr = (trend['ulkeler'].get('TR') or {}).get('trendler', [])
