@@ -204,6 +204,41 @@ header p{display:none}header h1{font-size:24px}
 .durum{font-size:12px}
 #yazi{font-size:17px}
 }
+/* Önizleme ve kapak kontrolü */
+.sahne { background:radial-gradient(ellipse at top,#203351,#101725 72%); border:1px solid #354560 }
+.sahne-ust { width:100%; gap:6px }
+#kapakBak { margin-left:auto; font-size:13px; padding:0 10px; gap:6px }
+.sahne .tel { box-shadow:0 0 0 1px #ffffff24,0 12px 24px #050b164d }
+#kareSec { width:100%; max-width:420px; grid-column:1/-1; display:flex; align-items:center; gap:10px; font-size:12px; font-variant-numeric:tabular-nums }
+#kareSec input,#konum input { min-width:0; flex:1; width:100%; accent-color:#81bcff; height:36px; margin:0 }
+#kapakPencere { border:1px solid var(--line); border-radius:18px; background:var(--surface); color:var(--ink); width:min(560px,96vw); padding:14px; max-height:96dvh }
+#kapakPencere::backdrop { background:rgba(3,9,21,.85) }
+body:has(#kapakPencere[open]) { overflow:hidden }
+.kapak-ic { display:grid; gap:10px }
+.kapak-satir,#konum { display:flex; align-items:center; gap:10px; justify-content:space-between }
+.kapak-satir strong { font:750 19px var(--font-display) }
+#kapakPencere button { padding:0 10px; font-size:14px }
+#kirpSec { display:grid; grid-template-columns:repeat(4,1fr); gap:6px }
+#kirpSec [aria-pressed=true],#kirpIndir,#videoSec { background:#334ae6; color:white; border-color:transparent }
+#kapakTuval { max-height:calc(96dvh - 244px); min-height:96px; max-width:100%; margin:auto; display:block; border-radius:6px }
+#kapakBoyut { font-size:13px; color:var(--muted) }
+#konum { font-size:13px }
+#videoSec { grid-column:2; grid-row:1/3 }
+@media(min-width:740px){
+  .sahne .tel:not(.yatay) { --boy:clamp(220px,100dvh - 410px,620px); width:min(100%,calc(var(--boy) * .5625)) }
+  .sahne .tel.kare45 { width:min(100%,calc(var(--boy) * .8)) }
+  .sahne:has(#kareSec:not([hidden])) .tel:not(.yatay) { --boy:clamp(210px,100dvh - 464px,580px) }
+  .sahne { max-height:calc(100dvh - 124px); overflow:auto; align-content:start; grid-template-columns:minmax(0,1fr) }
+}
+@media(max-width:739px){
+  .sahne:not(.genis) .sahne-ust { flex-wrap:wrap }
+  .sahne:not(.genis) #kapakBak { margin:0; min-height:44px; padding:0 6px }
+  .sahne:not(.genis) .tel { align-self:center }
+  .sahne:not(.genis) .onay.ipucu { display:flex!important; align-items:center }
+  .sahne:not(.genis) #kareSec:not([hidden]) ~ .onay { grid-column:1/-1 }
+  .sahne:not(.genis) .olcu.uyari { display:block!important }
+  #videoSec { padding:0 12px }
+}
 </style>
 
 <div class="sar">
@@ -225,6 +260,7 @@ header p{display:none}header h1{font-size:24px}
       <div class="sahne-ust">
         <span class="etiket-ornek" id="ornekEtiket">Kapak</span>
         <span class="etiket-platform" id="platformEtiket">9:16 Reels</span>
+        <button class="dugme" id="kapakBak" type="button" aria-haspopup="dialog">Kapak kontrolü</button>
       </div>
       <div class="tel" id="telCer">
         <canvas id="tuval" width="1080" height="1920" aria-label="Video önizlemesi"></canvas>
@@ -236,7 +272,12 @@ header p{display:none}header h1{font-size:24px}
         <button class="dugme" type="button" id="kapakIndir">PNG indir</button>
         <button class="dugme" type="button" id="metinKopyala">Açıklama kopyala</button>
       </div>
-      <label class="onay ipucu" style="font-size:12.5px;cursor:pointer"><input type="checkbox" id="rehberAc" style="width:16px;height:16px"> Platform güvenli alan rehberi (yalnız önizleme)</label>
+      <div id="kareSec" hidden>
+        <label for="kare">Kare seç</label>
+        <input type="range" id="kare" min="0" max="1" step="0.01" value="0" aria-describedby="kareSaat">
+        <output id="kareSaat" for="kare"></output>
+      </div>
+      <label class="onay ipucu" style="font-size:12.5px;cursor:pointer"><input type="checkbox" id="rehberAc" style="width:16px;height:16px"> Güvenli alan rehberi</label>
       <div class="zamanla" id="zamanlaKutu" hidden>
         <button class="dugme ana" type="button" id="zamanlaDokun">Başlat</button>
         <button class="dugme onizle-dugme" type="button" id="zamanlaDur">Zamanlamayı durdur</button>
@@ -481,11 +522,36 @@ header p{display:none}header h1{font-size:24px}
   </div>
 </div>
 
+<dialog id="kapakPencere" aria-labelledby="kapakAdi">
+  <div class="kapak-ic">
+    <div class="kapak-satir">
+      <strong id="kapakAdi">Kapak kontrolü</strong>
+      <button class="dugme" id="kapakKapat" type="button" autofocus>Kapat</button>
+    </div>
+    <div id="kirpSec" role="group" aria-label="Kapak oranı">
+      <button class="dugme" data-oran="0">Tam</button>
+      <button class="dugme" data-oran="0.75">3:4</button>
+      <button class="dugme" data-oran="0.8">4:5</button>
+      <button class="dugme" data-oran="1">1:1</button>
+    </div>
+    <canvas id="kapakTuval" aria-label="İndirilecek kapak"></canvas>
+    <div id="konum">
+      <label for="kapakKonum">Kadraj</label>
+      <input id="kapakKonum" type="range" value="50">
+      <button class="dugme" id="ortala" type="button">Ortala</button>
+    </div>
+    <div class="kapak-satir">
+      <span id="kapakBoyut" role="status"></span>
+      <button class="dugme" id="kirpIndir" type="button">PNG indir</button>
+    </div>
+  </div>
+</dialog>
 <div class="eylem">
   <div class="eylem-ic">
-    <button class="dugme ana" id="hazirla" type="button" disabled>Videoyu hazırla</button>
+    <button class="dugme" id="videoSec" type="button">Video seç</button>
+    <button class="dugme ana" id="hazirla" type="button" hidden disabled>Videoyu hazırla</button>
     <div class="cubuk" aria-hidden="true"><i id="cubuk"></i></div>
-    <div class="durum" id="durum" role="status">Kapağı hemen indirebilirsin. Video için Medya bölümünden dosya seç.</div>
+    <div class="durum" id="durum" role="status">Kapağı PNG olarak indir veya videoyla başla.</div>
   </div>
 </div>
 
@@ -787,7 +853,10 @@ header p{display:none}header h1{font-size:24px}
   }
   // Marka logosu yalnız "Marka logosunu ekle" işaretliyse çizilir.
   function marka(g, ust) { if (g.imza) { logoCiz(g.m, 64, ust, 46, "koyu"); } }
-  function tasmaBak(y, maksW, ust, alt) { if (y) { y.tasma = ust < ustPay() - 8 || alt > H - pf().alt + 140 || Math.max.apply(null, y.genislik) > maksW + 1; } return y; }
+  let baslikSiniri = null;
+  function tasmaBak(y, maksW, ust, alt) {
+    baslikSiniri = y ? { ust, alt } : null;
+    if (y) { y.tasma = ust < ustPay() - 8 || alt > H - pf().alt + 140 || Math.max.apply(null, y.genislik) > maksW + 1; } return y; }
 
   var CIZIM = {
     manset: function (g) {
@@ -996,7 +1065,7 @@ header p{display:none}header h1{font-size:24px}
     if ($("yaAc").checked && S.url && v.duration) { YAKIN = 1 + 0.07 * Math.max(0, Math.min(1, t / kesUzunluk())); } // yalnız video çizimine
     try { arkaPlan(); } finally { YAKIN = 1; }
     var e = 1, gorun = 1, ustte = S.tasarim !== "ikiye";
-    if ($("giris").checked && t < 0.6) { e = Math.max(0, t / 0.6); e = 0.4 + 0.6 * (1 - Math.pow(1 - e, 3)); }
+    if (!KAPAK && $("giris").checked && t < 0.6) { e = Math.max(0, t / 0.6); e = 0.4 + 0.6 * (1 - Math.pow(1 - e, 3)); }
     if (ustte && !KAPAK && S.url && ayAktif() && t > 3) { gorun = Math.max(0, 1 - (t - 3) / 0.25); } // konuşma altyazıdayken ekran yazıyla dolmasın
     var sureS = S.url && v.duration ? kesUzunluk() : 0;
     if (ustte && !KAPAK && sureS >= 4 && $("soAc").checked && ktDeger("soMetin") && t >= sureS - 2.2) { gorun = Math.min(gorun, Math.max(0, 1 - (t - (sureS - 2.2)) / 0.2)); }
@@ -1005,7 +1074,7 @@ header p{display:none}header h1{font-size:24px}
       c.drawImage(katman, S.tasarim === "ikiye" ? 0 : -(1 - e) * 60, 0); c.restore();
     }
     katmanlarCiz(t, !S.url && S.onizT < 0 && typeof tZorla !== "number");
-    if (ayAktif()) { ayCiz(S.url ? t + KES.bas : Infinity); }
+    if (!KAPAK && ayAktif()) { ayCiz(S.url ? t + KES.bas : Infinity); }
     if ($("ilerleme").checked) {
       var d = S.url && v.duration ? kesUzunluk() : 0, oran = d ? Math.max(0, Math.min(1, t / d)) : 0.36;
       var m = MARKALAR[S.marka];
@@ -1193,21 +1262,77 @@ header p{display:none}header h1{font-size:24px}
     });
   })();
 
-  // Kapak PNG indir (güvenli alan rehberi olmadan temiz 1080px kare)
-  $("kapakIndir").addEventListener("click", function () {
-    var onceki = $("rehberAc").checked;
-    $("rehberAc").checked = false;
-    KAPAK = true; try { ciz(99); } finally { KAPAK = false; }
+  // Kapak, seçilen kareden üretilir. Önizleme rehberleri ve zamanlı altyazılar PNG'ye girmez.
+  function kapakAl() {
+    if (S.kaydediyor || Z || v.seeking) {
+      durum("Zamanlama veya kare seçimi tamamlanınca tekrar dene."); return null;
+    }
+    canliDurdur();
     try {
-      var dataUrl = tuval.toDataURL("image/png");
+      KAPAK = true;
+      ciz(S.url ? Math.max(0, v.currentTime - KES.bas) : 99);
+      const resim = ktTuval(W, H);
+      resim.getContext("2d").drawImage(tuval, 0, 0);
+      return resim;
+    } finally { KAPAK = false; ciz(); }
+  }
+  function pngIndir(resim, ek) {
+    if (!resim) return;
+    try {
+      var dataUrl = resim.toDataURL("image/png");
       var cumle = ($("yazi").value || "").replace(/\*/g, "").replace(/[\\\/:*?"<>|\r\n\t]+/g, " ").replace(/\s+/g, " ").trim();
       cumle = Array.from(cumle).slice(0, 60).join("").trim();
-      var ad = (cumle || ("kapak-" + S.marka + "-" + S.platform)) + ".png";
+      var ad = (cumle || ("kapak-" + S.marka + "-" + S.platform)) + ek + ".png";
       var a = document.createElement("a"); a.href = dataUrl; a.download = ad; document.body.appendChild(a); a.click(); a.remove();
-      durum("Kapak görseli indirildi: " + ad);
+      durum("Kapak indirmesi başlatıldı: " + ad);
     } catch (e) { durum("Kapak indirilemedi.", true); }
-    finally { $("rehberAc").checked = onceki; ciz(); }
-  });
+  }
+  $("kapakIndir").onclick = () => pngIndir(kapakAl(), "");
+
+  const pencere = $("kapakPencere"), cikti = $("kapakTuval");
+  let tamKapak = null, kapakOran = 0;
+  function kapakGoster() {
+    const { width:w, height:h } = tamKapak;
+    const oran = kapakOran || w / h;
+    const cw = Math.min(w, Math.round(h * oran)), ch = Math.min(h, Math.round(w / oran));
+    const pay = Number($("kapakKonum").value) / 100;
+    const yukari = Math.round((h - ch) * pay);
+    if (cikti.width !== cw || cikti.height !== ch) {
+      cikti.width = cw; cikti.height = ch;
+    }
+    cikti.getContext("2d").drawImage(tamKapak, Math.round((w-cw)*pay), yukari, cw, ch, 0, 0, cw, ch);
+    $("konum").hidden = cw === w && ch === h;
+    $("kapakKonum").setAttribute("aria-label", cw < w ? "Yatay kadraj" : "Dikey kadraj");
+    $("kapakBoyut").textContent = cw + " × " + ch + " px";
+    if (ch < h && baslikSiniri && (yukari > baslikSiniri.ust || yukari + ch < baslikSiniri.alt)) {
+      $("kapakBoyut").textContent += " · Başlık kesilebilir";
+    }
+    for (const b of $("kirpSec").children) b.setAttribute("aria-pressed", String(+b.dataset.oran === kapakOran));
+  }
+  $("kapakBak").onclick = () => {
+    tamKapak = kapakAl();
+    if (!tamKapak) return;
+    kapakOran = 0; $("kapakKonum").value = 50;
+    kapakGoster(); pencere.showModal();
+  };
+  $("kapakKapat").onclick = () => pencere.close();
+  pencere.onclose = () => { tamKapak = null; cikti.width = cikti.height = 1; };
+  for (const b of $("kirpSec").children) b.onclick = () => {
+    kapakOran = +b.dataset.oran;
+    // Ortalanmış kare manşeti kesiyorsa kadrajı metne doğru kaydır.
+    const fark = kapakOran ? H - Math.round(W / kapakOran) : 0;
+    let konum = 50;
+    if (fark > 0 && baslikSiniri) {
+      const alt = baslikSiniri.alt + 32 - (H - fark);
+      const ust = baslikSiniri.ust - 32;
+      konum = Math.round(100 * Math.min(ust, Math.max(alt, fark / 2)) / fark);
+    }
+    $("kapakKonum").value = konum;
+    kapakGoster();
+  };
+  $("kapakKonum").oninput = kapakGoster;
+  $("ortala").onclick = () => { $("kapakKonum").value = 50; kapakGoster(); };
+  $("kirpIndir").onclick = () => pngIndir(cikti, "-" + cikti.width + "x" + cikti.height);
 
   // Platforma göre paylaşım metni kopyala
   $("metinKopyala").addEventListener("click", function () {
@@ -1226,6 +1351,25 @@ header p{display:none}header h1{font-size:24px}
     } else { durum("Bu tarayıcı pano kopyalamayı desteklemiyor.", true); }
   });
 
+  // Sürgü, yalnızca seçilen kesit içinde gezinir. Zamanlar kaynak videoya göredir.
+  $("videoSec").onclick = () => $("dosya").click();
+  function kareYaz() {
+    if (S.kaydediyor || $("kareSec").hidden) return;
+    const kare = $("kare");
+    kare.min = KES.bas; kare.max = KES.son; kare.value = v.currentTime;
+    const saniye = t => Number(t).toFixed(2).replace(".", ",");
+    $("kareSaat").textContent = saniye(kare.value) + " / " + saniye(KES.son) + " sn";
+    kare.disabled = !!Z;
+  }
+  $("kare").oninput = function () {
+    if (S.kaydediyor || Z) return;
+    canliDurdur();
+    $("fotoAc").checked = false;
+    v.currentTime = Math.max(KES.bas, Math.min(+this.value, KES.son - 0.01));
+    kareYaz();
+  };
+  v.addEventListener("timeupdate", kareYaz);
+  v.addEventListener("seeked", kareYaz);
   // Canlı önizleme Oynat / Duraklat
   function canliDurdur() {
     if (!S.oynuyor) { return; }
@@ -1253,6 +1397,7 @@ header p{display:none}header h1{font-size:24px}
     if (!f) { return; }
     canliDurdur();
     if (S.url) { URL.revokeObjectURL(S.url); }
+    $("kareSec").hidden = true;
     $("fotoAc").checked=false; S.dosya = f; S.url = URL.createObjectURL(f); S.ad = f.name; S.sonuc = null; $("sonuc").hidden = true;
     $("dosyaAd").textContent = f.name + " (" + (f.size / 1048576).toFixed(1) + " MB)";
     $("ornekEtiket").hidden = true; $("hazirla").disabled = true; $("canliOynat").disabled = true;
@@ -1261,6 +1406,8 @@ header p{display:none}header h1{font-size:24px}
       kesKur();
       $("ayZamanla").disabled = false; $("ayDagit").disabled = false; $("canliOynat").disabled = false;
       try { v.currentTime = Math.min(1, (v.duration || 1) / 4); } catch (e) {}
+      $("kareSec").hidden = false; kareYaz();
+      $("videoSec").hidden = true; $("hazirla").hidden = false;
       $("hazirla").disabled = false;
       $("dosyaDugme").textContent = "Başka video seç veya sürükle";
       durum(v.videoWidth + "×" + v.videoHeight + ", " + Math.round(v.duration) + " sn. İstersen kes/kırp ya da Oynat ile önizle.");
@@ -1268,7 +1415,7 @@ header p{display:none}header h1{font-size:24px}
       setTimeout(function () { ciz(); kucukleriCiz(); }, 80);
     };
     v.onseeked = function () { ciz(); };
-    v.onerror = function () { durum("Bu video tarayıcıda açılamadı. MP4 (H.264) ya da MOV deneyin.", true); $("hazirla").disabled = true; };
+    v.onerror = function () { $("kareSec").hidden = true; $("videoSec").hidden = false; $("hazirla").hidden = true; durum("Bu video tarayıcıda açılamadı. MP4 (H.264) ya da MOV deneyin.", true); $("hazirla").disabled = true; };
     v.muted = false; v.src = S.url; v.load();
   }
   [$("dosyaKutu"), tuval].forEach(function (el) {
@@ -1448,7 +1595,7 @@ header p{display:none}header h1{font-size:24px}
     if (liste.length) { var u = liste[liste.length - 1]; if (u.e == null) { u.e = Math.max(u.s + 0.4, Math.min(son, u.s + 3)); } }
     var eksik = Z.par.length - liste.length;
     try { v.pause(); } catch (e) {}
-    Z = null; $("zamanlaKutu").hidden = true; $("girisOnizle").hidden = false;
+    Z = null; kareYaz(); $("zamanlaKutu").hidden = true; $("girisOnizle").hidden = false;
     v.onseeked = function () { ciz(); };
     ayYukle(liste);
     durum(liste.length + " parça zamanlandı" + (eksik > 0 ? "; " + eksik + " parçaya sıra gelmedi (Eşit dağıt ya da yeniden zamanla)." : ". Saniyeleri aşağıdan düzeltebilirsin."));
@@ -1552,12 +1699,12 @@ header p{display:none}header h1{font-size:24px}
       if (iptal) { return; }
       if (wl) { try { wl.release(); } catch (e) {} }
       var tur = (mime || "video/mp4").split(";")[0], blob = new Blob(parcalar, { type: tur });
-      panel.inert=sahne.inert=false; S.kaydediyor = false; kucukleriCiz(); $("hazirla").disabled = false; $("hazirla").textContent = "Yeniden hazırla"; $("cubuk").style.width = "100%";
+      panel.inert=sahne.inert=false; S.kaydediyor = false; kareYaz(); kucukleriCiz(); $("hazirla").disabled = false; $("hazirla").textContent = "Yeniden hazırla"; $("cubuk").style.width = "100%";
       if (!blob.size) { durum("Video üretilemedi. Sayfayı yenileyip tekrar dene.", true); return; }
       S.sonuc = { blob: blob, uzanti: tur.indexOf("mp4") >= 0 ? "mp4" : "webm" };
       sonucGoster();
     };
-    function bitis(mesaj) { panel.inert=sahne.inert=false; S.kaydediyor = false; kucukleriCiz(); $("hazirla").disabled = false; $("hazirla").textContent = "Videoyu hazırla"; durum(mesaj, true); }
+    function bitis(mesaj) { panel.inert=sahne.inert=false; S.kaydediyor = false; kareYaz(); kucukleriCiz(); $("hazirla").disabled = false; $("hazirla").textContent = "Videoyu hazırla"; durum(mesaj, true); }
 
     function kare() {
       ciz();
@@ -1712,16 +1859,17 @@ header p{display:none}header h1{font-size:24px}
       muxer.finalize();
       var blob = new Blob([muxer.target.buffer], { type: "video/mp4" });
       S.sonuc = { blob: blob, uzanti: "mp4", fps: fps, hiz: sonHiz, tutulan: tutulan, toplam: bitis };
-      panel.inert=sahne.inert=false; S.kaydediyor = false; kucukleriCiz(); $("hazirla").disabled = false; $("hazirla").textContent = "Yeniden hazırla"; $("cubuk").style.width = "100%";
+      panel.inert=sahne.inert=false; S.kaydediyor = false; kareYaz(); kucukleriCiz(); $("hazirla").disabled = false; $("hazirla").textContent = "Yeniden hazırla"; $("cubuk").style.width = "100%";
       sonucGoster();
     } finally {
       if (wl) { try { wl.release(); } catch (e) {} }
-      panel.inert=sahne.inert=false; S.kaydediyor = false; kucukleriCiz(); $("hazirla").disabled = false; if ($("hazirla").textContent === "Hazırlanıyor…") { $("hazirla").textContent = "Videoyu hazırla"; }
+      panel.inert=sahne.inert=false; S.kaydediyor = false; kareYaz(); kucukleriCiz(); $("hazirla").disabled = false; if ($("hazirla").textContent === "Hazırlanıyor…") { $("hazirla").textContent = "Videoyu hazırla"; }
     }
   }
 
   async function hazirla() {
     if (S.kaydediyor || !S.url) { return; }
+    canliDurdur();
     if (v.readyState < 2 || !isFinite(v.duration)) { durum("Video hâlâ yükleniyor. Birkaç saniye sonra yeniden bas."); return; }
     S.onizT = -1;
     if (Z) { zamanlaBitir(v.currentTime); }
@@ -1867,7 +2015,7 @@ header p{display:none}header h1{font-size:24px}
     }finally{this.disabled=false;if(model)model.destroy()}
   };
   cards[3].insertAdjacentHTML("afterbegin",'<h2>Kapak fotoğrafı</h2><input type="file" id="foto" aria-label="Kapak fotoğrafı seç" accept="image/jpeg,image/png,image/webp"><p class="ipucu">Fotoğraf yalnızca PNG kapağında kullanılır. Video dosyasını değiştirmez.</p><div id="fotoAyar" hidden><label><input type="checkbox" id="fotoAc" checked> Önizlemede ve PNG kapağında fotoğrafı kullan</label><label>Yatay konum <input type="range" id="fotoX" value="50"></label><label>Dikey konum <input type="range" id="fotoY" value="50"></label><button class="dugme" id="fotoSil">Fotoğrafı kaldır</button></div>');
-  $("fotoAc").onchange=()=>{if($("fotoAc").checked)v.pause();refreshPhoto()};
+  $("fotoAc").onchange=()=>{if($("fotoAc").checked){canliDurdur();v.pause()};refreshPhoto()};
   v.addEventListener("play",()=>{if(!S.kaydediyor && foto){$("fotoAc").checked=false;refreshPhoto()}});
   function refreshPhoto(){ciz();kucukleriCiz()}
   $("fotoX").oninput=$("fotoY").oninput=refreshPhoto;
@@ -1878,7 +2026,7 @@ header p{display:none}header h1{font-size:24px}
     if(file.size>25*1024*1024||!["image/jpeg","image/png","image/webp"].includes(file.type)){durum("En fazla 25 MB boyutunda JPEG, PNG veya WebP seç.",true);return}
     const url=URL.createObjectURL(file),img=new Image();
     try{img.src=url;await img.decode();if(this.files[0]!==file||S.kaydediyor)return;
-      v.pause();foto=img;$("fotoAc").checked=true;$("fotoAyar").hidden=false;$("fotoX").value=$("fotoY").value=50;refreshPhoto();durum("Kapak fotoğrafı hazır.");
+      canliDurdur();v.pause();foto=img;$("fotoAc").checked=true;$("fotoAyar").hidden=false;$("fotoX").value=$("fotoY").value=50;refreshPhoto();durum("Kapak fotoğrafı hazır.");
     }catch(e){durum("Fotoğraf okunamadı.",true)}finally{URL.revokeObjectURL(url)}
   };
 
