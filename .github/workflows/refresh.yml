@@ -8,7 +8,7 @@ on:
   workflow_dispatch:          # Actions sekmesinden elle de çalıştırılabilir
   push:
     branches: [main]            # gelistirme dallari yayin zincirini baslatmasin
-    paths: [sources.json, fetch_feeds.py, masa.py, akis2.py, sosyal_video.py, ekler.py, index.tpl.html, build.py, kisisel.py, kisisel/**, tests/**, .github/workflows/refresh.yml]
+    paths: [sources.json, fetch_feeds.py, masa.py, akis2.py, teknoloji.py, reels_fikir.py, sosyal_video.py, ekler.py, index.tpl.html, build.py, kisisel.py, kisisel/**, tests/**, .github/workflows/refresh.yml]
 permissions:
   contents: write
   actions: write

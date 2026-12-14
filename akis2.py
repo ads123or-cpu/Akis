@@ -16,6 +16,8 @@ from collections import Counter, defaultdict
 from datetime import datetime, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import teknoloji as T
+from reels_fikir import fikir_bul
 import ekler as E  # Akış 3: Google Trends ve Güncelleme Radarı
 import masa as M   # sozcuk/kok yardımcıları ve STOP listesi eski hattan alınır
 import hesap_uyum as HU   # Reels: @okangulesofficial'in ölçülmüş sonuçlarına göre konu uyumu
@@ -210,12 +212,12 @@ ALT = {
            ('belediye', r'belediye|büyükşehir|muhtar|kaymakam|\bvali(lik)?\b|asfalt|altyapı|\bpark(ı|ı|lar)?\b|otogar|toplu taşıma|\bmetro'),
            ('ekonomi-adana', r'pamuk|narenciye|mandalina|portakal|çiftçi|üretici|hasat|tarım|\bosb\b|aosb|organize sanayi|fabrika|ihracat|yatırım'),
            ('spor-adana', r'adanaspor|demirspor|futbol|\bmaç|\bgol\b|turnuva|basketbol|voleybol|\blig\b')],
- 'tekno': [('apple', r'iphone|ipad|macbook|\bmac\b|ios \d|apple|airpods|vision pro|watchos|苹果|蘋果'), ('samsung', r'samsung|galaxy|one ?ui|exynos|三星'), ('android', r'android|pixel|xiaomi|redmi|huawei|honor|oneplus|oppo|realme|motorola|nothing phone|snapdragon|小米|华为|華為|安卓'),
+ 'tekno': [('apple', r'iphone|ipad|macbook|\bmac\b|ios \d|apple|airpods|vision pro|watchos|苹果|蘋果'), ('samsung', r'samsung|galaxy|one ?ui|exynos|三星'), ('android', r'\bandroid\b|\bpixel\s*(?:\d|phone)|\b(?:hyperos|miui|one ?ui|coloros|oxygenos)\b|安卓'),
           ('google', r'\bgoogle\b|\bgemini\b|chrome|youtube|deepmind|waymo'), ('microsoft', r'microsoft|windows|copilot|xbox|azure|surface'), ('yz', r'yapay zek|chatgpt|openai|claude|anthropic|\bgemini\b|grok|deepseek|llm|\bai\b|artificial intelligence|midjourney|sora|copilot|mistral|perplexity'),
-          ('telefon', r'telefon|smartphone|iphone|galaxy|pixel|katlanabilir|foldable|手机|手機'), ('bilgisayar', r'bilgisayar|laptop|macbook|notebook|\bpc\b|masaüstü|monitör|电脑|電腦|键盘|鍵盤'), ('cip', r'işlemci|yarı iletken|\bçip|chip|nvidia|\bamd\b|intel\b|qualcomm|tsmc|gpu|rtx|ryzen|snapdragon|dimensity|ASML|光刻机|光刻機|芯片|晶片|半導體|半导体|显卡|顯卡|处理器|處理器|台积电|台積電|英伟达|輝達|锐龙|銳龍'),
-          ('siber', r'siber|güvenlik açığ|hack|ransomware|veri ihlali|malware|phishing'), ('sosyal', r'instagram|whatsapp|tiktok|x\.com|twitter|facebook|threads|snapchat|telegram|reddit|bluesky|sosyal medya|youtube'), ('uygulama', r'uygulama|\bapp\b|play store|app store|güncelleme|özellik|feature'),
-          ('yazilim', r'yazılım|software|windows|macos|işletim sistemi'), ('oyun', r'oyun|playstation|xbox|nintendo|steam|gta|game|gaming|epic games'), ('oto-tekno', r'otonom|sürücüsüz|tesla|togg|elektrikli|autopilot|self-driving'),
-          ('robotik', r'robot|insansı|humanoid|drone|boston dynamics|optimus'), ('giyilebilir', r'akıllı saat|giyilebilir|apple watch|galaxy watch|akıllı bileklik|smartwatch|wearable|airpods|kulaklık|smart ring'), ('ev', r'elektrikli araç|elektrikli otomobil|\bevs\b|\bev (charging|charger|battery|sales|maker|market|startup|range|tax|subsid)|şarj|batarya|battery')],
+          ('bilgisayar', r'bilgisayar|laptop|macbook|notebook|\bpc\b|masaüstü|monitör|电脑|電腦|键盘|鍵盤'), ('cip', r'işlemci|yarı iletken|\bçip|chip|nvidia|\bamd\b|intel\b|qualcomm|tsmc|gpu|rtx|ryzen|snapdragon|dimensity|ASML|光刻机|光刻機|芯片|晶片|半導體|半导体|显卡|顯卡|处理器|處理器|台积电|台積電|英伟达|輝達|锐龙|銳龍'),
+          ('siber', r'siber|güvenlik açığ|hack|ransomware|veri ihlali|malware|phishing'), ('sosyal', r'instagram|whatsapp|tiktok|x\.com|twitter|facebook|threads|snapchat|telegram|reddit|bluesky|sosyal medya|youtube'), ('uygulama', r'\buygulama\w*|\bapps?\b|play store|app store|whatsapp|instagram|tiktok|spotify|telegram'),
+          ('yazilim', r'yazılım|software|windows|macos|işletim sistemi'), ('oyun', r'\boyun\w*|playstation|xbox|nintendo|\bsteam\b|\bgta\b|\bgames?\b|\bgaming\b|epic games'), ('oto-tekno', r'otonom|sürücüsüz|tesla|togg|elektrikli (?:araç|otomobil)|autopilot|self-driving|android auto|carplay'),
+          ('robotik', r'robot|insansı|humanoid|drone|boston dynamics|optimus'), ('giyilebilir', r'akıllı saat|giyilebilir|apple watch|galaxy watch|pixel watch|galaxy buds|pixel buds|akıllı bileklik|smartwatch|wearable|airpods|kulaklık|smart ring'), ('ev', r'elektrikli araç|elektrikli otomobil|\bevs\b|\bev (charging|charger|battery|sales|maker|market|startup|range|tax|subsid)|electric vehicle')],
  'siyaset': [('tr-siyaset', r'erdoğan|chp\b|akp\b|mhp\b|dem parti|tbmm|meclis|özgür özel|bahçeli|belediye başkan|ekrem imamoğlu|türkiye siyaset|turkish politics'), ('abd', r'\babd\b|amerika|trump|biden|harris|kongre|senato|beyaz saray|washington|\bu\.?s\.?\b|congress|white house'), ('avrupa', r'avrupa|\bab\b|brüksel|almanya|fransa|macron|scholz|merz|ingiltere|starmer|european|\beu\b|brussels|germany|france|britain'),
           ('cin', r'\bçin\b|şi cinping|pekin|tayvan|china|beijing|taiwan|xi jinping'), ('rusya', r'rusya|putin|kremlin|moskova|ukrayna|zelen|russia|moscow|ukraine'), ('orta-dogu', r'orta doğu|suriye|\birak\b|\birak[\x27’]|\biran(?!\w)|\biran(lı|ian)|\biran[\x27’]|lübnan|yemen|körfez|suudi|katar|middle east|syria|iraq|lebanon|yemen|saudi|gulf'),
           ('israil-filistin', r'israil|filistin|gazze|hamas|hizbullah|netanyahu|batı şeria|israel|palestin|gaza|hezbollah|west bank'), ('nato', r'\bnato\b'), ('bm', r'birleşmiş milletler|\bbm\b|güvenlik konseyi|united nations|security council|\bun\b'), ('secim', r'seçim|oy\b|sandık|anket|referandum|election|poll\b|ballot|referendum|vote'),
@@ -246,8 +248,8 @@ ALT = {
  'eglence': [('film-dizi', r'dizi|film|sinema|fragman|gişe|yönetmen|netflix|disney|hbo|prime video|trailer|box office|movie|series|streaming|oscar|emmy'), ('muzik', r'şarkıcı|albüm|konser|müzik|billboard|grammy|spotify|album|singer|concert|tour\b'), ('kultur', r'sergi|tiyatro|kitap|festival|müze|edebiyat|exhibition|theater|museum|book|festival'), ('internet', r'viral|fenomen|trend|tiktok|youtube|meme|influencer|streamer'), ('anime', r'anime|manga|crunchyroll')],
 }
 ALT_RX = {a: [(k, re.compile(v, re.I)) for k, v in L] for a, L in ALT.items()}
-ALT_AD = {'seyhan': 'Seyhan', 'cukurova': 'Çukurova', 'yuregir': 'Yüreğir', 'saricam': 'Sarıçam', 'ceyhan': 'Ceyhan', 'kozan': 'Kozan', 'imamoglu': 'İmamoğlu', 'karatas': 'Karataş', 'karaisali': 'Karaisalı', 'pozanti': 'Pozantı', 'yumurtalik': 'Yumurtalık', 'kuzey-ilceler': 'Kuzey ilçeler', 'asayis': 'Asayiş', 'belediye': 'Belediye ve kent', 'ekonomi-adana': 'Tarım ve ekonomi', 'spor-adana': 'Spor',
-          'apple': 'Apple', 'samsung': 'Samsung', 'android': 'Android', 'google': 'Google', 'microsoft': 'Microsoft', 'yz': 'Yapay zekâ', 'telefon': 'Telefon', 'bilgisayar': 'Bilgisayar', 'cip': 'Çip', 'siber': 'Siber', 'sosyal': 'Sosyal medya', 'uygulama': 'Uygulama', 'yazilim': 'Yazılım', 'oyun': 'Oyun', 'oto-tekno': 'Otomobil teknolojisi', 'robotik': 'Robotik', 'giyilebilir': 'Giyilebilir', 'ev': 'Elektrikli araç/batarya',
+ALT_AD = {**T.TELEFON_AD, 'seyhan': 'Seyhan', 'cukurova': 'Çukurova', 'yuregir': 'Yüreğir', 'saricam': 'Sarıçam', 'ceyhan': 'Ceyhan', 'kozan': 'Kozan', 'imamoglu': 'İmamoğlu', 'karatas': 'Karataş', 'karaisali': 'Karaisalı', 'pozanti': 'Pozantı', 'yumurtalik': 'Yumurtalık', 'kuzey-ilceler': 'Kuzey ilçeler', 'asayis': 'Asayiş', 'belediye': 'Belediye ve kent', 'ekonomi-adana': 'Tarım ve ekonomi', 'spor-adana': 'Spor',
+          'apple': 'Apple', 'samsung': 'Samsung', 'android': 'Android', 'google': 'Google', 'microsoft': 'Microsoft', 'yz': 'Yapay zekâ', 'bilgisayar': 'Bilgisayar', 'cip': 'Çip', 'siber': 'Siber', 'sosyal': 'Sosyal medya', 'uygulama': 'Uygulama', 'yazilim': 'Yazılım', 'oyun': 'Oyun', 'oto-tekno': 'Otomobil teknolojisi', 'robotik': 'Robotik', 'giyilebilir': 'Giyilebilir', 'ev': 'Elektrikli araç/batarya',
           'tr-siyaset': 'Türkiye siyaseti', 'abd': 'ABD', 'avrupa': 'Avrupa', 'cin': 'Çin', 'rusya': 'Rusya-Ukrayna', 'orta-dogu': 'Orta Doğu', 'israil-filistin': 'İsrail-Filistin', 'nato': 'NATO', 'bm': 'BM', 'secim': 'Seçimler', 'kriz': 'Diplomatik kriz', 'yaptirim': 'Yaptırım ve ticaret', 'savunma': 'Savunma',
           'futbol': 'Futbol', 'basketbol': 'Basketbol', 'tenis': 'Tenis', 'f1': 'Formula 1', 'motor': 'Motor sporları', 'voleybol': 'Voleybol', 'olimpiyat': 'Olimpiyat', 'dovus': 'Dövüş sporları', 'espor': 'E-spor', 'transfer': 'Transfer', 'kulup': 'Kulüp', 'milli': 'Milli takımlar',
           'doviz': 'Döviz', 'altin': 'Altın', 'borsa': 'Borsa', 'enflasyon': 'Enflasyon', 'faiz': 'Faiz ve merkez bankaları', 'kripto': 'Kripto', 'enerji': 'Enerji', 'istihdam': 'Maaş ve istihdam', 'sirket': 'Şirket haberleri', 'ticaret': 'Dış ticaret', 'konut': 'Konut',
@@ -797,10 +799,18 @@ def alan_bul(og, bas_metin, say_cal, baslik=None):
             a.discard('tekno')
         if 'siber' in a and SIBER_OLAY.search(baslik):
             a.discard('tekno')
+    if 'tekno' in a and T.PERSONEL_ILANI.search(baslik):
+        a.discard('tekno')
+        if not a: a.add('gundem')
     return [x for x in ALANLAR if x in a]
 
 def alt_etiket(alan, m):
-    return [k for k, rx in ALT_RX.get(alan, []) if rx.search(m)]
+    etiket = [k for k, rx in ALT_RX.get(alan, []) if rx.search(m)]
+    if alan == 'tekno':
+        if 'oyun' in etiket and re.search(r'dolandırıcı|sahte icra|oltalama', m, re.I):
+            etiket.remove('oyun')
+        return T.telefon_etiketleri(m) + etiket
+    return etiket
 
 def gundem_alt(m, ulkeler, dil_tr):
     out = []
@@ -1593,7 +1603,7 @@ def secilmis_konular(simdi):
     for x in konular:
         try: z = int(datetime.fromisoformat(x['tarih']).replace(tzinfo=timezone.utc).timestamp())
         except Exception: continue
-        if simdi - z > SECILMIS_OMUR * 86400: continue
+        if not 0 <= simdi - z <= SECILMIS_OMUR * 86400: continue
         metin = x['baslik'] + ' ' + x.get('neden', x.get('tr_baglanti', ''))
         u = H.uyum(metin) if H else dict(puan=50, siniflar=[], sk=[], benzer=[], neden=[], z=0)
         ajan = max(0, min(10, x.get('uyum', 6)))
@@ -1668,6 +1678,9 @@ def reels_radar_risk(c, aday, kanit):
 
 def reels_radar_acilis(aday):
     """Önce gösterilecek kanıt, ardından izleyiciye etkisi. Yabancı kaynakta çevrilmiş olgu üretilmez."""
+    if aday.get('fikir'):
+        f = aday['fikir']
+        return dict(ilk=f['ilk'], acilis=f['acilis'], ayrinti=f['dene'] + ' ' + f['sonuc'])
     plan = {a['baslik']: a['metin'] for a in aday['cekim']['asamalar']}
     ilk = plan['Görüntü'].split('. ', 1)[0].rstrip('.') + '.'
     format_ad = aday['cekim']['format']
@@ -1691,6 +1704,27 @@ def reels_radar_acilis(aday):
     if '?' in acilis:
         acilis = ''
     return dict(ilk=ilk, acilis=acilis, ayrinti=ayrinti or plan['Kapanış'])
+
+
+def cekim_fikirleri(reels_son, adaylar, simdi):
+    """Kanıt ve uygulanabilir çekim birlikte varsa, her deney için tek bir kart seç."""
+    indeks = {x['id']: x for x in adaylar if not x.get('secilmis')}
+    hazir = {}
+    for satir in sorted(reels_son, key=lambda x: -indeks[x[0]['id']]['potansiyel']['puan']):
+        c, og, _ = satir
+        a = indeks[c['id']]
+        if a['teyit'] or a['cekim']['teyit'] or not 0 <= simdi - c['son'] <= 72 * 3600:
+            continue
+        f = fikir_bul(a['t'])
+        if not f or f['baslik'] in hazir or reels_radar_risk(c, a, reels_radar_kanit(og, simdi)):
+            continue
+        a['fikir'] = f
+        a['cekim'].update(format=f['tur'], alternatif=False, asamalar=[
+            dict(baslik='Açılış', metin=f['acilis']),
+            dict(baslik='Görüntü', metin=f['ilk'] + ' ' + f['dene']),
+            dict(baslik='Kapanış', metin=f['sonuc'])])
+        hazir[f['baslik']] = satir
+    return list(hazir.values())
 
 
 def reels_radari(reels_son, adaylar, trend, simdi, hesap_var):
@@ -1718,12 +1752,12 @@ def reels_radari(reels_son, adaylar, trend, simdi, hesap_var):
                  else 'Basında izleniyor' if kanit['toplam'] >= 2
                  else 'Erken sinyal')
         puan = min(6, kanit['toplam']) * 2 + min(4, kanit['son6']) * 3 + (3 if eslesmeler else 0) + (24 - yas) / 6
-        aci = aday['potansiyel']['neden'][0]
+        aci = aday['fikir']['tur'] if aday.get('fikir') else aday['potansiyel']['neden'][0]
         uyum = aday['uyum']['puan'] if hesap_var else None
         kr = aday['kriter']
         cekim = (kr.get('ilk3', 0) + kr.get('gorsel', 0) + kr.get('etki', 0)) * .6 + (uyum or 0) / 10
         risk = reels_radar_risk(c, aday, kanit)
-        if not risk and cekim < 17:
+        if not risk and cekim < 17 and not aday.get('fikir'):
             continue
         havuz.append((puan + cekim, dict(id=c['id'], aci=aci, nabiz=nabiz, uyum=uyum, kanit=kanit,
                                        eslesmeler=eslesmeler, risk=risk, plan=reels_radar_acilis(aday) if not risk else None)))
@@ -1885,7 +1919,7 @@ def kumeler_kur(kumeler, simdi):
         yog = max(-100, min(900, yog))
         yog24 = int(round(100 * (h24[0] - h24[2]) / max(1, h24[2]))) if (h24[0] or h24[2]) else 0
         resmi = any('resmi' in o['nit'] for o in og)
-        alt = {a: alt_etiket(a, metin_bas if a == 'adana' else m_tum) for a in alanlar if a in ALT_RX}
+        alt = {a: alt_etiket(a, bas['t'] if a == 'tekno' else metin_bas if a == 'adana' else m_tum) for a in alanlar if a in ALT_RX}
         og_sirali = sorted(og, key=lambda o: -len(o['tok'] & bas['tok']))
         bas_i = bas.get('i') or ''
         gimg = (
@@ -1931,7 +1965,20 @@ ONE_CIKAN_DIL = ('tr', 'en')
 def one_cikanlar(sirali, n=12):
     """Sıcak/yükselen listesi (sıralı girdi): Türkçe arayüzde yalnız Türkçe ve İngilizce başlık; manşet (ilk sıra) varsa Türkçe."""
     uygun = [c for c in sirali if video_dil(c['t'], c['dil']) in ONE_CIKAN_DIL]
-    lst = uygun[:n]
+    # İlanlar kategori akışında kalır. Aynı alan ve kaynak manşetleri doldurmasın.
+    uygun = [c for c in uygun if not T.PERSONEL_ILANI.search(c['t'])]
+    alan, kaynak, lst, kalan = Counter(), Counter(), [], []
+    for c in uygun:
+        a = (c.get('alanlar') or [''])[0]
+        k = (c.get('kaynaklar') or [''])[0]
+        if (a and alan[a] >= 3) or (k and kaynak[k] >= 2):
+            kalan.append(c)
+            continue
+        alan[a] += 1
+        kaynak[k] += 1
+        lst.append(c)
+        if len(lst) == n: break
+    lst.extend(kalan[:n-len(lst)])
     if lst and lst[0]['dil'] != 'tr':
         ilk = next((c for c in uygun if c['dil'] == 'tr'), None)
         if ilk is not None: lst = [ilk] + [c for c in lst if c is not ilk][:n - 1]
@@ -2100,6 +2147,7 @@ def main():
                                uyum=dict(puan=u['puan'], siniflar=u['siniflar'], benzer=u['benzer'], neden=u['neden']),
                                acilis_turleri=acilis_turleri(c['t'], c['alanlar']),
                                og=[dict(t=o['t'], l=o['l'], p=o['p'], z=o['z'], d=o['d']) for o in c['og'][:8]]))
+    cekimler = cekim_fikirleri(reels_son, reels_json, simdi)
     secilmis = secilmis_konular(simdi)
     for x in secilmis:
         yas = max(0, (simdi - x['son']) / 86400)
@@ -2132,6 +2180,7 @@ def main():
             if c.get('_uzman'): baz += 5.0
             if c.get('dil') not in ('tr', 'en'): baz *= .55
             if a == 'tekno' and _tekno_oyun_rehber.search(c.get('t', '')): baz *= .35
+        if T.PERSONEL_ILANI.search(c['t']): baz *= .08
         return baz * math.exp(-(simdi - c['son']) / 3600 / 14)
     for a in ALANLAR:
         lst = [c for c, _, _ in cikti if a in c['alanlar']]
@@ -2265,7 +2314,7 @@ def main():
     trend = E.trendler_uret(j['feeds'], tum, simdi, temizle=lambda t: baslik_temiz(metin_temiz(t)))
     yaz('trendler.json', dict(generated=j['generated'], **trend))
     yaz('reels.json', dict(generated=j['generated'], adaylar=reels_json, elenen=dict(elenen_say),
-                           radar=reels_radari(reels_son, reels_json, trend, simdi, bool(H)),
+                           radar=reels_radari(cekimler, reels_json, trend, simdi, bool(H)),
                            kovalar=kovalar, hesap=(H.ozet() if H else None),
                            huni={k[6:]: v for k, v in reels_disi.items() if k.startswith('_huni_')},
                            reels_disi={k: v for k, v in reels_disi.items() if not k.startswith('_huni_')},
@@ -2275,12 +2324,15 @@ def main():
     yaz('guncellemeler.json', dict(generated=j['generated'], **gunc))
     tr_tr = (trend['ulkeler'].get('TR') or {}).get('trendler', [])
     ozet = dict(generated=j['generated'], uretim=datetime.now(timezone.utc).isoformat(), saglik=j.get('saglik', {}), kaynak_durum=dict(durum_say),
+                telefonlar=[tam(c) for c in alan_json.get('tekno', [])
+                            if 'telefon' in c['alt'].get('tekno', []) and c['dil'] == 'tr'
+                            and simdi - c['son'] <= 86400][:8],
                 sicak=sicak, yukselen=yuk, son=son, sayim=sayim, alanlar=[dict(k=a, ad=ALAN_AD[a]) for a in ALANLAR],
                 alt_ad=dict(ALT_AD, **dict(GUNDEM_ALT)),
                 trend_tr=[{k: v for k, v in x.items() if k not in ('hn', 'i')} | dict(hn=x['hn'][:1]) for x in tr_tr if x['aktif']][:15],
                 guncelleme_ozet=[dict(k=u['k'], ad=u['ad'], n=u['n'], n24=u['n24'], son=u['son'], ilk=u['ogeler'][0]['t']) for u in sorted(gunc['urunler'], key=lambda u: u['k'] not in E.TELEFON_URUNLERI)[:12]],
                 diller=[{k: v for k, v in x.items() if k != 'alanlar'} for x in dil_ozet],
-                reels_ilk=[dict(id=r['id'], t=r['t'], puan=r.get('okan_puan', r['puan']), profil=r['profil'], kb=r['kb']) for r in sorted((x for x in reels_json if not x.get('secilmis') and not x.get('teyit') and not (x.get('cekim') or {}).get('teyit')), key=lambda x: -x['potansiyel']['puan'])[:6]],
+                reels_ilk=[dict(id=r['id'], t=r['fikir']['baslik'], puan=r.get('okan_puan', r['puan']), profil=r['profil'], kb=r['kb']) for r in sorted((x for x in reels_json if x.get('fikir')), key=lambda x: -x['potansiyel']['puan'])[:6]],
                 toplam=dict(haber=len(ogeler), kume=len(cikti), cok_kaynakli=sum(1 for c in tum if c['kb'] >= 3)),
                 yontem=dict(
                     sicak='Sıcak konu: son 1/6/24 saatte haber yazan bağımsız kurum sayısı × 3 + o penceredeki haber sayısı × 0,7. En az 2 bağımsız kaynak şart; tek haberle konu sıcak sayılmaz. Ajans kopyaları ve aynı bültenden türeyen haberler tek kaynak sayılır.',
