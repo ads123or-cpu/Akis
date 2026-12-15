@@ -304,7 +304,7 @@ body:has(#kapakPencere[open]) { overflow:hidden }
           <label><input type="radio" name="platform" value="fb_akis"><span>Facebook Akış<small>4:5 · 1080×1350</small></span></label>
           <label><input type="radio" name="platform" value="x_yatay"><span>X / FB Yatay<small>16:9 · 1920×1080</small></span></label>
         </div>
-        <p class="ipucu" id="platformNot">Instagram Reels güvenli alanı (alt 340 px, sağ 150 px) korunur.</p>
+        <p class="ipucu" id="platformNot">Instagram Reels güvenli alanı (alt 360 px, sağ 150 px) korunur.</p>
       </section>
 
       <section class="kart">
@@ -483,7 +483,9 @@ body:has(#kapakPencere[open]) { overflow:hidden }
         <details>
           <summary>Ayarlar</summary>
           <div class="ayar">
-            <label class="onay"><input type="checkbox" id="giris" checked> Açılış hareketi (yazı ilk karede görünür, 0,6 sn'de yerine oturur)</label>
+            <label>Altyazı varken başlığın görünme süresi
+              <select id="baslikSure"><option value="2">2 saniye</option><option selected value="3">3 saniye</option><option value="5">5 saniye</option></select>
+            </label>
             <label class="onay"><input type="checkbox" id="ilerleme"> İlerleme çizgisi (Instagram üst arayüzünün hemen altında)</label>
             <label class="onay"><input type="checkbox" id="imza"> Marka logosunu ekle (kapalıyken ekranda logo yok)</label>
             <label>Kadraj
@@ -567,14 +569,14 @@ body:has(#kapakPencere[open]) { overflow:hidden }
   var v = $("v");
 
   var MARKALAR = {
-    techturco: { ad: "TechTurco", aksan: "#4D9BFF", imza: "techturco.com", logo: "svg" },
+    techturco: { ad: "TechTurco", aksan: "#3E7EC3", imza: "techturco.com", logo: "svg" },
     gundem: { ad: "Okan Güleş Gündem", aksan: "#FF4D3D", imza: "@okangules.gundem", logo: "rozet", rozet: "OG", ust: "GÜNDEM", alt: "@okangules.gundem" },
     // Adana Nabzı: sitedeki logo (kırmızı kare içinde nabız çizgisi + adana/nabzı); koyu zeminde "adana" beyaz.
     adananabzi: { ad: "Adana Nabzı", aksan: "#E5372B", imza: "adananabzi.com", logo: "nabiz", on: "adana", son: "nabzı" }
   };
 
   var PLATFORMLAR = {
-    reels:   { w: 1080, h: 1920, ust: 250, alt: 360, sag: 150, oran: "9 / 16", kisa: "9:16 Reels", ad: "Instagram Reels", sinif: "", not: "Instagram Reels güvenli alanı (alt 340 px, sağ 150 px) korunur." },
+    reels:   { w: 1080, h: 1920, ust: 250, alt: 360, sag: 150, oran: "9 / 16", kisa: "9:16 Reels", ad: "Instagram Reels", sinif: "", not: "Instagram Reels güvenli alanı (alt 360 px, sağ 150 px) korunur." },
     x_dikey: { w: 1080, h: 1350, ust: 72,  alt: 92,  sag: 64,  oran: "4 / 5",  kisa: "4:5 X",      ad: "X Akış",          sinif: "kare45", not: "X akışında kırpılmadan en geniş dikey alanı kaplar; tam genişlik editoryal yerleşim." },
     fb_akis: { w: 1080, h: 1350, ust: 72,  alt: 104, sag: 64,  oran: "4 / 5",  kisa: "4:5 FB",     ad: "Facebook Akış",   sinif: "kare45", not: "Facebook mobil akışında en yüksek görünürlüğü veren 4:5 dikey oran." },
     x_yatay: { w: 1920, h: 1080, ust: 56,  alt: 76,  sag: 64,  oran: "16 / 9", kisa: "16:9 Yatay", ad: "X / FB Yatay",    sinif: "yatay",  not: "Haber bülteni ve uzun yatay videolar için 16:9 geniş ekran formatı." }
@@ -582,20 +584,19 @@ body:has(#kapakPencere[open]) { overflow:hidden }
 
   // Tasarımlar. Güvenli alan seçilen platforma göre otomatik uyarlanır.
   var TASARIMLAR = [
-    { k: "manset", ad: "Manşet", not: "Üstte sola dayalı bloklar, video tam ekran. Altyazı açıksa manşet 3. saniyede çekilir." },
-    { k: "ikiye", ad: "İkiye bölünmüş", not: "Üstte açık renk manşet alanı, altta video. Yatay videoda kırpma olmaz." },
-    { k: "rakam", ad: "Dev rakam", not: "Cümledeki ilk rakam çok büyük yazılır. Rakam yoksa *vurguladığın* ilk kelime; o da yoksa Manşet gibi." },
-    { k: "serit", ad: "İnce şerit", not: "Altta küçük, ortalanmış satırlar. Görüntü konuşsun istediğinde." }
+    { k: "manset", ad: "Manşet", not: "Üstte sola dayalı bloklar, video tam ekran. Altyazı açıksa manşet seçtiğin sürenin sonunda çekilir." },
+    { k: "ikiye", ad: "Yatay görüntü", not: "Üstte açık renk manşet alanı, altta video. Yatay videoda kırpma olmaz." },
+    { k: "rakam", ad: "Veri odağı", not: "Başlığında büyütmek istediğin değeri birimiyle birlikte yıldız içine al. Örnek: Pil ömrü *2 gün* uzadı." },
+    { k: "serit", ad: "Görüntü odaklı", not: "Altta küçük, ortalanmış satırlar. Görüntü konuşsun istediğinde." }
   ];
 
 
-  var LOGO_SVG = "<svg width=\"510\" height=\"75\" viewBox=\"0 0 510 75\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"> <path d=\"M134.366 64.8286C133.187 67.7536 131.266 70.0455 128.603 71.7044C125.94 73.3196 122.972 74.1273 119.698 74.1273C114.939 74.1273 111.032 72.7521 107.976 70.0018C104.964 67.2515 103.458 63.0606 103.458 57.429L103.72 33.724H96.3855V30.6463L113.673 16.6983H116.685L116.423 31.0392L116.227 56.1193C116.227 59.2189 116.947 61.4453 118.388 62.7986C119.829 64.1083 121.859 64.7631 124.478 64.7631C127.185 64.7631 129.629 63.7809 131.812 61.8164L134.366 64.8286ZM111.578 33.724V27.3066H131.419V33.724H111.578Z\" fill=\"#4D9BFF\"/> <path d=\"M158.139 73.9963C153.686 73.9963 149.714 73.0141 146.221 71.0496C142.729 69.0414 139.978 66.3129 137.97 62.8641C136.006 59.3717 135.023 55.399 135.023 50.9461C135.023 46.0567 136.115 41.7784 138.298 38.1114C140.524 34.4006 143.427 31.5194 147.007 29.4676C150.587 27.3721 154.385 26.3462 158.401 26.3898C164.469 26.3898 169.162 28.267 172.48 32.0214C175.841 35.7758 177.522 40.7744 177.522 47.0171V49.44H146.287V44.0704H167.765L166.128 46.4278V43.0881C166.128 39.5957 165.364 36.889 163.836 34.9682C162.352 33.0037 160.278 32.0214 157.615 32.0214C154.952 32.0214 152.66 33.1783 150.739 35.492C148.862 37.7621 147.924 41.2109 147.924 45.8384V47.8684C147.924 52.8888 149.255 56.927 151.918 59.9828C154.625 62.9951 158.205 64.5012 162.657 64.5012C165.015 64.5012 167.176 64.0646 169.14 63.1915C171.105 62.2748 173.004 60.7468 174.837 58.6077L177.915 61.6199C175.951 65.7236 173.244 68.8231 169.795 70.9186C166.346 72.9704 162.461 73.9963 158.139 73.9963Z\" fill=\"#4D9BFF\"/> <path d=\"M205.355 73.9963C201.033 73.9963 197.104 73.0577 193.568 71.1805C190.032 69.2597 187.216 66.5967 185.121 63.1915C183.069 59.7864 182.043 55.8137 182.043 51.2735C182.043 46.8207 183.135 42.717 185.317 38.9627C187.544 35.1646 190.578 32.1305 194.42 29.8605C198.305 27.5467 202.758 26.3898 207.778 26.3898C212.362 26.3898 216.182 27.3066 219.238 29.1401C222.294 30.93 223.822 33.1346 223.822 35.754C223.822 37.3692 223.298 38.6134 222.25 39.4865C221.246 40.3596 220.024 40.7962 218.583 40.7962C216.269 40.7962 213.977 39.7485 211.707 37.653L204.373 31.1701L209.481 32.3488C207.254 31.8686 205.093 32.1742 202.998 33.2656C200.946 34.3133 199.243 36.0814 197.89 38.5698C196.58 41.0145 195.926 44.1359 195.926 47.9339C195.926 53.3472 197.235 57.4508 199.855 60.2448C202.518 63.0387 205.814 64.4357 209.743 64.4357C211.838 64.4357 213.846 63.9992 215.767 63.1261C217.732 62.2529 219.631 60.7032 221.464 58.4767L224.607 61.4235C222.599 65.6144 219.893 68.7576 216.487 70.8531C213.082 72.9486 209.372 73.9963 205.355 73.9963Z\" fill=\"#4D9BFF\"/> <path d=\"M225.527 73.2105L225.199 68.6267L231.682 66.7931C231.813 65.6581 231.944 63.3225 232.075 59.7864C232.25 56.2066 232.337 52.4522 232.337 48.5232V35.2956C232.337 32.0651 232.315 28.8127 232.272 25.5385C232.228 22.2644 232.162 19.2958 232.075 16.6328C231.988 13.9261 231.879 11.8525 231.748 10.4119L223.955 9.36413L223.759 5.04223L242.749 0L245.565 1.76805C245.39 4.60567 245.237 7.42146 245.106 10.2154C245.019 13.0094 244.932 16.3054 244.844 20.1034C244.757 23.8578 244.67 28.6381 244.582 34.4443L244.91 34.5098C249.275 29.0965 254.405 26.3898 260.298 26.3898C264.62 26.3898 268.309 28.0051 271.365 31.2356C274.421 34.4661 275.949 39.1373 275.949 45.2491V56.1193C275.949 58.5204 275.993 60.7686 276.08 62.8641C276.167 64.9159 276.298 66.2256 276.473 66.7931L282.956 68.6267L282.628 73.2105H257.286L256.959 68.6267L262.918 66.7931C263.049 65.8764 263.158 64.4357 263.245 62.4712C263.333 60.5067 263.376 58.4767 263.376 56.3813V47.0826C263.376 43.0226 262.459 40.0977 260.626 38.3078C258.836 36.5179 256.719 35.623 254.274 35.623C250.476 35.623 247.333 37.2601 244.844 40.5343V55.9884C244.844 58.695 244.888 61.0524 244.975 63.0606C245.106 65.0251 245.237 66.2693 245.368 66.7931L251.72 68.6267L251.458 73.2105H225.527Z\" fill=\"#4D9BFF\"/> <path d=\"M320.48 64.8286C319.302 67.7536 317.381 70.0455 314.718 71.7044C312.055 73.3196 309.086 74.1273 305.812 74.1273C301.054 74.1273 297.146 72.7521 294.091 70.0018C291.078 67.2515 289.572 63.0606 289.572 57.429L289.834 33.724H282.5V30.6463L299.788 16.6983H302.8L302.538 31.0392L302.341 56.1193C302.341 59.2189 303.062 61.4453 304.502 62.7986C305.943 64.1083 307.973 64.7631 310.592 64.7631C313.299 64.7631 315.744 63.7809 317.927 61.8164L320.48 64.8286ZM297.692 33.724V27.3066H317.534V33.724H297.692Z\" fill=\"#4D9BFF\"/> <path d=\"M369.465 64.1083L376.275 65.6799V69.9363L359.184 74.4547L356.564 73.0141L356.695 65.7454L356.368 65.6144C354.36 68.8449 352.177 71.0714 349.82 72.2937C347.506 73.5161 345.105 74.1273 342.616 74.1273C337.552 74.1273 333.449 72.5775 330.306 69.4779C327.206 66.3784 325.656 61.7291 325.656 55.53V46.4933C325.656 43.2627 325.482 40.1632 325.132 37.1946L317.995 35.6885V31.1701L336.134 26.5863L338.949 28.4198C338.775 30.4716 338.622 32.9382 338.491 35.8195C338.404 38.7007 338.36 41.6475 338.36 44.6597L338.295 53.9584C338.295 57.7128 339.124 60.4412 340.783 62.1438C342.485 63.8464 344.777 64.6977 347.659 64.6977C349.099 64.6977 350.605 64.3048 352.177 63.519C353.749 62.6895 355.124 61.358 356.302 59.5245V49.1781C356.302 46.6024 356.259 44.4196 356.172 42.6297C356.084 40.8398 355.953 39.0281 355.779 37.1946L348.313 35.6885V31.1701L366.583 26.5863L369.137 28.2889C369.006 30.2534 368.919 32.4361 368.875 34.8372C368.875 37.2383 368.875 40.2505 368.875 43.8739V52.1248C368.875 54.2203 368.919 56.2503 369.006 58.2148C369.094 60.1356 369.246 62.1001 369.465 64.1083Z\" fill=\"#4D9BFF\"/> <path d=\"M377.456 73.2105L377.129 68.6267L383.677 66.7931C383.721 66.3566 383.786 65.156 383.874 63.1915C384.005 61.1834 384.114 58.8478 384.201 56.1848L384.332 48.1958C384.332 46.1004 384.245 44.1795 384.07 42.4333C383.895 40.6871 383.677 38.9408 383.415 37.1946L376.67 35.6885V31.1701L394.155 26.5863L396.708 28.2889L396.25 36.8017L396.577 36.8672C398.542 32.9382 400.572 30.2752 402.667 28.8782C404.807 27.4376 406.946 26.7173 409.085 26.7173C410.918 26.7173 412.512 27.2411 413.865 28.2889C415.262 29.2929 415.961 30.8427 415.961 32.9382C415.961 35.121 415.218 36.8235 413.734 38.0459C412.293 39.2246 410.569 39.8139 408.561 39.8139C406.946 39.8139 405.483 39.5302 404.174 38.9627C402.864 38.3951 401.467 37.3474 399.983 35.8195L402.864 36.2124C400.55 37.7403 398.564 40.2068 396.905 43.612L397.036 52.1248C397.079 55.7919 397.145 58.9788 397.232 61.6854C397.32 64.3484 397.429 66.051 397.56 66.7931L406.662 68.4302L406.4 73.2105H377.456Z\" fill=\"#4D9BFF\"/> <path d=\"M441.96 73.9963C437.638 73.9963 433.709 73.0577 430.173 71.1805C426.637 69.2597 423.821 66.5967 421.726 63.1915C419.674 59.7864 418.648 55.8137 418.648 51.2735C418.648 46.8207 419.739 42.717 421.922 38.9627C424.149 35.1646 427.183 32.1305 431.024 29.8605C434.91 27.5467 439.363 26.3898 444.383 26.3898C448.967 26.3898 452.787 27.3066 455.843 29.1401C458.898 30.93 460.426 33.1346 460.426 35.754C460.426 37.3692 459.903 38.6134 458.855 39.4865C457.851 40.3596 456.628 40.7962 455.188 40.7962C452.874 40.7962 450.582 39.7485 448.312 37.653L440.978 31.1701L446.086 32.3488C443.859 31.8686 441.698 32.1742 439.603 33.2656C437.551 34.3133 435.848 36.0814 434.495 38.5698C433.185 41.0145 432.53 44.1359 432.53 47.9339C432.53 53.3472 433.84 57.4508 436.459 60.2448C439.122 63.0387 442.418 64.4357 446.347 64.4357C448.443 64.4357 450.451 63.9992 452.372 63.1261C454.336 62.2529 456.235 60.7032 458.069 58.4767L461.212 61.4235C459.204 65.6144 456.497 68.7576 453.092 70.8531C449.687 72.9486 445.976 73.9963 441.96 73.9963Z\" fill=\"#4D9BFF\"/> <path d=\"M487.277 73.9963C480.292 73.9963 474.661 71.8354 470.383 67.5134C466.104 63.1915 463.965 57.6036 463.965 50.7497C463.965 45.8602 465.057 41.6475 467.239 38.1114C469.422 34.5316 472.303 31.7813 475.883 29.8605C479.507 27.896 483.457 26.9137 487.736 26.9137C494.415 26.9137 499.785 29.0528 503.845 33.3311C507.948 37.6093 510 43.1973 510 50.0948C510 54.5914 508.996 58.6513 506.988 62.2748C504.98 65.8545 502.251 68.714 498.802 70.8531C495.397 72.9486 491.555 73.9963 487.277 73.9963ZM488.325 68.6267C491.599 68.6267 494.197 67.1642 496.118 64.2393C498.038 61.2707 498.999 57.3417 498.999 52.4522C498.999 46.3841 497.842 41.4947 495.528 37.784C493.214 34.0296 490.159 32.1524 486.36 32.1524C482.955 32.1524 480.227 33.6585 478.175 36.6707C476.123 39.6393 475.097 43.6338 475.097 48.6542C475.097 54.4604 476.342 59.2407 478.83 62.9951C481.318 66.7495 484.483 68.6267 488.325 68.6267Z\" fill=\"#4D9BFF\"/> <path d=\"M38.3099 61.8016C40.545 65.113 41.8895 68.8171 42.3435 72.9139L55.6304 71.4415C55.0071 65.816 53.1527 60.7139 50.0673 56.135C46.982 51.5561 43.0215 47.6777 38.186 44.4997C33.3504 41.3218 27.8815 39.0032 21.7793 37.544C15.6772 36.0848 9.2305 35.7314 2.43937 36.484L3.65903 47.4903C8.60475 46.9422 13.2845 47.1973 17.6984 48.2556C22.1122 49.3139 26.0922 51.0083 29.6383 53.3388C33.1843 55.6693 36.0749 58.4902 38.3099 61.8016Z\" fill=\"#4D9BFF\"/> <path d=\"M68.9174 69.969C68.1246 62.815 65.7604 56.3147 61.8247 50.4684C57.889 44.622 52.8586 39.6861 46.7336 35.6607C40.6086 31.6353 33.6508 28.6925 25.8603 26.8324C18.0697 24.9722 9.85621 24.5207 1.21967 25.4777L0 14.4715C10.482 13.3099 20.4422 13.8464 29.8808 16.081C39.3194 18.3156 47.7862 21.8958 55.2813 26.8216C62.7764 31.7474 68.8968 37.7541 73.6425 44.8415C78.3883 51.9289 81.2422 59.8139 82.2044 68.4966L68.9174 69.969Z\" fill=\"#4D9BFF\"/> </svg>";
-  // TechTurco logosu üç renkte: mavi (koyu ve beyaz zemin), beyaz ve koyu (renkli zemin).
+  var LOGO_SVG = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 312 64\" width=\"312\" height=\"64\" role=\"img\"><title>TechTurco</title><g fill=\"#3E7EC3\"><path d=\"M4 26h32v9H25v24H15V35H4zM34 3a28 28 0 0 1 28 28h-8A20 20 0 0 0 34 11zM34 16a15 15 0 0 1 15 15h-8a7 7 0 0 0-7-7z\"/></g><path fill=\"#3E7EC3\" d=\"M92.468 50.624Q87.892 50.624 85.708 48.18Q83.524 45.736 83.524 40.536V28.576H79.676L79.832 22.804000000000002H82.276Q83.992 22.752000000000002 84.85 22.154000000000003Q85.708 21.556 85.864 20.152L86.488 16.616H90.7V22.700000000000003H97.564V28.784000000000002H90.7V40.172Q90.7 42.044 91.61 42.902Q92.52 43.76 94.288 43.76Q95.224 43.76 96.16 43.525999999999996Q97.096 43.292 97.77199999999999 42.876V49.792Q96.16 50.312 94.834 50.468Q93.508 50.624 92.468 50.624ZM113.544 50.676Q110.112 50.676 107.512 49.74Q104.91199999999999 48.804 103.09199999999998 47.010000000000005Q101.27199999999999 45.216 100.33599999999998 42.668000000000006Q99.39999999999999 40.120000000000005 99.39999999999999 36.844Q99.39999999999999 33.672 100.31 30.942Q101.22 28.212 102.936 26.21Q104.652 24.208000000000002 107.25200000000001 23.090000000000003Q109.852 21.972 113.024 21.972Q116.196 21.972 118.64 23.038000000000004Q121.084 24.104000000000003 122.67 26.080000000000002Q124.256 28.056 125.036 30.994Q125.816 33.932 125.50399999999999 37.676L104.288 37.884V33.775999999999996L121.032 33.620000000000005L118.588 35.752Q118.9 32.996 118.224 31.228Q117.548 29.46 116.196 28.628Q114.844 27.796 113.076 27.796Q111.1 27.796 109.644 28.836Q108.188 29.876 107.382 31.852000000000004Q106.576 33.828 106.576 36.688Q106.576 41.056 108.47399999999999 43.135999999999996Q110.372 45.216 113.544 45.216Q115.0 45.216 115.988 44.826Q116.976 44.436 117.652 43.812Q118.328 43.188 118.69200000000001 42.382000000000005Q119.056 41.576 119.264 40.744L125.764 42.044Q125.452 43.916 124.568 45.528Q123.684 47.14 122.202 48.284Q120.72 49.428 118.588 50.052Q116.45599999999999 50.676 113.544 50.676ZM141.65200000000002 50.676Q138.116 50.676 135.49 49.662000000000006Q132.864 48.648 131.122 46.75Q129.38 44.852000000000004 128.47 42.278000000000006Q127.56 39.704 127.56 36.688Q127.56 33.464 128.47 30.786Q129.38 28.108 131.148 26.132Q132.916 24.156000000000002 135.49 23.064Q138.06400000000002 21.972 141.392 21.972Q144.876 21.972 147.346 23.142000000000003Q149.816 24.312 151.324 26.314Q152.832 28.316000000000003 153.24800000000002 30.968L146.332 33.048Q146.28 31.332 145.578 30.162Q144.876 28.992 143.70600000000002 28.394Q142.536 27.796 141.132 27.796Q139.624 27.796 138.53199999999998 28.394Q137.44 28.992 136.686 30.084000000000003Q135.93200000000002 31.176000000000002 135.51600000000002 32.762Q135.10000000000002 34.348 135.10000000000002 36.376000000000005Q135.10000000000002 39.184 135.854 41.134Q136.608 43.084 138.09 44.098Q139.572 45.112 141.808 45.112Q143.836 45.112 145.058 44.28Q146.28 43.448 146.852 42.147999999999996Q147.424 40.848 147.52800000000002 39.444L154.132 40.796Q153.924 42.824 153.092 44.644Q152.26000000000002 46.464 150.726 47.816Q149.192 49.168 146.95600000000002 49.922Q144.72 50.676 141.65200000000002 50.676ZM156.436 50.0V33.256V12.924H163.976V21.296000000000003Q163.976 22.336000000000002 163.898 23.558Q163.82 24.78 163.612 26.054000000000002Q163.404 27.328 163.22199999999998 28.602Q163.04 29.876 162.832 31.072H163.87199999999999Q164.6 28.212 165.718 26.184Q166.83599999999998 24.156000000000002 168.63 23.064Q170.424 21.972 173.18 21.972Q177.912 21.972 180.252 25.3Q182.59199999999998 28.628 182.59199999999998 35.44V50.0H175.052V36.532Q175.052 32.268 173.82999999999998 30.240000000000002Q172.608 28.212 170.112 28.212Q168.136 28.212 166.75799999999998 29.486Q165.38 30.76 164.704 32.918Q164.028 35.076 163.924 37.884V50.0ZM197.16799999999998 50.624Q192.59199999999998 50.624 190.408 48.18Q188.224 45.736 188.224 40.536V28.576H184.37599999999998L184.53199999999998 22.804000000000002H186.976Q188.69199999999998 22.752000000000002 189.54999999999998 22.154000000000003Q190.408 21.556 190.564 20.152L191.188 16.616H195.39999999999998V22.700000000000003H202.26399999999998V28.784000000000002H195.39999999999998V40.172Q195.39999999999998 42.044 196.31 42.902Q197.22 43.76 198.988 43.76Q199.92399999999998 43.76 200.85999999999999 43.525999999999996Q201.796 43.292 202.47199999999998 42.876V49.792Q200.85999999999999 50.312 199.534 50.468Q198.208 50.624 197.16799999999998 50.624ZM214.66600000000003 50.676Q209.93400000000003 50.676 207.54200000000003 47.426Q205.15000000000003 44.176 205.15000000000003 37.572V22.700000000000003H212.69000000000003V36.792Q212.69000000000003 40.692 213.86 42.59Q215.03000000000003 44.488 217.42200000000003 44.488Q218.82600000000002 44.488 219.94400000000002 43.786Q221.062 43.084 221.81600000000003 41.732Q222.57000000000002 40.38 222.98600000000002 38.612Q223.40200000000002 36.844 223.454 34.66V22.700000000000003H230.89000000000001V38.664V50.0H224.806L224.858 41.16H223.92200000000003Q223.19400000000002 44.54 222.05 46.646Q220.906 48.752 219.086 49.714Q217.26600000000002 50.676 214.66600000000003 50.676ZM235.63600000000002 50.0V36.688V22.700000000000003H241.876L241.824 32.268H242.812Q243.17600000000002 28.68 244.19 26.444000000000003Q245.204 24.208000000000002 246.972 23.142000000000003Q248.74 22.076 251.34 22.076Q251.86 22.076 252.45800000000003 22.128Q253.056 22.18 253.836 22.336000000000002L253.472 30.292Q252.692 29.98 251.75600000000003 29.823999999999998Q250.82000000000002 29.668 250.04000000000002 29.668Q248.06400000000002 29.668 246.608 30.604Q245.15200000000002 31.54 244.32 33.334Q243.488 35.128 243.17600000000002 37.676V50.0ZM268.782 50.676Q265.246 50.676 262.62 49.662000000000006Q259.994 48.648 258.252 46.75Q256.51 44.852000000000004 255.6 42.278000000000006Q254.69 39.704 254.69 36.688Q254.69 33.464 255.6 30.786Q256.51 28.108 258.278 26.132Q260.046 24.156000000000002 262.62 23.064Q265.194 21.972 268.522 21.972Q272.00600000000003 21.972 274.476 23.142000000000003Q276.946 24.312 278.454 26.314Q279.962 28.316000000000003 280.378 30.968L273.462 33.048Q273.41 31.332 272.708 30.162Q272.00600000000003 28.992 270.836 28.394Q269.666 27.796 268.262 27.796Q266.754 27.796 265.66200000000003 28.394Q264.57 28.992 263.81600000000003 30.084000000000003Q263.062 31.176000000000002 262.646 32.762Q262.23 34.348 262.23 36.376000000000005Q262.23 39.184 262.98400000000004 41.134Q263.738 43.084 265.22 44.098Q266.702 45.112 268.938 45.112Q270.966 45.112 272.188 44.28Q273.41 43.448 273.98199999999997 42.147999999999996Q274.554 40.848 274.658 39.444L281.262 40.796Q281.054 42.824 280.222 44.644Q279.39 46.464 277.856 47.816Q276.322 49.168 274.086 49.922Q271.85 50.676 268.782 50.676ZM296.004 50.676Q291.94800000000004 50.676 288.802 49.064Q285.656 47.452 283.88800000000003 44.254Q282.12 41.056 282.12 36.272Q282.12 31.436 283.914 28.264000000000003Q285.708 25.092000000000002 288.85400000000004 23.532000000000004Q292.0 21.972 296.004 21.972Q300.06 21.972 303.18 23.584000000000003Q306.3 25.196 308.068 28.368000000000002Q309.836 31.54 309.836 36.376000000000005Q309.836 41.264 308.04200000000003 44.436Q306.248 47.608 303.076 49.141999999999996Q299.904 50.676 296.004 50.676ZM296.212 45.164Q298.24 45.164 299.592 44.228Q300.944 43.292 301.646 41.394000000000005Q302.348 39.496 302.348 36.792Q302.348 33.932 301.59400000000005 31.93Q300.84000000000003 29.928 299.41 28.836Q297.98 27.744 295.796 27.744Q293.82 27.744 292.442 28.706Q291.064 29.668 290.362 31.566Q289.66 33.464 289.66 36.168Q289.66 40.588 291.40200000000004 42.876000000000005Q293.144 45.164 296.212 45.164Z\"/></svg>\n";
   var LOGOLAR = {}, logoSay = 0;
-  [["mavi", "#4D9BFF"], ["beyaz", "#FFFFFF"], ["koyu", "#0B1220"]].forEach(function (r) {
+  [["mavi", "#3E7EC3"], ["beyaz", "#FFFFFF"], ["koyu", "#0B1220"]].forEach(function (r) {
     var img = new Image();
     img.onload = function () { LOGOLAR[r[0]] = img; logoSay++; kirli = true; ciz(); kucukleriCiz(); };
-    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(LOGO_SVG.split("#4D9BFF").join(r[1]));
+    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(LOGO_SVG.split("#3E7EC3").join(r[1]));
   });
 
   var S = { marka: "techturco", platform: "reels", tasarim: "manset", dosya: null, url: null, ad: "", kaydediyor: false, sonuc: null, pencere: null, onizT: -1, oynuyor: false };
@@ -697,9 +698,9 @@ body:has(#kapakPencere[open]) { overflow:hidden }
   function logoCiz(m, x, ust, boy, zemin) {
     var s = boy / 70;
     if (m.logo === "svg") {
-      var img = LOGOLAR[zemin === "aksan" ? (parlaklik(m.aksan) > 0.25 ? "koyu" : "beyaz") : "mavi"];
-      if (img) { c.drawImage(img, x, ust, boy * 510 / 75, boy); }
-      return boy * 510 / 75;
+      var img = LOGOLAR[zemin === "aksan" ? (parlaklik(m.aksan) > 0.25 ? "koyu" : "beyaz") : (zemin === "koyu" ? "beyaz" : "mavi")];
+      if (img) { c.drawImage(img, x, ust, boy * 312 / 64, boy); }
+      return boy * 312 / 64;
     }
     var ink = zemin === "acik" ? "#0B1220" : "#FFFFFF", kutu = m.aksan, isaret = "#FFFFFF";
     if (zemin === "aksan") { kutu = parlaklik(m.aksan) > 0.25 ? "#0B1220" : "#FFFFFF"; isaret = m.aksan; ink = kutu; }
@@ -882,9 +883,8 @@ body:has(#kapakPencere[open]) { overflow:hidden }
     },
     rakam: function (g) {
       var yatay = W > H, x = 64, maksW = W - x - Math.max(sagPay(), 64);
-      var kel = kelimeler(g.yazi), dev = null, sade = function (k) { return k.t.replace(/[.,!?:;…]+$/, "").replace(/['’].*$/, ""); };
-      kel.forEach(function (k) { if (!dev && /\d/.test(k.t) && !/^[A-Za-zÇĞİÖŞÜçğıöşü]/.test(k.t)) { dev = sade(k); } });
-      kel.forEach(function (k) { if (!dev && k.v) { dev = sade(k); } });
+      var vurgu = /\*([^*]+)\*/.exec(g.yazi);
+      var dev = vurgu && vurgu[1].trim();
       if (!dev) { return CIZIM.manset(g); }
       var altSinir = H - altPay(g) - 40;
       var y = yaziYerlesim(g.yazi.replace(/\*/g, ""), { maksW: maksW - 60, pxMax: yatay ? 54 : 66, pxMin: 42, maxSatir: yatay ? 3 : 4, fontFn: function (px) { return font(px, 800); }, bosluk: 0.9 });
@@ -1042,8 +1042,7 @@ body:has(#kapakPencere[open]) { overflow:hidden }
     if (KT.rakam) {
       if (statik) { ktCiz(KT.rakam, 1, 0, 1); }
       else if (t >= 0 && t < 2.4) {
-        x = Math.min(1, t / 0.45); e = 1 - Math.pow(1 - x, 3); // açılış hareketiyle aynı yumuşatma
-        ktCiz(KT.rakam, e * (t > 2.1 ? Math.max(0, (2.4 - t) / 0.3) : 1), 0, 0.85 + 0.15 * e);
+        ktCiz(KT.rakam, t > 2.1 ? Math.max(0, (2.4 - t) / 0.3) : 1, 0, 1);
       }
     }
     if (KT.soru && sure >= 4 && !KAPAK) {
@@ -1064,14 +1063,13 @@ body:has(#kapakPencere[open]) { overflow:hidden }
     var t = typeof tZorla === "number" ? tZorla : (S.onizT >= 0 ? S.onizT : (S.url ? v.currentTime - KES.bas : 99));
     if ($("yaAc").checked && S.url && v.duration) { YAKIN = 1 + 0.07 * Math.max(0, Math.min(1, t / kesUzunluk())); } // yalnız video çizimine
     try { arkaPlan(); } finally { YAKIN = 1; }
-    var e = 1, gorun = 1, ustte = S.tasarim !== "ikiye";
-    if (!KAPAK && $("giris").checked && t < 0.6) { e = Math.max(0, t / 0.6); e = 0.4 + 0.6 * (1 - Math.pow(1 - e, 3)); }
-    if (ustte && !KAPAK && S.url && ayAktif() && t > 3) { gorun = Math.max(0, 1 - (t - 3) / 0.25); } // konuşma altyazıdayken ekran yazıyla dolmasın
+    var baslikSure = Number($("baslikSure").value), gorun = 1, ustte = S.tasarim !== "ikiye";
+    if (ustte && !KAPAK && S.url && ayAktif() && t > baslikSure) { gorun = Math.max(0, 1 - (t - baslikSure) / 0.25); } // konuşma altyazıdayken ekran yazıyla dolmasın
     var sureS = S.url && v.duration ? kesUzunluk() : 0;
     if (ustte && !KAPAK && sureS >= 4 && $("soAc").checked && ktDeger("soMetin") && t >= sureS - 2.2) { gorun = Math.min(gorun, Math.max(0, 1 - (t - (sureS - 2.2)) / 0.2)); }
     if (gorun > 0) {
-      c.save(); c.globalAlpha = e * gorun;
-      c.drawImage(katman, S.tasarim === "ikiye" ? 0 : -(1 - e) * 60, 0); c.restore();
+      c.save(); c.globalAlpha = gorun;
+      c.drawImage(katman, 0, 0); c.restore();
     }
     katmanlarCiz(t, !S.url && S.onizT < 0 && typeof tZorla !== "number");
     if (!KAPAK && ayAktif()) { ayCiz(S.url ? t + KES.bas : Infinity); }
@@ -1097,16 +1095,16 @@ body:has(#kapakPencere[open]) { overflow:hidden }
     c.setLineDash([12, 8]);
     if (S.platform === "reels") {
       // Instagram Reels üst, alt ve sağ arayüz bölgeleri
-      c.fillRect(0, 0, W, 240);
-      c.fillRect(0, H - 340, W, 340);
-      c.fillRect(W - 150, H - 940, 150, 600);
-      c.strokeRect(64, 240, W - 64 - 150, H - 240 - 340);
+      c.fillRect(0, 0, W, p.ust);
+      c.fillRect(0, H - p.alt, W, p.alt);
+      c.fillRect(W - p.sag, p.ust, p.sag, H - p.ust - p.alt);
+      c.strokeRect(64, p.ust, W - 64 - p.sag, H - p.ust - p.alt);
     } else {
       c.strokeRect(56, p.ust, W - 56 - p.sag, H - p.ust - p.alt);
     }
     c.setLineDash([]);
     c.font = font(24, 700); c.fillStyle = "#FF8D82"; c.textAlign = "center";
-    c.fillText(p.ad.toUpperCase() + " GÜVENLİ ALAN (VİDEOYA YAZILMAZ)", W / 2, S.platform === "reels" ? 210 : p.ust - 14);
+    c.fillText(p.ad.toUpperCase() + " GÜVENLİ ALAN (VİDEOYA YAZILMAZ)", W / 2, p.ust - 14);
     c.restore();
   }
 
@@ -1146,7 +1144,7 @@ body:has(#kapakPencere[open]) { overflow:hidden }
     gen.push(w);
     var lh = px * 1.3, boy = satirlar.length * lh, konum = $("ayKonum").value;
     // altta duran manşet ekrandayken (ilk 3 sn) altyazı üste çıkar
-    var altManset = (S.tasarim === "rakam" || S.tasarim === "serit") && (tAbs === Infinity || tAbs - KES.bas < 3.25);
+    var altManset = (S.tasarim === "rakam" || S.tasarim === "serit") && (tAbs === Infinity || tAbs - KES.bas < Number($("baslikSure").value) + 0.25);
     if (altManset) { konum = "ust"; }
     var merkez = konum === "ust" ? Math.max(420, S.bos && S.tasarim === "manset" ? S.bos.ust + boy / 2 : 420) : (konum === "orta" ? H * 0.5 : H * (W > H ? 0.82 : 0.68));
     var cx = (W - sp + 64) / 2, enGen = Math.max.apply(null, gen), pad = px * 0.34;
@@ -1230,7 +1228,7 @@ body:has(#kapakPencere[open]) { overflow:hidden }
     return Object.hasOwn(MARKALAR,k) ? k : "";
   }
   function markaSec(k) {
-    S.marka = markaAnahtari(k) || "techturco"; aksanUygula(); depoYaz("rs-marka", S.marka);
+    S.marka = markaAnahtari(k) || "techturco"; $("imza").checked = depo("rs-imza-" + S.marka, S.marka === "techturco" ? "1" : "0") === "1"; aksanUygula(); depoYaz("rs-marka", S.marka);
     kirli = true; ciz(); kucukleriCiz();
   }
   Array.prototype.forEach.call(document.querySelectorAll("input[name=marka]"), function (r) {
@@ -1427,12 +1425,13 @@ body:has(#kapakPencere[open]) { overflow:hidden }
       if (f && f.type.indexOf("video") === 0) { videoYukleDosya(f); }
     });
   });
-  ["yazi", "kadraj", "ust", "alt", "imza", "kicker", "giris", "ilerleme"].forEach(function (id) {
+  ["yazi", "kadraj", "ust", "alt", "imza", "kicker", "baslikSure", "ilerleme"].forEach(function (id) {
     var f = function () {
       if (id !== "ust" && id !== "kadraj") { kirli = true; }
       if (id === "ust") { $("ustO").textContent = $(id).value; }
       if (id === "alt") { $("altO").textContent = $(id).value; }
       if (id === "yazi") { depoYaz("rs-yazi", $(id).value); }
+      if (id === "imza") { depoYaz("rs-imza-" + S.marka, $(id).checked ? "1" : "0"); }
       if (id === "kicker") { depoYaz("rs-kicker", $(id).value); }
       ciz();
       if (id === "yazi" || id === "kicker" || id === "imza" || id === "alt") { kucukleriCiz(); }
@@ -1965,10 +1964,7 @@ body:has(#kapakPencere[open]) { overflow:hidden }
   function openGroup(name,move){
     cards.forEach((card,i)=>card.classList.toggle("kapali",i!==0 && groups[i]!==name));
     for(const btn of $("bolum").children)btn.setAttribute("aria-pressed",String(btn.textContent===name));
-    if(move){
-      (innerWidth<740?sahne:panel).scrollIntoView({block:"start"});
-      if(name==="Şablon")kucukleriCiz();
-    }
+    if(move && name==="Şablon") kucukleriCiz();
   }
   ["Başlık","Şablon","Medya","Efekt","Biçim"].forEach(name=>{
     const btn=document.createElement("button");btn.textContent=name;
@@ -1979,7 +1975,7 @@ body:has(#kapakPencere[open]) { overflow:hidden }
     const big=sahne.classList.toggle("genis");this.setAttribute("aria-pressed",String(big));
     this.textContent=big?"Küçült":"Büyüt";sahne.scrollIntoView();
   };
-  $("tasarimlar").addEventListener("change",()=>{if(innerWidth<740)sahne.scrollIntoView()});
+
   $("palet").value=depo("rs-studio-renk","");
   $("palet").onchange=()=>{depoYaz("rs-studio-renk",$("palet").value);kirli=true;ciz();kucukleriCiz()};
   const title=$("yazi");
@@ -2048,7 +2044,7 @@ body:has(#kapakPencere[open]) { overflow:hidden }
       if (t && Object.hasOwn(CIZIM,t)) { kayitliTasarim = t; Array.prototype.forEach.call(document.querySelectorAll("input[name=tasarim]"), function (r) { r.checked = r.value === t; }); }
     } catch (e) {}
   })();
-  aksanUygula();
+  markaSec(S.marka);
   platformSec(S.platform);
   tasarimSec(kayitliTasarim);
   kucukleriCiz();
