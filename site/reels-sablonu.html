@@ -699,6 +699,13 @@ body:has(#kapakPencere[open]) { overflow:hidden }
     var s = boy / 70;
     if (m.logo === "svg") {
       var img = LOGOLAR[zemin === "aksan" ? (parlaklik(m.aksan) > 0.25 ? "koyu" : "beyaz") : (zemin === "koyu" ? "beyaz" : "mavi")];
+      if (img && zemin === "koyu") {
+        // Fotoğrafın aydınlığı değişse bile imza aynı ayırma alanında okunur.
+        var pay = 5, boyut = boy - 2 * pay, en = boyut * 312 / 64;
+        c.save(); c.fillStyle = "#10243D"; yuvarla(x, ust, en + 4 * pay, boy, 7); c.fill(); c.restore();
+        c.drawImage(img, x + 2 * pay, ust + pay, en, boyut);
+        return en + 4 * pay;
+      }
       if (img) { c.drawImage(img, x, ust, boy * 312 / 64, boy); }
       return boy * 312 / 64;
     }
