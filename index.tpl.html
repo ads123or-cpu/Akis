@@ -1272,6 +1272,8 @@ body.g-akis{--t-fs:17px;--t-lh:1.44;--o-fs:15px}
 .czl a{display:grid;gap:1px;min-height:44px;align-content:center;color:inherit;font-size:14px;line-height:1.35;overflow-wrap:anywhere}
 .czl-ara{font-size:13px;color:var(--ik2)}
 @media(min-width:900px){#ana .gv .sat:not(.ozet-acik) .sat-t a,#ana .dk-t a{-webkit-line-clamp:4}}
+#ana .vsuz:not(.acik){display:none}
+#ana .vsuz.acik{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:10px 0 14px}
 .gsur-h{font-size:19px;margin:22px 0 10px}
 .gsurler{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px;align-items:start}
 .gsur{padding:14px 16px;border:1px solid var(--cz);border-radius:16px;background:var(--yuz);overflow-wrap:anywhere;min-width:0}
@@ -2127,6 +2129,9 @@ function sagRay(tek){
   return h;
 }
 function suzgecDugme(n){return'<button type="button" class="tg suz-b" data-act="suzAc" aria-label="Süzgeçler" aria-expanded="'+!!S.suzAcik+'" aria-controls="suzEk">'+ik('suz')+'Süzgeçler'+(n?' <b>'+n+'</b>':'')+'</button>'}
+/* Teknoloji sırası: başka alandan gelen ve marka/cihaz konusu taşımayan kümeler alta iner (silinmez). */
+function teknoDisi(c){var al=c.alanlar||c.a||[],alt=(c.alt||{}).tekno||[];
+  return al.some(function(x){return['gundem','siyaset','ekonomi','eglence','spor'].indexOf(x)>=0})&&!alt.some(function(k){return k!=='uygulama'&&k!=='yazilim'})}
 function sayfaAkis(){
   var a=S.alan,ks=S.akisKaynak,j=D.alan[a],tekno=a==='tekno';
   var h='<div class="sayfa haber-alani'+(tekno?' teknoloji-akisi':'')+'" style="--alan-rengi:var(--a-'+a+')">';
@@ -2180,7 +2185,7 @@ function sayfaAkis(){
   var dS=onbellek('dils-'+a,[S.zaman,S.cok,S.okunmamis,okN,S.alt,ks,j.kumeler.length].join(','),function(){var x={'':0,yab:0};temel.forEach(function(c){x['']++;var dd=c.diller&&c.diller.length?c.diller:[c.dil];if(dd.indexOf('tr')<0)x.yab++;if(c.dil)x[c.dil]=(x[c.dil]||0)+1});return x});
   var l=onbellek('akis-'+a,[S.zaman,S.cok,S.okunmamis,okN,S.alt,S.tr,S.sira,ks,j.kumeler.length].join(','),function(){var r=temel.filter(function(c){if(!S.tr)return true;var dd=c.diller&&c.diller.length?c.diller:[c.dil];return S.tr==='yab'?dd.indexOf('tr')<0:c.dil===S.tr});if(S.sira==='onem'&&!S.tr){
       // İlk sayfada Türkçe ve doğrudan haberleri öne al, diğer dilleri koru.
-      var sira=new Map(r.map(function(c,i){return [c,i+(c.dil==='tr'?0:8)+(/week (?:in review|\d+ in review)|weekly roundup|haftanın özeti|bu hafta neler/i.test(c.t)?40:0)]}));
+      var sira=new Map(r.map(function(c,i){return [c,i+(c.dil==='tr'?0:8)+(tekno&&!S.alt&&teknoDisi(c)?60:0)+(/week (?:in review|\d+ in review)|weekly roundup|haftanın özeti|bu hafta neler/i.test(c.t)?40:0)]}));
       r.sort(function(x,y){return sira.get(x)-sira.get(y)});
     }
     if(S.sira==='yeni')r.sort(function(x,y){return y.son-x.son});if(S.sira==='kaynak')r.sort(function(x,y){return kaynakSay(y)-kaynakSay(x)||y.son-x.son});return r});
@@ -2584,9 +2589,9 @@ function sayfaVideo(){
     return uygun&&!gizli[v.id]&&videoPlatformUyar(v)&&
       (!S.vdil||(S.vdil==='tr'?v.dil==='tr':v.dil!=='tr'))&&(!S.vgun||(v.konu&&v.konu.kb>=3));
   });
-  var kn={};aday.forEach(function(v){if(!kn[v.sid])kn[v.sid]=[v.kanal,0];kn[v.sid][1]++});
+  var kn={};aday.forEach(function(v){if(!kn[v.kanal])kn[v.kanal]=[v.kanal,0];kn[v.kanal][1]++});
   if(S.vkanal&&!kn[S.vkanal])S.vkanal='';
-  var l=aday.filter(function(v){return !S.vkanal||v.sid===S.vkanal});
+  var l=aday.filter(function(v){return !S.vkanal||v.kanal===S.vkanal});
   var h='<div class="sayfa genis"><div class="bas"><div><h1>Videolar</h1><p>YouTube’da son 72 saat'+(j.bluesky?' · Bluesky’da son '+j.bluesky.gun+' gün':'')+'.</p></div></div>';
   var saglik=[],sg=j.saglik||{},bs=j.bluesky;
   if(sg.toplam)saglik.push('YouTube · Son 3 saatte '+sg.guncel+'/'+sg.toplam+' kanal');
@@ -2598,11 +2603,12 @@ function sayfaVideo(){
       return '<button type="button" class="cip'+(secili?' on':'')+'" data-act="'+act+'" data-v="'+x[0]+'" aria-pressed="'+secili+'">'+x[1]+'</button>';
     }).join('')+'</div>';
   }
-  h+=filtre('İçerik alanı','vtur',S.vtur,VTUR);
+  var vsuzN=Number(S.vplatform!=='klip')+Number(!!S.vdil)+Number(!!S.vgun)+Number(!!S.vkanal);
+  h+='<div class="gunc-ust">'+filtre('İçerik alanı','vtur',S.vtur,VTUR)+suzgecDugme(vsuzN)+'</div><div class="suz-ek vsuz'+(S.suzAcik?' acik':'')+'" id="suzEk">';
   h+=filtre('Platform ve biçim','vplatform',S.vplatform,[['','Tüm platformlar'],['klip','Shorts ve Bluesky'],['shorts','Yalnız Shorts'],['uzun','Shorts’u gizle'],['youtube','YouTube'],['bluesky','Bluesky']]);
   h+=filtre('Dil','vdil',S.vdil,[['','Tüm diller'],['tr','Türkçe'],['yabanci','Yabancı']]);
   h+='<div class="arac"><button type="button" class="cip'+(S.vgun?' on':'')+'" data-act="vgun" aria-pressed="'+!!S.vgun+'" title="Konusu en az 3 bağımsız kaynakta yazılan videolar">Gündemdeki konular</button>'+
-   '<select class="sec" data-act="vkanal" aria-label="Yayıncı"><option value="">Tüm yayıncılar</option>'+Object.keys(kn).sort(function(a,b){return kn[a][0].localeCompare(kn[b][0],'tr')}).map(function(k){return'<option value="'+esc(k)+'"'+(S.vkanal===k?' selected':'')+'>'+esc(kn[k][0])+' ('+kn[k][1]+')</option>'}).join('')+'</select></div>';
+   '<select class="sec" data-act="vkanal" aria-label="Yayıncı"><option value="">Tüm yayıncılar</option>'+Object.keys(kn).sort(function(a,b){return kn[a][0].localeCompare(kn[b][0],'tr')}).map(function(k){return'<option value="'+esc(k)+'"'+(S.vkanal===k?' selected':'')+'>'+esc(kn[k][0])+' ('+kn[k][1]+')</option>'}).join('')+'</select></div></div>';
   h+=l.length?'<div class="vliste">'+l.slice(0,S.vadet).map(videoKart).join('')+'</div>':'<div class="bosluk">Bu süzgeçte video yok.'+(S.vtur||S.vdil||S.vgun||S.vplatform||S.vkanal?'<div class="bosluk-eylem"><button type="button" class="dg" data-act="videoSifirla">Süzgeçleri sıfırla</button></div>':'')+'</div>';
   h+=dahaD(l.length-S.vadet,'vdaha');
   return h+'<p class="bilgi" style="margin-top:16px">Kartlar gönderiyi kendi platformunda açar.</p></div>';
