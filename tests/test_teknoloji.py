@@ -43,6 +43,15 @@ class Teknoloji(unittest.TestCase):
         c = A.kumeler_kur([dict(ogeler=[o], son=o['z'])], Z0)[0][0]
         self.assertEqual(c['alt']['tekno'], ['bilgisayar', 'oyun'])
 
+    def test_baslikta_teknoloji_yoksa_alan_disi(self):
+        og = [oge(t) for t in ('TCMB zorunlu karşılık uygulamalarını 2028\'e uzattı',
+                               'Merkez Bankası kredi büyümesi uygulamasını uzattı',
+                               'TCMB KMH uygulamasında süre uzadı')]
+        self.assertTrue(A.teknoloji_tanigi_zayif(og))
+        self.assertFalse(A.teknoloji_tanigi_zayif([oge(t) for t in ('Banka mobil uygulaması çöktü', 'Mobil uygulama erişime kapandı', 'Kesinti sürüyor')]))
+        self.assertFalse(A.teknoloji_tanigi_zayif([oge(t) for t in ('Samsung fabrikasına yatırım', 'Yeni çip fabrikası kuruluyor', 'Yatırım kararı')]))
+        self.assertFalse(A.teknoloji_tanigi_zayif(og[:2]))
+
     def test_ilan_ve_yanlis_eslesme(self):
         self.assertNotIn('tekno', ab('Siber Güvenlik Başkanlığı 255 sözleşmeli personel alacak', {'tekno': 2}))
         self.assertNotIn('oyun', A.alt_etiket('tekno', 'WhatsApp üzerinden dolandırıcıların yeni oyunu'))

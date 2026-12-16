@@ -712,6 +712,19 @@ TEKNO_URUN = re.compile(
     r"pixel\s?\d|chatgpt|claude|\bgemini\b|grok|openai|anthropic|whatsapp|instagram|tiktok|youtube|spotify|"
     r"nvidia|intel|amd|qualcomm|snapdragon|işlemci|ekran kartı|çip|akıllı telefon|smartphone|"
     r"li-ion|firmware|yazılım güncellemesi|security patch|güvenlik yaması|konsol güncellemesi|system update)\b", re.I)
+UYGULAMA_SOZU = re.compile(r"\buygulama\w*", re.I)
+MOBIL_UYGULAMA = re.compile(r"mobil uygulama|uygulama mağaza|app store|play store", re.I)
+
+def teknoloji_tanigi_zayif(og):
+    """Başlıkların dörtte birinden azında teknoloji sözü var mı? Tek başına 'uygulama' sayılmaz (vergi uygulaması)."""
+    basliklar = [o['t'] for o in og[:12]]
+    if len(basliklar) < 3: return False
+    n = 0
+    for t in basliklar:
+        yalin = UYGULAMA_SOZU.sub(' ', t)
+        if MOBIL_UYGULAMA.search(t) or TEKNO_URUN.search(t) or TEKNO_COK.search(yalin) or KURAL['tekno_guclu'].search(yalin): n += 1
+    return n < .25 * len(basliklar)
+
 TELEFON_GORUSMESI = re.compile(r"telefon(?:da|la)? (?:görüş|konuş)|phone (?:call|conversation)|(?:call|spoke) on the phone", re.I)
 YAPIM_HABERI = re.compile(r"senaryo|script\b|cast\b|filmin|filmi\b|movie\b|yönetmen|director\b|gişe|box office", re.I)
 YAPIM_ARACI = re.compile(r"\b(?:wrote|writing|write)\b.{0,55}\bscript\b.{0,45}\busing (?:ai|artificial intelligence)\b|\bsenaryo\w*\b.{0,45}yapay zek.{0,35}\byaz", re.I)
@@ -799,6 +812,9 @@ def alan_bul(og, bas_metin, say_cal, baslik=None):
             a.discard('tekno')
         if 'siber' in a and SIBER_OLAY.search(baslik):
             a.discard('tekno')
+    # Başka masanın kümesi, başlıklarında teknoloji sözü neredeyse yokken özet ya da 'uygulama' sözcüğüyle Teknoloji'ye girmesin.
+    if 'tekno' in a and 'yz' not in a and a & {'gundem', 'siyaset', 'ekonomi', 'eglence', 'spor'} and teknoloji_tanigi_zayif(og):
+        a.discard('tekno')
     if 'tekno' in a and T.PERSONEL_ILANI.search(baslik):
         a.discard('tekno')
         if not a: a.add('gundem')
