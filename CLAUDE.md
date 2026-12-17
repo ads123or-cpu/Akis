@@ -47,7 +47,7 @@ Okan'ın haber merkezi: ~770 RSS kaynağı, çok dilli kümeleme, 12 çalışma 
 ## Zaman penceresi, kaynaklar ve okuma seçenekleri (06.12.2026)
 - **Eski haberler:** `kume-<alan>.json` yalnız en önemli ~360 kümeyi tutar (ağırlık sıralaması 14 saat sönümlü); eskiler `eski-<alan>-<a|b|c>.json` yaş bantlarına yazılır (a 0-24 sa, b 24-72 sa, c 72-168 sa; bant başına küme ve 1000 KB sınırı, `ESKI_BANT`/`ESKI_BAYT` `akis2.py`). `kume-<alan>.json` içinde `eski` sayımı vardır; arayüz bantları tembel yükler (`eskiYukle`, 3 gün / 7 gün seçenekleri). Bugün sayfasında 1 sa / 6 sa / 24 sa / 3 gün (`sicak72`). Pencere 168 saattir (`SAAT`).
 - **Kaynaklar:** 06.12.2026'da 167 kaynak eklendi, 8 ölü kaynak `aktif:false` + `pasif_neden` oldu (yeni kayıtlarda `dogrulama` zorunlu, bkz. `tests/test_kaynaklar.py`). Yerelden erişilen kaynak Actions IP'sinden 403 verebilir: ilk turdan sonra canlı `data/kaynaklar.json`'a bak.
-- **Okuma seçenekleri (Ayarlar > Okuma):** görünüm Akış / **Yoğun** (`basliklar`) / Izgara (`kartlar`) / **Sakin** (`okuma`), yazı boyu (`yazi`), satır aralığı (`satirAra`), okuma genişliği (`genislik`), yazı tipi (`yaziTipi`), özet (`ozet`), görsel boyu, hareketi azalt (`hareket`), rozetleri sadeleştir (`rozetSade`), zamana göre gruplama (`grupla`), okunanları soluklaştırma (`okSoluk`). Hepsi `akis2-ayar` içinde; yeni alan adlarında `okx` geçmez. `.liste` `overflow:hidden` olduğundan grup başlığı (`.zgrup`) sticky yapılmaz.
+- **Okuma seçenekleri (Ayarlar > Okuma):** görünüm (12.2026'da yeniden adlandırıldı; anahtarlar aynı) Liste / Başlıklar (`basliklar`, eski ad Yoğun) / Kartlar (`kartlar`, eski ad Izgara; mobilde 2 sütun) / Okuma (`okuma`, eski ad Sakin), yazı boyu (`yazi`), satır aralığı (`satirAra`), okuma genişliği (`genislik`), yazı tipi (`yaziTipi`), özet (`ozet`), görsel boyu, hareketi azalt (`hareket`), rozetleri sadeleştir (`rozetSade`), zamana göre gruplama (`grupla`), okunanları soluklaştırma (`okSoluk`). Hepsi `akis2-ayar` içinde; yeni alan adlarında `okx` geçmez. `.liste` `overflow:hidden` olduğundan grup başlığı (`.zgrup`) sticky yapılmaz.
 - **Renk:** dolgu düğmeleri `--vr-d`/`--vr-dy` (koyu temada koyu dolgu + beyaz metin), vurgu "Mercan" artık "Ahududu" (`data-vurgu=mercan` anahtarı aynı). Kontrast ölçümü: `inceleme-raporlari/tur10/renk-denetim.md`. Yeşil vurgu başarı yeşiline çok yakın (Okan kararı bekliyor).
 
 ## Reels v3 (07.12.2026)
@@ -59,3 +59,7 @@ Okan'ın haber merkezi: ~770 RSS kaynağı, çok dilli kümeleme, 12 çalışma 
 
 ## Dersler
 (Okan aynı hatayı ikinci kez söylerse kural buraya eklenir.)
+
+## Tur 12 (18.12.2026)
+- Reels şablonu baştan tasarlandı: 3 adımlı akış, 3 hesap kimliği (TechTurco/Gündem/Adana Nabzı), 7 düzen (Üç bant varsayılan, Manşet, Büyük rakam, Karşılaştırma, Haber kartı, Söz, İnce şerit); `ikiye`→Üç bant. Yukarıdaki 10.12 satırı (varsayılan `manset`, 4 katman) eskidi. Raporlar: `inceleme-raporlari/tur12/`.
+- Yazı sistemi: tek ölçek token'ı, ağırlıklar 400/500/600/700 (650/550 yok). 'Panele kopyala' ve 'Reels fikri' herkese açık, Pırıl'da gizli.
