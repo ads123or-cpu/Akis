@@ -1,329 +1,330 @@
 {
  "pc-aawsat": {
   "ardisik_basarisiz": 0,
-  "etag": "W/\"1797890146\"",
-  "lm": "Mon, 21 Dec 2026 21:55:46 GMT",
-  "ms": 139,
+  "lm": "Mon, 21 Dec 2026 22:18:47 GMT",
+  "ms": 125,
   "n": 25,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
   "son_haber": "2026-12-21T21:49:18+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-abc-au": {
   "ardisik_basarisiz": 0,
-  "etag": "\"10s7yxnbrpq1ubp\"",
-  "ms": 213,
+  "etag": "\"c8j0ewj7wi1uap\"",
+  "ms": 158,
   "n": 25,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
   "son_haber": "2026-12-21T21:59:37+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-abc-news": {
   "ardisik_basarisiz": 0,
-  "ms": 239,
+  "ms": 179,
   "n": 25,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
-  "son_haber": "2026-12-21T21:42:42+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
+  "son_haber": "2026-12-21T22:11:16+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-aljazeera": {
   "ardisik_basarisiz": 0,
-  "etag": "W/\"1147bbee63471cd3f1e1060e3b7464f9\"",
-  "lm": "Mon, 21 Dec 2026 21:49:21 GMT",
-  "ms": 138,
+  "etag": "W/\"c24bebb99bf8963c50e947a7d9fbe4da\"",
+  "lm": "Mon, 21 Dec 2026 22:02:54 GMT",
+  "ms": 113,
   "n": 25,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
-  "son_haber": "2026-12-21T21:41:29+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
+  "son_haber": "2026-12-21T21:55:59+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-aljazeera-ar": {
   "ardisik_basarisiz": 0,
-  "etag": "W/\"2f985f04d6cc738c520d71ae54125144\"",
-  "lm": "Mon, 21 Dec 2026 21:31:46 GMT",
-  "ms": 173,
+  "etag": "W/\"9aa2d591a971f7d5474a3d5379c836f1\"",
+  "lm": "Mon, 21 Dec 2026 22:00:50 GMT",
+  "ms": 131,
   "n": 25,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
-  "son_haber": "2026-12-21T18:30:00+00:00",
-  "son_kod": 304,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
+  "son_haber": "2026-12-21T19:00:00+00:00",
+  "son_kod": 200,
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-ansa": {
   "ardisik_basarisiz": 0,
-  "ms": 1039,
+  "ms": 1006,
   "n": 25,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
-  "son_haber": "2026-12-21T22:02:01+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
+  "son_haber": "2026-12-21T22:05:34+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-ap": {
-  "ardisik_basarisiz": 0,
+  "ardisik_basarisiz": 1,
+  "hata": "HTTP Error 503: Service Unavailable",
   "ms": 489,
   "n": 25,
   "son_basari": "2026-12-21T22:04:06.776004+00:00",
   "son_haber": "2026-12-21T21:47:00+00:00",
-  "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_hata": "2026-12-21T22:19:52.408908+00:00",
+  "son_kod": 503,
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-asahi": {
   "ardisik_basarisiz": 0,
-  "etag": "W/\"6b29a14a-5300\"",
-  "lm": "Mon, 21 Dec 2026 21:59:38 GMT",
-  "ms": 183,
+  "etag": "W/\"6b29a3e4-52f2\"",
+  "lm": "Mon, 21 Dec 2026 22:10:44 GMT",
+  "ms": 135,
   "n": 25,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
-  "son_haber": "2026-12-21T21:46:56+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
+  "son_haber": "2026-12-21T22:02:35+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-axios": {
   "ardisik_basarisiz": 0,
   "lm": "Mon, 21 Dec 2026 21:48:30 GMT",
-  "ms": 164,
+  "ms": 126,
   "n": 24,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
   "son_haber": "2026-12-21T21:34:59+00:00",
-  "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kod": 304,
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-bbc-ar": {
   "ardisik_basarisiz": 0,
-  "ms": 224,
+  "ms": 178,
   "n": 23,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
   "son_haber": "2026-12-21T21:04:22+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-bbc-br": {
   "ardisik_basarisiz": 0,
-  "ms": 246,
+  "ms": 219,
   "n": 25,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
   "son_haber": "2026-12-21T21:32:35+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-bbc-fa": {
   "ardisik_basarisiz": 0,
-  "ms": 258,
+  "ms": 235,
   "n": 25,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
   "son_haber": "2026-12-21T18:56:01+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-bbc-hi": {
   "ardisik_basarisiz": 0,
-  "ms": 324,
+  "ms": 320,
   "n": 25,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
   "son_haber": "2026-12-21T15:53:54+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-bbc-mundo": {
   "ardisik_basarisiz": 0,
-  "ms": 260,
+  "ms": 225,
   "n": 25,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
   "son_haber": "2026-12-21T20:43:02+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-bbc-ru": {
   "ardisik_basarisiz": 0,
-  "ms": 197,
+  "ms": 178,
   "n": 25,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
   "son_haber": "2026-12-21T21:08:36+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-bbc-ua": {
   "ardisik_basarisiz": 0,
-  "ms": 266,
+  "ms": 242,
   "n": 19,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
   "son_haber": "2026-12-21T17:06:02+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-bbc-world": {
   "ardisik_basarisiz": 0,
-  "ms": 191,
+  "ms": 160,
   "n": 25,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
-  "son_haber": "2026-12-21T19:12:03+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
+  "son_haber": "2026-12-21T21:43:20+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-bbc-zh": {
   "ardisik_basarisiz": 0,
-  "ms": 420,
+  "ms": 320,
   "n": 25,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
   "son_haber": "2026-12-21T13:35:40+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-breakingdefense": {
   "ardisik_basarisiz": 0,
   "etag": "\"994c728ec750112b038e11931076dada\"",
-  "ms": 86,
+  "ms": 72,
   "n": 13,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
   "son_haber": "2026-12-21T20:00:00+00:00",
   "son_kod": 304,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-cbs": {
   "ardisik_basarisiz": 0,
-  "lm": "Mon, 21 Dec 2026 21:59:18 GMT",
-  "ms": 49,
+  "lm": "Mon, 21 Dec 2026 22:19:28 GMT",
+  "ms": 43,
   "n": 25,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
-  "son_haber": "2026-12-21T21:58:58+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
+  "son_haber": "2026-12-21T22:19:23+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-crisisgroup": {
   "ardisik_basarisiz": 0,
   "etag": "W/\"1797858403\"",
   "lm": "Mon, 21 Dec 2026 13:06:43 GMT",
-  "ms": 266,
+  "ms": 223,
   "n": 9,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
   "son_haber": "2026-12-18T16:40:52+00:00",
   "son_kod": 304,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-dw-ar": {
   "ardisik_basarisiz": 0,
-  "ms": 310,
+  "ms": 253,
   "n": 25,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
   "son_haber": "2026-12-21T20:59:00+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-dw-br": {
   "ardisik_basarisiz": 0,
-  "ms": 417,
+  "ms": 301,
   "n": 25,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
   "son_haber": "2026-12-21T21:19:00+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-dw-de": {
   "ardisik_basarisiz": 0,
-  "ms": 280,
+  "ms": 250,
   "n": 25,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
   "son_haber": "2026-12-21T20:38:00+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-dw-en": {
   "ardisik_basarisiz": 0,
-  "ms": 201,
+  "ms": 146,
   "n": 25,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
   "son_haber": "2026-12-21T21:39:00+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-dw-es": {
   "ardisik_basarisiz": 0,
-  "ms": 680,
+  "ms": 522,
   "n": 15,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
   "son_haber": "2026-12-21T21:40:00+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-dw-ru": {
   "ardisik_basarisiz": 0,
-  "ms": 647,
+  "ms": 519,
   "n": 25,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
   "son_haber": "2026-12-21T20:43:00+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-dw-zh": {
   "ardisik_basarisiz": 0,
-  "ms": 284,
+  "ms": 203,
   "n": 25,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
   "son_haber": "2026-12-21T15:18:00+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-elmundo": {
   "ardisik_basarisiz": 0,
-  "ms": 270,
+  "ms": 196,
   "n": 25,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
   "son_haber": "2026-12-21T21:19:38+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-elpais": {
   "ardisik_basarisiz": 0,
-  "etag": "W/\"27884-0QcPwaJfKpxig+kDT2REQ7bF3UM\"",
-  "ms": 119,
+  "etag": "W/\"278e7-SO6DrXsfSldfPbE8Xemka7MJIeQ\"",
+  "ms": 105,
   "n": 25,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
-  "son_haber": "2026-12-21T21:45:25+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
+  "son_haber": "2026-12-21T22:12:03+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-elpais-int": {
   "ardisik_basarisiz": 0,
-  "etag": "W/\"4da4-BdqmZMot2eco4uTIhTgwcku0Qbg\"",
-  "ms": 92,
+  "etag": "W/\"4da9-8CWViSKmYbdhFN6b+xNqzy6De4s\"",
+  "ms": 108,
   "n": 24,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
   "son_haber": "2026-12-21T20:45:28+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-eu-komisyon": {
   "ardisik_basarisiz": 0,
-  "ms": 453,
+  "ms": 416,
   "n": 10,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
-  "son_haber": "2026-12-21T10:24:02+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
+  "son_haber": "2026-12-21T16:36:54+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-euractiv": {
   "ardisik_basarisiz": 0,
   "etag": "\"01075e79c6a08d459e087976abdf2996-gzip\"",
   "lm": "Mon, 21 Dec 2026 17:20:41 GMT",
-  "ms": 304,
+  "ms": 255,
   "n": 25,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
   "son_haber": "2026-12-21T17:00:10+00:00",
   "son_kod": 304,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-euronews-en": {
   "ardisik_basarisiz": 0,
-  "etag": "\"4a8a40b6651cb319b0d34617d20ac89c-gzip\"",
-  "lm": "Mon, 21 Dec 2026 20:55:49 GMT",
-  "ms": 189,
+  "etag": "\"a66d93b2b9a095617b7b2ddf500fcd53-gzip\"",
+  "lm": "Mon, 21 Dec 2026 22:07:30 GMT",
+  "ms": 176,
   "n": 25,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
-  "son_haber": "2026-12-21T20:55:49+00:00",
-  "son_kod": 304,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
+  "son_haber": "2026-12-21T22:07:30+00:00",
+  "son_kod": 200,
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-faz": {
   "ardisik_basarisiz": 16,
@@ -339,90 +340,92 @@
  },
  "pc-figaro": {
   "ardisik_basarisiz": 0,
-  "etag": "W/\"d76c151f3e079bf0ae051f8823345bd3\"",
-  "ms": 200,
+  "etag": "W/\"4e316a7e43327fff96722dfdd6e67e04\"",
+  "ms": 147,
   "n": 20,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
   "son_haber": "2026-12-21T20:28:11+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-folha": {
   "ardisik_basarisiz": 0,
-  "etag": "W/\"fbb350-1f0d0-6632b3bb93140\"",
-  "lm": "Mon, 21 Dec 2026 21:06:37 GMT",
-  "ms": 998,
+  "etag": "W/\"f9bacd-1f0d0-6632c19461c80\"",
+  "lm": "Mon, 21 Dec 2026 22:08:34 GMT",
+  "ms": 969,
   "n": 25,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
   "son_haber": "2026-12-21T21:04:00+00:00",
-  "son_kod": 304,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kod": 200,
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-foreignpolicy": {
   "ardisik_basarisiz": 0,
   "etag": "W/\"0fe49fb4a602c78670401e1dfed59f1b\"",
   "lm": "Mon, 21 Dec 2026 21:23:10 GMT",
-  "ms": 63,
+  "ms": 54,
   "n": 25,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
   "son_haber": "2026-12-21T21:23:10+00:00",
   "son_kod": 304,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-foxnews": {
   "ardisik_basarisiz": 0,
-  "etag": "34e74ecdc5369f14ccdbdf56dac90668",
-  "ms": 86,
+  "etag": "c36f6dd05fa2b0ca4f9890e444b80dcc",
+  "ms": 67,
   "n": 25,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
-  "son_haber": "2026-12-21T21:51:45+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
+  "son_haber": "2026-12-21T22:14:44+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-france24-ar": {
   "ardisik_basarisiz": 0,
-  "ms": 60,
+  "ms": 50,
   "n": 24,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
   "son_haber": "2026-12-21T21:20:02+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-france24-en": {
   "ardisik_basarisiz": 0,
-  "ms": 44,
+  "ms": 37,
   "n": 24,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
   "son_haber": "2026-12-21T21:46:20+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-france24-es": {
   "ardisik_basarisiz": 0,
-  "ms": 158,
+  "ms": 120,
   "n": 24,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
   "son_haber": "2026-12-21T21:18:52+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-france24-fr": {
   "ardisik_basarisiz": 0,
-  "ms": 67,
+  "ms": 60,
   "n": 24,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
-  "son_haber": "2026-12-21T21:19:07+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
+  "son_haber": "2026-12-21T22:04:16+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-gn-ar": {
-  "ardisik_basarisiz": 0,
+  "ardisik_basarisiz": 1,
+  "hata": "HTTP Error 503: Service Unavailable",
   "ms": 289,
   "n": 25,
   "son_basari": "2026-12-21T22:04:06.776004+00:00",
   "son_haber": "2026-12-21T19:31:19+00:00",
-  "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_hata": "2026-12-21T22:19:52.408908+00:00",
+  "son_kod": 503,
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-gn-de-welt": {
   "ardisik_basarisiz": 1,
@@ -437,31 +440,37 @@
   "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
  },
  "pc-gn-en-defense": {
-  "ardisik_basarisiz": 0,
+  "ardisik_basarisiz": 1,
+  "hata": "HTTP Error 503: Service Unavailable",
   "ms": 489,
   "n": 25,
   "son_basari": "2026-12-21T22:04:06.776004+00:00",
   "son_haber": "2026-12-21T22:01:43+00:00",
-  "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_hata": "2026-12-21T22:19:52.408908+00:00",
+  "son_kod": 503,
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-gn-en-politics": {
-  "ardisik_basarisiz": 0,
+  "ardisik_basarisiz": 1,
+  "hata": "HTTP Error 503: Service Unavailable",
   "ms": 186,
   "n": 25,
   "son_basari": "2026-12-21T22:04:06.776004+00:00",
   "son_haber": "2026-12-21T21:47:00+00:00",
-  "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_hata": "2026-12-21T22:19:52.408908+00:00",
+  "son_kod": 503,
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-gn-fr-monde": {
-  "ardisik_basarisiz": 0,
+  "ardisik_basarisiz": 1,
+  "hata": "HTTP Error 503: Service Unavailable",
   "ms": 150,
   "n": 25,
   "son_basari": "2026-12-21T22:04:06.776004+00:00",
   "son_haber": "2026-12-21T21:05:46+00:00",
-  "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_hata": "2026-12-21T22:19:52.408908+00:00",
+  "son_kod": 503,
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-gn-ja": {
   "ardisik_basarisiz": 1,
@@ -476,175 +485,214 @@
   "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
  },
  "pc-gn-ko": {
-  "ardisik_basarisiz": 0,
+  "ardisik_basarisiz": 1,
+  "hata": "HTTP Error 503: Service Unavailable",
   "ms": 195,
   "n": 25,
   "son_basari": "2026-12-21T22:04:06.776004+00:00",
   "son_haber": "2026-12-21T21:44:57+00:00",
-  "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_hata": "2026-12-21T22:19:52.408908+00:00",
+  "son_kod": 503,
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-gn-zh": {
-  "ardisik_basarisiz": 0,
+  "ardisik_basarisiz": 1,
+  "hata": "HTTP Error 503: Service Unavailable",
   "ms": 254,
   "n": 25,
   "son_basari": "2026-12-21T22:04:06.776004+00:00",
   "son_haber": "2026-12-21T21:50:12+00:00",
-  "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_hata": "2026-12-21T22:19:52.408908+00:00",
+  "son_kod": 503,
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-gnw-ar": {
-  "ardisik_basarisiz": 0,
+  "ardisik_basarisiz": 1,
+  "hata": "HTTP Error 503: Service Unavailable",
   "ms": 496,
   "n": 25,
   "son_basari": "2026-12-21T22:04:06.776004+00:00",
   "son_haber": "2026-12-21T21:33:45+00:00",
-  "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_hata": "2026-12-21T22:19:52.408908+00:00",
+  "son_kod": 503,
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-gnw-br": {
-  "ardisik_basarisiz": 0,
+  "ardisik_basarisiz": 1,
+  "hata": "HTTP Error 503: Service Unavailable",
   "ms": 531,
   "n": 25,
   "son_basari": "2026-12-21T22:04:06.776004+00:00",
   "son_haber": "2026-12-21T20:59:27+00:00",
-  "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_hata": "2026-12-21T22:19:52.408908+00:00",
+  "son_kod": 503,
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-gnw-de": {
-  "ardisik_basarisiz": 0,
+  "ardisik_basarisiz": 1,
+  "hata": "HTTP Error 503: Service Unavailable",
   "ms": 373,
   "n": 25,
   "son_basari": "2026-12-21T22:04:06.776004+00:00",
   "son_haber": "2026-12-21T21:18:05+00:00",
-  "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_hata": "2026-12-21T22:19:52.408908+00:00",
+  "son_kod": 503,
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-gnw-es": {
-  "ardisik_basarisiz": 0,
+  "ardisik_basarisiz": 1,
+  "hata": "HTTP Error 503: Service Unavailable",
   "ms": 730,
   "n": 25,
   "son_basari": "2026-12-21T22:04:06.776004+00:00",
   "son_haber": "2026-12-21T21:03:02+00:00",
-  "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_hata": "2026-12-21T22:19:52.408908+00:00",
+  "son_kod": 503,
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-gnw-fr": {
-  "ardisik_basarisiz": 0,
+  "ardisik_basarisiz": 1,
+  "hata": "HTTP Error 503: Service Unavailable",
   "ms": 447,
   "n": 25,
   "son_basari": "2026-12-21T22:04:06.776004+00:00",
   "son_haber": "2026-12-21T21:29:40+00:00",
-  "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_hata": "2026-12-21T22:19:52.408908+00:00",
+  "son_kod": 503,
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-gnw-gb": {
-  "ardisik_basarisiz": 0,
+  "ardisik_basarisiz": 1,
+  "hata": "HTTP Error 503: Service Unavailable",
   "ms": 437,
   "n": 25,
   "son_basari": "2026-12-21T22:04:06.776004+00:00",
   "son_haber": "2026-12-21T20:42:00+00:00",
-  "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_hata": "2026-12-21T22:19:52.408908+00:00",
+  "son_kod": 503,
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-gnw-gr": {
-  "ardisik_basarisiz": 0,
+  "ardisik_basarisiz": 1,
+  "hata": "HTTP Error 503: Service Unavailable",
   "ms": 669,
   "n": 25,
   "son_basari": "2026-12-21T22:04:06.776004+00:00",
   "son_haber": "2026-12-21T20:36:30+00:00",
-  "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_hata": "2026-12-21T22:19:52.408908+00:00",
+  "son_kod": 503,
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-gnw-il": {
-  "ardisik_basarisiz": 0,
+  "ardisik_basarisiz": 1,
+  "hata": "HTTP Error 503: Service Unavailable",
   "ms": 535,
   "n": 25,
   "son_basari": "2026-12-21T22:04:06.776004+00:00",
   "son_haber": "2026-12-21T21:38:47+00:00",
-  "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_hata": "2026-12-21T22:19:52.408908+00:00",
+  "son_kod": 503,
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-gnw-it": {
-  "ardisik_basarisiz": 0,
+  "ardisik_basarisiz": 1,
+  "hata": "HTTP Error 503: Service Unavailable",
   "ms": 552,
   "n": 25,
   "son_basari": "2026-12-21T22:04:06.776004+00:00",
   "son_haber": "2026-12-21T21:50:47+00:00",
-  "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_hata": "2026-12-21T22:19:52.408908+00:00",
+  "son_kod": 503,
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-gnw-jp": {
-  "ardisik_basarisiz": 0,
+  "ardisik_basarisiz": 1,
+  "bekle_kadar": "2026-12-21T22:50:24.408908+00:00",
+  "hata": "HTTP Error 429: Too Many Requests",
   "ms": 531,
   "n": 25,
   "son_basari": "2026-12-21T22:04:06.776004+00:00",
   "son_haber": "2026-12-21T21:14:20+00:00",
-  "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_hata": "2026-12-21T22:19:52.408908+00:00",
+  "son_kod": 429,
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-gnw-kr": {
-  "ardisik_basarisiz": 0,
+  "ardisik_basarisiz": 1,
+  "hata": "HTTP Error 503: Service Unavailable",
   "ms": 425,
   "n": 25,
   "son_basari": "2026-12-21T22:04:06.776004+00:00",
   "son_haber": "2026-12-21T20:59:00+00:00",
-  "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_hata": "2026-12-21T22:19:52.408908+00:00",
+  "son_kod": 503,
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-gnw-mx": {
-  "ardisik_basarisiz": 0,
+  "ardisik_basarisiz": 1,
+  "hata": "HTTP Error 503: Service Unavailable",
   "ms": 686,
   "n": 25,
   "son_basari": "2026-12-21T22:04:06.776004+00:00",
   "son_haber": "2026-12-21T19:36:00+00:00",
-  "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_hata": "2026-12-21T22:19:52.408908+00:00",
+  "son_kod": 503,
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-gnw-nl": {
-  "ardisik_basarisiz": 0,
+  "ardisik_basarisiz": 1,
+  "hata": "HTTP Error 503: Service Unavailable",
   "ms": 577,
   "n": 25,
   "son_basari": "2026-12-21T22:04:06.776004+00:00",
   "son_haber": "2026-12-21T19:06:22+00:00",
-  "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_hata": "2026-12-21T22:19:52.408908+00:00",
+  "son_kod": 503,
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-gnw-pl": {
-  "ardisik_basarisiz": 0,
+  "ardisik_basarisiz": 1,
+  "hata": "HTTP Error 503: Service Unavailable",
   "ms": 563,
   "n": 25,
   "son_basari": "2026-12-21T22:04:06.776004+00:00",
   "son_haber": "2026-12-21T20:57:00+00:00",
-  "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_hata": "2026-12-21T22:19:52.408908+00:00",
+  "son_kod": 503,
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-gnw-ru": {
-  "ardisik_basarisiz": 0,
+  "ardisik_basarisiz": 1,
+  "hata": "HTTP Error 503: Service Unavailable",
   "ms": 518,
   "n": 25,
   "son_basari": "2026-12-21T22:04:06.776004+00:00",
   "son_haber": "2026-12-21T18:05:00+00:00",
-  "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_hata": "2026-12-21T22:19:52.408908+00:00",
+  "son_kod": 503,
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-gnw-tw": {
-  "ardisik_basarisiz": 0,
+  "ardisik_basarisiz": 1,
+  "hata": "HTTP Error 503: Service Unavailable",
   "ms": 665,
   "n": 25,
   "son_basari": "2026-12-21T22:04:06.776004+00:00",
   "son_haber": "2026-12-21T15:57:00+00:00",
-  "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_hata": "2026-12-21T22:19:52.408908+00:00",
+  "son_kod": 503,
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-gnw-ua": {
-  "ardisik_basarisiz": 0,
+  "ardisik_basarisiz": 1,
+  "hata": "HTTP Error 503: Service Unavailable",
   "ms": 590,
   "n": 25,
   "son_basari": "2026-12-21T22:04:06.776004+00:00",
   "son_haber": "2026-12-21T19:50:11+00:00",
-  "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_hata": "2026-12-21T22:19:52.408908+00:00",
+  "son_kod": 503,
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-gnw-us": {
   "ardisik_basarisiz": 1,
@@ -660,493 +708,495 @@
  },
  "pc-guardian": {
   "ardisik_basarisiz": 0,
-  "etag": "W/\"hash7276550671424909104\"",
-  "ms": 106,
+  "etag": "W/\"hash8619636875660086746\"",
+  "ms": 79,
   "n": 25,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
-  "son_haber": "2026-12-21T21:59:10+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
+  "son_haber": "2026-12-21T22:14:26+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-haaretz": {
   "ardisik_basarisiz": 0,
-  "ms": 231,
+  "ms": 238,
   "n": 25,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
-  "son_haber": "2026-12-21T21:29:01+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
+  "son_haber": "2026-12-21T22:13:51+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-independent": {
   "ardisik_basarisiz": 0,
-  "etag": "W/\"1d26c-8NxbJPLaKDZsPHMqmvDEYXFg5Ew-gzip\"",
-  "ms": 154,
+  "etag": "W/\"1d22c-8mjsur9RCqV64lWyoISumXpp5QY-gzip\"",
+  "ms": 123,
   "n": 25,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
-  "son_haber": "2026-12-21T21:52:14+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
+  "son_haber": "2026-12-21T22:02:31+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-indiatoday": {
   "ardisik_basarisiz": 0,
-  "ms": 616,
+  "ms": 458,
   "n": 20,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
   "son_haber": "2026-12-21T21:16:23+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-infobae": {
   "ardisik_basarisiz": 0,
-  "etag": "W/\"9ece8-nabVp8lPgWbk0kxpPuevd1Co27w\"",
-  "lm": "Mon, 21 Dec 2026 22:01:00 GMT",
-  "ms": 269,
+  "etag": "W/\"a0a86-ZmEhTAvs46JT9/w7m1shzWm2Wiw\"",
+  "lm": "Mon, 21 Dec 2026 22:17:52 GMT",
+  "ms": 230,
   "n": 25,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
-  "son_haber": "2026-12-21T22:00:55+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
+  "son_haber": "2026-12-21T22:17:25+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-japantimes": {
   "ardisik_basarisiz": 0,
-  "ms": 293,
+  "ms": 268,
   "n": 24,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
   "son_haber": "2026-12-21T11:51:00+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-kathimerini": {
   "ardisik_basarisiz": 0,
   "etag": "W/\"6b29a1ab-26e1b\"",
   "lm": "Mon, 21 Dec 2026 22:01:15 GMT",
-  "ms": 685,
+  "ms": 523,
   "n": 25,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
   "son_haber": "2026-12-21T22:00:00+00:00",
-  "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kod": 304,
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-kommersant": {
   "ardisik_basarisiz": 0,
-  "etag": "\"7b21c109491dd1:0\"",
-  "lm": "Mon, 21 Dec 2026 21:41:40 GMT",
-  "ms": 2095,
+  "etag": "\"8c5a8c409891dd1:0\"",
+  "lm": "Mon, 21 Dec 2026 22:11:39 GMT",
+  "ms": 1643,
   "n": 25,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
   "son_haber": "2026-12-21T20:36:34+00:00",
-  "son_kod": 304,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kod": 200,
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-kyivindependent": {
   "ardisik_basarisiz": 0,
-  "etag": "W/\"43cd-ifST3lyaIL9EAoywD9QV15XOY7E\"",
-  "ms": 375,
+  "etag": "W/\"436d-8P/8b2WF+O/cx/y3F+sf/DehGPc\"",
+  "ms": 335,
   "n": 14,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
   "son_haber": "2026-12-21T21:34:06+00:00",
-  "son_kod": 304,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kod": 200,
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-latimes": {
   "ardisik_basarisiz": 0,
-  "ms": 89,
+  "ms": 67,
   "n": 25,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
   "son_haber": "2026-12-21T17:44:58+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-lemonde": {
   "ardisik_basarisiz": 0,
-  "ms": 100,
+  "ms": 72,
   "n": 16,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
   "son_haber": "2026-12-21T21:58:25+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-lemonde-int": {
   "ardisik_basarisiz": 0,
-  "ms": 105,
+  "ms": 80,
   "n": 20,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
   "son_haber": "2026-12-21T21:58:25+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-liberation": {
   "ardisik_basarisiz": 0,
-  "etag": "W/\"b758-tRGOx0KZ0ueG4jAX79UgaZJUXXo\"",
-  "lm": "Mon, 21 Dec 2026 22:02:42 GMT",
-  "ms": 805,
+  "etag": "W/\"b758-lb9QDUzDNVn6DE1MMnReFxKPF/8\"",
+  "lm": "Mon, 21 Dec 2026 22:19:13 GMT",
+  "ms": 699,
   "n": 25,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
   "son_haber": "2026-12-21T21:11:29+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-meduza": {
   "ardisik_basarisiz": 0,
-  "lm": "Mon, 21 Dec 2026 22:04:07 GMT",
-  "ms": 126,
+  "lm": "Mon, 21 Dec 2026 22:19:08 GMT",
+  "ms": 108,
   "n": 25,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
   "son_haber": "2026-12-21T21:15:52+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-mee": {
   "ardisik_basarisiz": 0,
-  "etag": "W/\"1797890146\"",
-  "lm": "Mon, 21 Dec 2026 21:55:46 GMT",
-  "ms": 182,
+  "etag": "W/\"1797890781\"",
+  "lm": "Mon, 21 Dec 2026 22:06:21 GMT",
+  "ms": 133,
   "n": 20,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
   "son_haber": "2026-12-21T21:53:52+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-nbc": {
   "ardisik_basarisiz": 0,
-  "ms": 262,
+  "ms": 193,
   "n": 24,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
   "son_haber": "2026-12-21T21:34:35+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-ndtv-en": {
   "ardisik_basarisiz": 0,
   "lm": "Mon, 21 Dec 2026 21:48:03 GMT",
-  "ms": 226,
+  "ms": 235,
   "n": 19,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
   "son_haber": "2026-12-21T21:28:08+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-nos": {
   "ardisik_basarisiz": 0,
-  "ms": 860,
+  "ms": 743,
   "n": 20,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
   "son_haber": "2026-12-21T20:56:36+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-npr": {
   "ardisik_basarisiz": 0,
-  "ms": 135,
+  "ms": 101,
   "n": 10,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
   "son_haber": "2026-12-21T20:36:21+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-nyt": {
   "ardisik_basarisiz": 0,
-  "ms": 61,
-  "n": 20,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
-  "son_haber": "2026-12-21T21:48:36+00:00",
+  "ms": 46,
+  "n": 19,
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
+  "son_haber": "2026-12-21T22:15:34+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-nyt-world": {
   "ardisik_basarisiz": 0,
-  "ms": 60,
+  "ms": 46,
   "n": 24,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
   "son_haber": "2026-12-21T21:03:49+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-nzz": {
   "ardisik_basarisiz": 0,
-  "lm": "Mon, 21 Dec 2026 22:00:22 GMT",
-  "ms": 209,
+  "lm": "Mon, 21 Dec 2026 22:17:39 GMT",
+  "ms": 157,
   "n": 25,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
   "son_haber": "2026-12-21T15:40:49+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-politico": {
   "ardisik_basarisiz": 0,
-  "lm": "Mon, 21 Dec 2026 22:04:05 GMT",
-  "ms": 81,
+  "lm": "Mon, 21 Dec 2026 22:19:01 GMT",
+  "ms": 69,
   "n": 25,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
   "son_haber": "2026-12-21T21:07:07+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-politico-eu": {
   "ardisik_basarisiz": 0,
-  "etag": "W/\"30b292f8ad2d06fac733d3242468724e\"",
-  "lm": "Mon, 21 Dec 2026 22:00:33 GMT",
-  "ms": 114,
+  "etag": "W/\"986ab5e4d024f18b3486563371fc472a\"",
+  "lm": "Mon, 21 Dec 2026 22:11:21 GMT",
+  "ms": 144,
   "n": 8,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
   "son_haber": "2026-12-21T20:30:00+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-pravda-ua": {
   "ardisik_basarisiz": 0,
-  "lm": "Mon, 21 Dec 2026 22:03:09 GMT",
-  "ms": 226,
+  "etag": "W/\"6b29a5a0-b4fd\"",
+  "ms": 208,
   "n": 20,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
   "son_haber": "2026-12-21T21:30:00+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-repubblica": {
   "ardisik_basarisiz": 0,
-  "ms": 435,
+  "ms": 337,
   "n": 25,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
   "son_haber": "2026-12-21T21:35:38+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-reuters": {
-  "ardisik_basarisiz": 0,
+  "ardisik_basarisiz": 1,
+  "hata": "HTTP Error 503: Service Unavailable",
   "ms": 406,
   "n": 25,
   "son_basari": "2026-12-21T22:04:06.776004+00:00",
   "son_haber": "2026-12-21T21:44:30+00:00",
-  "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_hata": "2026-12-21T22:19:52.408908+00:00",
+  "son_kod": 503,
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-rfi": {
   "ardisik_basarisiz": 0,
-  "ms": 180,
+  "ms": 136,
   "n": 23,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
   "son_haber": "2026-12-21T21:51:34+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-rfi-zh": {
   "ardisik_basarisiz": 0,
-  "ms": 180,
+  "ms": 131,
   "n": 25,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
   "son_haber": "2026-12-21T21:21:45+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-rt": {
   "ardisik_basarisiz": 0,
-  "ms": 3603,
+  "ms": 2846,
   "n": 25,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
   "son_haber": "2026-12-21T21:09:16+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-scmp": {
   "ardisik_basarisiz": 0,
-  "lm": "Mon, 21 Dec 2026 22:00:28 GMT",
-  "ms": 563,
+  "lm": "Mon, 21 Dec 2026 22:19:35 GMT",
+  "ms": 547,
   "n": 25,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
-  "son_haber": "2026-12-21T22:00:08+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
+  "son_haber": "2026-12-21T22:07:13+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-sky": {
   "ardisik_basarisiz": 0,
   "etag": "W/\"4fc63c9aed27fe380f32130f10912a53888908611885c533bdb7123e57e3a65c\"",
-  "ms": 138,
+  "ms": 114,
   "n": 10,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
   "son_haber": "2026-12-21T16:51:00+00:00",
   "son_kod": 304,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-skynewsarabia": {
   "ardisik_basarisiz": 0,
-  "ms": 269,
+  "ms": 197,
   "n": 25,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
-  "son_haber": "2026-12-21T22:00:01+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
+  "son_haber": "2026-12-21T22:15:27+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-spiegel": {
   "ardisik_basarisiz": 0,
-  "ms": 563,
+  "ms": 460,
   "n": 25,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
   "son_haber": "2026-12-21T21:56:00+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-spiegel-ausland": {
   "ardisik_basarisiz": 0,
-  "ms": 575,
+  "ms": 476,
   "n": 20,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
   "son_haber": "2026-12-21T21:56:00+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-straitstimes": {
   "ardisik_basarisiz": 0,
-  "etag": "W/\"9ecb-r4EVQUGaN8D9KEhv91wIihkI2fE\"",
-  "ms": 195,
+  "etag": "W/\"9b7e-HvDocE43wvBAXtp2UuXg8t13+/Q\"",
+  "ms": 156,
   "n": 25,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
-  "son_haber": "2026-12-21T21:51:13+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
+  "son_haber": "2026-12-21T22:15:00+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-sz": {
   "ardisik_basarisiz": 0,
-  "ms": 547,
+  "ms": 421,
   "n": 15,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
-  "son_haber": "2026-12-21T21:57:28+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
+  "son_haber": "2026-12-21T22:09:32+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-tagesschau": {
   "ardisik_basarisiz": 0,
-  "ms": 649,
+  "ms": 593,
   "n": 25,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
   "son_haber": "2026-12-21T21:55:27+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-tass": {
   "ardisik_basarisiz": 0,
-  "ms": 1151,
+  "ms": 1013,
   "n": 24,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
-  "son_haber": "2026-12-21T22:01:52+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
+  "son_haber": "2026-12-21T22:16:05+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-thehindu": {
   "ardisik_basarisiz": 0,
   "lm": "Mon, 21 Dec 2026 21:15:39 GMT",
-  "ms": 80,
+  "ms": 68,
   "n": 25,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
   "son_haber": "2026-12-21T21:15:39+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-toi": {
   "ardisik_basarisiz": 0,
-  "etag": "\"0f9d52e604e7016e1a5c9b0f8bf2d8a59-gzip\"",
-  "lm": "Mon, 21 Dec 2026 21:54:15 GMT",
-  "ms": 120,
-  "n": 24,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
+  "etag": "\"0266eefb1b53ef4ca65870c2354a5101b-gzip\"",
+  "lm": "Mon, 21 Dec 2026 22:07:16 GMT",
+  "ms": 95,
+  "n": 23,
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
   "son_haber": "2026-12-21T21:48:54+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-tvn24": {
   "ardisik_basarisiz": 0,
-  "ms": 453,
+  "ms": 379,
   "n": 25,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
   "son_haber": "2026-12-21T16:07:15+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-twz": {
   "ardisik_basarisiz": 0,
-  "etag": "W/\"7fe505382ea3ab0e9393425d0aa95d7b\"",
-  "lm": "Mon, 21 Dec 2026 22:01:32 GMT",
-  "ms": 140,
+  "etag": "W/\"78999423683fd6ff3da0b63c08430d37\"",
+  "lm": "Mon, 21 Dec 2026 22:17:11 GMT",
+  "ms": 110,
   "n": 25,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
   "son_haber": "2026-12-21T21:10:18+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-un-ar": {
   "ardisik_basarisiz": 0,
-  "ms": 146,
+  "ms": 106,
   "n": 25,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
-  "son_haber": "2026-12-19T12:00:00+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
+  "son_haber": "2026-12-21T12:00:00+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-un-fr": {
   "ardisik_basarisiz": 0,
-  "ms": 128,
+  "ms": 93,
   "n": 25,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
   "son_haber": "2026-12-21T12:00:00+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-un-news": {
   "ardisik_basarisiz": 0,
-  "ms": 145,
+  "ms": 108,
   "n": 25,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
   "son_haber": "2026-12-21T12:00:00+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-un-zh": {
   "ardisik_basarisiz": 0,
-  "ms": 127,
+  "ms": 91,
   "n": 25,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
   "son_haber": "2026-12-21T12:00:00+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-us-defense": {
   "ardisik_basarisiz": 0,
-  "ms": 277,
+  "ms": 228,
   "n": 10,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
   "son_haber": "2026-12-21T18:56:48+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-us-state": {
   "ardisik_basarisiz": 0,
   "lm": "Mon, 21 Dec 2026 21:38:42 GMT",
-  "ms": 128,
+  "ms": 97,
   "n": 10,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
   "son_haber": "2026-12-21T17:52:46+00:00",
   "son_kod": 304,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-wapo": {
   "ardisik_basarisiz": 0,
-  "ms": 200,
+  "ms": 163,
   "n": 12,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
   "son_haber": "2026-12-21T19:09:08+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-whitehouse2": {
   "ardisik_basarisiz": 0,
-  "etag": "W/\"b190ca88a7630b1f92c3b208147470f0\"",
-  "lm": "Mon, 21 Dec 2026 21:29:21 GMT",
-  "ms": 95,
+  "etag": "W/\"828b0a293615f2d4d4d3c9b1590e4525\"",
+  "lm": "Mon, 21 Dec 2026 22:00:09 GMT",
+  "ms": 76,
   "n": 23,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
-  "son_haber": "2026-12-21T21:29:20+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
+  "son_haber": "2026-12-21T22:00:00+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-wsj-world": {
   "ardisik_basarisiz": 44,
@@ -1158,44 +1208,44 @@
  },
  "pc-yna-int": {
   "ardisik_basarisiz": 0,
-  "etag": "1797890647557",
-  "lm": "Mon, 21 Dec 2026 22:00:51 GMT",
-  "ms": 1339,
+  "etag": "1797891614146",
+  "lm": "Mon, 21 Dec 2026 22:18:51 GMT",
+  "ms": 1402,
   "n": 25,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
-  "son_haber": "2026-12-21T21:57:33+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
+  "son_haber": "2026-12-21T22:13:28+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-ynet": {
   "ardisik_basarisiz": 0,
-  "lm": "Mon, 21 Dec 2026 21:56:46 GMT",
-  "ms": 247,
+  "lm": "Mon, 21 Dec 2026 22:18:09 GMT",
+  "ms": 201,
   "n": 25,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
-  "son_haber": "2026-12-21T21:39:10+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
+  "son_haber": "2026-12-21T22:16:30+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-yonhap": {
   "ardisik_basarisiz": 0,
-  "etag": "1797890667162",
-  "lm": "Mon, 21 Dec 2026 22:01:11 GMT",
-  "ms": 1120,
+  "etag": "1797891614612",
+  "lm": "Mon, 21 Dec 2026 22:19:11 GMT",
+  "ms": 1213,
   "n": 25,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
-  "son_haber": "2026-12-21T21:51:50+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
+  "son_haber": "2026-12-21T22:02:18+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  },
  "pc-zeit": {
   "ardisik_basarisiz": 0,
-  "lm": "Mon, 21 Dec 2026 21:53:54 GMT",
-  "ms": 103,
+  "lm": "Mon, 21 Dec 2026 22:13:57 GMT",
+  "ms": 76,
   "n": 15,
-  "son_basari": "2026-12-21T22:04:06.776004+00:00",
-  "son_haber": "2026-12-21T21:41:35+00:00",
+  "son_basari": "2026-12-21T22:19:52.408908+00:00",
+  "son_haber": "2026-12-21T22:09:46+00:00",
   "son_kod": 200,
-  "son_kontrol": "2026-12-21T22:04:06.776004+00:00"
+  "son_kontrol": "2026-12-21T22:19:52.408908+00:00"
  }
 }
