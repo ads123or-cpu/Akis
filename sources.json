@@ -1370,7 +1370,8 @@
     "ulke": "US",
     "oncelik": 3,
     "nitelik": [],
-    "aktif": true
+    "aktif": false,
+    "pasif_neden": "ABD magazini ve tık haberi; Türkiye ile ilgisiz (22.12.2026)"
   },
   {
     "id": "knowyourmeme",
@@ -1398,7 +1399,8 @@
     "ulke": "US",
     "oncelik": 3,
     "nitelik": [],
-    "aktif": true
+    "aktif": false,
+    "pasif_neden": "Mizah sitesi; uydurma başlıkları haberle karışıyor (22.12.2026)"
   },
   {
     "id": "r-iaf",
@@ -3397,7 +3399,8 @@
     "ulke": "GB",
     "oncelik": 3,
     "nitelik": [],
-    "aktif": true
+    "aktif": false,
+    "pasif_neden": "ABD magazini ve tık haberi; Türkiye ile ilgisiz (22.12.2026)"
   },
   {
     "id": "nypost",
@@ -3411,7 +3414,8 @@
     "ulke": "US",
     "oncelik": 3,
     "nitelik": [],
-    "aktif": true
+    "aktif": false,
+    "pasif_neden": "ABD magazini ve tık haberi; Türkiye ile ilgisiz (22.12.2026)"
   },
   {
     "id": "tmz",
@@ -3425,7 +3429,8 @@
     "ulke": "US",
     "oncelik": 2,
     "nitelik": [],
-    "aktif": true
+    "aktif": false,
+    "pasif_neden": "ABD magazini ve tık haberi; Türkiye ile ilgisiz (22.12.2026)"
   },
   {
     "id": "eonline",
@@ -3439,7 +3444,8 @@
     "ulke": "US",
     "oncelik": 2,
     "nitelik": [],
-    "aktif": true
+    "aktif": false,
+    "pasif_neden": "ABD magazini ve tık haberi; Türkiye ile ilgisiz (22.12.2026)"
   },
   {
     "id": "politico",
@@ -4093,7 +4099,8 @@
     "nitelik": [
       "video"
     ],
-    "aktif": true
+    "aktif": false,
+    "pasif_neden": "ABD ligleri, bahis promosyonu ve yayın rehberi; Türkiye ile ilgisiz (22.12.2026)"
   },
   {
     "id": "yt-ntv",
@@ -4464,7 +4471,8 @@
     "nitelik": [
       "sirket-haberi"
     ],
-    "aktif": true
+    "aktif": false,
+    "pasif_neden": "ABD magazini ve tık haberi; Türkiye ile ilgisiz (22.12.2026)"
   },
   {
     "id": "slashdot",
@@ -7804,13 +7812,14 @@
     "nitelik": [
       "ucretli-duvar"
     ],
-    "aktif": true,
+    "aktif": false,
     "dogrulama": {
       "durum": "gecti",
       "tarih": "2026-11-08",
       "n": 25,
       "ms": 518
-    }
+    },
+    "pasif_neden": "ABD ligleri, bahis promosyonu ve yayın rehberi; Türkiye ile ilgisiz (22.12.2026)"
   },
   {
     "id": "motorsport",
@@ -8113,13 +8122,14 @@
     "nitelik": [
       "hakemli-dergi"
     ],
-    "aktif": true,
+    "aktif": false,
     "dogrulama": {
       "durum": "gecti",
       "tarih": "2026-11-08",
       "n": 25,
       "ms": 660
-    }
+    },
+    "pasif_neden": "Akademik makale akışı; haber değil (22.12.2026)"
   },
   {
     "id": "bmwblog",
@@ -9573,13 +9583,14 @@
     "nitelik": [
       "toplayici"
     ],
-    "aktif": true,
+    "aktif": false,
     "dogrulama": {
       "durum": "gecti",
       "tarih": "2026-11-08",
       "n": 25,
       "ms": 1329
-    }
+    },
+    "pasif_neden": "ABD ligleri, bahis promosyonu ve yayın rehberi; Türkiye ile ilgisiz (22.12.2026)"
   },
   {
     "id": "gn-tr-futbol",
@@ -15772,13 +15783,14 @@
     "nitelik": [
       "toplayici"
     ],
-    "aktif": true,
+    "aktif": false,
     "dogrulama": {
       "durum": "gecti",
       "tarih": "2026-11-25",
       "n": 25,
       "ms": 1062
-    }
+    },
+    "pasif_neden": "ABD ligleri, bahis promosyonu ve yayın rehberi; Türkiye ile ilgisiz (22.12.2026)"
   },
   {
     "id": "gn-navalnews",
@@ -18728,13 +18740,14 @@
     "ulke": "TR",
     "oncelik": 2,
     "nitelik": [],
-    "aktif": true,
+    "aktif": false,
     "dogrulama": {
       "durum": "gecti",
       "tarih": "2026-12-06",
       "n": 25,
       "ms": 490
-    }
+    },
+    "pasif_neden": "Otomatik döviz analizi; haber değil (22.12.2026)"
   },
   {
     "id": "enerjigunlugu",
@@ -20456,13 +20469,14 @@
     "ulke": "US",
     "oncelik": 2,
     "nitelik": [],
-    "aktif": true,
+    "aktif": false,
     "dogrulama": {
       "durum": "gecti",
       "tarih": "2026-12-06",
       "n": 25,
       "ms": 668
-    }
+    },
+    "pasif_neden": "Akademik makale akışı; haber değil (22.12.2026)"
   },
   {
     "id": "mongabay",
@@ -20912,13 +20926,14 @@
     "ulke": "JP",
     "oncelik": 2,
     "nitelik": [],
-    "aktif": true,
+    "aktif": false,
     "dogrulama": {
       "durum": "gecti",
       "tarih": "2026-12-06",
       "n": 25,
       "ms": 1406
-    }
+    },
+    "pasif_neden": "Yalnız Japonca/İspanyolca ürün duyurusu; okunmuyor (22.12.2026)"
   },
   {
     "id": "jp-gamewatch",
@@ -20932,13 +20947,14 @@
     "ulke": "JP",
     "oncelik": 2,
     "nitelik": [],
-    "aktif": true,
+    "aktif": false,
     "dogrulama": {
       "durum": "gecti",
       "tarih": "2026-12-06",
       "n": 25,
       "ms": 1900
-    }
+    },
+    "pasif_neden": "Yalnız Japonca/İspanyolca ürün duyurusu; okunmuyor (22.12.2026)"
   },
   {
     "id": "eurogamer-de",
@@ -21012,13 +21028,14 @@
     "ulke": "US",
     "oncelik": 2,
     "nitelik": [],
-    "aktif": true,
+    "aktif": false,
     "dogrulama": {
       "durum": "gecti",
       "tarih": "2026-12-06",
       "n": 25,
       "ms": 1190
-    }
+    },
+    "pasif_neden": "ABD magazini ve tık haberi; Türkiye ile ilgisiz (22.12.2026)"
   },
   {
     "id": "avclub",
@@ -21152,13 +21169,14 @@
     "ulke": "US",
     "oncelik": 2,
     "nitelik": [],
-    "aktif": true,
+    "aktif": false,
     "dogrulama": {
       "durum": "gecti",
       "tarih": "2026-12-06",
       "n": 25,
       "ms": 325
-    }
+    },
+    "pasif_neden": "ABD ligleri, bahis promosyonu ve yayın rehberi; Türkiye ile ilgisiz (22.12.2026)"
   },
   {
     "id": "yahoo-sports",
@@ -21172,13 +21190,14 @@
     "ulke": "US",
     "oncelik": 2,
     "nitelik": [],
-    "aktif": true,
+    "aktif": false,
     "dogrulama": {
       "durum": "gecti",
       "tarih": "2026-12-06",
       "n": 25,
       "ms": 1645
-    }
+    },
+    "pasif_neden": "ABD ligleri, bahis promosyonu ve yayın rehberi; Türkiye ile ilgisiz (22.12.2026)"
   },
   {
     "id": "mlb",
@@ -21192,13 +21211,14 @@
     "ulke": "US",
     "oncelik": 2,
     "nitelik": [],
-    "aktif": true,
+    "aktif": false,
     "dogrulama": {
       "durum": "gecti",
       "tarih": "2026-12-06",
       "n": 25,
       "ms": 735
-    }
+    },
+    "pasif_neden": "ABD ligleri, bahis promosyonu ve yayın rehberi; Türkiye ile ilgisiz (22.12.2026)"
   },
   {
     "id": "as-es",
@@ -21212,13 +21232,14 @@
     "ulke": "ES",
     "oncelik": 2,
     "nitelik": [],
-    "aktif": true,
+    "aktif": false,
     "dogrulama": {
       "durum": "gecti",
       "tarih": "2026-12-06",
       "n": 25,
       "ms": 948
-    }
+    },
+    "pasif_neden": "İspanya ligi için Marca yeterli; yinelenen içerik (22.12.2026)"
   },
   {
     "id": "cricinfo",
@@ -21232,13 +21253,14 @@
     "ulke": "IN",
     "oncelik": 2,
     "nitelik": [],
-    "aktif": true,
+    "aktif": false,
     "dogrulama": {
       "durum": "gecti",
       "tarih": "2026-12-06",
       "n": 25,
       "ms": 750
-    }
+    },
+    "pasif_neden": "ABD ligleri, bahis promosyonu ve yayın rehberi; Türkiye ile ilgisiz (22.12.2026)"
   },
   {
     "id": "cyclingnews",
@@ -21294,13 +21316,14 @@
     "nitelik": [
       "resmi"
     ],
-    "aktif": true,
+    "aktif": false,
     "dogrulama": {
       "durum": "gecti",
       "tarih": "2026-12-06",
       "n": 25,
       "ms": 362
-    }
+    },
+    "pasif_neden": "ABD ligleri, bahis promosyonu ve yayın rehberi; Türkiye ile ilgisiz (22.12.2026)"
   },
   {
     "id": "carexpert",
@@ -21354,13 +21377,14 @@
     "ulke": "ES",
     "oncelik": 2,
     "nitelik": [],
-    "aktif": true,
+    "aktif": false,
     "dogrulama": {
       "durum": "gecti",
       "tarih": "2026-12-06",
       "n": 25,
       "ms": 1786
-    }
+    },
+    "pasif_neden": "Yalnız Japonca/İspanyolca ürün duyurusu; okunmuyor (22.12.2026)"
   },
   {
     "id": "largus",
@@ -25898,13 +25922,14 @@
     "nitelik": [
       "erken-sinyal"
     ],
-    "aktif": true,
+    "aktif": false,
     "dogrulama": {
       "durum": "gecti",
       "tarih": "2026-12-11",
       "n": 10,
       "ms": 296
-    }
+    },
+    "pasif_neden": "ABD magazini ve tık haberi; Türkiye ile ilgisiz (22.12.2026)"
   },
   {
     "id": "visualcapitalist",
@@ -26060,13 +26085,14 @@
     "nitelik": [
       "erken-sinyal"
     ],
-    "aktif": true,
+    "aktif": false,
     "dogrulama": {
       "durum": "gecti",
       "tarih": "2026-12-11",
       "n": 20,
       "ms": 524
-    }
+    },
+    "pasif_neden": "ABD magazini ve tık haberi; Türkiye ile ilgisiz (22.12.2026)"
   },
   {
     "id": "laughingsquid",
@@ -26124,13 +26150,14 @@
     "nitelik": [
       "erken-sinyal"
     ],
-    "aktif": true,
+    "aktif": false,
     "dogrulama": {
       "durum": "gecti",
       "tarih": "2026-12-11",
       "n": 10,
       "ms": 1037
-    }
+    },
+    "pasif_neden": "ABD magazini ve tık haberi; Türkiye ile ilgisiz (22.12.2026)"
   },
   {
     "id": "messynessychic",
