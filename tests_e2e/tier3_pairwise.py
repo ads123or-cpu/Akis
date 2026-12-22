@@ -118,6 +118,9 @@ def test_t3_reels_ui_filter_pairs(ctx):
     b.set_desktop()
     nav = b.navigate('#/reels')
     assert_clean_nav(nav)
+    b.click('[data-act="rmod"][data-v="hesap"]')   # hesap karnesi kendi sekmesinde
+    assert b.eval("Boolean(document.querySelector('#ana .rk-karne'))"), 'Hesap karnesi missing'
+    b.click('[data-act="rmod"][data-v="arsiv"]')   # süzgeçler "Tüm adaylar" sekmesinde
     for kova, kaynak, sira, teyit in (('', '', 'puan', False), ('yerli_cep', 'sec', 'puan', False), ('yabanci', 'kume', 'yeni', False),
                                      ('panik', '', 'puan', True), ('gundem', 'kume', 'puan', False), ('yabanci', 'sec', 'yeni', True)):
         b.click('[data-act="reelsSifirla"]') if b.eval("Boolean(document.querySelector('[data-act=reelsSifirla]'))") else None
@@ -130,10 +133,9 @@ def test_t3_reels_ui_filter_pairs(ctx):
           cards: document.querySelectorAll('#ana .rk[data-id]').length,
           empty: Boolean(document.querySelector('#ana .bosluk')),
           hasDisclaimer: /viral garantisi değildir/i.test(document.getElementById('ana')?.textContent || ''),
-          karne: Boolean(document.querySelector('#ana .rk-karne')),
         }))()""")
         assert st['cards'] > 0 or st['empty'], f'Reels filter ({kova}, {kaynak}, {sira}, {teyit}) rendered blank'
-        assert st['hasDisclaimer'] and st['karne'], f'Disclaimer/karne disappeared on ({kova}, {kaynak}, {sira}, {teyit})'
+        assert st['hasDisclaimer'], f'Disclaimer disappeared on ({kova}, {kaynak}, {sira}, {teyit})'
     # Sıfırla, yalnız haber kümelerini göster ve ilk kartın çekmecesini aç (araştırılmış kartın başlığı dış bağlantıdır)
     b.click('[data-act="reelsSifirla"]') if b.eval("Boolean(document.querySelector('[data-act=reelsSifirla]'))") else None
     b.click('[data-act="rkaynak"][data-v="kume"]')

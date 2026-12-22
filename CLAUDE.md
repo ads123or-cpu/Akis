@@ -57,6 +57,12 @@ Okan'ın haber merkezi: ~770 RSS kaynağı, çok dilli kümeleme, 12 çalışma 
 - Arayüz: Reels sayfasında hesap karnesi, kova şeridi, kaynak (Hepsi/Araştırılmış/Haber kümeleri), sıra (Okan puanı/En yeni), "tek kaynaklıyı gizle". Durum anahtarları `S.rkova/rkaynak/rsira/rteyit` (kalıcı değil). `reels.json` ~650 KB (yalnız Reels sayfasında yüklenir).
 - Testler: `tests/test_reels_v3.py`, `tests/test_akis2.py` (v3 sözleşmesi), e2e E8 + T3_10.
 
+## Tur 13 (22.12.2026): seçim kalitesi
+- **Kaynak temizliği:** 27 kaynak `aktif:false` (ABD magazini/sporu, akademik makale, okunmayan Japonca/İspanyolca). Google Haberler'den gelen çeviri/forum siteleri `ISTENMEYEN_YAYINCI`, haber olmayan sayfa türleri `SPAM_BASLIK` ile kümelemeden önce düşer (`akis2.py`). Yeni spam görülürse önce bu iki listeye bak.
+- **Sosyal:** iki liste ayrık, en çok 24'er; aynı gelişme tek kez (`sosyal_konu`, `sosyal_ayni`), marka başına en çok 2. Gerekçe (`neden`) yalnız ölçülen ya da başlıkta görülen şeyi söyler; ölüm/saldırı `hassas:1`.
+- **Reels:** `REELS_ILGISIZ` (kulüp dosyası, yatırım turu, parti polemiği) ve `REELS_POT_ALT` elemesi; `reels_fikir.py`'de tekrar eden cebe dokunan konular için hazır planlar. Kartta tek puan "Çekim önceliği"; Okan puanı ayrıntıda.
+- **Bugün:** Türkçe basının yazmadığı yabancı yerel haber, soru/SEO ve kesinti listesi tepeye çıkmaz; spor ve eğlence en çok 2'şer.
+
 ## Dersler
 (Okan aynı hatayı ikinci kez söylerse kural buraya eklenir.)
 

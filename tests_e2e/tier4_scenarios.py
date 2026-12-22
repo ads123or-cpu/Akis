@@ -28,7 +28,8 @@ def test_t4_scenario1_mobile_editorial_flow(ctx):
 
     res = b.set_hash('#/reels')
     assert_clean_nav(res)
-    sid = b.eval("document.querySelector('#ana [data-id]')?.dataset.id")
+    # Plan kartlarında (.fikir) h3 bağlantısı yok: kimlik, tıklanan kartın kendisinden okunur
+    sid = b.eval("document.querySelector('#ana [data-id] h3 a')?.closest('[data-id]').dataset.id")
     assert sid, 'No Reels card available'
     b.click('#ana [data-id] h3 a')
     b.wait_for("document.getElementById('panel')?.open")
