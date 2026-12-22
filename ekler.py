@@ -7,6 +7,8 @@ import masa as M
 GECMIS = 'site/trend-gecmis.json'      # trendin ilk görüldüğü an, tepe hacmi, hacim serisi (commitlenir, küçük)
 ESLESEN_ULKE = {'TR', 'US', 'GB'}
 ULKE_AD = {'TR': 'Türkiye', 'US': 'ABD', 'GB': 'Birleşik Krallık', 'DE': 'Almanya', 'FR': 'Fransa', 'JP': 'Japonya', 'KR': 'Güney Kore'}
+# Maç skoru ve hava durumu araması haber fırsatı değildir
+FIRSAT_DISI = re.compile(r"\s(?:vs\.?|–|-)\s|hava durumu|météo|\bweather\b|\bmaçı?\b", re.I)
 SPOR_TREND = re.compile(r"\s(vs\.?|–|-)\s|\bmaçı?\b|\bfc\b|\bspor\b|galatasaray|fenerbahçe|beşiktaş|trabzonspor|uefa|şampiyonlar ligi|uluslar ligi|süper lig|nba|nfl|premier league|la liga|serie a|bundesliga|f1|formula", re.I)
 
 
@@ -102,7 +104,7 @@ def trendler_uret(feeds, kumeler, simdi, temizle=None):
                             artis=(h['seri'][-1][1] > onceki > 0), seri=h['seri'][-12:], l=h['l'], i=_https(h.get('i')), alan=alan,
                             hn=[dict(x, t=temizle(x['t'])) for x in h['hn']] if temizle else h['hn'],
                             kume=dict(id=c['id'], t=c['t'], kb=c['kb'], son=c['son'], alanlar=c['alanlar']) if c else None, eslesme=puan,
-                            firsat=(c is None or c['kb'] <= 1) if denendi else None))
+                            firsat=((c is None or c['kb'] <= 1) and not FIRSAT_DISI.search(' ' + h['t'] + ' ')) if denendi else None))
         lst.sort(key=lambda x: (not x['aktif'], -x['n'], -x['ilk']))
         ulkeler[geo] = dict(ad=ULKE_AD.get(geo, geo), trendler=lst[:40], guncel=max((h['son'] for h in g.values()), default=0))
         # 48 saatten eski trendleri geçmişten at
