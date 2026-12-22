@@ -435,6 +435,12 @@ body:has(#kapakPencere[open]) { overflow: hidden; }
           <label>Başlığın videoda görünme süresi
             <select id="baslikSure"><option value="2">2 saniye</option><option value="3" selected>3 saniye (önerilen)</option><option value="5">5 saniye</option><option value="tum">Video boyunca (altyazı açıksa 3 sn)</option></select>
           </label>
+          <label>Videodaki yazı boyu <small>(kapağı değiştirmez)</small>
+            <select id="videoYazi"><option value="0.82">Küçük</option><option value="1" selected>Orta (önerilen)</option><option value="1.3">Büyük</option></select>
+          </label>
+          <label>Başlığın yeri
+            <select id="baslikYer"><option value="oto" selected>Otomatik (konuşan yüzün üstünde)</option><option value="ust">Üstte</option><option value="alt">Altta</option></select>
+          </label>
           <label>Vurgu rengi
             <select id="palet"><option value="">Hesap rengi</option><option value="#FFD23F">Sarı</option><option value="#C3F45A">Limon</option><option value="#FE9476">Mercan</option><option value="#5FE2CC">Turkuaz</option></select>
           </label>
@@ -514,11 +520,11 @@ body:has(#kapakPencere[open]) { overflow: hidden; }
   };
 
   // Hesap kimlikleri (18.12.2026). Renk ve yazı hiyerarşisi hesaba göre değişir; logo yalnız onay kutusuyla.
-  // vurgu: "renk" = vurgulu kelime aksan renginde; "blok" = aksan zeminde (gazete manşeti). kicker: cizgi | kutu | nabiz.
+  // vurgu: "renk" = vurgulu kelime aksan renginde; "blok" = aksan zeminde (gazete manşeti); "kagit" = görüntü üstünde krem zeminde aksan renginde. kicker: cizgi | kutu | nabiz.
   var TEMA = {
     techturco: { zemin: "#06101F", kagit: "#EAF3FF", murekkep: "#06101F", yazi: "#FFFFFF", ikincil: "#A9CBFF", buyukHarf: false, agirlik: 900, vurgu: "renk", kicker: "cizgi", bant: "#06101F", satir: 1.0 },
     gundem: { zemin: "#0B0B0C", kagit: "#FFFFFF", murekkep: "#0B0B0C", yazi: "#FFFFFF", ikincil: "#FFC7C2", buyukHarf: true, agirlik: 900, vurgu: "blok", kicker: "kutu", bant: "#FFFFFF", satir: 1.08 },
-    adananabzi: { zemin: "#22110D", kagit: "#FFF3E6", murekkep: "#22110D", yazi: "#FFF7EE", ikincil: "#FFC9A8", buyukHarf: false, agirlik: 800, vurgu: "renk", kicker: "nabiz", bant: "#FFF3E6", satir: 1.02 }
+    adananabzi: { zemin: "#22110D", kagit: "#FFF3E6", murekkep: "#22110D", yazi: "#FFF7EE", ikincil: "#FFC9A8", buyukHarf: false, agirlik: 800, vurgu: "kagit", kicker: "nabiz", bant: "#FFF3E6", satir: 1.02 }
   };
   var CIPLER = {
     techturco: ["TEKNOLOJİ", "YAPAY ZEKÂ", "İLK BAKIŞ", "NASIL YAPILIR"],
@@ -534,7 +540,7 @@ body:has(#kapakPencere[open]) { overflow: hidden; }
     { k: "karsi", ad: "Karşılaştırma", not: "İki rakam yan yana (eski → yeni). Rakam ve ikinci rakam alanlarını doldur; yoksa başlıktaki iki rakam." },
     { k: "haber", ad: "Haber kartı", not: "Kâğıt kart: etiket, başlık ve kaynak satırı (yazdıysan)." },
     { k: "alinti", ad: "Söz", not: "Birinin gerçek sözü için. Üst etiket konuşanın adı olarak alta yazılır." },
-    { k: "serit", ad: "Görüntü odaklı", not: "Küçük, ortalı satırlar. Görüntü konuşsun istediğinde; ızgarada zor okunur." }
+    { k: "serit", ad: "Görüntü odaklı", not: "Yazı en az yer kaplar: küçük, ortalı satırlar. Görüntü tek başına konuşuyorsa seç; ızgarada zor okunur." }
   ];
   var TASARIM_ESKI = { ikiye: "bant" }; // eski bağlantılar
   function tasarimAnahtari(k) { k = TASARIM_ESKI[k] || k; return Object.hasOwn(CIZIM, k) ? k : ""; }
@@ -583,7 +589,7 @@ body:has(#kapakPencere[open]) { overflow: hidden; }
   }
   function kelimeler(metin) {
     var vur = false, out = [];
-    metin.split(/\s+/).filter(Boolean).forEach(function (k) {
+    metin.split(/[^\S\u00A0]+/).filter(Boolean).forEach(function (k) {
       var bas = k.charAt(0) === "*", son = k.replace(/[.,!?:;…]+$/, "").slice(-1) === "*";
       if (bas) { vur = true; }
       var t = k.replace(/\*/g, "");
@@ -779,6 +785,12 @@ body:has(#kapakPencere[open]) { overflow: hidden; }
   function acikMi(hex) { return parlaklik(hex) > 0.4; }
   // Açık zeminde vurgu rengi okunur kalsın diye koyulaşır (TechTurco mavisi kâğıtta soluk kalıyordu).
   function koyuAksan(T) { return parlaklik(T.aksan) > 0.2 ? koyult(T.aksan, 0.72) : T.aksan; }
+  // Koyu görüntü üstünde vurgu rengi okunur kalsın diye açılır (hedef: hesap zeminine 6:1).
+  function acikAksan(T) {
+    var n = parseInt(T.aksan.slice(1), 16), r = [(n >> 16) & 255, (n >> 8) & 255, n & 255], z = parlaklik(T.zemin) + 0.05, h = T.aksan;
+    for (var i = 0; i < 12 && (parlaklik(h) + 0.05) / z < 6; i++) { r = r.map(function (x) { return Math.round(x + (255 - x) * 0.09); }); h = "#" + r.map(function (x) { return x.toString(16).padStart(2, "0"); }).join(""); }
+    return h;
+  }
   function rgba(hex, a) { var n = parseInt(hex.slice(1), 16); return "rgba(" + ((n >> 16) & 255) + "," + ((n >> 8) & 255) + "," + (n & 255) + "," + a + ")"; }
   function golgeliKutu(x, y, w, h, renk) {
     c.save(); c.shadowColor = "rgba(0,0,0,.30)"; c.shadowBlur = 30; c.shadowOffsetY = 8;
@@ -786,34 +798,39 @@ body:has(#kapakPencere[open]) { overflow: hidden; }
   }
   // *yıldızlı* kelime yoksa ilk rakamlı kelime vurgulanır; metne hiçbir şey eklenmez.
   function vurguHazirla(metin) {
+    metin = metin.replace(BIRIM_BAG, "$1\u00A0$2"); // "42.999 TL" satır sonunda bölünmesin
     if (/\*/.test(metin)) { return metin; }
-    return metin.replace(/(^|\s)([%$€₺(]*\d\S*?)(?=[.,!?:;…)]*(?:\s|$))/, "$1*$2*");
+    return metin.replace(/(^|\s)([%$€₺(]*\d(?:\S|\u00A0)*?)(?=[.,!?:;…)]*(?:[^\S\u00A0]|$))/, "$1*$2*");
   }
+  var BIRIM_BAG = /(\d[\d.,]*) (TL|₺|\$|€|dolar|euro|avro|lira|bin|milyon|milyar|kat|GB|TB|MP|km|kg|yıl|gün|saat|dk|sn|derece)(?![A-Za-zÇĞİÖŞÜçğıöşü])/g;
   function yerlestir(metin, maksW, pxMax, pxMin, maxSatir) {
     return yaziYerlesim(vurguHazirla(metin), { maksW: maksW, pxMax: pxMax, pxMin: pxMin, maxSatir: maxSatir,
       fontFn: function (px) { return font(px, 900); }, bosluk: 1.35 });
   }
   // Hesap temasına göre başlık yerleşimi (büyük harf, ağırlık).
   function bYerles(metin, maksW, pxMax, pxMin, maxSatir, T, buyukHarf) {
-    var y = yaziYerlesim(vurguHazirla(metin), { maksW: maksW, pxMax: pxMax, pxMin: pxMin, maxSatir: maxSatir,
-      fontFn: function (px) { return font(px, T.agirlik); }, bosluk: 1.0, buyuk: buyukHarf === undefined ? T.buyukHarf : buyukHarf });
+    function dene(n) { return yaziYerlesim(vurguHazirla(metin), { maksW: maksW, pxMax: pxMax, pxMin: pxMin, maxSatir: n,
+      fontFn: function (px) { return font(px, T.agirlik); }, bosluk: 1.0, buyuk: buyukHarf === undefined ? T.buyukHarf : buyukHarf }); }
+    var y = dene(maxSatir);
+    // Bir satır azı yazıyı çok küçültmüyorsa onu seç: görüntüye daha çok yer kalır.
+    if (y && y.satirlar.length > 2) { var az = dene(y.satirlar.length - 1); if (az && az.satirlar.length < y.satirlar.length && az.px >= y.px * 0.74) { y = az; } }
     if (y) { y.maxSatir = maxSatir; y.lh = Math.round(y.px * T.satir); y.h = y.satirlar.length * y.lh; y.gen = Math.max.apply(null, y.genislik); }
     return y;
   }
   // Başlığı çizer; acik = açık zeminde. Alt kenarı döndürür.
   function baslikCiz(y, x, top, T, acik, hiza, golge) {
     if (!y) { return top; }
-    var px = y.px, renk = acik ? T.murekkep : T.yazi, vr = acik ? koyuAksan(T) : T.aksan;
+    var px = y.px, renk = acik ? T.murekkep : T.yazi, vr = acik ? koyuAksan(T) : acikAksan(T);
     c.textAlign = "left"; c.textBaseline = "alphabetic";
     y.satirlar.forEach(function (sat, i) {
       var sw = y.genislik[i], xk = hiza === "orta" ? x - sw / 2 : x, yy = top + i * y.lh + Math.round(px * 0.80);
       sat.forEach(function (k) {
         c.font = y.fontFn(px, k); aralik(px);
-        var t = y.buyuk ? buyuk(k.t) : k.t, w = c.measureText(t).width, blok = k.v && T.vurgu === "blok";
-        if (blok) { var pd = Math.round(px * 0.07); c.fillStyle = T.aksan; c.fillRect(Math.round(xk - pd), Math.round(yy - px * 0.92), Math.round(w + pd * 2), Math.round(px * 1.08)); }
+        var t = y.buyuk ? buyuk(k.t) : k.t, w = c.measureText(t).width, blok = k.v && (T.vurgu === "blok" || (T.vurgu === "kagit" && !acik)), kagit = T.vurgu === "kagit";
+        if (blok) { var pd = Math.round(px * 0.07); c.fillStyle = kagit ? T.kagit : T.aksan; c.fillRect(Math.round(xk - pd), Math.round(yy - px * 0.92), Math.round(w + pd * 2), Math.round(px * 1.08)); }
         c.save();
-        if (golge && !blok) { c.shadowColor = "rgba(0,0,0,.5)"; c.shadowBlur = Math.round(px * 0.22); c.shadowOffsetY = Math.round(px * 0.03); }
-        c.fillStyle = blok ? uzeri(T.aksan) : (k.v ? vr : renk); c.fillText(t, xk, yy); c.restore();
+        if (golge && !blok) { c.shadowColor = "rgba(0,0,0,.72)"; c.shadowBlur = Math.round(px * 0.3); c.shadowOffsetY = Math.round(px * 0.03); }
+        c.fillStyle = blok ? (kagit ? koyuAksan(T) : uzeri(T.aksan)) : (k.v ? vr : renk); c.fillText(t, xk, yy); c.restore();
         xk += w + y.bosluk;
       });
     });
@@ -824,7 +841,7 @@ body:has(#kapakPencere[open]) { overflow: hidden; }
   function kickerOlc(metin) { if (!metin) { return 0; } return 56; }
   function kickerCiz(metin, x, top, T, acik, hiza) {
     if (!metin) { return 0; }
-    var px = 36, t = buyuk(metin), h = 56, vr = acik ? koyuAksan(T) : T.aksan;
+    var px = 36, t = buyuk(metin), h = 56, vr = acik ? koyuAksan(T) : acikAksan(T), yr = acik ? vr : T.yazi;
     c.font = font(px, 800); aralikPx(3);
     var w = Math.ceil(c.measureText(t).width), ek = T.kicker === "kutu" ? 20 : (T.kicker === "nabiz" ? 62 : 28);
     var tw = T.kicker === "kutu" ? w + 40 : w + ek, bx = hiza === "orta" ? Math.round(x - tw / 2) : x;
@@ -834,8 +851,8 @@ body:has(#kapakPencere[open]) { overflow: hidden; }
     else if (T.kicker === "nabiz") {
       c.save(); c.translate(bx, top + h / 2 - 18); c.strokeStyle = vr; c.lineWidth = 5; c.lineCap = "round"; c.lineJoin = "round";
       c.stroke(new Path2D("M2 19h10l4-9 6 19 6-27 5 17h11")); c.restore();
-      c.fillStyle = vr; c.fillText(t, bx + ek, top + h / 2 + 2);
-    } else { c.fillStyle = vr; c.fillRect(bx, top + 6, 9, h - 12); c.fillText(t, bx + ek, top + h / 2 + 2); }
+      c.fillStyle = yr; c.fillText(t, bx + ek, top + h / 2 + 2);
+    } else { c.fillStyle = vr; c.fillRect(bx, top + 6, 9, h - 12); c.fillStyle = yr; c.fillText(t, bx + ek, top + h / 2 + 2); }
     c.restore(); aralikSifir(); c.textBaseline = "alphabetic";
     return h;
   }
@@ -844,11 +861,19 @@ body:has(#kapakPencere[open]) { overflow: hidden; }
   // (Meta Reels reklam rehberi: üst ~%14, alt ~%35, yanlar ~%6) ile kesişen alan: y 300-1250, sağda düğme sütunu payı.
   // Videoda (kapak değilken) yazı üste yaslanır: ilk 3 sn'de konuşan yüzün ağzını/çenesini örtmesin (STANDART §3: yüz + başlık aynı anda).
   function videoModu() { return !!(S.url && !KAPAK); }
-  function ustPerde(alt) { perde(0, Math.min(H, alt + 340), tema().zemin, 0.82, 0); }
+  // Videoda ölçüler küçülür: yazı ilk 3 sn'de konuyu söyler, videonun kendisini örtmez (Okan 22.12.2026).
+  function vb(kapak, video) { return videoModu() ? Math.round(video * (Number($("videoYazi").value) || 1)) : kapak; }
+  // Başlık üstte mi: videoda ve videodan alınan kapakta evet (konuşan yüz ortada/altta durur). Konu fotoğraflı ya da görselsiz kapakta altta.
+  function ustteMi() { var y = $("baslikYer").value; return y === "oto" ? !!S.url && (videoModu() || !fotoAcik()) : y === "ust"; }
+  function ustPerde(y0, y1) { var k = videoModu() ? 0.4 : 0.55, r = tema().zemin; perde(Math.max(0, y0 - 130), y0 + 30, r, 0, k); perde(y0 + 30, y1 - 30, r, k, k); perde(y1 - 30, y1 + 110, r, k, 0); }
+  // Yalnız yazının arkasını koyulaştırır; görüntünün geri kalanı açık kalır.
+  function altPerde(y0, y1) { var r = tema().zemin, b = Math.min(H, y1 + 60); perde(Math.max(0, y0 - 300), y0, r, 0, 0.62); perde(y0, b, r, 0.62, 0.7); if (b < H) { perde(b, Math.min(H, b + 420), r, 0.7, 0.12); if (b + 420 < H) { perde(b + 420, H, r, 0.12, 0.12); } } }
+  function yaziPerdesi(Z, y0, y1) { if (Z.video) { ustPerde(y0, y1); } else { altPerde(y0, y1); } }
   function bolge() {
-    if (S.platform === "reels") { return { sol: 80, sag: W - 140, ust: 300, alt: 1250, video: videoModu() }; }
-    if (W > H) { return { sol: 110, sag: W - 110, ust: 90, alt: H - 90 }; }
-    return { sol: 80, sag: W - 80, ust: 110, alt: H - 120 };
+    var lg = $("imza").checked ? 72 : 0, ust = ustteMi(); // logo açıksa yazı onun altından başlar
+    if (S.platform === "reels") { return { sol: 80, sag: W - 140, ust: 300 + (ust ? lg : 0), alt: 1250, video: ust }; }
+    if (W > H) { return { sol: 110, sag: W - 110, ust: 90 + lg, alt: H - 90, video: ust }; }
+    return { sol: 80, sag: W - 80, ust: 110 + lg, alt: H - 120, video: ust };
   }
   function perde(y0, y1, renk, a0, a1) { // dikey koyu geçiş
     var gr = c.createLinearGradient(0, y0, 0, y1); gr.addColorStop(0, rgba(renk, a0)); gr.addColorStop(1, rgba(renk, a1));
@@ -888,9 +913,9 @@ body:has(#kapakPencere[open]) { overflow: hidden; }
       if (!fotoAcik()) { S.bantYedek = true; return CIZIM.manset(g); }
       S.bantYedek = false;
       var T = tema(), Z = bolge(), maksW = Math.min(W - 2 * 90, 1300), acik = acikMi(T.bant);
-      var y = bYerles(g.yazi, maksW, W > H ? 120 : 150, 66, 3, T);
-      var kh = g.kicker ? kickerOlc(g.kicker) + 22 : 0, pad = W > H ? 40 : 54, th = y ? y.h : 0;
-      var bh = pad * 2 + kh + th, merkez = S.platform === "reels" ? 900 : Math.round(H * 0.52);
+      var y = bYerles(g.yazi, maksW, vb(W > H ? 120 : 150, W > H ? 90 : 104), vb(66, 56), videoModu() ? 2 : 3, T);
+      var kh = g.kicker ? kickerOlc(g.kicker) + 22 : 0, pad = W > H ? 40 : (videoModu() ? 34 : 54), th = y ? y.h : 0;
+      var bh = pad * 2 + kh + th, merkez = S.platform === "reels" ? (videoModu() ? 760 : 900) : Math.round(H * 0.52);
       var bt = Math.round(merkez - bh / 2), bb = bt + bh;
       c.save(); c.shadowColor = "rgba(0,0,0,.35)"; c.shadowBlur = 40; c.fillStyle = T.bant; c.fillRect(0, bt, W, bh); c.restore();
       c.fillStyle = T.aksan; c.fillRect(0, bt - 10, W, 10); c.fillRect(0, bb, W, 10);
@@ -904,18 +929,15 @@ body:has(#kapakPencere[open]) { overflow: hidden; }
     // Manşet: tam ekran görüntü, altta koyu geçiş, büyük sıkı başlık.
     manset: function (g) {
       var T = tema(), Z = bolge(), maksW = Z.sag - Z.sol;
-      var y = bYerles(g.yazi, W > H ? Math.min(maksW, 1300) : maksW, W > H ? 120 : 150, 66, 3, T);
-      var th = y ? y.h : 0, kh = g.kicker ? kickerOlc(g.kicker) + 24 : 0;
+      var y = bYerles(g.yazi, W > H ? Math.min(maksW, 1300) : maksW, vb(W > H ? 120 : 150, W > H ? 90 : 104), vb(66, 56), videoModu() ? 2 : 3, T);
+      var th = y ? y.h : 0, kh = g.kicker ? kickerOlc(g.kicker) + vb(24, 16) : 0;
       var top = Z.alt - th, kt = top - kh;
-      if (Z.video) { kt = Z.ust; top = kt + kh; ustPerde(top + th); }
-      else {
-        perde(Math.max(0, kt - 620), kt, T.zemin, 0, 0.62); perde(kt, Math.min(H, Z.alt + 120), T.zemin, 0.62, 0.86);
-        if (Z.alt + 120 < H) { c.fillStyle = rgba(T.zemin, 0.86); c.fillRect(0, Z.alt + 120, W, H - Z.alt - 120); }
-      }
+      if (Z.video) { kt = Z.ust; top = kt + kh; }
+      yaziPerdesi(Z, kt, top + th);
       imzaCiz(g, Z.sol, ustPay() + 10);
       if (g.kicker) { kickerCiz(g.kicker, Z.sol, kt, T, false); }
       baslikCiz(y, Z.sol, top, T, false, "sol", true);
-      if (T.vurgu !== "blok" && y) { c.fillStyle = T.aksan; c.fillRect(Z.sol, top + th + 26, 120, 10); }
+      if (T.vurgu === "renk" && y && !videoModu()) { c.fillStyle = T.aksan; c.fillRect(Z.sol, top + th + 26, 120, 10); }
       S.bos = Z.video ? { ust: top + th + 80, alt: Math.max(top + th + 300, Z.alt) } : { ust: Z.ust, alt: kt - 50 };
       return olcKaydet(y, Z.sol, kt, Z.sol + (y ? y.gen : 0), top + th, maksW);
     },
@@ -925,25 +947,26 @@ body:has(#kapakPencere[open]) { overflow: hidden; }
       var vm = /\*([^*]+)\*/.exec(g.yazi), dev = ktDeger("kaRakam") || (vm && vm[1].trim());
       if (!dev) { return CIZIM.manset(g); }
       var et = ktDeger("kaRakam") ? ktDeger("kaEtiket") : "";
-      var dpx = sigPx(dev, W > H ? 300 : 440, maksW, 900, T.buyukHarf), dh = Math.round(dpx * 0.86);
+      var dpx = sigPx(dev, vb(W > H ? 300 : 440, 210), maksW, 900, T.buyukHarf), dh = Math.round(dpx * 0.86);
       // Rakam başlıktan alındıysa alt satırda tekrar etmesin ("Telefon fiyatı 42.999 TL" → "Telefon fiyatı").
       var alt = g.yazi.replace(/\*/g, "");
       if (!ktDeger("kaRakam")) { var kalan = alt.split(dev).join(" ").replace(/\s+/g, " ").trim(); if (kalan.split(" ").length >= 2) { alt = kalan; } }
-      var y = bYerles(alt, maksW, W > H ? 80 : 96, 58, 2, T);
+      var y = bYerles(alt, maksW, vb(W > H ? 80 : 96, 68), vb(58, 48), 2, T);
       var eh = et ? 64 : 0, kh = g.kicker ? kickerOlc(g.kicker) + 26 : 0, th = y ? y.h : 0;
       var top0 = Z.video ? Z.ust : Math.round(Z.ust + (Z.alt - Z.ust - (kh + dh + 30 + eh + th)) / 2);
-      if (Z.video) { ustPerde(top0 + kh + dh + 30 + eh + th); } else { perde(0, H, T.zemin, 0.38, 0.82); }
+      S.yaziAlt = top0 + kh + dh + 30 + eh + th;
+      yaziPerdesi(Z, top0, S.yaziAlt);
       imzaCiz(g, Z.sol, ustPay() + 10);
       var yy = top0;
       if (g.kicker) { kickerCiz(g.kicker, Z.sol, yy, T, false); yy += kh; }
       c.font = font(dpx, 900); aralik(dpx); c.textAlign = "left"; c.textBaseline = "alphabetic";
       var dt = T.buyukHarf ? buyuk(dev) : dev, dw = c.measureText(dt).width;
-      if (T.vurgu === "blok") { c.fillStyle = T.aksan; c.fillRect(Z.sol - 16, yy - 6, dw + 32, dh + 22); c.fillStyle = uzeri(T.aksan); c.fillText(dt, Z.sol, yy + dh); }
-      else { c.save(); c.shadowColor = rgba(T.aksan, 0.45); c.shadowBlur = 60; c.fillStyle = T.aksan; c.fillText(dt, Z.sol, yy + dh); c.restore(); }
+      if (T.vurgu !== "renk") { var kg = T.vurgu === "kagit"; c.fillStyle = kg ? T.kagit : T.aksan; c.fillRect(Z.sol - 16, yy - 6, dw + 32, dh + 22); c.fillStyle = kg ? koyuAksan(T) : uzeri(T.aksan); c.fillText(dt, Z.sol, yy + dh); }
+      else { c.save(); c.shadowColor = "rgba(0,0,0,.6)"; c.shadowBlur = 44; c.fillStyle = acikAksan(T); c.fillText(dt, Z.sol, yy + dh); c.restore(); }
       aralikSifir(); yy += dh + 30;
       if (et) { c.font = font(46, 700); aralikPx(1); c.fillStyle = T.ikincil; c.fillText(buyuk(et), Z.sol, yy + 44); aralikSifir(); yy += eh; }
       baslikCiz(y, Z.sol, yy, T, false, "sol", true);
-      S.bos = Z.video ? { ust: Math.min(Z.alt - 200, top0 + 700), alt: Z.alt } : { ust: Z.ust, alt: top0 - 40 };
+      S.bos = Z.video ? { ust: Math.min(Z.alt - 200, S.yaziAlt + 60), alt: Z.alt } : { ust: Z.ust, alt: top0 - 40 };
       var o = olcKaydet(y, Z.sol, top0, Z.sol + Math.max(dw, y ? y.gen : 0), yy + th, maksW);
       if (S.olc) { S.olc.px = Math.max(S.olc.px, Math.min(dpx, 160)); }
       return o;
@@ -954,41 +977,42 @@ body:has(#kapakPencere[open]) { overflow: hidden; }
       var r1 = ktDeger("kaRakam"), r2 = ktDeger("kaRakam2"), e1 = ktDeger("kaEtiket"), e2 = ktDeger("kaEtiket2");
       if (!(r1 && r2)) { var ss = sayiBul(g.yazi, true); if (ss.length >= 2) { r1 = ss[0]; r2 = ss[1]; e1 = ""; e2 = ""; } else { return CIZIM.rakam(g); } }
       var ara = 64, kw = Math.floor((maksW - ara) / 2), ic = kw - 56;
-      var px = Math.min(sigPx(r1, 220, ic, 900, T.buyukHarf), sigPx(r2, 220, ic, 900, T.buyukHarf));
-      var y = bYerles(g.yazi, maksW, W > H ? 90 : 110, 60, 2, T), th = y ? y.h : 0, kh = g.kicker ? kickerOlc(g.kicker) + 24 : 0;
-      var lpx = 34, lh = (e1 || e2) ? 58 : 0, kartH = 40 + lh + Math.round(px * 0.86) + 44;
-      var top0 = Z.video ? Z.ust : Math.round(Z.ust + (Z.alt - Z.ust - (kh + th + 50 + kartH)) / 2);
-      if (Z.video) { ustPerde(top0 + kh + th + 50 + kartH); } else { perde(0, H, T.zemin, 0.45, 0.85); }
+      var px = Math.min(sigPx(r1, vb(220, 124), ic, 900, T.buyukHarf), sigPx(r2, vb(220, 124), ic, 900, T.buyukHarf));
+      var y = bYerles(g.yazi, maksW, vb(W > H ? 90 : 110, 76), vb(60, 50), 2, T), th = y ? y.h : 0, kh = g.kicker ? kickerOlc(g.kicker) + 24 : 0;
+      var lpx = 34, lh = (e1 || e2) ? 58 : 0, kp = videoModu() ? 24 : 40, aralikK = vb(50, 28), kartH = kp + lh + Math.round(px * 0.86) + kp + 4;
+      var top0 = Z.video ? Z.ust : Math.round(Z.ust + (Z.alt - Z.ust - (kh + th + aralikK + kartH)) / 2);
+      S.yaziAlt = top0 + kh + th + aralikK + kartH;
+      yaziPerdesi(Z, top0, S.yaziAlt);
       imzaCiz(g, Z.sol, ustPay() + 10);
       var yy = top0;
       if (g.kicker) { kickerCiz(g.kicker, Z.sol, yy, T, false); yy += kh; }
-      yy = baslikCiz(y, Z.sol, yy, T, false, "sol", true) + 50;
+      yy = baslikCiz(y, Z.sol, yy, T, false, "sol", true) + aralikK;
       [[r1, e1, false], [r2, e2, true]].forEach(function (k, i) {
         var x = Z.sol + i * (kw + ara);
         c.save(); c.shadowColor = "rgba(0,0,0,.4)"; c.shadowBlur = 30; c.shadowOffsetY = 8;
-        c.fillStyle = k[2] ? T.aksan : "rgba(255,255,255,.1)"; c.fillRect(x, yy, kw, kartH); c.restore();
+        c.fillStyle = k[2] ? T.aksan : rgba(T.zemin, 0.62); c.fillRect(x, yy, kw, kartH); c.restore();
         if (!k[2]) { c.strokeStyle = "rgba(255,255,255,.35)"; c.lineWidth = 3; c.strokeRect(x + 1.5, yy + 1.5, kw - 3, kartH - 3); }
         var ink = k[2] ? uzeri(T.aksan) : T.yazi;
-        if (k[1]) { c.font = font(lpx, 700); aralikPx(1); c.fillStyle = ink; c.globalAlpha = 0.85; c.fillText(ktSigdir(buyuk(k[1]), lpx, 700, ic), x + 28, yy + 40 + 34); c.globalAlpha = 1; aralikSifir(); }
-        c.font = font(px, 900); aralik(px); c.fillStyle = ink; c.fillText(T.buyukHarf ? buyuk(k[0]) : k[0], x + 28, yy + 40 + lh + Math.round(px * 0.86)); aralikSifir();
+        if (k[1]) { c.font = font(lpx, 700); aralikPx(1); c.fillStyle = ink; c.globalAlpha = 0.85; c.fillText(ktSigdir(buyuk(k[1]), lpx, 700, ic), x + 28, yy + kp + 34); c.globalAlpha = 1; aralikSifir(); }
+        c.font = font(px, 900); aralik(px); c.fillStyle = ink; c.fillText(T.buyukHarf ? buyuk(k[0]) : k[0], x + 28, yy + kp + lh + Math.round(px * 0.86)); aralikSifir();
       });
       // ok: iki kartın arasında yuvarlak
       var ox = Z.sol + kw + ara / 2, oy = yy + kartH / 2;
       c.fillStyle = T.yazi; c.beginPath(); c.arc(ox, oy, 38, 0, Math.PI * 2); c.fill();
       c.strokeStyle = T.zemin; c.lineWidth = 8; c.lineCap = "round"; c.lineJoin = "round";
       c.beginPath(); c.moveTo(ox - 16, oy); c.lineTo(ox + 14, oy); c.moveTo(ox + 2, oy - 13); c.lineTo(ox + 15, oy); c.lineTo(ox + 2, oy + 13); c.stroke();
-      S.bos = Z.video ? { ust: Math.min(Z.alt - 200, top0 + 700), alt: Z.alt } : { ust: Z.ust, alt: top0 - 40 };
+      S.bos = Z.video ? { ust: Math.min(Z.alt - 200, S.yaziAlt + 60), alt: Z.alt } : { ust: Z.ust, alt: top0 - 40 };
       var o = olcKaydet(y, Z.sol, top0, Z.sag, yy + kartH, maksW);
       if (S.olc) { S.olc.px = Math.max(S.olc.px, Math.min(px, 160)); }
       return o;
     },
     // Haber kartı: kâğıt kart, etiket, başlık, kaynak satırı.
     haber: function (g) {
-      var T = tema(), Z = bolge(), x = Z.sol - 16, kw = (Z.sag + 40) - x, pad = 48, maksW = kw - pad * 2;
-      var y = bYerles(g.yazi, maksW, W > H ? 104 : 124, 60, 3, T), th = y ? y.h : 0;
+      var T = tema(), Z = bolge(), x = Z.sol - 16, kw = (Z.sag + 40) - x, pad = videoModu() ? 30 : 48, maksW = kw - pad * 2;
+      var y = bYerles(g.yazi, maksW, vb(W > H ? 104 : 124, 80), vb(60, 52), videoModu() ? 2 : 3, T), th = y ? y.h : 0;
       var ky = ktDeger("kyMetin"), kh = g.kicker ? kickerOlc(g.kicker) + 22 : 0, kayH = ky ? 66 : 0;
       var kartH = 16 + pad + kh + th + kayH + pad - 10, top = Z.video ? Z.ust : Z.alt - kartH;
-      if (!Z.video) { perde(Math.max(0, top - 400), H, T.zemin, 0, 0.7); }
+      if (!Z.video) { perde(Math.max(0, top - 300), Math.min(H, top + kartH), T.zemin, 0, 0.35); }
       imzaCiz(g, Z.sol, ustPay() + 10);
       c.save(); c.shadowColor = "rgba(0,0,0,.45)"; c.shadowBlur = 50; c.shadowOffsetY = 14; c.fillStyle = T.kagit; c.fillRect(x, top, kw, kartH); c.restore();
       c.fillStyle = T.aksan; c.fillRect(x, top, kw, 16);
@@ -1002,26 +1026,28 @@ body:has(#kapakPencere[open]) { overflow: hidden; }
     // Söz: büyük tırnak, cümle düzeninde metin, altında konuşan (üst etiket).
     alinti: function (g) {
       var T = tema(), Z = bolge(), maksW = Z.sag - Z.sol;
-      var y = bYerles(g.yazi, maksW, W > H ? 100 : 120, 60, 4, T, false), th = y ? y.h : 0;
-      var qh = 150, ah = g.kicker ? 70 : 0, top0 = Z.video ? Z.ust - 40 : Math.round(Z.ust + (Z.alt - Z.ust - (qh + th + ah)) / 2);
-      if (Z.video) { ustPerde(top0 + qh + th + ah); } else { perde(0, H, T.zemin, 0.5, 0.85); }
+      var y = bYerles(g.yazi, maksW, vb(W > H ? 100 : 120, 80), vb(60, 52), videoModu() ? 3 : 4, T, false), th = y ? y.h : 0;
+      var qh = vb(150, 100), ah = g.kicker ? 70 : 0, top0 = Z.video ? Z.ust - 10 : Math.round(Z.ust + (Z.alt - Z.ust - (qh + th + ah)) / 2);
+      S.yaziAlt = top0 + qh + th + ah;
+      yaziPerdesi(Z, top0, S.yaziAlt);
       imzaCiz(g, Z.sol, ustPay() + 10);
-      c.font = font(360, 900); aralikSifir(); c.fillStyle = T.aksan; c.textBaseline = "alphabetic"; c.textAlign = "left";
-      c.fillText("“", Z.sol - 12, top0 + 250);
+      c.font = font(vb(360, 230), 900); aralikSifir(); c.fillStyle = acikAksan(T); c.textBaseline = "alphabetic"; c.textAlign = "left";
+      c.fillText("“", Z.sol - 12, top0 + vb(250, 160));
       var yy = baslikCiz(y, Z.sol, top0 + qh, T, false, "sol", true);
       if (g.kicker) { c.fillStyle = T.aksan; c.fillRect(Z.sol, yy + 36, 56, 6); c.font = font(42, 800); aralikPx(1); c.fillStyle = T.ikincil; c.fillText(g.kicker, Z.sol + 76, yy + 56); aralikSifir(); }
-      S.bos = Z.video ? { ust: Math.min(Z.alt - 200, top0 + 700), alt: Z.alt } : { ust: Z.ust, alt: top0 - 40 };
+      S.bos = Z.video ? { ust: Math.min(Z.alt - 200, S.yaziAlt + 60), alt: Z.alt } : { ust: Z.ust, alt: top0 - 40 };
       return olcKaydet(y, Z.sol, top0, Z.sol + (y ? y.gen : 0), yy + ah, maksW);
     },
     // Görüntü odaklı (ince şerit): küçük, ortalı satırlar; görüntü konuşsun istediğinde.
     serit: function (g) {
       var T = tema(), Z = bolge(), yatay = W > H, cx = Math.round((Z.sol + Z.sag) / 2), maksW = Z.sag - Z.sol - 40;
-      var y = yerlestir(g.yazi, maksW, yatay ? 52 : 68, 40, yatay ? 3 : 4);
+      var y = yerlestir(g.yazi, maksW, vb(yatay ? 52 : 76, yatay ? 48 : 62), 40, yatay ? 3 : 4);
       var altSinir = Math.min(H - altPay(g) - 40, Z.alt), th = y ? y.satirlar.length * Math.round(y.px * 1.24) : 0, top = altSinir - th, ust = top;
-      if (g.kicker) { ust -= 56; etiket(g.kicker, cx, ust, T.aksan, true); }
+      if (Z.video) { ust = Z.ust; top = ust + (g.kicker ? 56 : 0); altSinir = top + th; if (g.kicker) { etiket(g.kicker, cx, ust, T.aksan, true); } }
+      else if (g.kicker) { ust -= 56; etiket(g.kicker, cx, ust, T.aksan, true); }
       imzaCiz(g, Z.sol, ustPay() + 10);
       bloklar(y, cx, top, T.aksan, KAGIT, true);
-      S.bos = { ust: Z.ust, alt: ust - 36 };
+      S.bos = Z.video ? { ust: altSinir + 60, alt: Z.alt } : { ust: Z.ust, alt: ust - 36 };
       if (y) { y.maxSatir = yatay ? 3 : 4; y.gen = Math.max.apply(null, y.genislik); }
       return olcKaydet(y, cx - (y ? y.gen / 2 : 0), ust, cx + (y ? y.gen / 2 : 0), altSinir, maksW);
     }
@@ -1295,7 +1321,7 @@ body:has(#kapakPencere[open]) { overflow: hidden; }
     // altta duran manşet ekrandayken (ilk 3 sn) altyazı üste çıkar
     // Başlık ekrandayken (ilk 3 sn) altyazı başlığın altına iner; başlık y 300-1250 arasında durur.
     if ((tAbs === Infinity || tAbs - KES.bas < baslikBitis() + 0.25) && konum !== "alt") { konum = "alt"; }
-    var merkez = konum === "ust" ? 420 : (konum === "orta" ? H * 0.5 : H * (W > H ? 0.82 : 0.68));
+    var merkez = konum === "ust" ? 420 : (konum === "orta" ? H * 0.5 : H * (S.platform === "reels" ? 0.745 : 0.84));
     var cx = (W - sp + 64) / 2, enGen = Math.max.apply(null, gen), pad = px * 0.34;
     c.save(); c.translate(cx, merkez); c.scale(olc, olc); c.translate(-cx, -merkez);
     c.textBaseline = "alphabetic"; c.textAlign = "left";
@@ -1415,7 +1441,7 @@ body:has(#kapakPencere[open]) { overflow: hidden; }
     var rehber = $("rehberAc").checked; $("rehberAc").checked = false;
     S.denetliyor = true;
     KAPAK = true; try { ciz(99); kapakTuval.getContext("2d").drawImage(tuval, 0, 0); S.olcKapak = S.olc ? Object.assign({}, S.olc) : null; S.bantYedekKapak = S.bantYedek; }
-    finally { KAPAK = false; $("rehberAc").checked = rehber; try { ciz(); } finally { S.denetliyor = false; } }
+    finally { KAPAK = false; $("rehberAc").checked = rehber; try { ciz(); S.olcVideo = videoModu() && S.olc ? { a: S.bant ? W * (S.bant.alt - S.bant.ust) : (S.olc.kutu.x1 - S.olc.kutu.x0) * (S.olc.kutu.y1 - S.olc.kutu.y0), kutu: S.olc.kutu } : null; } finally { S.denetliyor = false; } }
     var dikey = S.platform === "reels";
     $("denet").querySelector(".gercek").hidden = !dikey; $("denetB").hidden = !dikey;
     if (dikey) { kirpCiz("kpGercek", 3 / 4); }
@@ -1437,6 +1463,10 @@ body:has(#kapakPencere[open]) { overflow: hidden; }
         ekle(ui ? "iyi" : "dikkat", "Oynatırken Reels arayüzünün (üst ~%14, alt ~%35) altında kalmıyor", ui ? "" : "Alt %35'teki açıklama ve düğmeler yazıyı örtebilir.");
       }
       ekle("iyi", "İlk kare dolu: başlık 0. karede tam görünür");
+    }
+    if (S.olcVideo) {
+      var pay = Math.round(100 * S.olcVideo.a / (W * H));
+      ekle(pay <= 20 ? "iyi" : (pay <= 28 ? "dikkat" : "kotu"), "Videoda yazı alanı ekranın %" + pay + "'i" + (pay <= 20 ? ": görüntü önde" : ": fazla"), pay <= 20 ? "" : "Başlığı kısalt ya da Gelişmiş > Videodaki yazı boyu: Küçük.");
     }
     if ($("baslikSure").value === "tum" && !ayAktif()) { ekle("dikkat", "Başlık video boyunca kalıyor", "Instagram, ekranın çoğu yazı olan Reels'i daha az önerebilir. Gelişmiş > Başlık videoda."); }
     else { ekle("iyi", "Kalıcı yazı yok: başlık " + String(baslikBitis()).replace(".", ",") + ". sn'de çekilir"); }
@@ -2165,6 +2195,10 @@ body:has(#kapakPencere[open]) { overflow: hidden; }
   $("palet").value=depo("rs-studio-renk","");
   $("palet").onchange=()=>{depoYaz("rs-studio-renk",$("palet").value);aksanUygula();kirli=true;ciz();kucukleriCiz()};
   {const bs=depo("rs-baslikSure","3");$("baslikSure").value=["2","3","5","tum"].includes(bs)?bs:"3";}
+  [["videoYazi", ["0.82", "1", "1.3"]], ["baslikYer", ["oto", "ust", "alt"]]].forEach(function (a) {
+    var e = $(a[0]), x = depo("rs-" + a[0], ""); if (a[1].includes(x)) { e.value = x; }
+    e.onchange = function () { depoYaz("rs-" + a[0], e.value); kirli = true; ciz(); kucukleriCiz(); denetZamanla(); };
+  });
   $("baslikSure").onchange=()=>{depoYaz("rs-baslikSure",$("baslikSure").value);ciz();denetZamanla()};
   const title=$("yazi");
   const historyText=[], msg=$("ceviriBilgi");

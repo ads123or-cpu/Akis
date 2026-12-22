@@ -68,4 +68,5 @@ Okan'ın haber merkezi: ~770 RSS kaynağı, çok dilli kümeleme, 12 çalışma 
 
 ## Tur 12 (18.12.2026)
 - Reels şablonu baştan tasarlandı: 3 adımlı akış, 3 hesap kimliği (TechTurco/Gündem/Adana Nabzı), 7 düzen (Üç bant varsayılan, Manşet, Büyük rakam, Karşılaştırma, Haber kartı, Söz, İnce şerit); `ikiye`→Üç bant. Yukarıdaki 10.12 satırı (varsayılan `manset`, 4 katman) eskidi. Raporlar: `inceleme-raporlari/tur12/`.
+- Reels şablonu, 22.12.2026 (Okan: "yazılar videonun temelini çok kapatmasın"): videoda başlık en çok 104 px ve 2 satır, yüzün üstünde (y≥300); koyu perde yalnız yazının arkasında. Kapak yazısı büyük kalır; videodan alınan kapakta o da üstte. Rakam+birim ("42.999 TL") bölünmez. Altyazı merkezi y %74,5 (çene altı). Gelişmiş: "Videodaki yazı boyu", "Başlığın yeri". Kontrol listesi yazı alanını ölçer: ≤%20 iyi (bizim eşiğimiz, Instagram ölçüsü değil).
 - Yazı sistemi: tek ölçek token'ı, ağırlıklar 400/500/600/700 (650/550 yok). 'Panele kopyala' ve 'Reels fikri' herkese açık, Pırıl'da gizli.
