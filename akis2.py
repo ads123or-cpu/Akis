@@ -19,6 +19,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import teknoloji as T
 from reels_fikir import fikir_bul
 import ekler as E  # Akış 3: Google Trends ve Güncelleme Radarı
+import guncelleme as G  # sürüm grupları ve güncelleme geçmişi
 import masa as M   # sozcuk/kok yardımcıları ve STOP listesi eski hattan alınır
 import hesap_uyum as HU   # Reels: @okangulesofficial'in ölçülmüş sonuçlarına göre konu uyumu
 
@@ -2219,6 +2220,18 @@ def paylasim_kapaklari(cikti):
     return parcalar
 
 
+def gunc_yeni(gunc, simdi, n=8):
+    """Bugün ekranının güncelleme kutusu: son 48 saatte ilk kez görülen sürümler; telefonlar önde, her ürün en çok 3 kez."""
+    oge = {x['id']: x for u in gunc['urunler'] for x in u['ogeler']}
+    aday = [g for g in gunc['surumler'] if simdi - g['ilk'] < 48 * 3600 and oge[g['ids'][0]]['dil'] in ('tr', 'en')]
+    aday.sort(key=lambda g: -((g['k'] in E.TELEFON_URUNLERI) * 6 + min(g['n'], 12) + (oge[g['ids'][0]]['dil'] == 'tr') * 2 - (simdi - g['ilk']) / 3600 / 6))
+    say, out = Counter(), []
+    for g in aday:
+        if say[g['k']] >= 3: continue
+        say[g['k']] += 1; x = oge[g['ids'][0]]
+        out.append(dict(ad=g['ad'], k=g['k'], urun=g['urun'], tur=g['tur'], ilk=g['ilk'], n=g['n'], id=x['id'], t=x['t'], x=x))
+    return sorted(out[:n], key=lambda g: -g['ilk'])
+
 def main():
     j = json.load(open('site/feeds.json', encoding='utf-8'))
     src = {s['id']: s for s in json.load(open('sources.json', encoding='utf-8'))}
@@ -2419,7 +2432,8 @@ def main():
                            reels_disi={k: v for k, v in reels_disi.items() if not k.startswith('_huni_')},
                            kriterler=[dict(k=k, w=w, ad=a) for k, w, a in KRITER],
                            not_='Okan puanı: hesabının ölçülmüş geçmişine benzerlik (%60) + editoryal puan (%40). Tahmindir, viral garantisi değildir.'))
-    gunc = E.guncellemeler_uret(tum, simdi)
+    gunc = G.gecmisle_birlestir(E.guncellemeler_uret(tum, simdi), simdi)
+    gunc['surumler'] = G.surumlere_ayir(gunc['urunler'])
     yaz('guncellemeler.json', dict(generated=j['generated'], **gunc))
     tr_tr = (trend['ulkeler'].get('TR') or {}).get('trendler', [])
     ozet = dict(generated=j['generated'], uretim=datetime.now(timezone.utc).isoformat(), saglik=j.get('saglik', {}), kaynak_durum=dict(durum_say),
@@ -2429,7 +2443,8 @@ def main():
                 sicak=sicak, yukselen=yuk, son=son, sayim=sayim, alanlar=[dict(k=a, ad=ALAN_AD[a]) for a in ALANLAR],
                 alt_ad=dict(ALT_AD, **dict(GUNDEM_ALT)),
                 trend_tr=[{k: v for k, v in x.items() if k not in ('hn', 'i')} | dict(hn=x['hn'][:1]) for x in tr_tr if x['aktif']][:15],
-                guncelleme_ozet=[dict(k=u['k'], ad=u['ad'], n=u['n'], n24=u['n24'], son=u['son'], ilk=u['ogeler'][0]['t']) for u in sorted(gunc['urunler'], key=lambda u: u['k'] not in E.TELEFON_URUNLERI)[:12]],
+                guncelleme_ozet=[dict(k=u['k'], ad=u['ad'], n=u['n'], n24=u['n24'], son=u['son'], ilk=next((x['t'] for x in u['ogeler'] if x['dil'] in ('tr', 'en')), u['ogeler'][0]['t'])) for u in sorted(gunc['urunler'], key=lambda u: u['k'] not in E.TELEFON_URUNLERI)[:12]],
+                gunc_yeni=gunc_yeni(gunc, simdi),
                 diller=[{k: v for k, v in x.items() if k != 'alanlar'} for x in dil_ozet],
                 reels_ilk=[dict(id=r['id'], t=r['fikir']['baslik'], puan=r.get('okan_puan', r['puan']), profil=r['profil'], kb=r['kb']) for r in sorted((x for x in reels_json if x.get('fikir')), key=lambda x: -x['potansiyel']['puan'])[:6]],
                 toplam=dict(haber=len(ogeler), kume=len(cikti), cok_kaynakli=sum(1 for c in tum if c['kb'] >= 3)),

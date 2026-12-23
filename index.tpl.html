@@ -1293,7 +1293,7 @@ html.hareket-az *,html.hareket-az *::before,html.hareket-az *::after{animation:n
 .gu-nav h2{font-size:12px;letter-spacing:.045em;text-transform:uppercase;color:var(--ik2);margin:20px 10px 6px}
 .gu-nav h2:first-child{margin-top:6px}
 .gu-nav button{display:block;text-align:left;width:100%;padding:9px 10px;font-size:15px;border-radius:9px;line-height:1.3}
-.gu-nav button:hover,.gsur summary:hover{background:var(--yuz2)}
+.gu-nav button:hover{background:var(--yuz2)}
 .gu-nav button[aria-pressed=true]{background:var(--vr-z);color:var(--vr);font-weight:650}
 .gu-icerik{display:flex;flex-direction:column;min-width:0}
 .gu-icerik .bas{border-bottom:0;padding-bottom:0;margin:0 0 12px;align-items:baseline;justify-content:flex-start;gap:6px 16px}
@@ -1310,16 +1310,30 @@ html.hareket-az *,html.hareket-az *::before,html.hareket-az *::after{animation:n
 .gu-kaynak summary{display:list-item;cursor:pointer;min-height:36px;line-height:32px}
 .gu-kaynak a{font-size:14px}
 .gu-icerik>.bilgi{margin-top:20px}
-.gsurler{border-radius:14px;border:1px solid var(--cz);background:var(--yuz);overflow:hidden}
-.gsur+.gsur,.gsur li{border-top:1px solid var(--cz)}
-.gsur summary{display:flex;align-items:center;gap:16px;padding:16px;cursor:pointer;font-size:14px;color:var(--ik2)}
-.gsur summary strong{overflow-wrap:anywhere;font-size:17px;color:var(--yaz);margin-right:auto}
-.gsur summary span,.gsur summary time{white-space:nowrap}
-.gsur summary:after{content:"+";font-size:20px;color:var(--vr)}
-.gsur[open] summary:after{content:"−"}
-.gsur ul{list-style:none;padding:0 16px;margin:0}
-.gsur li{padding:10px 0;overflow-wrap:anywhere;display:grid;gap:4px}
-.gsur li a{font-weight:550;line-height:1.4}
+#ana .gunc-sayfa .gv .sat-u .urun{display:block;flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--vr);font-weight:600}
+#ana .gunc-sayfa .gv .sat-u .et.vr{display:none}
+@media(max-width:600px){#ana .gunc-sayfa .gv .sat-u .urun~.kn,#ana .gunc-sayfa .gv .sat-u .urun~.dl{display:none}#ana .gunc-sayfa .gv .sat-u .num,#ana .gunc-sayfa .gv .sat-u .et{flex:none}}
+.gdiger+.sat{border-top:1px solid var(--cz)}
+.gu-ara{width:100%;margin:4px 0 10px;min-height:44px}
+.gdiger{padding:0 16px 10px;font-size:14px}
+.gdiger summary{cursor:pointer;color:var(--vr);min-height:44px;display:flex;align-items:center;font-weight:500}
+.gdiger summary::after{content:"+";margin-inline-start:8px;font-size:18px}
+.gdiger[open] summary::after{content:"−"}
+.gdiger ul,.gy,.resmi ul{list-style:none;margin:0;padding:0}
+.gdiger li{display:grid;gap:2px;padding:9px 0;border-top:1px solid var(--cz);overflow-wrap:anywhere}
+.gdiger li a{color:var(--yaz);line-height:1.4;min-height:44px;display:flex;align-items:center}
+.gy{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.gy li{padding:12px 0;border-top:1px solid var(--cz);display:grid;gap:4px;align-content:start}
+.gy-u{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:13px;color:var(--ik2)}
+.gy-u b{color:var(--vr);font-weight:600}
+.gy a{color:var(--yaz);font-weight:600;font-size:16px;line-height:1.35;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.resmi li{position:relative;padding:12px 90px 12px 0;border-top:1px solid var(--cz);overflow-wrap:anywhere}
+.resmi li div{display:flex;flex-wrap:wrap;gap:2px 12px}
+.resmi li a{color:inherit;display:inline-flex;align-items:center;min-height:44px;margin:-10px 0}.resmi li b{font-weight:600}
+.resmi li span,.resmi li p,.resmi time{font-size:14px;color:var(--ik2)}
+.resmi li p{margin:4px 0 0;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.resmi time{position:absolute;right:0;top:12px}
+.resmi>.bilgi{margin:0 0 8px}.resmi .seg{margin-left:auto}@media(max-width:600px){.resmi .seg button{min-height:44px}}
 @media(max-width:960px){
  #ana .gunc-sayfa{display:block}
  .gu-nav{display:none}
@@ -1331,8 +1345,9 @@ html.hareket-az *,html.hareket-az *::before,html.hareket-az *::after{animation:n
  .gu-mod button{flex:1}
  .gu-icerik .bas{display:block}
  .gu-icerik .gunc-suz .sec{flex:1;min-width:130px;min-height:44px}
- .gsur summary{gap:9px;padding:12px;font-size:13px}
- .gsur summary strong{font-size:16px}
+ .gu-mod button{line-height:1.25}
+ .gy{grid-template-columns:minmax(0,1fr)}
+ .gy a{min-height:44px}
 }
 .rasama{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:12px}
 .rasama button{min-height:44px;padding:6px 3px;font-size:12px;line-height:1.2;border:1px solid var(--cz);border-radius:10px;background:var(--yuz2);color:var(--ik2)}
@@ -2087,7 +2102,7 @@ function getJ(ad,zorla){
   yukleniyor[ad]=sur.then(function(g){return fetch('data/'+ad+'.json?v='+(g?encodeURIComponent(g):Date.now()),{cache:zorla?'reload':oz&&!g?'no-cache':'default',priority:'high'})}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).catch(function(e){delete yukleniyor[ad];throw e});
   return yukleniyor[ad];
 }
-function ozetYukle(zorla){return getJ('ozet',zorla).then(function(o){D.ozet=o;['1','6','24','72'].forEach(function(w){(o.sicak[w]||[]).forEach(reg)});(o.telefonlar||[]).forEach(reg);(o.yukselen||[]).forEach(reg);(o.son||[]).forEach(reg);(o.diller||[]).forEach(function(x){(x.ilk||[]).forEach(function(c){reg(Object.assign({dil:x.k,diller:[x.k]},c))})});return o})}
+function ozetYukle(zorla){return getJ('ozet',zorla).then(function(o){D.ozet=o;['1','6','24','72'].forEach(function(w){(o.sicak[w]||[]).forEach(reg)});(o.telefonlar||[]).forEach(reg);(o.gunc_yeni||[]).forEach(function(g){reg(g.x)});(o.yukselen||[]).forEach(reg);(o.son||[]).forEach(reg);(o.diller||[]).forEach(function(x){(x.ilk||[]).forEach(function(c){reg(Object.assign({dil:x.k,diller:[x.k]},c))})});return o})}
 function dilYukle(d){if(D.dil[d])return Promise.resolve(D.dil[d]);return getJ('dil-'+d).then(function(j){j.kumeler=j.kumeler.map(reg);D.dil[d]=j;return j})}
 /* Alan verisi: ana dosya (en önemli konular) + son 24 saatin kalanı (eski-<alan>-a). Daha eski bantlar (b: 1-3 gün, c: 3-7 gün) zaman süzgeci genişleyince yüklenir. */
 function bantYukle(a,b){return getJ('eski-'+a+'-'+b).catch(function(){return{kumeler:[]}})}
@@ -2101,6 +2116,7 @@ function sosyalYukle(){if(D.sosyal)return Promise.resolve(D.sosyal);return getJ(
 function videoYukle(){if(D.video)return Promise.resolve(D.video);return getJ('videolar').then(function(j){j.videolar.forEach(function(v){reg(v)});D.video=j;return j})}
 function trendYukle(){if(D.trend)return Promise.resolve(D.trend);return getJ('trendler').then(function(j){D.trend=j;Object.keys(j.ulkeler).forEach(function(g){j.ulkeler[g].trendler.forEach(function(t){t.id='tr:'+g+':'+fold(t.t);t.geo=g;TREG[t.id]=t})});return j})}
 function guncYukle(){if(D.gunc)return Promise.resolve(D.gunc);return getJ('guncellemeler').then(function(j){j.urunler.forEach(function(u){u.ogeler=u.ogeler.map(function(x){x.urun=u.k;x.urunAd=u.ad;return reg(x)})});D.gunc=j;return j})}
+function surumYukle(){if(D.surum)return Promise.resolve(D.surum);return getJ('surumler').catch(function(e){if(e.message==='404')return{};throw e}).then(function(j){D.surum=j;return j})}
 function kaynakYukle(){if(D.kaynak)return Promise.resolve(D.kaynak);return getJ('kaynaklar').then(function(j){D.kaynak=j;return j})}
 function indeksYukle(){if(D.indeks)return Promise.resolve(D.indeks);return getJ('indeks').then(function(j){D.indeks=j;return j})}
 function kaynakAkisYukle(id){
@@ -2122,7 +2138,7 @@ var KISI={piril:{ad:'Pırıl Cennet',kisa:'Pırıl'}};
 function kisiYukle(p){if(D.kisi[p])return Promise.resolve(D.kisi[p]);return getJ('kisisel/'+p).then(function(j){j.kumeler=j.kumeler.map(function(c){c.id='pc:'+c.id;c.kisi=p;return reg(c)});D.kisi[p]=j;return j})}
 
 /* ---------- durum ---------- */
-var S={sayfa:'',guncMod:'son',alan:'gundem',akisKaynak:'',alt:'',zaman:ayar.zaman,cok:ayar.cok,okunmamis:false,tr:ayar.dilSuz||'',dl:'',dalan:'',dsira:'onem',pdl:'',pkonu:'',psira:'onem',ptr:false,pkay:false,sira:ayar.sira,adet:40,pen:(['1','24','72'].indexOf(String(ayar.pen))>=0?String(ayar.pen):'6'),bsek:'',geo:'TR',tfil:'hepsi',urun:'',tur:'',dil:'',profil:'hepsi',ralt:'',rkova:'',rradar:'hepsi',rsira:'video',rkaynak:'',rteyit:false,radet:20,sos:'techturco',sosAlt:'',sosDil:'',sosCok:false,vtur:'',vdil:'',vgun:false,vplatform:'klip',vkanal:'',vadet:48,kdur:'',kq:'',kfil:'',kalan:'',ktip:'',kdil:'',konc:'',kalt:'',kgor:'grup',kadet:80,kSuzAcik:false,kAcik:{},sec:null,imlec:-1,geri:null,ver:0,suzAcik:false};
+var S={sayfa:'',guncMod:'son',gara:'',xbol:'Türkiye',alan:'gundem',akisKaynak:'',alt:'',zaman:ayar.zaman,cok:ayar.cok,okunmamis:false,tr:ayar.dilSuz||'',dl:'',dalan:'',dsira:'onem',pdl:'',pkonu:'',psira:'onem',ptr:false,pkay:false,sira:ayar.sira,adet:40,pen:(['1','24','72'].indexOf(String(ayar.pen))>=0?String(ayar.pen):'6'),bsek:'',geo:'TR',tfil:'hepsi',urun:'',tur:'',dil:'',profil:'hepsi',ralt:'',rkova:'',rradar:'hepsi',rsira:'video',rkaynak:'',rteyit:false,radet:20,sos:'techturco',sosAlt:'',sosDil:'',sosCok:false,vtur:'',vdil:'',vgun:false,vplatform:'klip',vkanal:'',vadet:48,kdur:'',kq:'',kfil:'',kalan:'',ktip:'',kdil:'',konc:'',kalt:'',kgor:'grup',kadet:80,kSuzAcik:false,kAcik:{},sec:null,imlec:-1,geri:null,ver:0,suzAcik:false};
 /* Süzülmüş/sıralanmış liste önbelleği: veri sürümü + sayfa + süzgeç imzası + gizleme sayacı değişmedikçe yeniden hesaplanmaz.
    Seçim, okundu ve "daha fazla" adedi imzaya girmez. */
 var LB={};
@@ -2247,6 +2263,12 @@ function sayfaBugun(){
     h+='<article class="manset'+(ilk.i&&ayar.gorsel?'':' gorselsiz-m')+(S.sec===ilk.id?' secili':'')+'" data-id="'+esc(ilk.id)+'">'+(ilk.i&&ayar.gorsel?'<img src="'+esc(ilk.i)+'" data-orig="'+esc(ilk.i)+'" alt="" decoding="async" referrerpolicy="no-referrer" onerror="_imgFb(this,720)">':'')+'<div><div class="sat-u">'+an((ilk.alanlar||[])[0]||'gundem')+'<span class="kn" dir="auto">'+esc(k[0]||'')+'</span><span class="ks" title="Bu konuyu yazan farklı site sayısı"><b>'+kaynakSay(ilk)+' site</b></span><span class="num">'+ago(ilk.son)+'</span>'+dilEt(ilk)+'</div><h2 dir="auto"><a href="'+esc(secU(ilk.id))+'">'+vurgu(ilk.t)+'</a></h2>'+(ozet?'<p dir="auto">'+esc(ozet)+'</p>':'')+'<div class="manset-eylem">'+hizliOzet(ilk)+hizliPaylas(ilk,true)+gec+'</div></div></article>'}
   else h+='<div class="bosluk">Bu aralıkta en az iki bağımsız kaynağın yazdığı konu yok.</div>';
   var telefonlar=(o.telefonlar||[]).filter(function(c){return !gor[c.id]&&!gizli[c.id]&&(!S.okunmamis||!okundu[c.id])}).slice(0,3);
+  var gy=(o.gunc_yeni||[]).filter(function(g){return !gor[g.id]&&!gizli[g.id]&&(!S.okunmamis||!okundu[g.id])}).slice(0,6),gyId=new Set(gy.map(function(g){return g.id}));
+  telefonlar=telefonlar.filter(function(c){return !gyId.has(c.id)});son=son.filter(function(c){return !gyId.has(c.id)});
+  if(gy.length){
+    h+='</section><section class="bolum gy-bolum"><div class="bolum-b"><h2>Yeni güncellemeler</h2><a class="sag-l" href="#/guncelleme">Tümünü gör →</a></div><ul class="gy">'+gy.map(function(g){
+      return'<li data-id="'+esc(g.id)+'"><div class="gy-u"><b>'+esc(g.ad||g.urun)+'</b><span>'+esc(TUR_AD[g.tur]||'')+(g.n>1?' · '+g.n+' site':'')+' · '+ago(g.ilk)+'</span></div><a href="'+esc(secU(g.id))+'" dir="auto">'+esc(duz(g.t))+'</a></li>'}).join('')+'</ul></section>'+(telefonlar.length?'<section class="bolum">':'<section class="bolum"><div class="bolum-b"><h2>Gündemdeki diğer haberler</h2></div>');
+  }
   if(telefonlar.length){
     h+='</section><section class="bolum tel-bolum"><div class="bolum-b"><h2>Telefonlar</h2><a class="sag-l" href="'+TEL_URL+'">Tüm telefon haberleri →</a></div>'+liste(telefonlar,{telefon:true},'gv')+'</section><section class="bolum"><div class="bolum-b"><h2>Gündemdeki diğer haberler</h2></div>';
     var ids=new Set(telefonlar.map(function(c){return c.id}));
@@ -2290,7 +2312,7 @@ function sagRay(tek){
   var fr=tr.filter(function(t){return t.firsat}).slice(0,6);
   if((!tek||tek==='firsat')&&fr.length)h+='<div class="kutu"><div class="bolum-b"><h2>Aranıyor, haberi az</h2><a class="sag-l" href="#/trend">Trendler</a></div><p class="bilgi" style="margin:0 0 4px">Google’da yükselen, haberi olmayan ya da tek kaynakta kalan aramalar.</p><div class="mini">'+fr.map(function(t){return'<button type="button" data-act="trend" data-id="'+esc('tr:TR:'+fold(t.t))+'"><span class="n num">'+hacim(t.n)+'</span><span class="t" dir="auto">'+esc(t.t)+'</span><span class="et sc">'+(t.kume?'haber az':'haber yok')+'</span></button>'}).join('')+'</div></div>';
   var g=guncSirala(o.guncelleme_ozet||[]);
-  if((!tek||tek==='radar')&&g.length)h+='<div class="kutu"><div class="bolum-b"><h2>Güncelleme radarı</h2><a class="sag-l" href="#/guncelleme">Güncellemeler</a></div><div class="mini">'+(tek?g:g.slice(0,7)).map(function(u){return'<a href="#/guncelleme?u='+esc(u.k)+'"><span class="t" dir="auto"><b>'+esc(u.ad)+'</b> <span class="bilgi">'+esc(u.ilk)+'</span></span><span class="sn">'+(u.n24?u.n24+' yeni':ago(u.son))+'</span></a>'}).join('')+'</div></div>';
+  if((tek==='radar'||!tek&&!(o.gunc_yeni||[]).length)&&g.length)h+='<div class="kutu"><div class="bolum-b"><h2>Güncelleme radarı</h2><a class="sag-l" href="#/guncelleme">Güncellemeler</a></div><div class="mini">'+(tek?g:g.slice(0,7)).map(function(u){return'<a href="#/guncelleme?u='+esc(u.k)+'"><span class="t" dir="auto"><b>'+esc(u.ad)+'</b> <span class="bilgi">'+esc(u.ilk)+'</span></span><span class="sn">'+(u.n24?u.n24+' yeni':ago(u.son))+'</span></a>'}).join('')+'</div></div>';
   var r=o.reels_ilk||[];
   if((!tek||tek==='reels')&&r.length)h+='<div class="kutu reel-kutu"><div class="bolum-b"><h2>'+ik('reels')+'Reels için</h2><a class="sag-l" href="#/reels">Tümü</a></div><div class="mini">'+r.slice(0,tek?6:3).map(function(x,i){return'<a href="#/reels?k='+encodeURIComponent(x.id)+'"><span class="sn">0'+(i+1)+'</span><span class="t" dir="auto">'+esc(x.t)+'</span></a>'}).join('')+'</div></div>';
   return h;
@@ -2503,7 +2525,7 @@ function sayfaTrend(){
   if(j.not_)h+='<p class="bilgi" style="margin-top:22px">'+esc(j.not_)+'</p>';
   return h+'</div>';
 }
-var GUNC_TELEFON=['hyperos','oneui','android','ios','oxygenos'];
+var GUNC_TELEFON=['ios','oneui','hyperos','android','oxygenos','digertel'];
 var GUNC_KAYNAK={
   hyperos:[['Xiaomi Türkiye · Resmî takvim','https://www.mi.com/tr/hyperos/'],['Xiaomi Firmware · Paketler','https://xiaomifirmware.com/hyperos-4/'],['MIUI ROM · Bölge takibi','https://miuirom.org/updates/xiaomi-hyperos-4']],
   oneui:[['Samsung · Resmî güvenlik notları','https://security.samsungmobile.com/securityUpdate.smsb'],['Android Central · One UI','https://www.androidcentral.com/tag/one-ui']],
@@ -2524,37 +2546,44 @@ function guncKaynakBaglari(urun){
 }
 function guncUrunSec(v){
   if(S.sec)secUygula(null);
-  S.urun=v==='telefon'?null:v;
+  S.urun=v;if(S.guncMod==='resmi')S.guncMod='son';
   S.adet=40;S._anahtar=rotaAnahtar();
-  history.replaceState(history.state,'','#/guncelleme'+(S.urun===null?'':'?u='+encodeURIComponent(S.urun||'hepsi')));
+  history.replaceState(history.state,'','#/guncelleme'+(S.urun?'?u='+encodeURIComponent(S.urun):''));
   sayfaCiz(true);
 }
-var GUNC_SURUM={oneui:'One UI',hyperos:'HyperOS',coloros:'ColorOS',oxygenos:'OxygenOS',macos:'macOS',watchos:'watchOS',tvos:'tvOS',visionos:'visionOS',ipados:'iPadOS',ios:'iOS',android:'Android'};
-function guncSurum(t){
-  // Çok ürünlü başlıklarda ilk sürümü esas al, yama numarasını koru.
-  var m=String(t||'').match(/\b(one\s?ui|hyperos|coloros|oxygenos|macos|watchos|tvos|visionos|ipados|ios|android)\s?(\d{1,2}(?:\.\d+){0,2})\b/i);
-  if(!m)return'';
-  var ad=GUNC_SURUM[m[1].toLowerCase().replace(/\s/,'')];
-  return ad+' '+m[2]+(/\bbeta/i.test(t)?' beta':'');
-}
-function guncGrupla(l){
-  var gruplar=new Map(),diger=[];
-  l.forEach(function(x){
-    var ad=guncSurum(x.t);
-    if(!ad){diger.push(x);return}
-    if(!gruplar.has(ad))gruplar.set(ad,[]);
-    gruplar.get(ad).push(x);
+function guncUyar(x){var q=fold(S.gara).trim();return!q||q.split(/\s+/).every(function(w){return x.indexOf(w)>=0})}
+/* Sürüm başına tek satır: başlık haberi üstte, aynı sürümün diğer haberleri altında açılır. Saat, güncellemenin ilk görüldüğü andır. */
+function guncSurumler(l,tekUrun){
+  var onceki='',h='';
+  l.slice(0,S.adet).forEach(function(g){
+    var c=REG[g.ids[0]];if(!c)return;
+    var sat=satir(Object.assign({},c,{son:g.ilk,kb:g.n,tur:g.tur,urunAd:g.ad||(tekUrun?'':g.urun)}),{tur:true,alanYok:true,urun:true});
+    if(!sat)return;
+    var z=zGrup(g.ilk);if(z!==onceki){h+='<div class="zgrup" role="heading" aria-level="2">'+z+'</div>';onceki=z}
+    var diger=g.ids.slice(1).map(function(id){return REG[id]}).filter(function(x){return x&&!gizli[x.id]});
+    h+=sat+(diger.length?'<details class="gdiger"><summary>Bu güncellemeyle ilgili '+diger.length+' haber daha</summary><ul>'+diger.map(function(x){
+      return'<li data-id="'+esc(x.id)+'"><a href="'+esc(secU(x.id))+'" dir="auto">'+esc(x.t)+'</a><span class="bilgi">'+esc(kaynakL(x)[0]||'')+' · '+ago(x.son)+'</span></li>'}).join('')+'</ul></details>':'');
   });
-  if(diger.length)gruplar.set('Sürüm numarası belirtilmeyenler',diger);
-  return Array.from(gruplar,function(g){
-    var sat=g[1].map(function(x){
-      return '<li data-id="'+esc(x.id)+'"><a href="'+esc(secU(x.id))+'" dir="auto">'+esc(x.t)+'</a><span class="bilgi">'+esc(kaynakL(x)[0]||'')+' · '+ago(x.son)+'</span></li>';
-    }).join('');
-    return '<details class="gsur"><summary><strong>'+esc(g[0])+'</strong><span>'+g[1].length+' haber</span><time>'+ago(g[1][0].son)+'</time></summary><ul>'+sat+'</ul></details>';
-  }).join('');
+  return h?'<div class="liste gv">'+h+'</div>'+dahaD(l.length-S.adet):'';
+}
+function gunTarih(t){var d=new Date(t);return isNaN(d)?'':d.toLocaleDateString('tr',{day:'numeric',month:'long'})}
+function resmiSatir(ad,surum,tarih,alt,l){return'<li><div><b>'+(l?'<a href="'+esc(l)+'" target="_blank" rel="noopener">'+esc(ad)+'</a>':esc(ad))+'</b><span>'+esc(surum)+'</span></div>'+(alt?'<p dir="auto">'+esc(alt)+'</p>':'')+'<time>'+esc(gunTarih(tarih))+'</time></li>'}
+function guncResmi(){
+  var j=D.surum;if(!j){yukleCiz(surumYukle(),'guncelleme');return iskelet(6)}
+  var h='',al=j.alindi||{};
+  function bol(k,ad,acik,ek,sat){
+    if(!(j[k]||[]).length)return;
+    h+='<section class="bolum resmi"><div class="bolum-b"><h2>'+ad+'</h2>'+ek+'</div><p class="bilgi">'+acik+(al[k]?' Son okuma: '+agoUzun(al[k])+'.':'')+'</p>'+(sat.length?'<ul>'+sat.slice(0,60).join('')+'</ul>':'<div class="bosluk">Bu seçimde kayıt yok.</div>')+'</section>';
+  }
+  bol('uygulama','Uygulama sürümleri','App Store Türkiye’deki son iPhone sürümleri.','',(j.uygulama||[]).filter(function(x){return guncUyar(fold(x.ad+' '+x.surum))}).map(function(x){return resmiSatir(x.ad,x.surum,x.tarih,x.not_,x.l)}));
+  bol('xiaomi','Xiaomi, Redmi ve POCO paketleri','Son 14 günde sunucuda görülen kararlı paketler (XiaomiFirmwareUpdater). Paketin görünmesi, dağıtımın başladığı anlamına gelmez.',
+    '<span class="seg" role="group" aria-label="Bölge">'+['Türkiye','Tümü'].map(function(b){return'<button type="button" data-act="xbol" data-v="'+b+'" class="'+(S.xbol===b?'on':'')+'" aria-pressed="'+(S.xbol===b)+'">'+b+'</button>'}).join('')+'</span>',
+    (j.xiaomi||[]).filter(function(x){return(S.xbol==='Tümü'||x.bolge===S.xbol)&&guncUyar(fold(x.ad+' '+x.surum+' '+x.bolge))}).map(function(x){return resmiSatir(x.ad,x.surum,x.tarih,[S.xbol==='Tümü'?x.bolge:'',x.android?'Android '+x.android:''].filter(Boolean).join(' · '))}));
+  bol('windows','Windows 11 güncellemeleri','Microsoft’un sürüm tablosundaki son yapılar.','',(j.windows||[]).filter(function(x){return guncUyar(fold(x.kb+' '+x.yapi+' windows'))}).map(function(x){return resmiSatir(x.kb,x.yapi,x.tarih,x.tur,x.l)}));
+  return h||'<div class="bosluk">Resmî sürüm kayıtları şu an okunamadı.</div>';
 }
 function guncUrunler(urun,urunler){
-  var gruplar=[['Genel',[['telefon','Telefonlar'],['','Tüm ürünler']]],['Telefon',[]],['Bilgisayar',[]],['Diğer ürünler',[]]];
+  var gruplar=[['Genel',[['','Tüm ürünler'],['telefon','Telefonlar']]],['Telefon',[]],['Bilgisayar',[]],['Diğer ürünler',[]]];
   urunler.forEach(function(u){
     var i=GUNC_TELEFON.includes(u.k)?1:['windows','macos','linux'].includes(u.k)?2:3;
     gruplar[i][1].push([u.k,u.ad]);
@@ -2576,42 +2605,50 @@ function guncUrunler(urun,urunler){
 function sayfaGunc(){
   var j=D.gunc;
   if(!j){yukleCiz(guncYukle(),'guncelleme');return'<div class="sayfa">'+iskelet(8)+'</div>'}
-  var urun=S.urun===null?'telefon':S.urun,urunler=guncSirala(j.urunler);
+  var urun=S.urun||'',urunler=guncSirala(j.urunler),resmi=S.guncMod==='resmi';
   var secilen=urunler.find(function(u){return u.k===urun});
   var ad=secilen?secilen.ad:urun==='telefon'?'Telefonlar':urun?'Ürün bulunamadı':'Tüm ürünler';
-  var l=onbellek('gunc',[urun,S.tur,S.dil].join(','),function(){
-    var r=[];
-    urunler.forEach(function(u){
-      if(urun==='telefon' ? !GUNC_TELEFON.includes(u.k) : urun && urun!==u.k)return;
-      u.ogeler.forEach(function(x){
-        if(gizli[x.id]||(S.tur&&S.tur!==x.tur))return;
-        if(!S.dil||(S.dil==='tr'?x.dil==='tr':x.dil!=='tr'))r.push(x);
-      });
-    });
-    return r.sort(function(a,b){return b.son-a.son});
-  });
-  var suzN=Number(!!S.tur)+Number(!!S.dil),kaynak=guncKaynakBaglari(urun);
-  var ur=guncUrunler(urun,urunler);
+  var suzN=Number(!!S.tur)+Number(!!S.dil),kaynak=guncKaynakBaglari(urun),ur=guncUrunler(urun,urunler);
   var h='<div class="sayfa gunc-sayfa"><aside class="gu-nav" aria-label="Ürünler">'+ur.nav+'</aside><section class="gu-icerik">';
-  h+='<div class="bas"><h1>Güncellemeler</h1><p>'+esc(ad)+' · Son '+j.gun+' gün · '+l.length+' haber</p></div>';
+  h+='<div class="bas"><h1>Güncellemeler</h1><p>'+(resmi?'Üreticilerin ve mağazaların sürüm kayıtları':esc(ad)+' · Son '+(S.guncMod==='son'?14:j.gun)+' gün')+'</p></div>';
   h+='<div class="gu-arac"><select class="sec gu-urun" data-act="guncUrunSec" aria-label="Ürün">'+ur.sec+'</select>'+
     '<div class="gu-mod" role="group" aria-label="Güncelleme görünümü">'+
-    [['son','Son haberler'],['surum','Sürümler']].map(function(m){
+    [['son','Yeniler'],['haber','Tüm haberler'],['resmi','Resmî sürümler']].map(function(m){
       return '<button type="button" data-act="guncMod" data-v="'+m[0]+'" aria-pressed="'+(S.guncMod===m[0])+'">'+m[1]+'</button>';
-    }).join('')+'</div>'+suzgecDugme(suzN)+'</div>';
-  h+='<div class="gunc-suz suz-ek'+(S.suzAcik?' acik':'')+'" id="suzEk">'+
-    '<select class="sec" data-act="guncTurSec" aria-label="Güncelleme türü"><option value="">Tüm türler</option>'+j.turler.map(function(t){return'<option value="'+esc(t.k)+'"'+(t.k===S.tur?' selected':'')+'>'+esc(t.ad)+'</option>'}).join('')+'</select>'+
-    '<select class="sec" data-act="guncDilSec" aria-label="Dil">'+[['','Tüm diller'],['tr','Türkçe'],['yab','Yabancı']].map(function(d){return'<option value="'+d[0]+'"'+(d[0]===S.dil?' selected':'')+'>'+d[1]+'</option>'}).join('')+'</select></div>';
-  if(suzN)h+='<button type="button" class="gu-temiz" data-act="guncTemiz">'+esc([TUR_AD[S.tur],S.dil&&(S.dil==='tr'?'Türkçe':'Yabancı')].filter(Boolean).join(' · '))+' &nbsp; × Temizle</button>';
-  if(kaynak)h+='<details class="gu-kaynak"><summary>Kaynak bağlantıları</summary>'+kaynak+'</details>';
-  var bos='Bu seçimde haber bulunamadı.<div class="bosluk-eylem"><button type="button" class="dg" data-act="guncSifirla">Telefonlara dön</button></div>';
-  if(S.guncMod==='surum'&&l.length)h+='<div class="gsurler">'+guncGrupla(l)+'</div>';
-  else{
-    S._liste={l:l,o:{tur:true,alanYok:true,urun:!secilen,grupla:true,bos:bos}};
-    h+=liste(l.slice(0,S.adet),S._liste.o,'gv')+dahaD(l.length-S.adet);
+    }).join('')+'</div>'+(resmi?'':suzgecDugme(suzN))+'</div>';
+  h+='<input class="inp gu-ara" id="gq" type="search" aria-label="Güncellemelerde ara" placeholder="Model, sürüm ya da uygulama ara" value="'+esc(S.gara)+'">';
+  if(!resmi){
+    h+='<div class="gunc-suz suz-ek'+(S.suzAcik?' acik':'')+'" id="suzEk">'+
+      '<select class="sec" data-act="guncTurSec" aria-label="Güncelleme türü"><option value="">Tüm türler</option>'+j.turler.map(function(t){return'<option value="'+esc(t.k)+'"'+(t.k===S.tur?' selected':'')+'>'+esc(t.ad)+'</option>'}).join('')+'</select>'+
+      '<select class="sec" data-act="guncDilSec" aria-label="Dil">'+[['','Tüm diller'],['tr','Türkçe'],['yab','Yabancı']].map(function(d){return'<option value="'+d[0]+'"'+(d[0]===S.dil?' selected':'')+'>'+d[1]+'</option>'}).join('')+'</select></div>';
+    if(suzN)h+='<button type="button" class="gu-temiz" data-act="guncTemiz">'+esc([TUR_AD[S.tur],S.dil&&(S.dil==='tr'?'Türkçe':'Yabancı')].filter(Boolean).join(' · '))+' &nbsp; × Temizle</button>';
+    if(kaynak)h+='<details class="gu-kaynak"><summary>Kaynak bağlantıları</summary>'+kaynak+'</details>';
   }
-  if(j.not_)h+='<p class="bilgi">'+esc(j.not_)+'</p>';
+  h+='<div id="guSonuc">'+guncIcerik()+'</div>';
   return h+'</section></div>';
+}
+function guncIcerik(){
+  S._liste=null;
+  if(S.guncMod==='resmi')return guncResmi();
+  var j=D.gunc,urun=S.urun||'',tek=!!urun&&urun!=='telefon';
+  function urunUyar(k){return urun==='telefon'?GUNC_TELEFON.indexOf(k)>=0:!urun||urun===k}
+  function dilUyar(x){return!S.dil||(S.dil==='tr')===(x.dil==='tr')}
+  var bos='<div class="bosluk">Bu seçimde güncelleme bulunamadı.<div class="bosluk-eylem"><button type="button" class="dg" data-act="guncSifirla">Tümünü göster</button></div></div>';
+  if(S.guncMod==='son'){
+    var g=(j.surumler||[]).filter(function(g){
+      if(!urunUyar(g.k)||(S.tur&&S.tur!==g.tur))return false;
+      var xs=g.ids.map(function(id){return REG[id]}).filter(Boolean);
+      return xs.length&&!gizli[xs[0].id]&&xs.some(dilUyar)&&guncUyar(fold([g.ad,g.urun].concat(g.modeller,xs.map(function(x){return x.t})).join(' ')));
+    });
+    return (guncSurumler(g,tek)||bos)+'<p class="bilgi">Başlığında sürüm adı geçen haberler tek satırda toplanır; sürüm adı yazmayanlar ayrı kalabilir. Sıra, güncellemenin ilk görüldüğü zamana göredir. Tür başlıktan kuralla çıkarılır. Özellik ve sızıntı haberleri “Tüm haberler”de.</p>';
+  }
+  var l=[];
+  j.urunler.forEach(function(u){if(urunUyar(u.k))u.ogeler.forEach(function(x){
+    if(!gizli[x.id]&&(!S.tur||S.tur===x.tur)&&dilUyar(x)&&guncUyar(fold(x.t+' '+u.ad)))l.push(x)})});
+  if(!l.length)return bos;
+  l.sort(function(a,b){return b.son-a.son});
+  S._liste={l:l,o:{tur:true,alanYok:true,urun:!tek,grupla:true}};
+  return liste(l.slice(0,S.adet),S._liste.o,'gv')+dahaD(l.length-S.adet);
 }
 /* Reels kartı: açılış, çekim planı, kaynak durumu ve puan ayrıntısı */
 function gucEt(g){g=Math.max(0,Math.min(3,Math.round(+g||0)));if(!g)return'';return'<span class="guc" title="Konu gücü '+g+'/3 (kural tabanlı tahmin)">'+[1,2,3].map(function(i){return'<i class="'+(i<=g?'on':'')+'"></i>'}).join('')+(g===3?'Güçlü':g===2?'Orta':'Sakin')+'</span>'}
@@ -3273,7 +3310,7 @@ function brif(){
   var o=D.ozet;if(!o)return;var l=(o.sicak['24']||[]).slice(0,10);
   var s='Akış — '+new Date().toLocaleDateString('tr',{day:'numeric',month:'long',weekday:'long'})+'\n\nGÜNDEM\n'+l.map(function(c,i){return(i+1)+'. '+c.t+' ('+c.kb+' kaynak)\n   '+c.l}).join('\n');
   var tr=(o.trend_tr||[]).slice(0,8);if(tr.length)s+='\n\nGOOGLE TRENDS (TR)\n'+tr.map(function(t){return'• '+t.t+' — '+hacim(t.n)+(t.firsat?' (bizde haber yok/az)':'')}).join('\n');
-  var g=(o.guncelleme_ozet||[]).filter(function(u){return u.n24}).slice(0,6);if(g.length)s+='\n\nGÜNCELLEMELER\n'+g.map(function(u){return'• '+u.ad+': '+u.ilk}).join('\n');
+  var g=o.gunc_yeni||[];if(g.length)s+='\n\nGÜNCELLEMELER\n'+g.map(function(u){return'• '+(u.ad||u.urun)+': '+u.t}).join('\n');
   kopyala(s);
 }
 function kayitTaslak(){var ad=$('n-ad').value.trim(),u=$('n-url').value.trim();if(!ad||!/^https?:\/\//i.test(u)){toast('Ad ve geçerli bir http(s) adresi girin');return}var id=fold(ad).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');var o={id:id,name:ad,lang:$('n-dil').value,cat:{gundem:'tr',adana:'tr',tekno:'tech',siyaset:'world',spor:'sport',ekonomi:'eco',bilim:'sci',siber:'tech',oto:'auto',eglence:'ent',yz:'tech',oyun:'tech',savunma:'tech'}[$('n-cal').value],url:u,plat:'web',calisma:$('n-cal').value,tip:$('n-tip').value,ulke:$('n-ulke').value.toUpperCase(),oncelik:2,nitelik:[],aktif:true,dogrulama:{durum:'bekliyor',tarih:new Date().toISOString().slice(0,10)}};var p=$('n-cikti');p.hidden=false;p.textContent=JSON.stringify(o,null,1)+'\n\n# Doğrulama: tools/adaylar*.py dosyasına ekleyip\npython3 tools/kaynak_test.py tools/adaylarN.py';kopyala(JSON.stringify(o,null,1))}
@@ -3340,11 +3377,11 @@ function rota(){
   var h=location.hash.replace(/^#\/?/,''),p=h.split('?'),yol=p[0].split('/'),q=new URLSearchParams(p[1]||'');
   var s=yol[0];try{s=decodeURIComponent(s)}catch(e){}s=fold(s).replace(/[^a-z0-9-]/g,'');/* #/Piril, #/pırıl, #/PIRIL aynı sayfa */s=s||(ayar.profil&&KISI[ayar.profil]?ayar.profil:'bugun');if(SAYFA_TAKMA[s])s=SAYFA_TAKMA[s];if(!SAYFALAR.some(function(x){return x[0]===s})&&!KISI[s])s='bugun';
   var ust=false;
-  if(s!==S.sayfa){S.sayfa=s;S.adet=40;S.radet=20;S.vadet=48;S.bsek='';S.guncMod='son';S.suzAcik=false;ust=true}
+  if(s!==S.sayfa){S.sayfa=s;S.adet=40;S.radet=20;S.vadet=48;S.bsek='';S.guncMod='son';S.gara='';S.suzAcik=false;ust=true}
   if(s==='akis'&&yol[1]&&ALAN[yol[1]]&&yol[1]!==S.alan){S.alan=yol[1];S.alt='';S.adet=40;S.suzAcik=false;ust=true}
   if(s==='akis'&&q.get('dil')!=null){var dq=q.get('dil');S.tr=dq==='hepsi'?'':dq.replace(/[^a-z]/g,'').slice(0,4)}
   if(s==='guncelleme'){
-    var gu=q.get('u')==='hepsi'?'':q.get('u');
+    var gu=q.get('u');if(gu===null||gu==='hepsi')gu='';
     if(S.urun!==gu){S.adet=40;S.urun=gu;ust=true}
   }
   if(s==='trend'&&yol[1])S.geo=yol[1].toUpperCase();
@@ -3470,7 +3507,8 @@ document.addEventListener('click',function(e){
   case'urun':guncUrunSec(v);break;
   case'tur':S.tur=v;S.adet=40;sayfaCiz();break;
   case'dil':S.dil=v;S.adet=40;sayfaCiz();break;
-  case'guncSifirla':S.tur='';S.dil='';guncUrunSec('telefon');break;
+  case'guncSifirla':S.tur='';S.dil='';S.gara='';guncUrunSec('');break;
+  case'xbol':S.xbol=v;sayfaCiz();break;
   case'profil':S.profil=v;S.radet=20;sayfaCiz();break;
   case'ralt':S.ralt=v;S.radet=20;sayfaCiz();break;
   case'rmod':S.rmod=v;sayfaCiz();break;
@@ -3543,7 +3581,8 @@ document.addEventListener('change',function(e){var t=e.target;
   else if(t.dataset.act==='trf'){var v=t.value;S.tr=v;S.adet=40;ayar.dilSuz=v;ayarYaz();S._anahtar=rotaAnahtar();try{var dp=yolSorgu();if(v)dp.set('dil',v);else dp.delete('dil');if(S.sec)dp.set('k',S.sec);var ds=dp.toString();history.replaceState(history.state,'','#/akis/'+S.alan+(ds?'?'+ds:''))}catch(x){}sayfaCiz()}});
 document.addEventListener('input',function(e){var t=e.target;
   if(t.dataset&&t.dataset.not){var id=t.dataset.not;clearTimeout(t._t);t._t=setTimeout(function(){if(t.value.trim())notlar[id]=t.value;else delete notlar[id];yaz('akis2-not',notlar)},300)}
-  else if(t.id==='kq'){S.kq=t.value;S.kadet=80;clearTimeout(t._t);t._t=setTimeout(function(){var b=$('kSonuc');if(b)b.innerHTML=kaynakIcerik()},150)}});
+  else if(t.id==='kq'){S.kq=t.value;S.kadet=80;clearTimeout(t._t);t._t=setTimeout(function(){var b=$('kSonuc');if(b)b.innerHTML=kaynakIcerik()},150)}
+  else if(t.id==='gq'){S.gara=t.value;S.adet=40;clearTimeout(t._t);t._t=setTimeout(function(){var b=$('guSonuc');if(b)b.innerHTML=guncIcerik()},150)}});
 $('araAc').onclick=araAc;$('ayarAc').onclick=function(){ayarAc()};
 $('araK').oninput=function(){S.araSec=0;araCiz()};
 $('araK').onkeydown=function(e){var r=S._ara||[];if(e.key==='ArrowDown'){S.araSec=Math.min(r.length-1,S.araSec+1);araCiz();e.preventDefault()}else if(e.key==='ArrowUp'){S.araSec=Math.max(0,S.araSec-1);araCiz();e.preventDefault()}else if(e.key==='Enter'&&r[S.araSec]){e.preventDefault();araAcSec(r[S.araSec].id)}};

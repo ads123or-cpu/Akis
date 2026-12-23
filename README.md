@@ -22,6 +22,7 @@ Haber satırı, özet ve ayrıntıdan X veya Facebook taslağı açılır. Okan 
 | `fetch_feeds.py` | Kaynakları çeker: ETag/Last-Modified (304), zaman aşımı, devre kesici, spam ve ShiftDelete süzgeci, yanıt süresi. → `site/feeds.json`, `site/kaynak-durum.json` |
 | `masa.py` | **Eski** kümeleme/Reels çıktısı (`site/masa.json`). TechTurco paneli okur; davranışı değişmedi. |
 | `ekler.py` | Google Trends (ht: alanları, `site/trend-gecmis.json` ile ilk görülme/tepe/seri, haber kümesiyle eşleştirme, "bizde yok") ve Güncelleme Radarı (ürün + güncelleme ifadesi aynı başlıkta yakın geçmeli). → `site/data/trendler.json`, `guncellemeler.json` |
+| `guncelleme.py` | Güncellemeleri sürüm başına toplar, 14 günlük geçmişi tutar (`site/guncelleme-gecmis.json`); tek başına çalışınca Xiaomi paketi, App Store ve Windows sürüm kayıtlarını okur → `site/data/surumler.json` |
 | `akis2.py` | **Yeni** hat: çok dilli kümeleme, bağımsız kaynak sayımı, çalışma alanları, sıcak/yükselen, Reels v2, kaynak durumları. → `site/data/*.json` |
 | `hesap_uyum.py` + `hesap/` | Reels hesap uyumu: `okangulesofficial-reels.json` (ölçülmüş 68 Reels) ve `secilmis-konular.json` (araştırılmış konular, 14 gün ömürlü). |
 | `index.tpl.html`, `build.py` | Arayüz. `site/index.html` içindeki `id="snap"` bloğu **yalnız TechTurco paneli içindir**; arayüz onu okumaz, `data/*.json` dosyalarını yükler. |

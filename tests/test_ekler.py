@@ -143,7 +143,8 @@ class Guncelleme(unittest.TestCase):
         self.assertEqual(self.tur('WhatsApp CEO testifies before Congress'), [])
 
     def test_urun_ana_baslikta_zorunlu(self):
-        self.assertEqual(self.tur('Stable Channel Update for ChromeOS / ChromeOS Flex', 'Chrome Stable for iOS Update', 'Chrome Stable for iOS Update'), [])
+        self.assertEqual(self.tur('Stable Channel Update for ChromeOS / ChromeOS Flex', 'Chrome Stable for iOS Update', 'Chrome Stable for iOS Update'), [('chrome', 'yayinda')])
+        self.assertEqual(self.tur('Stable Channel Update for Desktop', 'Chrome Stable for iOS Update', 'Chrome Stable for iOS Update'), [])
         self.assertEqual(self.tur('Weekly platform notes', 'WhatsApp update adds new tab', 'WhatsApp new feature rolling out'), [])
         self.assertEqual(self.tur('Chrome Stable for iOS Update'), [('chrome', 'yayinda')])
 

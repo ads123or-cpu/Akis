@@ -46,6 +46,14 @@ class Cikti(unittest.TestCase):
             for x in u['ogeler']: self.assertIn(x['tur'], {k['k'] for k in g['turler']})
         o = j('ozet.json'); self.assertIn('trend_tr', o); self.assertIn('guncelleme_ozet', o)
 
+    def test_guncelleme_surumleri(self):
+        g = j('guncellemeler.json'); ids = {x['id'] for u in g['urunler'] for x in u['ogeler']}
+        for s in g['surumler']:
+            self.assertTrue(s['ids'] and set(s['ids']) <= ids); self.assertIn(s['tur'], {k['k'] for k in g['turler']}); self.assertLessEqual(s['ilk'], s['son'])
+        self.assertEqual([s['ilk'] for s in g['surumler']], sorted((s['ilk'] for s in g['surumler']), reverse=True))
+        self.assertLess(os.path.getsize(os.path.join(D, 'guncellemeler.json')), 1500 * 1024)
+        for x in j('ozet.json')['gunc_yeni']: self.assertIn(x['id'], ids)
+
     def test_techturco_kaynak_degil(self):
         # 23.12.2026 (Okan): TechTurco kendi sitesi; haber kaynağı olarak görünmez. sosyal.json'daki 'techturco' paylaşım hedefidir.
         rx = re.compile(r'tech\s?turco', re.I)

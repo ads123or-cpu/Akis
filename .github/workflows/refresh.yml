@@ -8,7 +8,7 @@ on:
   workflow_dispatch:          # Actions sekmesinden elle de çalıştırılabilir
   push:
     branches: [main]            # gelistirme dallari yayin zincirini baslatmasin
-    paths: [sources.json, fetch_feeds.py, masa.py, akis2.py, teknoloji.py, reels_fikir.py, sosyal_video.py, ekler.py, index.tpl.html, build.py, kisisel.py, kisisel/**, tests/**, .github/workflows/refresh.yml]
+    paths: [sources.json, fetch_feeds.py, masa.py, akis2.py, teknoloji.py, reels_fikir.py, sosyal_video.py, ekler.py, guncelleme.py, index.tpl.html, build.py, kisisel.py, kisisel/**, tests/**, .github/workflows/refresh.yml]
 permissions:
   contents: write
   actions: write
@@ -30,6 +30,9 @@ jobs:
       - name: Bluesky video akışı
         continue-on-error: true
         run: python sosyal_video.py
+      - name: Resmî sürüm kayıtları (Xiaomi, App Store, Windows)
+        continue-on-error: true
+        run: python guncelleme.py
       - run: python build.py         # site/index.html (+ panelin okudugu id="snap" blogu)
       # Kisisel masa (Piril Cennet, Dunya masasi): ayri kaynak listesi ve ayri dosyalar (site/kisisel/piril, site/data/kisisel).
       # Ana akisin dosyalarina dokunmaz; bozulursa ana akisin yayini durmaz.

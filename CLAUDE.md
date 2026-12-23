@@ -63,6 +63,14 @@ Okan'ın haber merkezi: ~770 RSS kaynağı, çok dilli kümeleme, 12 çalışma 
 - **Reels:** `REELS_ILGISIZ` (kulüp dosyası, yatırım turu, parti polemiği) ve `REELS_POT_ALT` elemesi; `reels_fikir.py`'de tekrar eden cebe dokunan konular için hazır planlar. Kartta tek puan "Çekim önceliği"; Okan puanı ayrıntıda.
 - **Bugün:** Türkçe basının yazmadığı yabancı yerel haber, soru/SEO ve kesinti listesi tepeye çıkmaz; spor ve eğlence en çok 2'şer.
 
+## Tur 14: Güncellemeler (23.12.2026)
+- **Amaç (Okan): "her güncellemeyi görmem gerek."** Güncellemeler sayfası üç görünümdür: **Yeniler** (sürüm başına tek satır, ilk görülme zamanına göre, 14 gün), **Tüm haberler** (özellik ve sızıntı dahil), **Resmî sürümler**. Varsayılan ürün "Tüm ürünler". Bugün'de "Yeni güncellemeler" kutusu manşetin altındadır (`ozet.gunc_yeni`, 48 saat).
+- `ekler.py` ürün/tür tanır (`URUN`, `GUNC_DEGIL` dışlar, `KULLANIM` kullanım yazısını yeni sürüm saymaz); ürün başına sınır yok. `guncelleme.py`: `surum_bul`/`surumlere_ayir` (kesin sürüm adı birleşir; One UI/HyperOS/aylık yama yalnız cihazlar örtüşürse birleşir, yeni model dağıtımı gömülmez), `gecmisle_birlestir` → `site/guncelleme-gecmis.json` (14 gün, bot commitler).
+- Kural değişince önce gerçek başlığı `tests/test_guncelleme.py`'ye ekle (kaçan ya da yanlış giren).
+- **Resmî kayıtlar** (`python guncelleme.py`, Actions'ta `continue-on-error`): XiaomiFirmwareUpdater listesi, App Store TR, Windows 11 tablosu → `site/surumler.json` (son iyi kopya) + `site/data/surumler.json`. **feeds.json'a yazılmaz** (masa.json üzerinden TechTurco paneline sızar). Xiaomi için "paket sunucuda" denir, "dağıtım başladı" denmez.
+- `gnu-*` kaynakları Google Haberler sorgusudur; `baslik_deseni` olmadan alakasız haber getirir.
+- **TechTurco kaynak değildir**: kayıt silindi, `E.TECHTURCO` toplayıcıdan geleni de eler (`ogeler_kur`, trend haberleri), `test_techturco_kaynak_degil` denetler. "Sosyal > TechTurco" ve paylaşım ayarları paylaşım hedefidir, kalır.
+
 ## Dersler
 (Okan aynı hatayı ikinci kez söylerse kural buraya eklenir.)
 
