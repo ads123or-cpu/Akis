@@ -26321,5 +26321,456 @@
       "tarih": "2026-12-13",
       "n": 10
     }
+  },
+  {
+    "id": "gnu-sammobile",
+    "name": "SamMobile · Güncellemeler (Google News)",
+    "lang": "en",
+    "cat": "tech",
+    "url": "https://news.google.com/rss/search?q=site%3Asammobile.com%20%28update%20OR%20firmware%20OR%20%22One%20UI%22%20OR%20patch%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+    "plat": "gnews",
+    "calisma": "tekno",
+    "tip": "toplayici",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [
+      "toplayici"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-23",
+      "n": 25,
+      "ms": 681
+    },
+    "baslik_deseni": "\\b(?:updates?|updating|upgrades?|firmware|patch(?:es)?|roll(?:s|ing|ed)? ?out|beta|stable|hotfix|OTA|one ui|coloros|oxygenos|realme ui|originos|funtouch|magicos|harmonyos|hyperos|nothing os|wear os|steamos|KB\\d{7})\\b|g[üu]ncelle|yama|s[üu]r[üu]m|da[ğg][ıi]t[ıi]m|yeni özelli|yenilik|geliyor"
+  },
+  {
+    "id": "gnu-sammyfans",
+    "name": "Sammy Fans · Güncellemeler (Google News)",
+    "lang": "en",
+    "cat": "tech",
+    "url": "https://news.google.com/rss/search?q=site%3Asammyfans.com%20%28update%20OR%20firmware%20OR%20%22One%20UI%22%20OR%20patch%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+    "plat": "gnews",
+    "calisma": "tekno",
+    "tip": "toplayici",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [
+      "toplayici"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-23",
+      "n": 25,
+      "ms": 658
+    },
+    "baslik_deseni": "\\b(?:updates?|updating|upgrades?|firmware|patch(?:es)?|roll(?:s|ing|ed)? ?out|beta|stable|hotfix|OTA|one ui|coloros|oxygenos|realme ui|originos|funtouch|magicos|harmonyos|hyperos|nothing os|wear os|steamos|KB\\d{7})\\b|g[üu]ncelle|yama|s[üu]r[üu]m|da[ğg][ıi]t[ıi]m|yeni özelli|yenilik|geliyor"
+  },
+  {
+    "id": "gnu-galaxy-yama",
+    "name": "Galaxy güvenlik yaması (Google News)",
+    "lang": "en",
+    "cat": "tech",
+    "url": "https://news.google.com/rss/search?q=Galaxy%20%22security%20patch%22%20OR%20%22security%20update%22%20when%3A2d&hl=en-US&gl=US&ceid=US:en",
+    "plat": "gnews",
+    "calisma": "tekno",
+    "tip": "toplayici",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [
+      "toplayici"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-23",
+      "n": 21,
+      "ms": 503
+    },
+    "baslik_deseni": "\\b(?:updates?|updating|upgrades?|firmware|patch(?:es)?|roll(?:s|ing|ed)? ?out|beta|stable|hotfix|OTA|one ui|coloros|oxygenos|realme ui|originos|funtouch|magicos|harmonyos|hyperos|nothing os|wear os|steamos|KB\\d{7})\\b|g[üu]ncelle|yama|s[üu]r[üu]m|da[ğg][ıi]t[ıi]m|yeni özelli|yenilik|geliyor"
+  },
+  {
+    "id": "gnu-galaxy-tr",
+    "name": "Galaxy güncellemeleri (Google News)",
+    "lang": "tr",
+    "cat": "tech",
+    "url": "https://news.google.com/rss/search?q=Galaxy%20g%C3%BCncelleme%20%28ald%C4%B1%20OR%20al%C4%B1yor%20OR%20yay%C4%B1nland%C4%B1%20OR%20da%C4%9F%C4%B1t%C4%B1m%20OR%20%22One%20UI%22%29%20when%3A3d&hl=tr&gl=TR&ceid=TR:tr",
+    "plat": "gnews",
+    "calisma": "tekno",
+    "tip": "toplayici",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [
+      "toplayici"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-23",
+      "n": 25,
+      "ms": 580
+    },
+    "baslik_deseni": "\\b(?:updates?|updating|upgrades?|firmware|patch(?:es)?|roll(?:s|ing|ed)? ?out|beta|stable|hotfix|OTA|one ui|coloros|oxygenos|realme ui|originos|funtouch|magicos|harmonyos|hyperos|nothing os|wear os|steamos|KB\\d{7})\\b|g[üu]ncelle|yama|s[üu]r[üu]m|da[ğg][ıi]t[ıi]m|yeni özelli|yenilik|geliyor"
+  },
+  {
+    "id": "gnu-coloros-en",
+    "name": "ColorOS / realme UI (Google News)",
+    "lang": "en",
+    "cat": "tech",
+    "url": "https://news.google.com/rss/search?q=ColorOS%20OR%20%22realme%20UI%22%20OR%20OxygenOS%20update%20when%3A4d&hl=en-US&gl=US&ceid=US:en",
+    "plat": "gnews",
+    "calisma": "tekno",
+    "tip": "toplayici",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [
+      "toplayici"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-23",
+      "n": 25,
+      "ms": 661
+    },
+    "baslik_deseni": "\\b(?:updates?|updating|upgrades?|firmware|patch(?:es)?|roll(?:s|ing|ed)? ?out|beta|stable|hotfix|OTA|one ui|coloros|oxygenos|realme ui|originos|funtouch|magicos|harmonyos|hyperos|nothing os|wear os|steamos|KB\\d{7})\\b|g[üu]ncelle|yama|s[üu]r[üu]m|da[ğg][ıi]t[ıi]m|yeni özelli|yenilik|geliyor"
+  },
+  {
+    "id": "gnu-vivo-en",
+    "name": "OriginOS / Funtouch OS (Google News)",
+    "lang": "en",
+    "cat": "tech",
+    "url": "https://news.google.com/rss/search?q=OriginOS%20OR%20%22Funtouch%20OS%22%20update%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "plat": "gnews",
+    "calisma": "tekno",
+    "tip": "toplayici",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [
+      "toplayici"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-23",
+      "n": 14,
+      "ms": 618
+    },
+    "baslik_deseni": "\\b(?:updates?|updating|upgrades?|firmware|patch(?:es)?|roll(?:s|ing|ed)? ?out|beta|stable|hotfix|OTA|one ui|coloros|oxygenos|realme ui|originos|funtouch|magicos|harmonyos|hyperos|nothing os|wear os|steamos|KB\\d{7})\\b|g[üu]ncelle|yama|s[üu]r[üu]m|da[ğg][ıi]t[ıi]m|yeni özelli|yenilik|geliyor"
+  },
+  {
+    "id": "gnu-honor-en",
+    "name": "MagicOS / HarmonyOS / EMUI (Google News)",
+    "lang": "en",
+    "cat": "tech",
+    "url": "https://news.google.com/rss/search?q=MagicOS%20OR%20HarmonyOS%20OR%20EMUI%20update%20when%3A5d&hl=en-US&gl=US&ceid=US:en",
+    "plat": "gnews",
+    "calisma": "tekno",
+    "tip": "toplayici",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [
+      "toplayici"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-23",
+      "n": 25,
+      "ms": 503
+    },
+    "baslik_deseni": "\\b(?:updates?|updating|upgrades?|firmware|patch(?:es)?|roll(?:s|ing|ed)? ?out|beta|stable|hotfix|OTA|one ui|coloros|oxygenos|realme ui|originos|funtouch|magicos|harmonyos|hyperos|nothing os|wear os|steamos|KB\\d{7})\\b|g[üu]ncelle|yama|s[üu]r[üu]m|da[ğg][ıi]t[ıi]m|yeni özelli|yenilik|geliyor"
+  },
+  {
+    "id": "gnu-nothing-en",
+    "name": "Nothing OS / Motorola (Google News)",
+    "lang": "en",
+    "cat": "tech",
+    "url": "https://news.google.com/rss/search?q=%22Nothing%20OS%22%20OR%20%28Motorola%20%22Android%2017%22%29%20update%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "plat": "gnews",
+    "calisma": "tekno",
+    "tip": "toplayici",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [
+      "toplayici"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-23",
+      "n": 25,
+      "ms": 648
+    },
+    "baslik_deseni": "\\b(?:updates?|updating|upgrades?|firmware|patch(?:es)?|roll(?:s|ing|ed)? ?out|beta|stable|hotfix|OTA|one ui|coloros|oxygenos|realme ui|originos|funtouch|magicos|harmonyos|hyperos|nothing os|wear os|steamos|KB\\d{7})\\b|g[üu]ncelle|yama|s[üu]r[üu]m|da[ğg][ıi]t[ıi]m|yeni özelli|yenilik|geliyor"
+  },
+  {
+    "id": "gnu-pixel-en",
+    "name": "Pixel sistem güncellemesi (Google News)",
+    "lang": "en",
+    "cat": "tech",
+    "url": "https://news.google.com/rss/search?q=Pixel%20%28%22December%20update%22%20OR%20%22January%20update%22%20OR%20%22system%20update%22%20OR%20%22Google%20Play%20system%22%20OR%20%22Google%20System%20Updates%22%29%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "plat": "gnews",
+    "calisma": "tekno",
+    "tip": "toplayici",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [
+      "toplayici"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-23",
+      "n": 12,
+      "ms": 418
+    },
+    "baslik_deseni": "\\b(?:updates?|updating|upgrades?|firmware|patch(?:es)?|roll(?:s|ing|ed)? ?out|beta|stable|hotfix|OTA|one ui|coloros|oxygenos|realme ui|originos|funtouch|magicos|harmonyos|hyperos|nothing os|wear os|steamos|KB\\d{7})\\b|g[üu]ncelle|yama|s[üu]r[üu]m|da[ğg][ıi]t[ıi]m|yeni özelli|yenilik|geliyor"
+  },
+  {
+    "id": "gnu-hyperos-en",
+    "name": "HyperOS dağıtımı (Google News)",
+    "lang": "en",
+    "cat": "tech",
+    "url": "https://news.google.com/rss/search?q=HyperOS%20%28rollout%20OR%20update%20OR%20OTA%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+    "plat": "gnews",
+    "calisma": "tekno",
+    "tip": "toplayici",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [
+      "toplayici"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-23",
+      "n": 10,
+      "ms": 607
+    },
+    "baslik_deseni": "\\b(?:updates?|updating|upgrades?|firmware|patch(?:es)?|roll(?:s|ing|ed)? ?out|beta|stable|hotfix|OTA|one ui|coloros|oxygenos|realme ui|originos|funtouch|magicos|harmonyos|hyperos|nothing os|wear os|steamos|KB\\d{7})\\b|g[üu]ncelle|yama|s[üu]r[üu]m|da[ğg][ıi]t[ıi]m|yeni özelli|yenilik|geliyor"
+  },
+  {
+    "id": "gnu-hyperos-tr",
+    "name": "HyperOS güncellemeleri (Google News)",
+    "lang": "tr",
+    "cat": "tech",
+    "url": "https://news.google.com/rss/search?q=HyperOS%20%28g%C3%BCncelleme%20OR%20alacak%20OR%20da%C4%9F%C4%B1t%C4%B1m%20OR%20T%C3%BCrkiye%29%20when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
+    "plat": "gnews",
+    "calisma": "tekno",
+    "tip": "toplayici",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [
+      "toplayici"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-23",
+      "n": 9,
+      "ms": 398
+    },
+    "baslik_deseni": "\\b(?:updates?|updating|upgrades?|firmware|patch(?:es)?|roll(?:s|ing|ed)? ?out|beta|stable|hotfix|OTA|one ui|coloros|oxygenos|realme ui|originos|funtouch|magicos|harmonyos|hyperos|nothing os|wear os|steamos|KB\\d{7})\\b|g[üu]ncelle|yama|s[üu]r[üu]m|da[ğg][ıi]t[ıi]m|yeni özelli|yenilik|geliyor"
+  },
+  {
+    "id": "gnu-wearos-en",
+    "name": "Saat ve kulaklık yazılımı (Google News)",
+    "lang": "en",
+    "cat": "tech",
+    "url": "https://news.google.com/rss/search?q=%28%22Wear%20OS%22%20OR%20%22Galaxy%20Watch%22%20OR%20%22Galaxy%20Buds%22%20OR%20AirPods%20OR%20%22Pixel%20Watch%22%29%20%28update%20OR%20firmware%29%20when%3A4d&hl=en-US&gl=US&ceid=US:en",
+    "plat": "gnews",
+    "calisma": "tekno",
+    "tip": "toplayici",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [
+      "toplayici"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-23",
+      "n": 25,
+      "ms": 591
+    },
+    "baslik_deseni": "\\b(?:updates?|updating|upgrades?|firmware|patch(?:es)?|roll(?:s|ing|ed)? ?out|beta|stable|hotfix|OTA|one ui|coloros|oxygenos|realme ui|originos|funtouch|magicos|harmonyos|hyperos|nothing os|wear os|steamos|KB\\d{7})\\b|g[üu]ncelle|yama|s[üu]r[üu]m|da[ğg][ıi]t[ıi]m|yeni özelli|yenilik|geliyor"
+  },
+  {
+    "id": "gnu-konsol-en",
+    "name": "Konsol sistem yazılımı (Google News)",
+    "lang": "en",
+    "cat": "tech",
+    "url": "https://news.google.com/rss/search?q=%28%22PS5%20system%20software%22%20OR%20%22Xbox%20update%22%20OR%20%22Switch%202%22%20%22system%20update%22%20OR%20SteamOS%29%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "plat": "gnews",
+    "calisma": "tekno",
+    "tip": "toplayici",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [
+      "toplayici"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-23",
+      "n": 12,
+      "ms": 464
+    },
+    "baslik_deseni": "\\b(?:updates?|updating|upgrades?|firmware|patch(?:es)?|roll(?:s|ing|ed)? ?out|beta|stable|hotfix|OTA|one ui|coloros|oxygenos|realme ui|originos|funtouch|magicos|harmonyos|hyperos|nothing os|wear os|steamos|KB\\d{7})\\b|g[üu]ncelle|yama|s[üu]r[üu]m|da[ğg][ıi]t[ıi]m|yeni özelli|yenilik|geliyor"
+  },
+  {
+    "id": "gnu-kb-en",
+    "name": "Windows KB güncellemeleri (Google News)",
+    "lang": "en",
+    "cat": "tech",
+    "url": "https://news.google.com/rss/search?q=Windows%2011%20KB%20update%20when%3A4d&hl=en-US&gl=US&ceid=US:en",
+    "plat": "gnews",
+    "calisma": "tekno",
+    "tip": "toplayici",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [
+      "toplayici"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-23",
+      "n": 13,
+      "ms": 454
+    },
+    "baslik_deseni": "\\b(?:updates?|updating|upgrades?|firmware|patch(?:es)?|roll(?:s|ing|ed)? ?out|beta|stable|hotfix|OTA|one ui|coloros|oxygenos|realme ui|originos|funtouch|magicos|harmonyos|hyperos|nothing os|wear os|steamos|KB\\d{7})\\b|g[üu]ncelle|yama|s[üu]r[üu]m|da[ğg][ıi]t[ıi]m|yeni özelli|yenilik|geliyor"
+  },
+  {
+    "id": "gnu-meta-tr",
+    "name": "Instagram / Facebook / Threads yenilikleri (Google News)",
+    "lang": "tr",
+    "cat": "tech",
+    "url": "https://news.google.com/rss/search?q=%28Instagram%20OR%20Facebook%20OR%20Threads%29%20%28yeni%20%C3%B6zellik%20OR%20g%C3%BCncelleme%29%20when%3A3d&hl=tr&gl=TR&ceid=TR:tr",
+    "plat": "gnews",
+    "calisma": "tekno",
+    "tip": "toplayici",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [
+      "toplayici"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-23",
+      "n": 25,
+      "ms": 560
+    },
+    "baslik_deseni": "\\b(?:updates?|updating|upgrades?|firmware|patch(?:es)?|roll(?:s|ing|ed)? ?out|beta|stable|hotfix|OTA|one ui|coloros|oxygenos|realme ui|originos|funtouch|magicos|harmonyos|hyperos|nothing os|wear os|steamos|KB\\d{7})\\b|g[üu]ncelle|yama|s[üu]r[üu]m|da[ğg][ıi]t[ıi]m|yeni özelli|yenilik|geliyor"
+  },
+  {
+    "id": "gnu-carplay-en",
+    "name": "CarPlay / Android Auto (Google News)",
+    "lang": "en",
+    "cat": "tech",
+    "url": "https://news.google.com/rss/search?q=CarPlay%20OR%20%22Android%20Auto%22%20update%20when%3A4d&hl=en-US&gl=US&ceid=US:en",
+    "plat": "gnews",
+    "calisma": "tekno",
+    "tip": "toplayici",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [
+      "toplayici"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-23",
+      "n": 25,
+      "ms": 555
+    },
+    "baslik_deseni": "\\b(?:updates?|updating|upgrades?|firmware|patch(?:es)?|roll(?:s|ing|ed)? ?out|beta|stable|hotfix|OTA|one ui|coloros|oxygenos|realme ui|originos|funtouch|magicos|harmonyos|hyperos|nothing os|wear os|steamos|KB\\d{7})\\b|g[üu]ncelle|yama|s[üu]r[üu]m|da[ğg][ıi]t[ıi]m|yeni özelli|yenilik|geliyor"
+  },
+  {
+    "id": "gnu-tesla-en",
+    "name": "Araç yazılım güncellemesi (Google News)",
+    "lang": "en",
+    "cat": "tech",
+    "url": "https://news.google.com/rss/search?q=%28Tesla%20OR%20BMW%20OR%20Mercedes%20OR%20Hyundai%20OR%20BYD%29%20%22software%20update%22%20when%3A5d&hl=en-US&gl=US&ceid=US:en",
+    "plat": "gnews",
+    "calisma": "tekno",
+    "tip": "toplayici",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [
+      "toplayici"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-23",
+      "n": 25,
+      "ms": 698
+    },
+    "baslik_deseni": "\\b(?:updates?|updating|upgrades?|firmware|patch(?:es)?|roll(?:s|ing|ed)? ?out|beta|stable|hotfix|OTA|one ui|coloros|oxygenos|realme ui|originos|funtouch|magicos|harmonyos|hyperos|nothing os|wear os|steamos|KB\\d{7})\\b|g[üu]ncelle|yama|s[üu]r[üu]m|da[ğg][ıi]t[ıi]m|yeni özelli|yenilik|geliyor"
+  },
+  {
+    "id": "piunikaweb",
+    "name": "PiunikaWeb",
+    "lang": "en",
+    "cat": "tech",
+    "url": "https://piunikaweb.com/feed/",
+    "plat": "web",
+    "calisma": "tekno",
+    "tip": "uzman teknoloji",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-23",
+      "n": 10,
+      "ms": 1283
+    }
+  },
+  {
+    "id": "testingcatalog",
+    "name": "TestingCatalog",
+    "lang": "en",
+    "cat": "tech",
+    "url": "https://www.testingcatalog.com/rss/",
+    "plat": "web",
+    "calisma": "yz",
+    "tip": "uzman teknoloji",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-23",
+      "n": 25,
+      "ms": 266
+    }
+  },
+  {
+    "id": "9to5google-wearos",
+    "name": "9to5Google Wear OS",
+    "lang": "en",
+    "cat": "tech",
+    "url": "https://9to5google.com/guides/wear-os/feed/",
+    "plat": "web",
+    "calisma": "tekno",
+    "tip": "uzman teknoloji",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-23",
+      "n": 25,
+      "ms": 1937
+    }
   }
 ]
