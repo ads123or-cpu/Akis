@@ -26222,26 +26222,6 @@
     }
   },
   {
-    "id": "techturco-guncelleme",
-    "name": "TechTurco · Telefon Güncellemeleri",
-    "lang": "tr",
-    "cat": "tech",
-    "url": "https://www.techturco.com/rss",
-    "plat": "web",
-    "calisma": "tekno",
-    "tip": "uzman teknoloji",
-    "ulke": "TR",
-    "oncelik": 2,
-    "nitelik": [],
-    "aktif": true,
-    "dogrulama": {
-      "durum": "gecti",
-      "tarih": "2026-12-13",
-      "n": 25
-    },
-    "baslik_deseni": "\\b(?:HyperOS|One\\s?UI|iOS\\s+\\d+|iPadOS\\s+\\d+|Android\\s+\\d+|OxygenOS|ColorOS|Galaxy|Redmi|POCO|iPhone)\\b.*(?:güncelle|yama|sürüm|pilot|beta|dağıtım|paket)|\\b(?:güvenlik yaması|yazılım güncellemesi)\\b"
-  },
-  {
     "id": "xiaomifirmware-news",
     "name": "Xiaomi Firmware · Güncellemeler",
     "lang": "en",

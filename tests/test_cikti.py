@@ -46,6 +46,16 @@ class Cikti(unittest.TestCase):
             for x in u['ogeler']: self.assertIn(x['tur'], {k['k'] for k in g['turler']})
         o = j('ozet.json'); self.assertIn('trend_tr', o); self.assertIn('guncelleme_ozet', o)
 
+    def test_techturco_kaynak_degil(self):
+        # 23.12.2026 (Okan): TechTurco kendi sitesi; haber kaynağı olarak görünmez. sosyal.json'daki 'techturco' paylaşım hedefidir.
+        rx = re.compile(r'tech\s?turco', re.I)
+        def ara(n):
+            if isinstance(n, list): return any(map(ara, n))
+            if isinstance(n, dict): return any(ara(v) if isinstance(v, (dict, list)) else k in ('l', 'p') and rx.search(str(v)) for k, v in n.items()) or any(rx.search(str(x)) for k in ('kaynaklar', 'k') if isinstance(n.get(k), list) for x in n[k] if isinstance(x, str))
+            return False
+        for ad in ['ozet', 'indeks', 'reels', 'trendler', 'guncellemeler'] + ['kume-' + a for a in ALANLAR]: self.assertFalse(ara(j(ad + '.json')), ad)
+        self.assertFalse([k['id'] for k in j('kaynaklar.json')['kaynaklar'] if rx.search(k['id'] + k['ad'])])
+
     def test_diller(self):
         # Akış 4: dil başına dosya; Türkçe/İngilizce dışı diller alan dosyalarında da yer bulur (dil süzgeci boş kalmasın)
         dl = j('diller.json')['diller']; o = j('ozet.json')

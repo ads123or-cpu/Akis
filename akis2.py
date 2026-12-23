@@ -1906,6 +1906,7 @@ def ogeler_kur(j, src, simdi):
             if simdi - z <= 72 * 3600 and z <= simdi + 300: n72[sid] += 1   # gerçekten son 72 saat (önce akıştaki tüm öğeler sayılıyordu)
             if AKIS_COP.search(t) or SPAM_BASLIK.search(t) or ilan_mi(t): continue
             if ISTENMEYEN_YAYINCI.search((it.get('p') or '').strip()): continue
+            if E.TECHTURCO.search((it.get('p') or '') + ' ' + urllib.parse.urlsplit(l).netloc): continue
             if simdi - z > SAAT * 3600 or z > simdi + 300: continue
             kl = kanonik(l) if 'news.google.com' not in l else l
             anahtar = kl if 'news.google.com' not in l else (re.sub(r'\W+', '', t.lower())[:60] + (it.get('p') or ''))

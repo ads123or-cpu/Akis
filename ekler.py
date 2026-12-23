@@ -4,6 +4,7 @@ import json, os, re
 from datetime import datetime
 import masa as M
 
+TECHTURCO = re.compile(r'tech\s?turco', re.I)   # Okan'ın kendi sitesi: kaynak olarak gösterilmez (23.12.2026)
 GECMIS = 'site/trend-gecmis.json'      # trendin ilk görüldüğü an, tepe hacmi, hacim serisi (commitlenir, küçük)
 ESLESEN_ULKE = {'TR', 'US', 'GB'}
 ULKE_AD = {'TR': 'Türkiye', 'US': 'ABD', 'GB': 'Birleşik Krallık', 'DE': 'Almanya', 'FR': 'Fransa', 'JP': 'Japonya', 'KR': 'Güney Kore'}
@@ -86,7 +87,7 @@ def trendler_uret(feeds, kumeler, simdi, temizle=None):
             except Exception: bas_z = simdi
             h = g.get(k) or dict(t=it['t'], ilk=int(min(bas_z, simdi)), tepe=0, seri=[])
             n = it.get('n') or 0
-            h.update(son=int(simdi), hn=(it.get('hn') or [])[:4], i=_https(it.get('i')), tr=it.get('tr', ''), l=it['l'])
+            h.update(son=int(simdi), hn=[x for x in it.get('hn') or [] if not TECHTURCO.search(x.get('l', '') + ' ' + (x.get('p') or ''))][:4], i=_https(it.get('i')), tr=it.get('tr', ''), l=it['l'])
             h['tepe'] = max(h['tepe'], n)
             if not h['seri'] or h['seri'][-1][1] != n or simdi - h['seri'][-1][0] > 3 * 3600: h['seri'].append([int(simdi), n])
             h['seri'] = h['seri'][-24:]
