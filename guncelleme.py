@@ -6,6 +6,8 @@ import concurrent.futures as cf
 import html, json, os, re, time, urllib.request
 from collections import Counter
 
+import ekler as E
+
 GECMIS = 'site/guncelleme-gecmis.json'
 RESMI = 'site/surumler.json'            # son iyi kopya (commitlenir); sayfa site/data/surumler.json'u okur
 GUN = 14
@@ -150,7 +152,7 @@ def gecmisle_birlestir(sonuc, simdi, yol=GECMIS):
     urun = {u['k']: u for u in sonuc['urunler']}
     for e in eski:
         x = e['x']
-        if simdi - x['son'] > GUN * 86400: continue
+        if simdi - x['son'] > GUN * 86400 or E.gunc_elenir(x['t'], simdi): continue      # sonradan eklenen eleme kuralı geçmişe de uygulanır
         if x['l'] in baglar or (e['k'], x['t'].lower()) in basliklar: continue
         u = urun.setdefault(e['k'], dict(k=e['k'], ad=e['ad'], grup=e['grup'], ogeler=[]))
         u['ogeler'].append(x); baglar.add(x['l'])

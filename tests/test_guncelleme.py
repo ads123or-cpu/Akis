@@ -126,6 +126,13 @@ class EskiSurum(unittest.TestCase):
             s = self.uret(yol, SIMDI, kume('a', 'Galaxy S24 gets One UI 9 update', once=60))
             self.assertEqual(s[0]['ilk'], SIMDI - 5 * 86400)
 
+    def test_eleme_kurali_gecmise_de_uygulanir(self):
+        with tempfile.TemporaryDirectory() as d:
+            yol = os.path.join(d, 'g.json')
+            with open(yol, 'w') as f: json.dump(dict(surum={}, ogeler=[dict(k='windows', ad='Windows', grup='x', x=dict(kume('a', 'WhatsApp Beta for Windows 11 Added Emoji Search in 2022'), tur='beta'))]), f)
+            self.assertEqual(self.uret(yol, SIMDI, kume('b', 'iOS 27.3 released'))[0]['ids'], ['b'])
+            self.assertNotIn('2022', open(yol).read())
+
     def test_gecmis_yil_yazisi_girmez(self):
         self.assertIsNone(tek('WhatsApp Beta for Windows 10 and 11 Added Colon-Based Emoji Search in 2022'))
         self.assertIsNotNone(tek('Galaxy A56 gets last security update in %d' % time.localtime(SIMDI).tm_year))
