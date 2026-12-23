@@ -2433,7 +2433,6 @@ def main():
                            kriterler=[dict(k=k, w=w, ad=a) for k, w, a in KRITER],
                            not_='Okan puanı: hesabının ölçülmüş geçmişine benzerlik (%60) + editoryal puan (%40). Tahmindir, viral garantisi değildir.'))
     gunc = G.gecmisle_birlestir(E.guncellemeler_uret(tum, simdi), simdi)
-    gunc['surumler'] = G.surumlere_ayir(gunc['urunler'])
     yaz('guncellemeler.json', dict(generated=j['generated'], **gunc))
     tr_tr = (trend['ulkeler'].get('TR') or {}).get('trendler', [])
     ozet = dict(generated=j['generated'], uretim=datetime.now(timezone.utc).isoformat(), saglik=j.get('saglik', {}), kaynak_durum=dict(durum_say),

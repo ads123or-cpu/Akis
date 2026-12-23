@@ -197,12 +197,18 @@ GUNC_DEGIL = re.compile(
 KULLANIM = re.compile(r"^(?:i|my|how|why|what|these|change|here|\d+ (?:new|cool|fun|things|best|features|tips|yeni|özellik))\b|\bhow to\b|\bi (?:tried|got|was)\b|here’s how|ipuç|\bnasıl\b", re.I)
 
 
+GECMIS_YIL = re.compile(r"\b(?:in|since) (20\d\d)\b(?! [a-z]*(?:update|patch))|\b(20\d\d)['’]?(?:de|da|te|ta)\b", re.I)   # eski bir özelliği anlatan arşiv yazısı
+
+
 def guncellemeler_uret(kumeler, simdi, gun=7):
+    yil = datetime.fromtimestamp(simdi).year
     out = {}
     for c in kumeler:
         if simdi - c['son'] > gun * 86400: continue
         baslik = c['t']
         if INCELEME.search(baslik) or URUN_DISI.search(baslik) or GUNC_DEGIL.search(baslik): continue
+        gecen = GECMIS_YIL.search(baslik)
+        if gecen and int(gecen.group(1) or gecen.group(2)) < yil: continue
         if CHROME_BULTEN in c['l'] and 'chrome' not in baslik.lower(): baslik = 'Chrome: ' + baslik
         basliklar = [baslik] + [o['t'] for o in c['og'][:8]]
         metin = ' '.join(basliklar)

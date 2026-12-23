@@ -102,6 +102,35 @@ class Gecmis(unittest.TestCase):
             r = G.gecmisle_birlestir(dict(urunler=[]), SIMDI + (G.GUN + 1) * 86400, yol); self.assertEqual(r['urunler'], [])
 
 
+class EskiSurum(unittest.TestCase):
+    def uret(self, yol, simdi, *ks): return G.gecmisle_birlestir(E.guncellemeler_uret(list(ks), simdi), simdi, yol)['surumler']
+
+    def test_eski_surum_yeni_yaziyla_yeni_gorunmez(self):
+        # canlıda görüldü: çıkış haberi pencereden düştü, 17 saatlik yazı iOS 27.3'ü yeni gösterdi
+        with tempfile.TemporaryDirectory() as d:
+            yol = os.path.join(d, 'g.json')
+            s = self.uret(yol, SIMDI, kume('a', 'iOS 27.3 released with a security update', once=3600), kume('b', 'iOS 27.3 just gave StandBy a huge upgrade', once=6 * 86400))
+            self.assertEqual(s[0]['ilk'], SIMDI - 6 * 86400)
+            s = self.uret(yol, SIMDI + 30 * 86400, dict(kume('c', 'iOS 27.3 released: update now'), son=SIMDI + 30 * 86400, ilk=SIMDI + 30 * 86400))
+            self.assertEqual((s[0]['ilk'], s[0]['ids']), (SIMDI - 6 * 86400, ['c']))
+
+    def test_beklenti_yazisi_cikisi_eskitmez(self):
+        with tempfile.TemporaryDirectory() as d:
+            s = self.uret(os.path.join(d, 'g.json'), SIMDI, kume('a', 'iOS 27.3.1 released'), kume('b', 'iOS 27.3.1 update expected to arrive soon', once=4 * 86400))
+            self.assertEqual(s[0]['ilk'], SIMDI)
+
+    def test_kume_saati_ileri_kaymaz_ve_eski_bicim_okunur(self):
+        with tempfile.TemporaryDirectory() as d:
+            yol = os.path.join(d, 'g.json')
+            with open(yol, 'w') as f: json.dump([dict(k='oneui', ad='Samsung One UI', grup='x', x=dict(kume('a', 'Galaxy S24 gets One UI 9 update', once=5 * 86400), tur='yayinda'))], f)
+            s = self.uret(yol, SIMDI, kume('a', 'Galaxy S24 gets One UI 9 update', once=60))
+            self.assertEqual(s[0]['ilk'], SIMDI - 5 * 86400)
+
+    def test_gecmis_yil_yazisi_girmez(self):
+        self.assertIsNone(tek('WhatsApp Beta for Windows 10 and 11 Added Colon-Based Emoji Search in 2022'))
+        self.assertIsNotNone(tek('Galaxy A56 gets last security update in %d' % time.localtime(SIMDI).tm_year))
+
+
 class Resmi(unittest.TestCase):
     def test_xiaomi(self):
         gun = time.strftime('%Y-%m-%d', time.gmtime(SIMDI))

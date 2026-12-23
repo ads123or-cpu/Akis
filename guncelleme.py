@@ -82,8 +82,18 @@ def surum_bul(t):
 def _ortusur(a, b): return bool(a and b) and len(a & b) / min(len(a), len(b)) >= .5
 
 
-def surumlere_ayir(urunler):
-    """Aynı sürümün haberlerini tek kayıtta toplar. Dönüş: yeniden eskiye [{ad,k,urun,tur,ilk,son,n,ids,modeller}]; ids[0] başlık haberidir."""
+# Çıkmamış sürümden söz eden yazı, sürümün 'ilk görülme' anını öne çekmez
+BEKLENEN = re.compile(r"\bexpected\b|\bsoon\b|\bupcoming\b|\bprep(?:ping|aring)\b|yakında|bekleni|yolda\b|hazırlan", re.I)
+SURUM_GUN = 180     # sürümün ilk görüldüğü an bu kadar gün saklanır
+
+
+def _cikis_kaniti(x): return x['tur'] not in ('sizinti', 'takvim') and not BEKLENEN.search(x['t'])
+
+
+def surumlere_ayir(urunler, ilkler=None):
+    """Aynı sürümün haberlerini tek kayıtta toplar. Dönüş: yeniden eskiye [{ad,k,urun,tur,ilk,son,n,ids,modeller}]; ids[0] başlık haberidir.
+    ilkler: {'ürün|sürüm': ilk görülme} kalıcı kaydı; eski sürüm yeni bir yazıyla yeniden 'yeni' görünmesin diye okunur ve güncellenir."""
+    ilkler = {} if ilkler is None else ilkler
     grup = []
     dizin = {}
     ek = []                                       # özellik/sızıntı: yalnız var olan kesin sürüme eklenir
@@ -99,7 +109,7 @@ def surumlere_ayir(urunler):
                 for aday in dizin.get((u['k'], ad), ()):
                     if kesin or _ortusur(m, aday['_m']) or (not m and not aday['_m']): g = aday; break
             if g is None:
-                g = dict(ad=ad, k=u['k'], urun=u['ad'], _m=set(m), _x=[])
+                g = dict(ad=ad, kesin=kesin, k=u['k'], urun=u['ad'], _m=set(m), _x=[])
                 grup.append(g)
                 if ad: dizin.setdefault((u['k'], ad), []).append(g)
             g['_m'] |= m; g['_x'].append(x)
@@ -114,7 +124,12 @@ def surumlere_ayir(urunler):
         sirali = [bas] + sorted((x for x in xs if x is not bas), key=lambda x: (x['dil'] not in ('tr', 'en'), -x['kb'], -x['son']))
         sirali += sorted(g.get('_ek', []), key=lambda x: (x['dil'] != 'tr', -x['kb'], -x['son']))
         kay = {p for x in xs for p in x['kaynaklar']}
-        out.append(dict(ad=g['ad'], k=g['k'], urun=g['urun'], tur=tur.most_common(1)[0][0], ilk=min(x['ilk'] for x in xs), son=max(x['son'] for x in xs),
+        kanit = [x['ilk'] for x in xs + g.get('_ek', []) if _cikis_kaniti(x)] if g['kesin'] else []
+        ilk = min(kanit or [x['ilk'] for x in xs])
+        if kanit:
+            anahtar = g['k'] + '|' + g['ad']
+            ilk = ilkler[anahtar] = min(ilk, ilkler.get(anahtar, ilk))
+        out.append(dict(ad=g['ad'], k=g['k'], urun=g['urun'], tur=tur.most_common(1)[0][0], ilk=ilk, son=max(x['son'] for x in xs),
                         n=max(len(kay), max(x['kb'] for x in xs)), modeller=sorted(g['_m'])[:12], ids=[x['id'] for x in sirali][:25]))
     out.sort(key=lambda g: -g['ilk'])
     return out
@@ -122,8 +137,14 @@ def surumlere_ayir(urunler):
 
 def gecmisle_birlestir(sonuc, simdi, yol=GECMIS):
     """Önceki turlarda görülen ama artık hiçbir kaynağın listesinde olmayan güncellemeleri geri ekler, birleşik listeyi saklar."""
-    try: eski = json.load(open(yol, encoding='utf-8'))
-    except Exception: eski = []
+    try:
+        with open(yol, encoding='utf-8') as f: kayitli = json.load(f)
+    except Exception: kayitli = []
+    if isinstance(kayitli, list): kayitli = dict(ogeler=kayitli, surum={})      # 23.12.2026 sabahki ilk biçim
+    eski, ilkler = kayitli['ogeler'], {k: v for k, v in kayitli['surum'].items() if simdi - v < SURUM_GUN * 86400}
+    onceki = {e['x']['l']: e['x']['ilk'] for e in eski}
+    for u in sonuc['urunler']:
+        for x in u['ogeler']: x['ilk'] = min(x['ilk'], onceki.get(x['l'], x['ilk']))      # kümenin eski haberi pencereden düşünce saat ileri kaymasın
     baglar = {l for u in sonuc['urunler'] for x in u['ogeler'] for l in [x['l']] + [o['l'] for o in x['og']]}
     basliklar = {(u['k'], x['t'].lower()) for u in sonuc['urunler'] for x in u['ogeler']}
     urun = {u['k']: u for u in sonuc['urunler']}
@@ -138,9 +159,10 @@ def gecmisle_birlestir(sonuc, simdi, yol=GECMIS):
         u['ogeler'].sort(key=lambda x: -x['son'])
         u['n'] = len(u['ogeler']); u['son'] = u['ogeler'][0]['son']; u['n24'] = sum(1 for x in u['ogeler'] if simdi - x['son'] < 86400)
     sonuc['urunler'].sort(key=lambda u: (-u['n24'], -u['son']))
+    sonuc['surumler'] = surumlere_ayir(sonuc['urunler'], ilkler)
     kayit = [dict(k=u['k'], ad=u['ad'], grup=u['grup'], x=dict(x, og=x['og'][:3], s='')) for u in sonuc['urunler'] for x in u['ogeler']]
     os.makedirs(os.path.dirname(yol) or '.', exist_ok=True)
-    with open(yol, 'w', encoding='utf-8') as f: json.dump(kayit, f, ensure_ascii=False, separators=(',', ':'))
+    with open(yol, 'w', encoding='utf-8') as f: json.dump(dict(ogeler=kayit, surum=ilkler), f, ensure_ascii=False, separators=(',', ':'))
     return sonuc
 
 
