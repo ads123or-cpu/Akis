@@ -49,9 +49,9 @@ RED = re.compile(
 RED2 = re.compile(
     r"\b(?:vir[uü]s\w*|salg[ıi]n\w*|outbreak|cases|belirtiler\w*|soruşturma\w*|skandal\w*|gizli kamera|promil|ehliyetsiz\w*|ak partili|bütçe\w*|öğretmenler|öğrenciler\w*|esra erol|kanye|kardashian|nikah\w*|gelinlik|"
     r"scams?|scammers?|hack\w*|malware|siber sald[ıi]r\w*|cyberattack\w*|epic games\w*|free (?:mystery )?games?|ücretsiz oyun\w*|raid|pokemon|fortnite|skins?|vtubers?|marvel\w*|lego|christmas eve|black hawk|compliance officer|"
-    r"heyecanland[ıi]ran|çağr[ıi]|uyar[ıi]s[ıi]\w*|müzesi|coasttocoastam|bigfoot|sasquatch|haunted|collab|weird and wonderful|how weird|superconduct\w*|yeni oyunu)\b", re.I)
+    r"heyecanland[ıi]ran|çağr[ıi]|uyar[ıi]s[ıi]\w*|müzesi|coasttocoastam|bigfoot|sasquatch|haunted|collab|weird and wonderful|how weird|superconduct\w*|yeni oyunu|car stuck)\b", re.I)
 # "İnanamayacaksınız" türü: olguyu söylemeyen başlık
-BOS = re.compile(r"(?:görenler|gören|duyan|izleyen)\w* .{0,25}(?:inanamad|şaşk[ıi]n|dönüp|şoke|hayret)\w*|gündem oldu\s*$|sosyal medya\w* .{0,20}(?:salland|y[ıi]k[ıi]ld)\w*|işte (?:nedeni|sebebi|o an|detaylar)|you won'?t believe|what happened next|jaw[- ]dropping|\?\s*$|\bbak[ıi]n\b", re.I)
+BOS = re.compile(r"(?:görenler|gören|duyan|izleyen)\w* .{0,25}(?:inanamad|şaşk[ıi]n|dönüp|şoke|hayret)\w*|gündem oldu\s*$|sosyal medya\w* .{0,20}(?:salland|y[ıi]k[ıi]ld)\w*|işte (?:nedeni|sebebi|o an|detaylar)|you won'?t believe|what happened next|jaw[- ]dropping|\?\s*$|^(?:what|why|how|who)\b[^?]*\?|\bbak[ıi]n\b", re.I)
 
 
 def uygun(t, alanlar=()):
@@ -128,6 +128,6 @@ def uret(cikti, j, src, simdi, kanonik, ayni, markalar, kisa_ozet):
         if len(sec) == SINIR: break
     listeler = []
     for ad in ('MSN', 'Yahoo', 'Bing', 'Flipboard', 'Google Haberler'):
-        l = sorted((c for c, _, _ in cikti if ad in plat.get(c['id'], ()) and simdi - c['son'] <= SAAT * 3600 and c['dil'] in ('tr', 'en')), key=lambda c: -c['son'])
+        l = sorted((c for c, _, _ in cikti if not c['elen'] and ad in plat.get(c['id'], ()) and simdi - c['son'] <= SAAT * 3600 and c['dil'] in ('tr', 'en')), key=lambda c: -c['son'])
         listeler.append(dict(ad=ad, kumeler=[kart(c, yayinci=plat[c['id']][ad]) for c in l[:PLATFORM_SINIR]]))
     return dict(turler=[dict(k=k, ad=ad) for k, ad, _, _ in TURLER], siradisi=sec, platformlar=listeler)

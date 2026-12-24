@@ -457,6 +457,7 @@ dialog.dlg[open]{display:flex;flex-direction:column}
  body.kat-var .ana{max-width:none;margin:0;padding:0 0 76px;min-width:0}
  body.kat-var .sayfa{max-width:960px;margin:0}
  body.kat-var .alan-nav,body.kat-var .alt-nav-s{display:none}
+ body.kat-var .kesfet-sayfa .alan-nav{display:flex} /* platform sekmeleri rayda yok */
  body.kat-var .kat-ray{display:flex;flex-direction:column;position:sticky;top:calc(var(--ust) + 10px);max-height:calc(100dvh - var(--ust) - 20px);overflow-y:auto;scrollbar-width:thin;background:var(--yuz);border-radius:var(--r3);box-shadow:var(--gl-k),inset 0 0 0 1px var(--cz);padding:10px 8px;overscroll-behavior:contain}
  .kr-sos{display:flex;flex-direction:column;gap:4px;padding-bottom:8px;margin-bottom:4px;border-bottom:1px solid var(--cz)}
  .kr-gb{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ik2);padding:7px 8px 3px}
@@ -1612,7 +1613,7 @@ var RALT={yz:'Yapay zekâ',oyun:'Oyun',yabanci:'Yabancı basında',viral:'Viral 
 var TUR_AD={yayinda:'Yayında',ozellik:'Yeni özellik',tasarim:'Arayüz',beta:'Beta',guvenlik:'Güvenlik',sizinti:'Sızıntı',paket:'Paket kaydı',takvim:'Takvim'};
 var TUR_RENK={yayinda:'ye',ozellik:'vr',tasarim:'vr',beta:'sa',guvenlik:'sc',sizinti:'',paket:'vr',takvim:''};
 /* İlk beş sayfa masaüstünde, ilk dört sayfa mobil alt çubukta görünür. */
-var SAYFALAR=[['bugun','Bugün','bugun'],['akis','Akış','akis'],['guncelleme','Güncellemeler','gunc'],['reels','Reels','reels'],['trend','Trendler','trend'],['kesfet','Keşfet','kesfet'],['sosyal','Sosyal','paylas'],['dunya','Dünya','dunya'],['videolar','Videolar','video'],['kayit','Kayıtlar','kayit'],['kaynak','Kaynaklar','kaynak'],['kategoriler','Kategoriler','izgara']];
+var SAYFALAR=[['bugun','Bugün','bugun'],['akis','Akış','akis'],['guncelleme','Güncellemeler','gunc'],['reels','Reels','reels'],['trend','Trendler','trend'],['sosyal','Sosyal','paylas'],['dunya','Dünya','dunya'],['videolar','Videolar','video'],['kayit','Kayıtlar','kayit'],['kesfet','Keşfet','kesfet'],['kaynak','Kaynaklar','kaynak'],['kategoriler','Kategoriler','izgara']];
 var ANA_N=5;
 /* F5: çoğul/eski adlar doğru sayfaya gider (#/trendler → #/trend). */
 var SAYFA_TAKMA={trendler:'trend',kaynaklar:'kaynak',guncellemeler:'guncelleme',kayitlar:'kayit',video:'videolar',kategori:'kategoriler',alanlar:'kategoriler',ana:'bugun',anasayfa:'bugun'};
@@ -2522,7 +2523,7 @@ function sayfaKesfet(){
   if(!plt)ham.forEach(function(c){(c.tur||[]).forEach(function(k){sayi[k]=(sayi[k]||0)+1})});
   if(S.kesTur&&!sayi[S.kesTur])S.kesTur='';
   var l=S.kesTur?ham.filter(function(c){return c.tur.indexOf(S.kesTur)>=0}):ham;
-  var h='<div class="sayfa kesfet-sayfa"><div class="bas"><div><h1>Keşfet</h1><p>'+(plt?esc(plt)+' akışında öne çıkan haberler, gerçek yayıncısıyla. Son 3 gün, en yeni üstte.':'Sıradan gündemin dışında kalan haberler: ilkler, keşifler, tuhaf olaylar. Suç, magazin ve siyaset girmez. Google Keşfet’te çıkma garantisi değildir.')+'</p></div></div>';
+  var h='<div class="sayfa kesfet-sayfa"><div class="bas"><div><h1>Keşfet</h1><p>'+(plt?esc(plt)+' üzerinden gelen haberler, asıl yayıncısıyla. Son 3 gün, en yeni üstte; önem sırası değildir.':'Sıradan gündemin dışında kalan haberler: ilkler, keşifler, tuhaf olaylar. Suç, magazin ve siyaset girmez. Google Keşfet’te çıkma garantisi değildir.')+'</p></div></div>';
   h+='<nav class="alan-nav" aria-label="Keşfet bölümleri">'+[['','Sıra dışı']].concat(Object.keys(KES_PLATFORM).map(function(k){return[k,KES_PLATFORM[k]]})).map(function(x){
     return'<a href="#/kesfet'+(x[0]?'/'+x[0]:'')+'"'+(S.kes===x[0]?' aria-current="page"':'')+'>'+x[1]+'</a>'}).join('')+'</nav>';
   if(!plt)h+='<div class="serit konu-s" role="group" aria-label="Haber türü"><button type="button" class="cip'+(!S.kesTur?' on':'')+'" data-act="kesTur" data-v="" aria-pressed="'+!S.kesTur+'">Tümü <small class="num">'+ham.length+'</small></button>'+j.turler.filter(function(t){return sayi[t.k]}).map(function(t){var on=S.kesTur===t.k;
@@ -3110,7 +3111,7 @@ function kabukCiz(){
     kr.hidden=!rayGoster;
     if(rayGoster){
       var ttOn=S.sayfa==='sosyal'&&S.sos!=='okangundem',ogOn=S.sayfa==='sosyal'&&S.sos==='okangundem';
-      kr.innerHTML=telefonLink('kr-a')+'<div class="kr-sos"><div class="kr-gb">Sosyal</div>'+
+      kr.innerHTML=telefonLink('kr-a')+'<a class="kr-a" href="#/kesfet"'+(S.sayfa==='kesfet'?' aria-current="page"':'')+'>'+ik('kesfet')+'<span class="kr-ad">Keşfet</span></a><div class="kr-sos"><div class="kr-gb">Sosyal</div>'+
         '<a class="kr-s-a tt" href="#/sosyal/techturco"'+(ttOn?' aria-current="page"':'')+'><i class="kr-s-n" aria-hidden="true"></i><span class="kr-ad">TechTurco</span></a>'+
         '<a class="kr-s-a og" href="#/sosyal/okangundem"'+(ogOn?' aria-current="page"':'')+'><i class="kr-s-n" aria-hidden="true"></i><span class="kr-ad">Okan Gündem</span></a></div>'+
         (D.ozet?'<div class="kr-not">Konu sayısı · '+alanSayEt()+'</div>':'')+

@@ -14,10 +14,7 @@ class Platform(unittest.TestCase):
     def test_yasakli_yayincilar_bingden_geri_gelmez(self):
         it = F.parse((BING % (oge('Nothing katlanabilir telefon', 'https%3a%2f%2fshiftdelete.net%2fx', 'SDN') + oge('One UI 10 takvimi', 'https%3a%2f%2fwww.techturco.com%2fx', 'Haber'))).encode())
         it = [i for i in it if not F.yasak_mi(i)]
-        self.assertEqual([i['l'] for i in it], ['https://www.techturco.com/x'])
-        z = A.datetime.fromisoformat(it[0]['d']).timestamp()
-        j = dict(feeds={'bing-telefon': dict(name='Bing', lang='tr', cat='tr', plat='web', items=it)})
-        self.assertEqual(A.ogeler_kur(j, {'bing-telefon': dict(platform='Bing', calisma='tekno')}, z + 60)[0], [])
+        self.assertEqual(it, [])   # feeds.json'a da girmez: masa.json üzerinden TechTurco paneline sızardı
 
     def test_flipboard_yayinci_alan_adindan(self):
         x = '<rss><channel><item><title>Owl crashes into parked car</title><link>https://www.upi.com/Odd/1?utm_source=flipboard</link><source url="u">Weird</source></item><item><title>Bir video sayfası</title><link>https://flipboard.com/video/a/b</link></item></channel></rss>'
@@ -35,7 +32,7 @@ class SiraDisi(unittest.TestCase):
             self.assertIn(k, [x[0] for x in K.uygun(t)], t)
 
     def test_girmez(self):
-        for t in ('Anne ve babası uyurken evi ateşe verdi! İfadesi şaşkına çevirdi', 'Bir garip olay: Misafirliğe gittiği evde bıçaklandı', 'Baba Vanga’nın 2027 kehanetleri: gizemli hastalık ve yeni dünya',
+        for t in ('What was the Christmas star? Science and mystery', 'Washington woman and her dogs rescued from car stuck in snow for 2 days', 'Anne ve babası uyurken evi ateşe verdi! İfadesi şaşkına çevirdi', 'Bir garip olay: Misafirliğe gittiği evde bıçaklandı', 'Baba Vanga’nın 2027 kehanetleri: gizemli hastalık ve yeni dünya',
                   "SAÜ’de 2025 Yılı Bilim Ödülleri: “Hedefimiz Dünyada İlk 500”", 'Ankara İl Sağlık Müdürü Kurtcebe, Beypazarı\'nda incelemelerde bulundu', 'Xiaomi 18 Pro İlk Kez Görüntülendi! Arka Tasarımı İlgi Çekti',
                   'Epic Games Store’un 8. gizemli ücretsiz oyunu Fortune Seller oldu', 'Drone attacks target three oil tankers near Basra, Iraq halts oil exports', 'Yapay zekayla artan siber saldırılar Avrupa\'nın güvenliğini tehdit ediyor'):
             self.assertEqual(K.uygun(t), [], t)

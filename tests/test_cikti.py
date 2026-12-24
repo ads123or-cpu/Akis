@@ -64,6 +64,16 @@ class Cikti(unittest.TestCase):
         for ad in ['ozet', 'indeks', 'reels', 'trendler', 'guncellemeler'] + ['kume-' + a for a in ALANLAR]: self.assertFalse(ara(j(ad + '.json')), ad)
         self.assertFalse([k['id'] for k in j('kaynaklar.json')['kaynaklar'] if rx.search(k['id'] + k['ad'])])
 
+    def test_kesfet(self):
+        k = j('kesfet.json')
+        self.assertLessEqual(len(k['siradisi']), 60)
+        self.assertEqual(len({c['id'] for c in k['siradisi']}), len(k['siradisi']))
+        for c in k['siradisi']:
+            self.assertIn(c['dil'], ('tr', 'en')); self.assertTrue(c['tur'] and c['neden'] or c['kb'] > 1, c['t'])
+            self.assertEqual(bool(c.get('teyit')), c['kb'] == 1, c['t'])
+            self.assertFalse({'puan', 'skor', 'potansiyel', 'elen'} & set(c), c['t'])
+        for p in k['platformlar']: self.assertLessEqual(len(p['kumeler']), 40, p['ad'])
+
     def test_diller(self):
         # Akış 4: dil başına dosya; Türkçe/İngilizce dışı diller alan dosyalarında da yer bulur (dil süzgeci boş kalmasın)
         dl = j('diller.json')['diller']; o = j('ozet.json')

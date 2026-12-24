@@ -781,6 +781,22 @@ def test_e5_piril_blocks_okan_and_zero_secrets(ctx):
     )
 
 
+@e2e_test('E5_T1_08', 1, 'E5', 'Keşfet: sharing visible normally, zero sharing/Okan controls under the Pırıl profile')
+def test_e5_kesfet_piril_no_share(ctx):
+    b = ctx.browser
+    b.set_desktop()
+    for route in ('#/kesfet', '#/kesfet/msn'):
+        assert_clean_nav(b.navigate(route, reset_storage=True))
+        b.wait_for("document.querySelectorAll('#ana .sat').length > 0")
+        assert b.eval("document.getElementById('katRay').hidden") is False
+        assert b.eval("[].filter.call(document.querySelectorAll('.kesfet-sayfa .alan-nav a'),function(x){return x.offsetWidth>0}).length") == 6, 'Platform tabs not visible on desktop'
+        assert visible_share_count(b) > 0, f'{route}: control run shows no share button'
+        assert_clean_nav(b.navigate(route, reset_storage=True, pre_storage={'akis2-okx': '1', 'akis2-ayar': json.dumps({'profil': 'piril'})}))
+        b.wait_for("document.querySelectorAll('#ana .sat').length > 0")
+        assert b.eval("document.getElementById('katRay').hidden") is True, 'Pırıl profile did not take effect'
+        assert visible_share_count(b) == 0 and visible_okx_count(b) == 0, f'{route}: sharing leaked to Pırıl'
+
+
 # ============================================================================
 # E6: sources.json Integrity, cat Immutability & Expansion (5 tests)
 # ============================================================================
