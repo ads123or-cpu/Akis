@@ -229,7 +229,7 @@ def platform_coz(items, akis=''):
         u = urllib.parse.urlsplit(i['l'])
         if u.netloc.endswith('bing.com') and u.path == '/news/apiclick.aspx':
             asil = (urllib.parse.parse_qs(u.query).get('url') or [''])[0]
-            if not asil.startswith(('http://', 'https://')): continue
+            if not asil.startswith(('http://', 'https://')) or 'techturco.com' in asil: continue   # kendi sitemiz kaynak değil
             i = dict(i, l=asil)
             if i.get('p'): i['p'] = re.sub(r'\s+on MSN$', '', i['p'])
         elif u.netloc == 'flipboard.com': continue        # Flipboard'un kendi video/dergi sayfası: haber değil
