@@ -19,7 +19,7 @@ from harness import (
 
 SAYFALAR_CANON = [
     'bugun', 'akis', 'reels', 'trend', 'guncelleme',
-    'dunya', 'videolar', 'kayit', 'kaynak',
+    'dunya', 'videolar', 'kayit', 'kaynak', 'kesfet',
 ]
 ALANLAR_CANON = [
     'gundem', 'adana', 'tekno', 'yz', 'siyaset', 'spor', 'ekonomi',

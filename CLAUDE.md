@@ -71,6 +71,10 @@ Okan'ın haber merkezi: ~770 RSS kaynağı, çok dilli kümeleme, 12 çalışma 
 - `gnu-*` kaynakları Google Haberler sorgusudur; `baslik_deseni` olmadan alakasız haber getirir.
 - **TechTurco kaynak değildir**: kayıt silindi, `E.TECHTURCO` toplayıcıdan geleni de eler (`ogeler_kur`, trend haberleri), `test_techturco_kaynak_degil` denetler. "Sosyal > TechTurco" ve paylaşım ayarları paylaşım hedefidir, kalır.
 
+## Tur 15: Keşfet ve platform akışları (24.12.2026)
+- **Keşfet sayfası** (`#/kesfet`, `kesfet.py` → `data/kesfet.json`): "Sıra dışı" (başlıkta alışılmadık olgu, 72 saat, en çok 60) + platform sekmeleri. Google Keşfet tahmini değildir, puan gösterilmez; gerekçe yalnız ölçüleni söyler. "Türkçe haberiyle eşleşmedi" = eşleme bulunamadı, "Türkçesi yok" demek değildir. Yeni gürültü görülürse önce gerçek başlığı `tests/test_kesfet.py`'ye ekle, sonra `RED`/`RED2`.
+- **Platform kaynakları:** `sources.json`'da `platform` alanı (MSN, Yahoo, Bing, Flipboard, Google Haberler). MSN'in açık akışı yok; Bing Haberler RSS'inde `site:msn.com` sorgusuyla gelir. `platform_coz` (`fetch_feeds.py`) sarmalanmış bağlantıyı açar ve gerçek yayıncıyı yazar: yoksa kopya haber ikinci bağımsız kaynak sayılır, TechTurco/ShiftDelete toplayıcı adıyla geri gelir. Bu kaynakların `cat` değeri `tech` yapılmaz (TechTurco paneline doğrudan düşer).
+
 ## Dersler
 (Okan aynı hatayı ikinci kez söylerse kural buraya eklenir.)
 

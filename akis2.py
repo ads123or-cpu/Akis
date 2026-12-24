@@ -20,6 +20,7 @@ import teknoloji as T
 from reels_fikir import fikir_bul
 import ekler as E  # Akış 3: Google Trends ve Güncelleme Radarı
 import guncelleme as G  # sürüm grupları ve güncelleme geçmişi
+import kesfet as K  # Keşfet: sıra dışı haberler ve platform akışları
 import masa as M   # sozcuk/kok yardımcıları ve STOP listesi eski hattan alınır
 import hesap_uyum as HU   # Reels: @okangulesofficial'in ölçülmüş sonuçlarına göre konu uyumu
 
@@ -2356,6 +2357,7 @@ def main():
         yaz('kume-%s.json' % a, dict(generated=j['generated'], alan=a, ad=ALAN_AD[a], toplam=sum(1 for c, _, _ in cikti if a in c['alanlar']), eski=eski_say,
                                      pencere=pencere_sayim(a, lst, eski_say), kumeler=[sade(c) for c in lst]))
     yaz('sosyal.json', sosyal_uret(cikti, simdi, j['generated']))
+    yaz('kesfet.json', dict(generated=j['generated'], **K.uret(cikti, j, src, simdi, kanonik, sosyal_ayni, lambda t: canon_bul(t) & MARKA, kisa_ozet)))
     yaz('surum.json', dict(generated=j['generated']))   # arayüz tazelik yoklaması için (ozet.json 300 KB yerine birkaç bayt)
     yaz('videolar.json', videolar_uret(cikti, simdi, j['generated'], video_saglik(src, dur, simdi)))
     # ana ekran
