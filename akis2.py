@@ -1879,6 +1879,7 @@ SPAM_BASLIK = re.compile(
     r"\bk[iİ]md[iİ]r\b.{0,60}\b(?:kaç yaş|nerel[iİ]|evl[iİ] m[iİ]|ne iş)|\bkaç yaş[ıiI]nda,? .{0,20}nerel[iİ]|"
     r"\b(?:wordle|strands|connections|crossword)\b.{0,30}\b(?:hints?|answers?|clues?)\b|"
     r"\b(?:günlük|haftal[ıiI]k) burç|burç yorum|\bdaily horoscope\b|\bpower rankings\b|\b(?:scores|results),? recaps\b|"
+    r"^\W*(?:[\w-]+\s+){0,4}haberler[iİ](?:\s+haberler[iİ])?\W*$|^msn(?: hava durumu)?$|"      # Bing/MSN'in haber diye verdiği bölüm sayfaları
     r"ilçe ilçe hava durumu|hisse(?:lerinden|si|sini|leri)? .{0,40}(?:satış yaptı|satın aldı|sattı)\s*$|"      # yabancı şirket yöneticisinin hisse işlemi
     r"\bgift guide\b|\bbest (?:black friday|cyber monday|christmas) deals\b", re.I)
 
@@ -1927,7 +1928,7 @@ def ogeler_kur(j, src, simdi):
             o = dict(id=hashlib.md5(l.encode()).hexdigest()[:10], t=t, l=l, z=z, s=ozet[:220], i=https_yap(it.get('i')), cat=cat, dil=f['lang'], kaynak=p, sid=sid, org=org,
                      plat=f.get('plat', 'web'), n=it.get('n'), tip=s.get('tip', 'ana akim'), nit=set(s.get('nitelik') or []), cal=s.get('calisma') or 'gundem', ulke=s.get('ulke', ''))
             o['tok'] = tok2(t); o['ent'] = canon_bul(t); o['var'] = M.varlik(t) | {'@' + e for e in o['ent']}
-            if o['cal'] == 'tekno' and o['plat'] == 'gnews':
+            if o['cal'] == 'tekno' and (o['plat'] == 'gnews' or s.get('platform')):
                 # Google Haberler akışları (özellikle gnt-* konu akışları) teknoloji dışı haber de verir: başlıkta teknoloji belirtisi yoksa
                 # ya da haber suç/savaş/dava bağlamındaysa (ör. 'robot süpürge ... hapis') teknoloji tanığı sayılmaz
                 tanik = TEKNO_COK.search(metin) or KURAL['tekno_guclu'].search(metin) or KURAL['yz_guclu'].search(metin) or KURAL['oyun_guclu'].search(metin)

@@ -26772,5 +26772,360 @@
       "n": 25,
       "ms": 1937
     }
+  },
+  {
+    "id": "msn-tr",
+    "name": "MSN Türkiye",
+    "lang": "tr",
+    "cat": "tr",
+    "url": "https://www.bing.com/news/search?q=site%3Amsn.com%2Ftr-tr&format=rss&setlang=tr&cc=TR",
+    "plat": "web",
+    "calisma": "gundem",
+    "tip": "toplayici",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "platform": "MSN",
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-24",
+      "n": 11,
+      "ms": 314
+    }
+  },
+  {
+    "id": "msn-tekno",
+    "name": "MSN Teknoloji",
+    "lang": "tr",
+    "cat": "tr",
+    "url": "https://www.bing.com/news/search?q=site%3Amsn.com+teknoloji&format=rss&setlang=tr&cc=TR",
+    "plat": "web",
+    "calisma": "tekno",
+    "tip": "toplayici",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "platform": "MSN",
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-24",
+      "n": 10,
+      "ms": 327
+    }
+  },
+  {
+    "id": "msn-yz",
+    "name": "MSN Yapay Zekâ",
+    "lang": "tr",
+    "cat": "tr",
+    "url": "https://www.bing.com/news/search?q=site%3Amsn.com+yapay+zeka&format=rss&setlang=tr&cc=TR",
+    "plat": "web",
+    "calisma": "tekno",
+    "tip": "toplayici",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "platform": "MSN",
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-24",
+      "n": 12,
+      "ms": 362
+    }
+  },
+  {
+    "id": "msn-bilim",
+    "name": "MSN Bilim",
+    "lang": "tr",
+    "cat": "tr",
+    "url": "https://www.bing.com/news/search?q=site%3Amsn.com+bilim+insanlar%C4%B1&format=rss&setlang=tr&cc=TR",
+    "plat": "web",
+    "calisma": "bilim",
+    "tip": "toplayici",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "platform": "MSN",
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-24",
+      "n": 9,
+      "ms": 351
+    }
+  },
+  {
+    "id": "msn-ekonomi",
+    "name": "MSN Ekonomi",
+    "lang": "tr",
+    "cat": "tr",
+    "url": "https://www.bing.com/news/search?q=site%3Amsn.com+ekonomi&format=rss&setlang=tr&cc=TR",
+    "plat": "web",
+    "calisma": "ekonomi",
+    "tip": "toplayici",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "platform": "MSN",
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-24",
+      "n": 5,
+      "ms": 341
+    }
+  },
+  {
+    "id": "bing-siradisi",
+    "name": "Bing Haberler: sıra dışı",
+    "lang": "tr",
+    "cat": "tr",
+    "url": "https://www.bing.com/news/search?q=s%C4%B1ra+d%C4%B1%C5%9F%C4%B1&format=rss&setlang=tr&cc=TR",
+    "plat": "web",
+    "calisma": "gundem",
+    "tip": "toplayici",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "platform": "Bing",
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-24",
+      "n": 9,
+      "ms": 328
+    }
+  },
+  {
+    "id": "bing-telefon",
+    "name": "Bing Haberler: akıllı telefon",
+    "lang": "tr",
+    "cat": "tr",
+    "url": "https://www.bing.com/news/search?q=ak%C4%B1ll%C4%B1+telefon&format=rss&setlang=tr&cc=TR",
+    "plat": "web",
+    "calisma": "tekno",
+    "tip": "toplayici",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "platform": "Bing",
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-24",
+      "n": 10,
+      "ms": 330
+    }
+  },
+  {
+    "id": "bing-yz",
+    "name": "Bing Haberler: yapay zekâ",
+    "lang": "tr",
+    "cat": "tr",
+    "url": "https://www.bing.com/news/search?q=yapay+zeka&format=rss&setlang=tr&cc=TR",
+    "plat": "web",
+    "calisma": "tekno",
+    "tip": "toplayici",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "platform": "Bing",
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-24",
+      "n": 12,
+      "ms": 296
+    }
+  },
+  {
+    "id": "bing-bilim",
+    "name": "Bing Haberler: bilim",
+    "lang": "tr",
+    "cat": "tr",
+    "url": "https://www.bing.com/news/search?q=bilim+insanlar%C4%B1&format=rss&setlang=tr&cc=TR",
+    "plat": "web",
+    "calisma": "bilim",
+    "tip": "toplayici",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "platform": "Bing",
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-24",
+      "n": 12,
+      "ms": 402
+    }
+  },
+  {
+    "id": "yahoo-news",
+    "name": "Yahoo Haberler",
+    "lang": "en",
+    "cat": "world",
+    "url": "https://news.yahoo.com/rss/",
+    "plat": "web",
+    "calisma": "gundem",
+    "tip": "toplayici",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "platform": "Yahoo",
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-24",
+      "n": 16,
+      "ms": 784
+    }
+  },
+  {
+    "id": "flip-tekno",
+    "name": "Flipboard Teknoloji",
+    "lang": "en",
+    "cat": "world",
+    "url": "https://flipboard.com/topic/technology.rss",
+    "plat": "web",
+    "calisma": "tekno",
+    "tip": "toplayici",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "platform": "Flipboard",
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-24",
+      "n": 25,
+      "ms": 2472
+    }
+  },
+  {
+    "id": "flip-gadget",
+    "name": "Flipboard Cihazlar",
+    "lang": "en",
+    "cat": "world",
+    "url": "https://flipboard.com/topic/gadgets.rss",
+    "plat": "web",
+    "calisma": "tekno",
+    "tip": "toplayici",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "platform": "Flipboard",
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-24",
+      "n": 25,
+      "ms": 2246
+    }
+  },
+  {
+    "id": "flip-bilim",
+    "name": "Flipboard Bilim",
+    "lang": "en",
+    "cat": "sci",
+    "url": "https://flipboard.com/topic/science.rss",
+    "plat": "web",
+    "calisma": "bilim",
+    "tip": "toplayici",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "platform": "Flipboard",
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-24",
+      "n": 25,
+      "ms": 1358
+    }
+  },
+  {
+    "id": "flip-tuhaf",
+    "name": "Flipboard Tuhaf ve ilginç",
+    "lang": "en",
+    "cat": "cool",
+    "url": "https://flipboard.com/topic/weird.rss",
+    "plat": "web",
+    "calisma": "eglence",
+    "tip": "toplayici",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "platform": "Flipboard",
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-24",
+      "n": 25,
+      "ms": 599
+    }
+  },
+  {
+    "id": "gn-tr-manset",
+    "name": "Google Haberler Türkiye: manşet",
+    "lang": "tr",
+    "cat": "tr",
+    "url": "https://news.google.com/rss?hl=tr&gl=TR&ceid=TR:tr",
+    "plat": "gnews",
+    "calisma": "gundem",
+    "tip": "toplayici",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "platform": "Google Haberler",
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-24",
+      "n": 25,
+      "ms": 344
+    }
+  },
+  {
+    "id": "gnq-siradisi",
+    "name": "Google Haberler: sıra dışı",
+    "lang": "tr",
+    "cat": "tr",
+    "url": "https://news.google.com/rss/search?q=%22s%C4%B1ra%20d%C4%B1%C5%9F%C4%B1%22%20OR%20%22d%C3%BCnyada%20ilk%22%20OR%20%22ilk%20kez%20g%C3%B6r%C3%BCnt%C3%BClendi%22%20when%3A2d&hl=tr&gl=TR&ceid=TR:tr",
+    "plat": "gnews",
+    "calisma": "gundem",
+    "tip": "toplayici",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-24",
+      "n": 25,
+      "ms": 691
+    }
+  },
+  {
+    "id": "upi-odd",
+    "name": "UPI Tuhaf haberler",
+    "lang": "en",
+    "cat": "cool",
+    "url": "https://rss.upi.com/news/odd_news.rss",
+    "plat": "web",
+    "calisma": "eglence",
+    "tip": "ajans",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-24",
+      "n": 25,
+      "ms": 269
+    }
   }
 ]

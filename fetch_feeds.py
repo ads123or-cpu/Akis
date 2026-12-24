@@ -78,7 +78,8 @@ def parse_et(data, base_url=''):
                 l = c.get('href') or t
                 if l and c.get('rel') in (None, 'alternate'): d['l'] = d.get('l') or l
             elif k in ('pubDate', 'published', 'updated', 'date') and 'd' not in d: d['d'] = pdate(t)
-            elif k == 'source' and t and not t.startswith('http'): d['p'] = strip(t)
+            elif k in ('source', 'Source') and t and not t.startswith('http'): d['p'] = strip(t)      # 'Source': Bing Haberler (News:Source)
+            elif k == 'Image' and t.startswith('http') and not img: img = t.replace('http://', 'https://', 1)
             elif k in ('description', 'summary', 'content', 'encoded'):
                 if t: descs.append(t)
                 if len(t) > len(desc): desc = t
@@ -220,11 +221,27 @@ def fix_future(items, eski_tarih=None):
                 it['d'] = prev if prev else (now - timedelta(hours=3)).isoformat()
     return items
 
+def platform_coz(items, akis=''):
+    """Bing/MSN ve Flipboard başkasının haberini listeler: bağlantı gerçek adrese, yayıncı gerçek yayıncıya çevrilir.
+    Yoksa aynı haber iki bağımsız kaynak sayılır ve yasaklı yayıncı toplayıcı adıyla geri gelir."""
+    out = []
+    for i in items:
+        u = urllib.parse.urlsplit(i['l'])
+        if u.netloc.endswith('bing.com') and u.path == '/news/apiclick.aspx':
+            asil = (urllib.parse.parse_qs(u.query).get('url') or [''])[0]
+            if not asil.startswith(('http://', 'https://')): continue
+            i = dict(i, l=asil)
+            if i.get('p'): i['p'] = re.sub(r'\s+on MSN$', '', i['p'])
+        elif u.netloc == 'flipboard.com': continue        # Flipboard'un kendi video/dergi sayfası: haber değil
+        elif 'flipboard.com/' in akis: i = dict(i, p=re.sub(r'^www\d?\.', '', u.netloc.lower()))
+        out.append(i)
+    return out
+
 def parse(data, base_url=''):
     try: items = parse_et(data, base_url)
     except Exception: items = []
     if not items: items = parse_re(data, base_url)
-    items = fix_future(items)
+    items = fix_future(platform_coz(items, base_url))
     items.sort(key=lambda x: x.get('d') or '', reverse=True)
     return items[:MAX_ITEMS]
 
