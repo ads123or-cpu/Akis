@@ -741,7 +741,7 @@ def test_e7_bva_trendler_and_guncellemeler(ctx):
 @e2e_test('E7_T2_05', 2, 'E7', 'kume-*.json and indeks.json exclude lottery, tax-office, mid-SEO, and dev leaks', gate='M2_F6')
 def test_e7_bva_junk_exclusion(ctx):
     junk_rx = re.compile(
-        r'süper loto|sayısal loto|şans topu|on numara|vergi dairesi müdürlüğü|kimdir,\s*kaç yaşında',
+        r'süper loto|sayısal loto|şans topu|\bon numara\b|vergi dairesi müdürlüğü|kimdir,\s*kaç yaşında',
         re.I,
     )
     dev_rx = re.compile(

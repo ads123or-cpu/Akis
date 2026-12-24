@@ -1059,7 +1059,7 @@ def test_e8_no_junk_misclassification_or_kb1_crowding(ctx):
     r = load_json('site/data/reels.json')
     adaylar = r['adaylar']
     war_rx = re.compile(r'askeri öldü|rosstat|cephede|hava saldırısında.*ölü|drone strike kills', re.I)
-    junk_rx = re.compile(r'süper loto|sayısal loto|şans topu|on numara|vergi dairesi müdürlüğü|kimdir,\s*kaç yaşında', re.I)
+    junk_rx = re.compile(r'süper loto|sayısal loto|şans topu|\bon numara\b|vergi dairesi müdürlüğü|kimdir,\s*kaç yaşında', re.I)
 
     war_leaks = [
         c['t'] for c in adaylar
