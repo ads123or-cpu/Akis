@@ -648,6 +648,12 @@ class YanlisAlan(unittest.TestCase):
 
 class KaynakDuzeltmeleri(unittest.TestCase):
     """2026-11-20: kaynak-kalitesi raporu (kurum adı, 72 saat sayacı, geliştirici süzgeci)."""
+    def test_konuyla_ilgisiz_alanlar(self):
+        self.assertNotIn('oto', ab('Saudi Arabia and Saudi Arabia sign Saudi defense deal', {'gundem': 2}))
+        self.assertNotIn('siyaset', ab('Reyting sonuçları AB grubunda açıklandı', {'gundem': 1}))
+        self.assertNotIn('ekonomi', ab('Trabzonspor transferi duyurdu', {'spor': 4, 'ekonomi': 1}, 'euro dolar bütçe'))
+        self.assertIn('oto', ab('Audi yeni elektrikli otomobilini duyurdu', {'oto': 1}))
+
     def test_kurum_alt_dize_eslesmez(self):
         sabah = A.kurum('Sabah', 'x')
         for p in ('Adana Haber', 'Odatv', 'Dosya Haber', 'Afyon Ana Haber', 'Küçük Saat (Adana Haberleri)', 'Gazeta Spor'): self.assertNotEqual(A.kurum(p, 'x'), sabah, p)
