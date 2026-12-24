@@ -49,7 +49,7 @@ RED = re.compile(
 RED2 = re.compile(
     r"\b(?:vir[uü]s\w*|salg[ıi]n\w*|outbreak|cases|belirtiler\w*|soruşturma\w*|skandal\w*|gizli kamera|promil|ehliyetsiz\w*|ak partili|bütçe\w*|öğretmenler|öğrenciler\w*|esra erol|kanye|kardashian|nikah\w*|gelinlik|"
     r"scams?|scammers?|hack\w*|malware|siber sald[ıi]r\w*|cyberattack\w*|epic games\w*|free (?:mystery )?games?|ücretsiz oyun\w*|raid|pokemon|fortnite|skins?|vtubers?|marvel\w*|lego|christmas eve|black hawk|compliance officer|"
-    r"heyecanland[ıi]ran|çağr[ıi]|uyar[ıi]s[ıi]\w*|müzesi|coasttocoastam|bigfoot|sasquatch|haunted|collab|weird and wonderful|how weird|superconduct\w*|yeni oyunu|car stuck)\b", re.I)
+    r"heyecanland[ıi]ran|çağr[ıi]|uyar[ıi]s[ıi]\w*|müzesi|coasttocoastam|bigfoot|sasquatch|haunted|collab|weird and wonderful|how weird|superconduct\w*|yeni oyunu|car stuck|h[ıi]rs[ıi]z\w*|çald[ıi]\w*|thie(?:f|ves)|theft|özgürlüğüne kavuş\w*|tuhaf geçecek|strange tale|metaphor|parfüm\w*|trendleri|banka hesab\w*|al[ıi]şkanl[ıi]ğ[ıi]\w*)\b", re.I)
 # "İnanamayacaksınız" türü: olguyu söylemeyen başlık
 BOS = re.compile(r"(?:görenler|gören|duyan|izleyen)\w* .{0,25}(?:inanamad|şaşk[ıi]n|dönüp|şoke|hayret)\w*|gündem oldu\s*$|sosyal medya\w* .{0,20}(?:salland|y[ıi]k[ıi]ld)\w*|işte (?:nedeni|sebebi|o an|detaylar)|you won'?t believe|what happened next|jaw[- ]dropping|\?\s*$|^(?:what|why|how|who)\b[^?]*\?|\bbak[ıi]n\b", re.I)
 

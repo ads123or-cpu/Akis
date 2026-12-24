@@ -32,7 +32,10 @@ class SiraDisi(unittest.TestCase):
             self.assertIn(k, [x[0] for x in K.uygun(t)], t)
 
     def test_girmez(self):
-        for t in ('What was the Christmas star? Science and mystery', 'Washington woman and her dogs rescued from car stuck in snow for 2 days', 'Anne ve babası uyurken evi ateşe verdi! İfadesi şaşkına çevirdi', 'Bir garip olay: Misafirliğe gittiği evde bıçaklandı', 'Baba Vanga’nın 2027 kehanetleri: gizemli hastalık ve yeni dünya',
+        # İlk altısı: 24.12.2026 ilk canlı turda sızanlar
+        for t in ('Hatay’da pes dedirten hırsızlık olayı: Canlarını hiçe sayıp 16 mahalleyi elektriksiz bıraktı', 'Elon Musk: 2027 yılı çok tuhaf geçecek', '2027 Parfüm Trendleri: Sıra Dışı Koku Notaları',
+                  'Strange Tale of Stranded Tanker is a Metaphor for Rudderless Bulgaria', "Aslıhan Doğan Turan'ın ilginç alışkanlığı şaşırttı! Banka hesabında bile küsurat istemiyor", '20 yıl sonra özgürlüğüne kavuştu! Kararı açıklayan yargıç bile ağladı',
+                  'What was the Christmas star? Science and mystery', 'Washington woman and her dogs rescued from car stuck in snow for 2 days', 'Anne ve babası uyurken evi ateşe verdi! İfadesi şaşkına çevirdi', 'Bir garip olay: Misafirliğe gittiği evde bıçaklandı', 'Baba Vanga’nın 2027 kehanetleri: gizemli hastalık ve yeni dünya',
                   "SAÜ’de 2025 Yılı Bilim Ödülleri: “Hedefimiz Dünyada İlk 500”", 'Ankara İl Sağlık Müdürü Kurtcebe, Beypazarı\'nda incelemelerde bulundu', 'Xiaomi 18 Pro İlk Kez Görüntülendi! Arka Tasarımı İlgi Çekti',
                   'Epic Games Store’un 8. gizemli ücretsiz oyunu Fortune Seller oldu', 'Drone attacks target three oil tankers near Basra, Iraq halts oil exports', 'Yapay zekayla artan siber saldırılar Avrupa\'nın güvenliğini tehdit ediyor'):
             self.assertEqual(K.uygun(t), [], t)
