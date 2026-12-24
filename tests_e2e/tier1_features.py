@@ -385,6 +385,7 @@ def test_e3_hide_and_undo(ctx):
     assert sid, 'No story found to hide'
     b.click('#ana [data-id] h3 a, #ana [data-id] h2 a')
     b.wait_for("document.getElementById('panel')?.open")
+    b.click('#panel [data-act="pDiger"]')
     b.click('#panel [data-act="gizle"]')
     after_hide = b.eval("""((id) => ({
       inDom: Boolean(document.querySelector('#ana [data-id="' + id + '"]')),
@@ -608,6 +609,21 @@ def test_e4_mobile_kaynak_filters_no_clip_and_collapsible(ctx):
       return r.width > 0 && r.height > 0 && r.left >= -1 && r.right <= window.innerWidth + 1;
     })()""")
     assert p3_ok, 'Ek (P3) button missing or clipped outside 390px viewport'
+
+
+@e2e_test('E4_T1_06', 1, 'E4', 'Source menus only list publishers in the selected category')
+def test_source_categories(ctx):
+    b = ctx.browser
+    b.set_desktop()
+    catalog = {k['id']: k['calisma'] for k in load_json('site/data/kaynaklar.json')['kaynaklar']}
+    for area in sorted(set(catalog.values())):
+        assert_clean_nav(b.navigate('#/akis/' + area))
+        b.wait_for("document.querySelector('.akis-kaynak-sec')?.options.length > 1")
+        ids = b.eval("Array.from(document.querySelectorAll('.akis-kaynak-sec option'), o => o.value).filter(Boolean)")
+        assert ids and all(catalog[source] == area for source in ids), (area, ids)
+    assert_clean_nav(b.navigate('#/akis/spor?kaynak=hurriyet'))
+    b.wait_for("document.querySelector('#ana .bosluk')?.textContent.includes('bu kategoride yer almıyor')")
+    assert not b.eval("document.querySelectorAll('#ana article.sat').length")
 
 
 @e2e_test('E4_T1_05', 1, 'E4', '#/kaynak grouped category counts reflect full filtered set accurately', gate='M3_F11')

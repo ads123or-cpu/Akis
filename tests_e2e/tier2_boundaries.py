@@ -192,10 +192,12 @@ def test_e3_bva_empty_state_recovery_ctas(ctx):
     rows_left = b.eval("document.querySelectorAll('#ana [data-id]').length")
     if rows_left > 0:
         b.eval("""(() => {
-          document.querySelectorAll('#ana [data-id]').forEach(el => {
-            const btn = el.querySelector('[data-act="gizle"]');
-            if (btn) btn.click();
-          });
+          // Each hide redraws the list. Re-read the live row after each click.
+          for (let i = 0; i < 360; i++) {
+            const btn = document.querySelector('#ana article.sat [data-act="gizle"]');
+            if (!btn) break;
+            btn.click();
+          }
         })()""")
         b.wait_for("document.querySelectorAll('#ana [data-id]').length === 0")
 
