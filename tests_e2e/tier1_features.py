@@ -797,6 +797,34 @@ def test_e5_piril_blocks_okan_and_zero_secrets(ctx):
     )
 
 
+@e2e_test('E1_T1_20', 1, 'E1', 'Bugün desk: three columns on desktop, traces drawn, draft opens, no overlap; Pırıl sees no accounts/Reels')
+def test_e1_bugun_masasi(ctx):
+    b = ctx.browser
+    b.set_desktop()
+    assert_clean_nav(b.navigate('#/bugun', reset_storage=True))
+    b.wait_for("document.querySelectorAll('.gnd').length > 0")
+    kutu = b.eval("['.md-tt','.md-og','.md-gunc'].map(function(q){var r=document.querySelector(q).getBoundingClientRect();return[r.left,r.right,r.top]})")
+    assert kutu[0][1] <= kutu[1][0] and kutu[1][1] <= kutu[2][0], f'Desk columns are not side by side: {kutu}'
+    assert max(k[2] for k in kutu) - min(k[2] for k in kutu) < 4, f'Desk columns do not start together: {kutu}'
+    assert b.eval("[].every.call(document.querySelectorAll('.gnd'),function(x){return x.querySelectorAll('.iz i').length>0&&x.querySelector('.iz').getAttribute('aria-label')})"), 'A story row has no trace'
+    ids = b.eval("[].map.call(document.querySelectorAll('.bugun article[data-id]'),function(x){return x.dataset.id})")
+    assert len(ids) == len(set(ids)), 'Same story is listed twice on Bugün'
+    b.eval("document.querySelector('.md-tt [data-act=okxAc]').click()")
+    b.wait_for("!!document.querySelector('#okx-metin,[id^=okx] textarea,textarea')")
+    assert_clean_nav(b.navigate('#/bugun', reset_storage=True, pre_storage={'akis2-okx': '1', 'akis2-ayar': json.dumps({'profil': 'piril'})}))
+    b.wait_for("document.querySelectorAll('.gnd').length > 0")
+    assert b.eval("document.querySelectorAll('.md-kol,.md-cek,.md-sec').length") == 0, 'Accounts or Reels leaked to Pırıl'
+    assert visible_share_count(b) == 0 and visible_okx_count(b) == 0, 'Sharing leaked to Pırıl on Bugün'
+    b.set_mobile()
+    assert_clean_nav(b.navigate('#/bugun', reset_storage=True))
+    b.wait_for("document.querySelectorAll('.gnd').length > 0")
+    assert b.eval("[].filter.call(document.querySelectorAll('.md-kol'),function(x){return x.offsetWidth>0}).length") == 1, 'Mobile shows one account at a time'
+    b.eval("document.querySelector('.md-sec [data-v=og]').click()")
+    b.wait_for("document.querySelector('.md-og').offsetWidth > 0")
+    kucuk = b.eval("[].filter.call(document.querySelectorAll('.bugun .md button,.bugun .md-sec button,.bugun .gnd button'),function(x){var r=x.getBoundingClientRect();return r.width&&(r.width<43.5||r.height<43.5)}).length")
+    assert kucuk == 0, f'{kucuk} small touch targets on Bugün'
+
+
 @e2e_test('E5_T1_08', 1, 'E5', 'Keşfet: sharing visible normally, zero sharing/Okan controls under the Pırıl profile')
 def test_e5_kesfet_piril_no_share(ctx):
     b = ctx.browser
