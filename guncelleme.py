@@ -7,6 +7,7 @@ import html, json, os, re, time, urllib.request
 from collections import Counter
 
 import ekler as E
+import masa as M
 
 GECMIS = 'site/guncelleme-gecmis.json'
 RESMI = 'site/surumler.json'            # son iyi kopya (commitlenir); sayfa site/data/surumler.json'u okur
@@ -16,7 +17,12 @@ YAYIN_TUR = ('guvenlik', 'yayinda', 'beta', 'paket', 'takvim')   # 'Yeni güncel
 OZELLIK_URUN = {'whatsapp', 'instagram', 'facebook', 'x', 'tiktok', 'youtube', 'telegram', 'google', 'spotify'}
 
 
+SURUM_IZI = re.compile(r'\b\d+\.\d+|\b2\dH[12]\b')
+
+
 def yayin_mi(k, x):
+    # Yabancı dildeki tek kaynaklı ve sürüm adı yazmayan haber 'Tüm haberler'de kalır
+    if x['dil'] not in ('tr', 'en') and x['kb'] < 2 and not (surum_bul(x['t'])[0] or modeller(x['t']) or SURUM_IZI.search(x['t'])): return False
     return x['tur'] in YAYIN_TUR or (k in OZELLIK_URUN and x['tur'] in ('ozellik', 'tasarim') and not x.get('kul') and x['dil'] in ('tr', 'en'))
 
 
@@ -81,6 +87,31 @@ def surum_bul(t):
     return '', False
 
 
+# Sürüm adı yazmayan haberlerde aynı gelişme: ürün adı ve genel güncelleme sözleri dışındaki ayırt edici sözcükler ortak olmalı
+GENEL_SOZ = {M.kok(w) for w in M.sozcuk(
+    "whatsapp youtube instagram facebook samsung galaxy apple iphone ipad google android windows microsoft chatgpt openai claude anthropic gemini spotify tiktok telegram tesla xiaomi "
+    "new now gets get adds add update updates updated upgrade feature features beta release released releases rolling rolls out app apps users user for with and the its that your you phones phone "
+    "yeni özellik özellikler özelliği güncelleme güncellemesi güncellemeleri geldi geliyor sunuyor yayınladı yayınlandı ekledi kullanıcı kullanıcıları için ile bir çok tüm telefon telefonlar music maps "
+    "chrome chromeos channel flex desktop stable early security güvenlik patch yama device devices cihaz cihazlar model modeller older serisi series")}
+AYNI_SAAT = 72
+
+
+def _soz(t): return {M.kok(w) for w in M.sozcuk(t)} - GENEL_SOZ
+
+
+def ayni_gelisme(a, b):
+    """Sürüm adı geçmeyen iki haber aynı güncellemeyi mi anlatıyor? Farklı cihaz ya da farklı sayı varsa ayrı kalır."""
+    if abs(a['ilk'] - b['ilk']) > AYNI_SAAT * 3600: return False
+    ma, mb = set(modeller(a['t'])), set(modeller(b['t']))
+    if (ma or mb) and not _ortusur(ma, mb): return False
+    x, y = _soz(a['t']), _soz(b['t'])
+    sa, sb = ({w for w in k if w[:1].isdigit()} for k in (x, y))
+    if sa and sb and not sa & sb: return False
+    if ma and ma == mb and sa and sa == sb: return True          # aynı telefon, aynı yıl/sayı
+    n = len(x & y)
+    return n >= 3 and n / min(len(x), len(y)) >= .6
+
+
 def _ortusur(a, b): return bool(a and b) and len(a & b) / min(len(a), len(b)) >= .5
 
 
@@ -98,6 +129,7 @@ def surumlere_ayir(urunler, ilkler=None):
     ilkler = {} if ilkler is None else ilkler
     grup = []
     dizin = {}
+    adsiz = {}
     ek = []                                       # özellik/sızıntı: yalnız var olan kesin sürüme eklenir
     for u in urunler:
         for x in u['ogeler']:
@@ -110,10 +142,13 @@ def surumlere_ayir(urunler, ilkler=None):
             if ad:
                 for aday in dizin.get((u['k'], ad), ()):
                     if kesin or _ortusur(m, aday['_m']) or (not m and not aday['_m']): g = aday; break
+            else:
+                g = next((h for h in adsiz.get(u['k'], ()) if any(ayni_gelisme(x, y) for y in h['_x'])), None)
             if g is None:
                 g = dict(ad=ad, kesin=kesin, k=u['k'], urun=u['ad'], _m=set(m), _x=[])
                 grup.append(g)
                 if ad: dizin.setdefault((u['k'], ad), []).append(g)
+                else: adsiz.setdefault(u['k'], []).append(g)
             g['_m'] |= m; g['_x'].append(x)
     for k, ad, x in ek:
         for g in dizin.get((k, ad), ())[:1]: g.setdefault('_ek', []).append(x)

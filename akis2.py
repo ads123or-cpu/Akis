@@ -183,9 +183,9 @@ KURAL = {
  'savas': re.compile(r"savaş|çatışma|saldırı|füze|hava saldırısı|ateşkes|asker|ordu\b|cephe|işgal|bombardıman|silahlı|terör|drone saldırı|war\b|attack|missile|airstrike|strike|troops|frontline|invasion|military|ceasefire|offensive|bombing|terror", re.I),
  'siber': re.compile(r"siber(?!ia)|güvenlik açığ|veri sızıntı|veri ihlali|fidye|ransomware|zero-?day|malware|zararlı yazılım|oltalama|phishing|hacker|(?:cyber|data|account|phone|iphone|android|server|website|system|crypto|bank|wifi|cloud|email|network|app|software)\s+hack\b|\bhack(?:ed|ers?|ing|len\w*|led\w*)\b|saldırgan|cve-\d|vulnerab|data breach|botnet|exploit|backdoor|apt\d|cyberattack|cyber attack|ddos|kimlik avı|(?:siber|dijital|internet|online|yapay zek[aâ]|kripto|iban|kart|hesap|whatsapp|sms|oltalama|telefon.{0,25}(?:uygulama|yazılım|link|sms|casus|hack)).{0,25}dolandırıcı|dolandırıcı\w*.{0,25}(?:yazılım|uygulama|site|link|bağlantı|yapay zek|siber|hesap|kart|kripto)", re.I),
  'spor_guclu': re.compile(r"maç|gol\b|futbol|basketbol|voleybol|süper lig|şampiyonlar ligi|teknik direktör|hakem|transfer|milli takım|\bnba\b|euroleague|uefa|fifa|olimpiyat|formula ?1|\bf1\b|motogp|tenis|wimbledon|grand slam|\batp\b|\bwta\b|ufc|boks|güreş|espor|e-spor|premier league|la liga|serie a|bundesliga|champions league|football|soccer|basketball|volleyball|tennis|coach|goal\b|stadium|tournament|athlete|olympic|grand prix|galatasaray|fenerbahçe|beşiktaş|trabzonspor|başakşehir|real madrid|barcelona|atletico|manchester (united|city)|liverpool|bayern|juventus|inter milan|\binter['’](in|e|i)\b|ac milan|\bpsg\b|arsenal|chelsea|tottenham|sözleşmesini uzattı|futbolcu|kaleci|forvet|stoper", re.I),
- 'ekonomi_guclu': re.compile(r"dolar|euro\b(?!\s?(20\d\d|cup|kupa|league|lig|elemeler))|altın(?!\s?(madalya|top\b|gol|eldiven|krampon|küre|kelebek|portakal|yaş|kız|çocuk))|borsa|bist|enflasyon|faiz|merkez bankası|ekonomi|asgari ücret|emekli maaş|vergi|ihracat|ithalat|bütçe|petrol|akaryakıt|benzin|motorin|konut|kira artış|bitcoin|kripto|\bfed\b|inflation|interest rate|stocks?\b|wall street|gdp|tariff|oil price|currency|ticaret|piyasa|cari açık|işsizlik|unemployment|central bank|recession|ipo\b|nasdaq|s&p", re.I),
+ 'ekonomi_guclu': re.compile(r"dolar|euro\b(?!\s?(20\d\d|cup|kupa|league|lig|elemeler))|altın(?!da(?:yken|ki\w*|n)?\b|\s?(madalya|top\b|gol|eldiven|krampon|küre|kelebek|portakal|yaş|kız|çocuk))|borsa|bist|enflasyon|faiz|merkez bankası|ekonomi|asgari ücret|emekli maaş|vergi|ihracat|ithalat|bütçe|petrol|akaryakıt|benzin|motorin|konut|kira artış|bitcoin|kripto|\bfed\b|inflation|interest rate|stocks?\b|wall street|gdp|tariff|oil price|currency|ticaret|piyasa|cari açık|işsizlik|unemployment|central bank|recession|ipo\b|nasdaq|s&p", re.I),
  'bilim_guclu': re.compile(r"nasa\b|uzay|gezegen|astronom|teleskop|asteroid|meteor yağmuru|meteor shower|fosil|keşfetti|araştırmacılar|bilim insanları|genetik|\bdna\b|kanser tedavi|iklim değişikliği|kuantum|fizik|evren|mars\b|ay'a|space station|scientists|researchers|study finds|astronomers|physics|biology|quantum|exoplanet|(?<!samsung )galax(y|ies)(?!\s?([szamf]\d|z (fold|flip)|tab|buds|watch|fold|flip|ring|book|ai\b|xr\b|unpacked|store|phone|series|ultra|edge|\d))|black hole|climate|vaccine|clinical trial|peer-reviewed", re.I),
- 'oto_guclu': re.compile(r"otomobil|araba\b|otomotiv|elektrikli (araç|otomobil|araba|suv)|togg|tesla|bmw|mercedes|\baudi\b|volkswagen|porsche|ferrari|\bford\b|fiat|renault|hyundai|toyota|byd\b|şarj istasyon|sürücüsüz|otonom (?:araç|otomobil|sürüş|taksi)|suv\b|sedan|electric vehicle|\bevs\b|\bev (charging|charger|battery|sales|maker|market|startup|range|tax|subsid)|self-driving|autonomous (?:car|driving|vehicle)|car maker|automaker|recall|lamborghini|mclaren|yeni model|raylı sistem|metro hattı|hızlı tren|havalimanı|thy\b|pegasus|ulaşım|trafik|köprü|otoyol|airline|flight", re.I),
+ 'oto_guclu': re.compile(r"otomobil|araba\b|otomotiv|elektrikli (araç|otomobil|araba|suv)|togg|tesla|bmw|mercedes|\baudi\b|volkswagen|porsche|ferrari|\bford\b|fiat|renault|hyundai|toyota|byd\b|şarj istasyon|sürücüsüz|otonom (?:araç|otomobil|sürüş|taksi)|suv\b|sedan|electric vehicle|\bevs\b|\bev (charging|charger|battery|sales|maker|market|startup|range|tax|subsid)|self-driving|autonomous (?:car|driving|vehicle)|car maker|automaker|recall|lamborghini|mclaren|yeni model|raylı sistem|metro hattı|hızlı tren|havalimanı|thy\b|pegasus|ulaşım|trafik|köprü(?:sü|ler)?\w* (?:geçiş|ücret|trafi|zam)|otoyol|\bairlines? (?:strike|passenger|fare|ticket)|\bflights? (?:cancel|delay|disrupt)|(?:cancell?ed|delayed|passenger|commercial) flights?\b", re.I),
  'tekno_guclu': re.compile(r"iphone|ipad|macbook|android|samsung|galaxy|xiaomi|huawei|google|pixel|microsoft|windows|openai|chatgpt|claude|\bgemini\b|anthropic|yapay zek|artificial intelligence|\bai\b|işlemci|ekran kart|nvidia|intel\b|amd\b|qualcomm|snapdragon|telefon|akıllı|bilgisayar|laptop|yazılım|uygulama|siber(?!ia)|robot|drone|oyun|playstation|xbox|steam|nintendo|teknoloji|whatsapp|instagram|tiktok|youtube|netflix|starlink|spacex|çip|yarı iletken|chip|startup|giyilebilir|akıllı saat|kulaklık|tablet|5g|bulut|veri merkezi|ios \d|one ui|oneplus|motorola|\boppo\b|realme|\bhonor\b|smartphone|akıllı telefon", re.I),
  # Yapay zekâ ve oyun 2026-11-18'de ayrı alan oldu (Teknoloji ve Eğlence içindeki en kalabalık iki konu); oyun artık Eğlence'ye girmez.
  'yz_guclu': re.compile(r"yapay zek|chatgpt|openai|claude|anthropic|\bgemini\b|grok\b|deepseek|\bllm|büyük dil model|language model|\bai\b|artificial intelligence|midjourney|\bsora\b|copilot|mistral|perplexity|\bgpt-?\d|\bagi\b|chatbot|sohbet robotu|deepfake|künstliche intelligenz|intelligence artificielle|inteligencia artificial|人工智能|生成式|人工知能|인공지능", re.I),
@@ -484,7 +484,8 @@ def kumele2(ogeler):
             for c in dizin[tk][-40:]: aday[c] += 1
         en, enb = None, 0.0
         ov = o['var'] & seyrek
-        for c, _ in aday.most_common(30):
+        # Eşitlikte en yeni küme önce: Counter sırası küme (set) dolaşımına bağlıydı, aynı veri her turda farklı kümeleniyordu
+        for c, _ in sorted(aday.items(), key=lambda x: (-x[1], -x[0]))[:30]:
             k = kumeler[c]
             if o['z'] - k['son'] > 36 * 3600: continue
             j = len(o['tok'] & k['ilk']) / max(1, len(o['tok'] | k['ilk']))
@@ -525,6 +526,7 @@ def kumele_tam(ogeler):
 # Tek ad yerine AD ÇİFTİ ayırt edicidir: anthropic+ipo, myanmar+rohingya. masa.birlestir (TechTurco paneli) değişmez.
 KAVRAM = [('#ipo', re.compile(r"\bipo\b|halka arz|halka açıl|börsengang|introduction en bourse|public offering|goes public|went public|first day of trading|首次公开|上市", re.I)),
           ('#ipo', re.compile(r"stock market debut|nasdaq debut|market debut|wall street (listing|debut)|debut(s|ed)?\b.{0,20}(wall street|nasdaq|nyse)|goes to wall street|borsaya açıl|borsada işlem görmeye", re.I)),
+          ('#maket', re.compile(r"\bdumm(?:y|ies)\b(?! (?:text|data|variable))|\bmaket", re.I)),        # telefon maketi sızıntısı: aynı fotoğraf onlarca başlıkla yazılıyor
           ('#soykirim', re.compile(r"soykırım|genocide|génocide|völkermord|genocidio|种族灭绝", re.I)),
           ('#ateskes', re.compile(r"ateşkes|ceasefire|cessez-le-feu|waffenruhe|停火", re.I))]
 AD_GENEL = {'son dakika', 'breaking', 'video', 'canli', 'live', 'update', 'report', 'new', 'yeni', 'exclusive', 'ozel', 'haber', 'news', 'photo', 'foto', 'galeri', 'watch', 'izle',
@@ -642,7 +644,7 @@ def birlestir_akis(kumeler, havuz, pencere=36):
         k = kumeler[i]; hedef = None
         ciftler = {c for c in k['_cift'] if df[c] <= tavan}
         aday = Counter(ci for c in ciftler for ci in dizin[c])
-        for ci, n in aday.most_common(20):
+        for ci, n in sorted(aday.items(), key=lambda x: (-x[1], x[0]))[:20]:
             capa = capalar[ci][0]
             if abs(capa['son'] - k['son']) > pencere * 3600: continue
             ortak = capa['_cift'] & ciftler
@@ -722,17 +724,20 @@ TEKNO_URUN = re.compile(
 UYGULAMA_SOZU = re.compile(r"\buygulama\w*", re.I)
 MOBIL_UYGULAMA = re.compile(r"mobil uygulama|uygulama mağaza|app store|play store", re.I)
 
+TEKNO_BOLUM = ('tekno', 'yz', 'siber', 'oyun', 'bilim', 'oto')
 def teknoloji_tanigi_zayif(og):
     """Başlıkların dörtte birinden azında teknoloji sözü var mı? Tek başına 'uygulama' sayılmaz (vergi uygulaması)."""
     basliklar = [o['t'] for o in og[:12]]
     if len(basliklar) < 3: return False
+    # Hiçbir teknoloji/bilim/oyun kaynağı yazmadıysa yan söz ("AI uyarısı") yetmez: başlıkların en az üçte biri teknolojiden söz etmeli
+    esik = .25 if any(o.get('cal') in TEKNO_BOLUM for o in og) else .34
     n = 0
     for t in basliklar:
         yalin = UYGULAMA_SOZU.sub(' ', t)
         if MOBIL_UYGULAMA.search(t) or TEKNO_URUN.search(t) or TEKNO_COK.search(yalin) or KURAL['tekno_guclu'].search(yalin): n += 1
-    return n < .25 * len(basliklar)
+    return n < esik * len(basliklar)
 
-TELEFON_GORUSMESI = re.compile(r"telefon(?:da|la)? (?:görüş|konuş)|phone (?:call|conversation)|(?:call|spoke) on the phone", re.I)
+TELEFON_GORUSMESI = re.compile(r"telefonla\b|telefon(?:da)? (?:görüş|konuş)|phone (?:call|conversation)|(?:call|spoke) on the phone", re.I)
 YAPIM_HABERI = re.compile(r"senaryo|script\b|cast\b|filmin|filmi\b|movie\b|yönetmen|director\b|gişe|box office", re.I)
 YAPIM_ARACI = re.compile(r"\b(?:wrote|writing|write)\b.{0,55}\bscript\b.{0,45}\busing (?:ai|artificial intelligence)\b|\bsenaryo\w*\b.{0,45}yapay zek.{0,35}\byaz", re.I)
 OYUN_HABERI = re.compile(r"remake\b|game awards|gta\s?\d|game pass|dlc\b|oyunu|game (?:trailer|release)|pc gaming", re.I)
@@ -820,7 +825,10 @@ def alan_bul(og, bas_metin, say_cal, baslik=None):
         if 'siber' in a and SIBER_OLAY.search(baslik):
             a.discard('tekno')
     # Başka masanın kümesi, başlıklarında teknoloji sözü neredeyse yokken özet ya da 'uygulama' sözcüğüyle Teknoloji'ye girmesin.
-    if 'tekno' in a and 'yz' not in a and a & {'gundem', 'siyaset', 'ekonomi', 'eglence', 'spor'} and teknoloji_tanigi_zayif(og):
+    tekno_kaynak = any(kay.get(b) for b in TEKNO_BOLUM)
+    if 'tekno' in a and ('yz' not in a or not tekno_kaynak) and (a & {'gundem', 'siyaset', 'ekonomi', 'eglence', 'spor'} or not tekno_kaynak) and teknoloji_tanigi_zayif(og):
+        a.difference_update({'tekno', 'yz'} if not tekno_kaynak else {'tekno'})
+    if 'tekno' in a and not tekno_kaynak and TELEFON_GORUSMESI.search(baslik) and not TEKNO_URUN.search(baslik):
         a.discard('tekno')
     if 'tekno' in a and T.PERSONEL_ILANI.search(baslik):
         a.discard('tekno')
@@ -2025,21 +2033,26 @@ def kumeler_kur(kumeler, simdi):
 # ------------------------------------------------------------------ Bugün ekranı listeleri
 KESINTI = re.compile(r'(?:elektrik|su) kesinti', re.I)
 ONE_CIKAN_DIL = ('tr', 'en')
+MARKA_TANITIM = re.compile(r"^Red Bull (?!Racing|Leipzig|Salzburg)", re.I)      # sponsor bülteni; Formula 1 ve futbol takımları haberdir
 def one_cikanlar(sirali, n=12):
     """Sıcak/yükselen listesi (sıralı girdi): Türkçe arayüzde yalnız Türkçe ve İngilizce başlık; manşet (ilk sıra) varsa Türkçe."""
     uygun = [c for c in sirali if video_dil(c['t'], c['dil']) in ONE_CIKAN_DIL]
     # İlanlar kategori akışında kalır. Aynı alan ve kaynak manşetleri doldurmasın.
-    uygun = [c for c in uygun if not T.PERSONEL_ILANI.search(c['t'])]
+    uygun = [c for c in uygun if not T.PERSONEL_ILANI.search(c['t']) and not MARKA_TANITIM.search(c['t'])]
     # Ana sayfaya girmeyenler kendi kategorisinde kalır: soru/SEO ve canlı blog sayfası, kesinti listesi, Türkçe basının yazmadığı yabancı yerel haber.
     uygun = [c for c in uygun if c.get('elen') in (None, '', 'burc/kumar') and not KESINTI.search(c['t'])]
     uygun = [c for c in uygun if c['dil'] == 'tr' or TURKIYE.search(c['t']) or not c.get('alanlar') or c.get('kb', 3) >= 8
              or (c.get('kb', 3) >= 3 and not set(c['alanlar']) <= {'gundem', 'siyaset', 'spor', 'eglence', 'ekonomi'})]
     alan, kaynak, lst, kalan = Counter(), Counter(), [], []
+    # İlk üç sıra ülke/dünya/teknoloji gündemidir: spor, magazin ve yalnız Adana'yı ilgilendiren haber dördüncü sıradan başlar.
+    ilk3 = [i for i, c in enumerate(uygun) if (c.get('alanlar') or [''])[0] not in ('spor', 'eglence', 'adana') and c.get('kb', 9) >= 4][:3]
+    uygun = [uygun[i] for i in ilk3] + [c for i, c in enumerate(uygun) if i not in ilk3]
     for c in uygun:
         a = (c.get('alanlar') or [''])[0]
         k = (c.get('kaynaklar') or [''])[0]
         if a in ('spor', 'eglence') and alan[a] >= 2: continue
-        if (a and alan[a] >= 3) or (k and kaynak[k] >= 2):
+        if any(sosyal_ayni(c['t'], x['t']) for x in lst): continue
+        if (a and alan[a] >= 3) or (k and kaynak[k] >= 2) or c.get('kb', 9) < 4:
             kalan.append(c)
             continue
         alan[a] += 1
@@ -2142,10 +2155,20 @@ SOSYAL_URUN = [(ad, re.compile(rx, re.I)) for ad, rx in (
     ('ChatGPT kullananları ilgilendiriyor', r'chatgpt'), ('Claude kullananları ilgilendiriyor', r'claude'), ('Gemini kullananları ilgilendiriyor', r'gemini'),
     ('Oyuncuları ilgilendiriyor', r'playstation|\bps5\b|xbox|\bgta\b|epic games|\bsteam\b'), ('Togg’u olanları ilgilendiriyor', r'\btogg\b'))]
 
+# Konuyu tek başına belirleyen büyük harfli adlar (KAAN, BILGE). Kurum, ülke ve genel teknoloji kısaltmaları konu sayılmaz.
+KISALTMA = re.compile(r"(?<![A-ZÇĞİÖŞÜa-zçğıöşü])[A-ZÇĞİÖŞÜ]{4,}(?![A-ZÇĞİÖŞÜa-zçğıöşü])")
+GENEL_KISALTMA = {'TBMM', 'NATO', 'AFAD', 'TÜİK', 'OPEC', 'UEFA', 'FIFA', 'NASA', 'TCMB', 'BDDK', 'EPDK', 'TOKİ', 'MASAK', 'OLED', 'NVME', 'LEAD', 'LIVE', 'UPDATE', 'CANLI', 'SGK', 'ÖSYM', 'KOSGEB', 'TÜBİTAK', 'ASELSAN',
+                  'TUSAŞ', 'ROKETSAN', 'BOTAŞ', 'TOGG', 'YOUTUBE', 'BAYKAR', 'HAVELSAN', 'VIDEO', 'EXCLUSIVE', 'BREAKING', 'WATCH', 'SPOR', 'TRNC', 'ISIS', 'DEAŞ'}
+def kisaltmalar(t):
+    harf = [ch for ch in t if ch.isalpha()]
+    if harf and sum(ch.isupper() for ch in harf) > .5 * len(harf): return set()      # tamamı büyük harfli başlık
+    return set(KISALTMA.findall(t)) - GENEL_KISALTMA
+
 def sosyal_ayni(a, b):
     """İki başlık aynı gelişmeyi mi anlatıyor? Gün içinde tekrarlanan akaryakıt/altın/ücret haberleri tek konu sayılır."""
     ga, gb = sosyal_konu(a), sosyal_konu(b)
     if ga and ga == gb: return True
+    if kisaltmalar(a) & kisaltmalar(b): return True
     x, y = ({M.kok(w) for w in M.sozcuk(t)} for t in (a, b))
     return len(x & y) >= 3 and len(x & y) / max(1, min(len(x), len(y))) >= .5
 
@@ -2237,16 +2260,40 @@ def paylasim_kapaklari(cikti):
     return parcalar
 
 
-def gunc_yeni(gunc, simdi, n=8):
+MASA_N = 6
+def haber_izi(og, simdi):
+    """Konuyu yazan her haberin kaç dakika önce yayımlandığı (yeniden eskiye). Arayüz bunu zaman çizgisinde nokta olarak çizer."""
+    return sorted(max(0, int((simdi - o['z']) // 60)) for o in og)
+
+def masa_uret(sosyal, reels):
+    """Bugün'ün üst bölümü: iki hesap için paylaşılacak haberler ve çekilecek Reels konuları. Seçim sosyal.json ile reels.json'daki sıranın kendisidir."""
+    cek = []
+    for r in sorted(reels, key=lambda r: -r.get('okan_puan', 0)):
+        c = r.get('cekim') or {}
+        ac = next((x['metin'] for x in c.get('asamalar', []) if x['baslik'] == 'Açılış'), '') or (r.get('hooklar') or [''])[0]
+        if not ac or any(sosyal_ayni(r['t'], x['t']) for x in cek): continue
+        cek.append(dict(id=r['id'], t=r['t'], i=r.get('i'), kb=r['kb'], son=r['son'], puan=r['okan_puan'], bicim=c.get('format', ''), acilis=ac, **({'teyit': 1} if r.get('teyit') else {})))
+        if len(cek) == 4: break
+    return dict(tt=sosyal['techturco'][:MASA_N], og=sosyal['okangundem'][:MASA_N], cek=cek)
+
+def gunc_hafif(gunc):
+    """Güncellemeler > Yeniler için küçük dosya: sürüm satırları ve yalnız onların haberleri (kaynak listesi `og` haber açılınca iner)."""
+    ids = {i for g in gunc['surumler'] for i in g['ids']}
+    og = {x['id']: {k: v for k, v in x.items() if k != 'og'} for u in gunc['urunler'] for x in u['ogeler'] if x['id'] in ids}
+    return dict(hafif=1, gun=gunc['gun'], turler=gunc['turler'], urunler=[dict(k=u['k'], ad=u['ad']) for u in gunc['urunler']],
+                surumler=gunc['surumler'], ogeler=list(og.values()))
+
+GUNC_SAAT = 48
+def gunc_yeni(gunc, simdi, n=10):
     """Bugün ekranının güncelleme kutusu: son 48 saatte ilk kez görülen sürümler; telefonlar önde, her ürün en çok 3 kez."""
     oge = {x['id']: x for u in gunc['urunler'] for x in u['ogeler']}
-    aday = [g for g in gunc['surumler'] if simdi - g['ilk'] < 48 * 3600 and oge[g['ids'][0]]['dil'] in ('tr', 'en')]
+    aday = [g for g in gunc['surumler'] if simdi - g['ilk'] < GUNC_SAAT * 3600 and oge[g['ids'][0]]['dil'] in ('tr', 'en')]
     aday.sort(key=lambda g: -((g['k'] in E.TELEFON_URUNLERI) * 6 + min(g['n'], 12) + (oge[g['ids'][0]]['dil'] == 'tr') * 2 - (simdi - g['ilk']) / 3600 / 6))
     say, out = Counter(), []
     for g in aday:
         if say[g['k']] >= 3: continue
         say[g['k']] += 1; x = oge[g['ids'][0]]
-        out.append(dict(ad=g['ad'], k=g['k'], urun=g['urun'], tur=g['tur'], ilk=g['ilk'], n=g['n'], id=x['id'], t=x['t'], x=x))
+        out.append(dict(ad=g['ad'], k=g['k'], urun=g['urun'], tur=g['tur'], ilk=g['ilk'], n=g['n'], id=x['id'], t=x['t'], x=dict(x, og=x['og'][:3])))
     return sorted(out[:n], key=lambda g: -g['ilk'])
 
 def main():
@@ -2371,7 +2418,8 @@ def main():
             eski_say[ad] = dict(n=len(kl), toplam=toplam_b)
         yaz('kume-%s.json' % a, dict(generated=j['generated'], alan=a, ad=ALAN_AD[a], toplam=sum(1 for c, _, _ in cikti if a in c['alanlar']), eski=eski_say,
                                      pencere=pencere_sayim(a, lst, eski_say), kumeler=[sade(c) for c in lst]))
-    yaz('sosyal.json', sosyal_uret(cikti, simdi, j['generated']))
+    sosyal = sosyal_uret(cikti, simdi, j['generated'])
+    yaz('sosyal.json', sosyal)
     yaz('kesfet.json', dict(generated=j['generated'], **K.uret(cikti, j, src, simdi, kanonik, sosyal_ayni, lambda t: canon_bul(t) & MARKA, kisa_ozet)))
     yaz('surum.json', dict(generated=j['generated']))   # arayüz tazelik yoklaması için (ozet.json 300 KB yerine birkaç bayt)
     yaz('videolar.json', videolar_uret(cikti, simdi, j['generated'], video_saglik(src, dur, simdi)))
@@ -2383,11 +2431,20 @@ def main():
         return d
     def tam(c, **ek):
         d = ozet_kume(c); d.update(og=c['og'], farkli=c['farkli'], s=kisa_ozet(c['s'], 220)); d.update(ek); return d
+    # Bugün'ün üst bölümünde (masa) duran konu, altındaki gündem listesinde başka başlıkla yinelenmesin
+    masa = masa_uret(sosyal, reels_json)
+    masa_baslik = [x['t'] for x in masa['tt'] + masa['og']]
+    izler = {c['id']: haber_izi(og, simdi) for c, og, _ in cikti}
+    kart = {}
+    def karta(c):
+        if c['id'] not in kart:
+            kart[c['id']] = tam(c, og=c['og'][:6], iz=izler[c['id']], **({'masada': 1} if any(sosyal_ayni(c['t'], t) for t in masa_baslik) else {}))
+        return {k: c[k] for k in ('id', 't', 'kb', 'dil', 'son')}
     sicak = {}
     for w in ('1', '6', '24', '72'):
-        lst = one_cikanlar(sorted([c for c in tum if c['sicak' + w] > 0], key=lambda c: -c['sicak' + w]))
-        sicak[w] = [tam(c, puan=c['sicak' + w]) for c in lst]
-    yuk = [tam(c) for c in one_cikanlar(sorted([c for c in tum if c['yuk']['puan'] > 0 and c['yuk']['ilk_saat'] <= 48], key=lambda c: -c['yuk']['puan']))]
+        lst = one_cikanlar(sorted([c for c in tum if c['sicak' + w] > 0], key=lambda c: -c['sicak' + w]), 18)
+        sicak[w] = [dict(karta(c), puan=c['sicak' + w]) for c in lst]
+    yuk = [karta(c) for c in one_cikanlar(sorted([c for c in tum if c['yuk']['puan'] > 0 and c['yuk']['ilk_saat'] <= 48], key=lambda c: -c['yuk']['puan']))]
     son = [ozet_kume(c) for c in son_gelenler(cikti)]   # Bugün ekranı 24 gösterir; arama indeksi tüm konuları zaten içerir
     # sayılar
     sayim = {a: dict(toplam=sum(1 for c in tum if a in c['alanlar']), son6=sum(1 for c in tum if a in c['alanlar'] and simdi - c['son'] < 6 * 3600), son24=sum(1 for c in tum if a in c['alanlar'] and simdi - c['son'] < 24 * 3600), cok_kaynakli=sum(1 for c in tum if a in c['alanlar'] and c['kb'] >= 3)) for a in ALANLAR}
@@ -2452,16 +2509,15 @@ def main():
                            not_='Okan puanı: hesabının ölçülmüş geçmişine benzerlik (%60) + editoryal puan (%40). Tahmindir, viral garantisi değildir.'))
     gunc = G.gecmisle_birlestir(E.guncellemeler_uret(tum, simdi), simdi)
     yaz('guncellemeler.json', dict(generated=j['generated'], **gunc))
+    yaz('guncelleme-yeni.json', dict(generated=j['generated'], **gunc_hafif(gunc)))
     tr_tr = (trend['ulkeler'].get('TR') or {}).get('trendler', [])
-    ozet = dict(generated=j['generated'], uretim=datetime.now(timezone.utc).isoformat(), saglik=j.get('saglik', {}), kaynak_durum=dict(durum_say),
-                telefonlar=[tam(c) for c in alan_json.get('tekno', [])
-                            if 'telefon' in c['alt'].get('tekno', []) and c['dil'] == 'tr'
-                            and simdi - c['son'] <= 86400][:8],
+    for x in masa['tt'] + masa['og']: x['iz'] = izler[x['id']]
+    ozet = dict(generated=j['generated'], masa=masa, kart=list(kart.values()), uretim=datetime.now(timezone.utc).isoformat(), saglik=j.get('saglik', {}), kaynak_durum=dict(durum_say),
                 sicak=sicak, yukselen=yuk, son=son, sayim=sayim, alanlar=[dict(k=a, ad=ALAN_AD[a]) for a in ALANLAR],
                 alt_ad=dict(ALT_AD, **dict(GUNDEM_ALT)),
                 trend_tr=[{k: v for k, v in x.items() if k not in ('hn', 'i')} | dict(hn=x['hn'][:1]) for x in tr_tr if x['aktif']][:15],
                 guncelleme_ozet=[dict(k=u['k'], ad=u['ad'], n=u['n'], n24=u['n24'], son=u['son'], ilk=next((x['t'] for x in u['ogeler'] if x['dil'] in ('tr', 'en')), u['ogeler'][0]['t'])) for u in sorted(gunc['urunler'], key=lambda u: u['k'] not in E.TELEFON_URUNLERI)[:12]],
-                gunc_yeni=gunc_yeni(gunc, simdi),
+                gunc_yeni=gunc_yeni(gunc, simdi), gunc_say=sum(1 for g in gunc['surumler'] if simdi - g['ilk'] < GUNC_SAAT * 3600),
                 diller=[{k: v for k, v in x.items() if k != 'alanlar'} for x in dil_ozet],
                 reels_ilk=[dict(id=r['id'], t=r['fikir']['baslik'], puan=r.get('okan_puan', r['puan']), profil=r['profil'], kb=r['kb']) for r in sorted((x for x in reels_json if x.get('fikir')), key=lambda x: -x['potansiyel']['puan'])[:6]],
                 toplam=dict(haber=len(ogeler), kume=len(cikti), cok_kaynakli=sum(1 for c in tum if c['kb'] >= 3)),

@@ -1175,6 +1175,51 @@ class TemsilciKaynakVeListeler(unittest.TestCase):
         self.assertIn('Yerli haber', t)
         for x in ('조선 뉴스', 'Neues aus Berlin', 'Felton James Earls'): self.assertNotIn(x, t)
 
+    def test_yan_sozcuk_yanlis_alan_acmaz(self):
+        """25.12.2026 canlı veri: Papa'nın mesajı ve enkaz haberi Teknoloji'de, KAAN ve uçak seferi Otomobil'de çıkmıştı."""
+        def alan(basliklar, cal): return A.alan_bul([dict(t=t, cal=cal) for t in basliklar], ' '.join(basliklar), {cal: len(basliklar)}, basliklar[0])
+        papa = ['Pope Leo XIV laments suffering of children in Ukraine, Gaza and Sudan in Christmas message', 'Pope Leo XIV marks Christmas with AI warning, hope for peace',
+                "Pope Leo's Christmas message: World must 'wake up' to AI risks and suffering in Ukraine, Gaza", 'Pope Leo XIV highlights challenges of AI in Christmas appeal for human dignity',
+                'LIVE: Pope delivers Christmas Day message from Vatican', 'Pope Leo XIV prays for Gaza, Sudan, Ukraine in traditional Christmas blessing', 'Pope Leo XIV denounces wars, injustice, disregard for human dignity',
+                'Pope Leo XIV calls for peace around the world at Christmas mass', 'Pope Leo XIV urges global peace as Ukraine observes Christmas truce']
+        self.assertEqual(alan(papa, 'gundem'), ['gundem'])
+        enkaz = ['Enkaz altındayken telefonla 112 ekiplerini yönlendiren 7 yaşındaki çocuk yaşadıklarını anlattı'] * 3 + ["Konya'da enkaz altında kaldı: Telefonuyla 112 ekiplerini yönlendirdi"]
+        self.assertEqual(alan(enkaz, 'gundem'), ['gundem'])
+        for t in ("Türkiye’s KAAN Fighter Jet Completes First Flight of Production-Standard Prototype", "Antalya'dan Cidde'ye direkt uçuş başlıyor! Corendon Airlines tarih verdi",
+                  "İzmir, Manisa ve Uşak'ta Galata Köprüsü'nde düzenlenecek Gazze yürüyüşüne katılım çağrısı"):
+            with self.subTest(t): self.assertNotIn('oto', alan([t] * 3, 'gundem'))
+        self.assertIn('ekonomi', alan(['Altın fiyatları rekor kırdı'] * 3, 'ekonomi'))
+
+    def test_one_cikanlar_ilk_uc_ve_yineleme(self):
+        k = lambda t, a, kb=9, s='x': dict(id=t, t=t, dil='tr', alanlar=[a], kb=kb, kaynaklar=[s])
+        L = [k('Galatasaray kupada turladı', 'spor', s='a'), k('Ünlü oyuncu evlendi', 'eglence', s='b'), k('Seyhan barajında su seviyesi yükseldi', 'adana', s='c'),
+             k('Merkez Bankası faiz kararını açıkladı', 'ekonomi', s='d'), k('Tek sitenin haberi', 'gundem', 2, 'e'), k('Meclis bütçeyi onayladı', 'siyaset', s='f'),
+             k('Windows 11 için acil yama yayınlandı', 'tekno', s='g')]
+        s = [c['t'] for c in A.one_cikanlar(L)]
+        self.assertEqual({c['alanlar'][0] for c in A.one_cikanlar(L)[:3]} & {'spor', 'eglence', 'adana'}, set())
+        self.assertEqual(s[-1], 'Tek sitenin haberi')                      # az kaynaklı konu sona kalır, kaybolmaz
+        self.assertEqual(len(s), len(L))
+        ikiz = [k('KAAN ilk uçuşunu tamamladı', 'savunma', s='a'), k("KAAN'ın ilk uçuşundan görüntüler geldi", 'savunma', s='b')]
+        self.assertEqual(len(A.one_cikanlar(ikiz)), 1)
+
+    def test_haber_izi_ve_masa(self):
+        self.assertEqual(A.haber_izi([dict(z=1000), dict(z=4000), dict(z=9999)], 4600), [0, 10, 60])
+        r = lambda i, t, p, ac: dict(id=i, t=t, kb=3, son=1, okan_puan=p, hooklar=[ac] if ac else [])
+        m = A.masa_uret(dict(techturco=[{'id': str(i)} for i in range(9)], okangundem=[]),
+                        [r('a', 'Asgari ücret açıklandı', 60, 'Zam belli oldu.'), r('b', 'Elektrikli otomobile ÖTV geldi', 90, 'Vergi değişti.'), r('c', 'Açılışı olmayan konu', 99, '')])
+        self.assertEqual(len(m['tt']), A.MASA_N); self.assertEqual([x['id'] for x in m['cek']], ['b', 'a'])
+
+    def test_kumeleme_tohumdan_bagimsiz(self):
+        # Aynı veri her turda aynı kümeyi vermeli: aday sırası küme (set) dolaşımına bağlı kalırsa konu sayfaları turdan tura değişir.
+        import subprocess, sys
+        kod = ("import akis2 as A,json,random\n"
+               "r=random.Random(3);S=['yama','pil','kamera','ekran','satis','rapor','fiyat','model','test','beta','cip','bant','lens','kasa']\n"
+               "O=[dict(t='x',l=str(i),z=1000+i*60,dil='tr',tok=set(r.sample(S,5)),var=set(r.sample(S,2)),ent=set()) for i in range(160)]\n"
+               "print(json.dumps([[o['l'] for o in k['ogeler']] for k in A.kumele_tam(O)]))")
+        cik = {subprocess.run([sys.executable, '-W', 'ignore', '-c', kod], cwd=A.os.path.dirname(A.os.path.abspath(A.__file__)), env=dict(A.os.environ, PYTHONHASHSEED=h),
+                              capture_output=True, text=True, check=True).stdout for h in '0123'}
+        self.assertEqual(len(cik), 1)
+
     def test_one_cikanlar_dil_ve_manset(self):
         L = [dict(t=t, dil=d) for t, d in [('삼성전자 갤럭시 행사', 'ko'), ('Nvidia chief testifies', 'en'), ('Neues Gesetz', 'de'), ('Kanun teklifi kabul edildi', 'tr'), ('Second story', 'en')]]
         self.assertEqual([c['t'] for c in A.one_cikanlar(L)], ['Kanun teklifi kabul edildi', 'Nvidia chief testifies', 'Second story'])

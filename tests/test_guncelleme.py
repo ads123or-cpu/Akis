@@ -49,6 +49,26 @@ class Kapsama(unittest.TestCase):
                   'Price cut: Get Microsoft Office 2024 Pro Plus and Windows 11 Pro for just $44', "Persona 5: The Phantom X adds P3R's Elizabeth as a new playable character"):
             with self.subTest(t): self.assertIsNone(tek(t))
 
+    def test_kilavuz_ve_beklenti_yazisi_yeni_surum_degil(self):
+        """25.12.2026: Bugün'deki 'Yeni güncellemeler' kutusunda sürüm haberi gibi duran yazılar."""
+        for t in ("Can't Get The Latest iOS Update On Your iPhone? Try These Fixes", 'Android 18 early preview: What to expect for the next update',
+                  '4 Google Maps desktop features the phone app hides', 'Google Keep has a hidden feature to recover lost files',
+                  'Microsoft, iOS 27 Kullanıcıları İçin Defender Güvenlik Uyarısı Yayınladı',
+                  'iOS 26 İçin Güvenlik Güncellemeleri Durdu mu? Apple’dan iPhone Kullanıcılarını İlgilendiren Değişiklik'):
+            with self.subTest(t):
+                r = E.guncellemeler_uret([kume('a', t)], SIMDI)['urunler']
+                self.assertEqual([x for x in r if G.yayin_mi(x['k'], x['ogeler'][0])], [])
+        for t in ("(LEAD) Fitch maintains S. Korea's rating at 'AA-' with stable outlook", "Apple's TikTok Account Apparently Hacked [Update: Fixed]", 'PS5 jailbreak reaches firmware 14.23'):
+            with self.subTest(t): self.assertIsNone(tek(t))
+
+    def test_soru_isaretli_gercek_surum_kalir(self):
+        for t in ('Apple, macOS 27.3 sürümünü yayınladı! Neler geldi?', 'Missing Arc? Brave’s frameless Focus Mode is now rolling out on Stable',
+                  'WhatsApp SIM Binding Feature Starts Rolling Out Ahead of January 1 Deadline: What Users Should Know',
+                  "WhatsApp Testing New Message Scheduling Shortcut on Android: Here's How it Works"):
+            with self.subTest(t):
+                r = E.guncellemeler_uret([kume('a', t)], SIMDI)['urunler'][0]
+                self.assertTrue(G.yayin_mi(r['k'], r['ogeler'][0]))
+
     def test_urun_basina_sinir_yok(self):
         r = E.guncellemeler_uret([kume(str(i), 'iOS 27.%d update released' % i) for i in range(45)], SIMDI)
         self.assertEqual(r['urunler'][0]['n'], 45); self.assertEqual(len(r['urunler'][0]['ogeler']), 45)
@@ -84,6 +104,16 @@ class Surum(unittest.TestCase):
     def test_yeni_cihaz_dagitimi_gomulmez(self):
         g = self.grup(kume('a', 'Galaxy S24 December 2026 security update released'), kume('b', 'Galaxy A56 gets December 2026 security update'), kume('c', 'Samsung Galaxy S24 December security patch rolls out'))
         self.assertEqual(sorted(len(x['ids']) for x in g), [1, 2])
+
+    def test_surum_adsiz_ayni_gelisme_tek_satir(self):
+        g = self.grup(kume('a', 'YouTube Music gets Library pins, but fullscreen art looks Premium-only'), kume('b', 'YouTube Music rolling out fullscreen cover art, Library pinning'),
+                      kume('c', 'WhatsApp Rolls Out Quantum-Resistant Encryption'), kume('d', 'WhatsApp is rolling out a feature to loop short videos on Android'))
+        self.assertEqual(sorted(len(x['ids']) for x in g), [1, 1, 2])
+
+    def test_farkli_kanal_ve_cihaz_ayri_kalir(self):
+        g = self.grup(kume('a', 'Dev Channel Update for ChromeOS / ChromeOS Flex', l='https://chromereleases.googleblog.com/1'), kume('b', 'Stable Channel Update for ChromeOS / ChromeOS Flex', l='https://chromereleases.googleblog.com/2'),
+                      kume('c', 'Galaxy S25 için kilit ekranı saat hatasını düzelten güncelleme çıktı', dil='tr'), kume('d', 'Galaxy A56 için kilit ekranı saat hatasını düzelten güncelleme çıktı', dil='tr'))
+        self.assertEqual(sorted(len(x['ids']) for x in g), [1, 1, 1, 1])
 
     def test_ozellik_yazisi_yeni_guncelleme_sayilmaz(self):
         g = self.grup(kume('a', 'iOS 27.3.1 released', once=90000), kume('b', '10 new iOS 27.3.1 features to try'))

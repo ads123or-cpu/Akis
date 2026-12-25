@@ -130,7 +130,7 @@ URUN = [  # (anahtar, ad, grup, desen)
     ('digertel', 'vivo / Honor / Huawei / diğer', 'Diğer Android', r"\bfuntouch\b|\borigin ?os\b|\bharmonyos\b|\bmagicos\b|\bemui\b|\bnothing os\b|\b(?:vivo|honor|huawei|nothing phone|motorola|moto)\b.{0,60}(?:software update|security update|android 1\d update|güncelleme(?:si|sini)? (?:al|gel|yay|dağ))"),
     ('giyilebilir', 'Saat ve kulaklık', 'Giyilebilir', r"\bwear os\b|\b(?:galaxy buds|buds \d|airpods|pixel watch|pixel buds|beats|galaxy watch|huawei watch|watch gt)\b.{0,70}(?:\bupdate\b|firmware|güncelle|yazılım)|(?:firmware|update).{0,60}\b(?:galaxy buds|airpods|pixel watch|pixel buds|earbuds)\b"),
     ('windows', 'Windows', 'Microsoft', r"\bwindows 1[01]\b|\bwindows update\b|\bwindows insider\b|\bwindows (?:güncelle|yeni özellik)"),
-    ('office', 'Microsoft 365 / Copilot', 'Microsoft', r"\bcopilot\b|\bmicrosoft 365\b|\bmicrosoft office\b.{0,20}(?:update|güncelle|feature|özellik)|\bteams\b.{0,20}(?:update|güncelle|feature|özellik)|\boutlook\b"),
+    ('office', 'Microsoft 365 / Copilot', 'Microsoft', r"\bcopilot\b|\bmicrosoft 365\b|\bmicrosoft office\b.{0,20}(?:update|güncelle|feature|özellik)|\bteams\b.{0,20}(?:update|güncelle|feature|özellik)|\boutlook\b(?=.{0,40}(?:\bapp\b|uygulama|update|güncelle|feature|özellik|calendar|takvim|mail|posta))"),
     ('chrome', 'Chrome / tarayıcılar', 'Tarayıcı', r"\bchrome(?:os)?\b(?!cast)|\bfirefox\b|\bmicrosoft edge\b|\bedge (?:browser|tarayıcı)|\bsafari\b|\bopera\b|\bbrave\b|\barc browser\b"),
     ('whatsapp', 'WhatsApp', 'Meta', r"\bwhatsapp\b"),
     ('instagram', 'Instagram / Threads', 'Meta', r"\binstagram\b|\bthreads\b"),
@@ -187,14 +187,17 @@ BULTEN_KAYNAK = 'developer.apple.com/news/releases/'
 CHROME_BULTEN = 'chromereleases.googleblog.com'          # başlıkta ürün adı geçmez ("Stable Channel Update for Desktop")
 # Ürün adı ve 'update' geçse de güncelleme olmayanlar: dolandırıcılık, dava, ürün tanıtımı, arıza, rehber
 GUNC_DEGIL = re.compile(
-    r"dolandırıc|\bscammers?\b|\bscam\b(?! (?:protection|detection|alert|warning))|phish|bitcoin|altcoin|\bstocks?\b|\bprice cut\b|\$\d|\bhacker|malware|antitrust|lawsuit|\bdava\b|soruşturma|\brehber|\bdeals?\b|indirim|"
+    r"^(?!.*(?:güncelle|\bupdate|\bpatch|\byama)).*(?:uyarı(?:sı|lar\w*)?|warnings?) (?:yayınla|yaptı|issued)|dolandırıc|\bscammers?\b|\bscam\b(?! (?:protection|detection|alert|warning))|phish|bitcoin|altcoin|\bstocks?\b|\bprice cut\b|\$\d|\bhacker|malware|antitrust|lawsuit|\bdava\b|soruşturma|\brehber|\bdeals?\b|indirim|"
     r"\b(?:tablet|smartphone|phone|telefon) (?:launch|announced|arrives|with\b)|launches with|kutudan çık|tanıtıldı.{0,30}fiyat|fiyatı ve özellik|"
     r"nasıl (?:boşaltılır|gizlenir|silinir|yapılır|açılır|durdurulur|düzeltilir|kaldırılır|engellenir)|\bnedir\b|\b\d+ kontrol\b|"
-    r"\bwas down\b|\bis down\b|outage|\bçöktü|erişim sorunu|insider warns|best free games|podcast|weekly update|top stories|should've been", re.I)
+    r"\bwas down\b|\bis down\b|outage|\bçöktü|erişim sorunu|insider warns|best free games|podcast|weekly update|top stories|should've been|jailbreak|\[update|account .{0,20}hacked|hesabı .{0,20}(?:hack|ele geçir)", re.I)
 
 
 # Birinci ağız ve kullanım yazıları yeni sürüm haberi sayılmaz: 'özellik' olarak listelenir
-KULLANIM = re.compile(r"^(?:i|my|how|why|what|these|change|here|\d+ (?:new|cool|fun|things|best|features|tips|yeni|özellik))\b|\bhow to\b|\bi (?:tried|got|was)\b|here’s how|ipuç|\bnasıl\b", re.I)
+KULLANIM = re.compile(r"^(?:i|my|how|why|what|these|change|here|\d+ (?:new|cool|fun|things|best|features|tips|yeni|özellik))\b|\bhow to\b|\bi (?:tried|got|was)\b|here['’]s how\b(?! it works)|ipuç|\bnasıl\b|\bm[ıiuü]\?|"
+                      # sorun giderme, beklenti derlemesi ve bilgi yazısı: yeni sürüm haberi değil
+                      r"\btry these\b|\bwhat to expect\b|everything (?:new|else|you|we know)|\bwe know\b|\bhidden (?:feature|setting|trick)|\bphone app hides\b|\ball i need|\bshould wait\b|\bdeadlines\b|"
+                      r"\b(?:come|como) (?:installar|instalar|installare|provar|entrar|ativar|activar|actualizar)\w*|\becco come\b|\bgizli (?:özellik|ayar)|bilinmeyen özellik|bilmeniz gereken", re.I)
 
 
 GECMIS_YIL = re.compile(r"\b(?:in|since) (20\d\d)\b(?! [a-z]*(?:update|patch))|\b(20\d\d)['’]?(?:de|da|te|ta)\b", re.I)   # eski bir özelliği anlatan arşiv yazısı
@@ -244,7 +247,7 @@ def guncellemeler_uret(kumeler, simdi, gun=7):
             tur = tur or 'ozellik'
         else:
             tur = next((k for k, ad, rx in TUR if rx.search(baslik)), None) or next((k for k, ad, rx in TUR if rx.search(metin)), 'ozellik')
-        kul = not apple and bool(KULLANIM.search(baslik))
+        kul = not apple and bool(KULLANIM.search(baslik) or (baslik.rstrip().endswith('?') and not TUR_RX['yayinda'].search(baslik) and not TUR_RX['beta'].search(baslik)))
         if kul and tur in ('yayinda', 'guvenlik', 'beta'): tur = 'ozellik'
         elif CHROME_BULTEN in c['l'] and tur == 'ozellik': tur = 'yayinda'
         out.setdefault(urun[0], dict(k=urun[0], ad=urun[1], grup=urun[2], ogeler=[]))['ogeler'].append(dict(

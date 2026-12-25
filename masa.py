@@ -123,7 +123,7 @@ def birlestir(kumeler):
     for i in sirali:
         k = kumeler[i]; hedef = None
         adaylar = Counter(c for v in k['v'] & nadir for c in dizin[v])
-        for c, _ in adaylar.most_common(8):
+        for c, _ in sorted(adaylar.items(), key=lambda x: (-x[1], x[0]))[:8]:      # esitlikte sabit sira: ayni veri ayni kume
             capa = capalar[c][0]
             if abs(capa['son'] - k['son']) > 48 * 3600: continue
             if len(capa['v'] & k['v'] & nadir) >= 3 or benzer(capa, k): hedef = c; break

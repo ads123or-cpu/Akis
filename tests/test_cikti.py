@@ -54,6 +54,25 @@ class Cikti(unittest.TestCase):
         self.assertLess(os.path.getsize(os.path.join(D, 'guncellemeler.json')), 1500 * 1024)
         for x in j('ozet.json')['gunc_yeni']: self.assertIn(x['id'], ids)
 
+    def test_yeniler_dosyasi(self):
+        # Güncellemeler > Yeniler yalnız bu küçük dosyayla çizilir: her sürüm satırının haberi içinde olmalı.
+        y = j('guncelleme-yeni.json'); g = j('guncellemeler.json'); ids = {x['id'] for x in y['ogeler']}
+        self.assertEqual(y['surumler'], g['surumler']); self.assertEqual([u['k'] for u in y['urunler']], [u['k'] for u in g['urunler']])
+        for s in y['surumler']: self.assertLessEqual(set(s['ids']), ids)
+        self.assertLess(os.path.getsize(os.path.join(D, 'guncelleme-yeni.json')), os.path.getsize(os.path.join(D, 'guncellemeler.json')) * .6)
+
+    def test_bugun_masasi(self):
+        o = j('ozet.json'); m = o['masa']; tam = {c['id'] for c in o['kart']} | {c['id'] for c in m['tt'] + m['og']}
+        so = j('sosyal.json')
+        self.assertEqual([c['id'] for c in m['tt']], [c['id'] for c in so['techturco'][:len(m['tt'])]])
+        self.assertEqual([c['id'] for c in m['og']], [c['id'] for c in so['okangundem'][:len(m['og'])]])
+        for w in o['sicak']:                                              # liste yalnız kimlik taşır; kartı bulunamayan satır boş çizilirdi
+            for c in o['sicak'][w]: self.assertIn(c['id'], tam, w)
+        for c in o['yukselen']: self.assertIn(c['id'], tam)
+        for c in o['kart'] + m['tt'] + m['og']: self.assertEqual(c['iz'], sorted(c['iz'])); self.assertTrue(c['iz'] and c['iz'][0] >= 0)
+        for x in m['cek']: self.assertTrue(x['acilis'] and x['t'])
+        self.assertLess(os.path.getsize(os.path.join(D, 'ozet.json')), 450 * 1024)
+
     def test_techturco_kaynak_degil(self):
         # 23.12.2026 (Okan): TechTurco kendi sitesi; haber kaynağı olarak görünmez. sosyal.json'daki 'techturco' paylaşım hedefidir.
         rx = re.compile(r'tech\s?turco', re.I)
@@ -61,7 +80,7 @@ class Cikti(unittest.TestCase):
             if isinstance(n, list): return any(map(ara, n))
             if isinstance(n, dict): return any(ara(v) if isinstance(v, (dict, list)) else k in ('l', 'p') and rx.search(str(v)) for k, v in n.items()) or any(rx.search(str(x)) for k in ('kaynaklar', 'k') if isinstance(n.get(k), list) for x in n[k] if isinstance(x, str))
             return False
-        for ad in ['ozet', 'indeks', 'reels', 'trendler', 'guncellemeler'] + ['kume-' + a for a in ALANLAR]: self.assertFalse(ara(j(ad + '.json')), ad)
+        for ad in ['ozet', 'indeks', 'reels', 'trendler', 'guncellemeler', 'guncelleme-yeni'] + ['kume-' + a for a in ALANLAR]: self.assertFalse(ara(j(ad + '.json')), ad)
         self.assertFalse([k['id'] for k in j('kaynaklar.json')['kaynaklar'] if rx.search(k['id'] + k['ad'])])
 
     def test_kesfet(self):
