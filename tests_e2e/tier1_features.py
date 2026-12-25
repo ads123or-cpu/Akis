@@ -825,6 +825,35 @@ def test_e1_bugun_masasi(ctx):
     assert kucuk == 0, f'{kucuk} small touch targets on Bugün'
 
 
+@e2e_test('E1_T1_21', 1, 'E1', 'Güncellemeler opens from the small file; details still list every source from rows, deep links and Bugün')
+def test_e1_guncelleme_hafif(ctx):
+    b = ctx.browser
+    b.set_desktop()
+    y, g = load_json('site/data/guncelleme-yeni.json'), load_json('site/data/guncellemeler.json')
+    tam = {x['id']: x for u in g['urunler'] for x in u['ogeler']}
+    hafif = {x['id'] for x in y['ogeler']}
+    istendi = "performance.getEntriesByType('resource').some(function(r){return r.name.indexOf('guncellemeler.json')>=0})"
+    kaynak = "document.querySelectorAll('#panel .kay a').length"
+    assert_clean_nav(b.navigate('#/guncelleme', reset_storage=True))
+    b.wait_for("document.querySelectorAll('#ana .sat').length > 0")
+    assert not b.eval(istendi), 'Yeniler downloaded the full file before it was needed'
+    kid = b.eval("document.querySelector('#ana .sat').dataset.id")
+    b.eval("document.querySelector('#ana .sat .sat-t a').click()")
+    b.wait_for(kaynak + ' > 0')
+    assert b.eval(kaynak) >= len(tam[kid]['og']), 'Sources missing in details opened from Yeniler'
+    dis = next(i for i in tam if i not in hafif)
+    assert_clean_nav(b.navigate('#/guncelleme?k=' + dis, reset_storage=True))
+    b.wait_for(kaynak + ' > 0')
+    for o in load_json('site/data/ozet.json')['gunc_yeni'][:2]:
+        assert_clean_nav(b.navigate('#/bugun?k=' + o['id'], reset_storage=True))
+        b.wait_for(kaynak + ' > 0')
+        assert b.eval(kaynak) >= len(tam[o['id']]['og']), 'Sources missing in details opened from Bugün'
+    assert_clean_nav(b.navigate('#/guncelleme', reset_storage=True))
+    b.wait_for("document.querySelectorAll('#ana .sat').length > 0")
+    b.eval("document.querySelector('[data-act=guncMod][data-v=haber]').click()")
+    b.wait_for("document.querySelectorAll('#ana .sat').length > 20")
+
+
 @e2e_test('E5_T1_08', 1, 'E5', 'Keşfet: sharing visible normally, zero sharing/Okan controls under the Pırıl profile')
 def test_e5_kesfet_piril_no_share(ctx):
     b = ctx.browser

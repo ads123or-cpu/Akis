@@ -59,7 +59,7 @@ class Cikti(unittest.TestCase):
         y = j('guncelleme-yeni.json'); g = j('guncellemeler.json'); ids = {x['id'] for x in y['ogeler']}
         self.assertEqual(y['surumler'], g['surumler']); self.assertEqual([u['k'] for u in y['urunler']], [u['k'] for u in g['urunler']])
         for s in y['surumler']: self.assertLessEqual(set(s['ids']), ids)
-        self.assertLess(os.path.getsize(os.path.join(D, 'guncelleme-yeni.json')), os.path.getsize(os.path.join(D, 'guncellemeler.json')) * .6)
+        self.assertLess(os.path.getsize(os.path.join(D, 'guncelleme-yeni.json')), 600 * 1024)
 
     def test_bugun_masasi(self):
         o = j('ozet.json'); m = o['masa']; tam = {c['id'] for c in o['kart']} | {c['id'] for c in m['tt'] + m['og']}
@@ -71,6 +71,9 @@ class Cikti(unittest.TestCase):
         for c in o['yukselen']: self.assertIn(c['id'], tam)
         for c in o['kart'] + m['tt'] + m['og']: self.assertEqual(c['iz'], sorted(c['iz'])); self.assertTrue(c['iz'] and c['iz'][0] >= 0)
         for x in m['cek']: self.assertTrue(x['acilis'] and x['t'])
+        tam_og = {c['id']: len(c['og']) for a in ALANLAR for c in j('kume-%s.json' % a)['kumeler']}
+        for c in o['kart'] + m['tt'] + m['og']:                           # ayrıntı bu karttan açılır: kaynak listesi kırpılmış olamaz
+            self.assertGreaterEqual(len(c['og']), tam_og.get(c['id'], 0), c['t'])
         self.assertLess(os.path.getsize(os.path.join(D, 'ozet.json')), 450 * 1024)
 
     def test_techturco_kaynak_degil(self):

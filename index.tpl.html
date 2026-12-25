@@ -3560,13 +3560,15 @@ function panelCiz(){
 }
 /* Konunun tam halini (kaynak listesi dahil) bulmak için ilgili veri dosyasına bakar; her konu için bir kez. */
 function getir(id){
+  function indeksten(){return indeksYukle().then(function(ix){var r=ix.kayitlar.filter(function(x){return x.id===id})[0];if(r){reg(Object.assign({kaynaklar:r.k,alanlar:r.a},r));return alanYukle(r.a[0])}})}
   S._getir=S._getir||{};S._getirBitti=S._getirBitti||{};if(S._getir[id])return;S._getir[id]=1;
   var c=REG[id],al=c&&(c.alanlar||c.a),p;
   if(id.indexOf('tr:')===0)p=trendYukle();
   else if(id.indexOf('pc:')===0)p=kisiYukle('piril');
+  else if(S.sayfa==='guncelleme'||((D.ozet||{}).gunc_yeni||[]).some(function(g){return g.id===id}))p=guncYukle(true).then(function(){var y=REG[id];if(!y||!y.og)return indeksten()}); /* küçük dosyada kaynak listesi yok */
   else if(al&&al.length)p=alanYukle(al[0]);
   else if(D.ozet&&(D.ozet.reels_ilk||[]).some(function(x){return x.id===id}))p=reelsYukle();
-  else p=indeksYukle().then(function(ix){var r=ix.kayitlar.filter(function(x){return x.id===id})[0];if(r){reg(Object.assign({kaynaklar:r.k,alanlar:r.a},r));return alanYukle(r.a[0])}});
+  else p=indeksten();
   p=Promise.resolve(p).then(function(){var y=REG[id];if((!y||!y.og)&&y&&yabanci(y))return dilYukle(y.dil)});
   p.then(function(){S._getirBitti[id]=1;if(S.sec===id)panelCiz()}).catch(function(){S._getir[id]=0;var e=$('ogYuk');if(e&&S.sec===id)e.innerHTML='Yüklenemedi. <button type="button" class="dg" data-act="ogTekrar" data-id="'+esc(id)+'">Yeniden dene</button>'});
 }

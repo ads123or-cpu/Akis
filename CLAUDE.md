@@ -82,7 +82,7 @@ Okan'ın haber merkezi: ~770 RSS kaynağı, çok dilli kümeleme, 12 çalışma 
 - **Şablon** (`araclar/reels-sablonu.html`): 3 hesap kimliği, 7 düzen (varsayılan Üç bant). Videoda başlık en çok 104 px ve 2 satır, yüzün üstünde (y≥300); perde yalnız yazının arkasında; rakam ve birim bölünmez; altyazı merkezi y %74,5. Yazı alanı ≤%20 bizim eşiğimizdir, Instagram ölçüsü değil. İki kopya (bu ve Claude'da yayınlanan) birlikte güncellenir.
 
 ## Arayüz
-- Görünümler: Liste / Başlıklar / Kartlar / Okuma; okuma ayarları `akis2-ayar` içinde. `.liste` `overflow:hidden` olduğundan `.zgrup` sticky yapılmaz.
+- Görünümler: Liste / Başlıklar / Kartlar / Okuma; okuma ayarları `akis2-ayar` içinde. Yeni ayar adlarında `okx` geçmez. Yeşil vurgu başarı yeşiline çok yakın (Okan kararı bekliyor). `.liste` `overflow:hidden` olduğundan `.zgrup` sticky yapılmaz.
 - Yazı ağırlıkları 400/500/600/700. Dolgu düğmesi `--vr-d`/`--vr-dy`. Renkler token'dan gelir; açık ve koyu temada bakılır. Telefonda dokunma hedefi ≥44 px.
 - Kaynak: yerelden erişilen Actions'tan 403 verebilir; ilk turdan sonra canlı `data/kaynaklar.json`'a bak.
 - 'Panele kopyala' ve 'Reels fikri' herkese açık, Pırıl'da gizli.

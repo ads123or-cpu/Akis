@@ -1202,6 +1202,21 @@ class TemsilciKaynakVeListeler(unittest.TestCase):
         ikiz = [k('KAAN ilk uçuşunu tamamladı', 'savunma', s='a'), k("KAAN'ın ilk uçuşundan görüntüler geldi", 'savunma', s='b')]
         self.assertEqual(len(A.one_cikanlar(ikiz)), 1)
 
+    def test_marka_tanitimi_one_cikmaz(self):
+        k = lambda t: dict(id=t, t=t, dil='tr', alanlar=['tekno'], kb=7, kaynaklar=[t])
+        L = [k('Red Bull Sporcusu Mete Gazoz Okçuluk Becerilerini Oyun Dünyasıyla Birleştirdi'), k("Red Bull Racing'de Verstappen'in yeni takım arkadaşı belli oldu")]
+        self.assertEqual([c['t'] for c in A.one_cikanlar(L)], [L[1]['t']])
+
+    def test_telefon_maketi_tek_konu(self):
+        T = [("iPhone 18, 18e ve Air 2'nin tasarımları maketlerle ortaya çıktı", 'tr'), ('iPhone 18 ve iPhone Air 2 maketleri kamera farkını gösterdi', 'tr'),
+             ('Best dummy units yet show off iPhone 18 & iPhone Air 2 better', 'en'), ("iPhone 18 dummy leak shows a flat back and the Air 2 Apple should've built", 'en'),
+             ("Apple'ın iPhone Air 2 ve iPhone 18 için sevkiyat hedefleri ortaya çıktı", 'tr'),
+             ('Üniversite öğrencileri Ayasofya maketini lego ile yaptı', 'tr'), ("Selimiye Camii'nin maketi İstanbul'da sergileniyor", 'tr'), ('Lorem ipsum dummy text generator gets iPhone app', 'en')]
+        havuz = {'iphone', 'air', 'apple', 'ayasofya', 'selimiye', 'istanbul'}
+        ks = [dict(ogeler=[dict(t=t, l=str(i), z=i, dil=d, tok={'w%d' % i}, var=set(), ent=set())], tok={'w%d' % i}, son=i) for i, (t, d) in enumerate(T)]
+        b = sorted((sorted(int(o['l']) for o in k['ogeler']) for k in A.birlestir_akis(ks, havuz)), key=lambda x: -len(x))
+        self.assertEqual(b[0], [0, 1, 2, 3]); self.assertEqual(len(b), 5)
+
     def test_haber_izi_ve_masa(self):
         self.assertEqual(A.haber_izi([dict(z=1000), dict(z=4000), dict(z=9999)], 4600), [0, 10, 60])
         r = lambda i, t, p, ac: dict(id=i, t=t, kb=3, son=1, okan_puan=p, hooklar=[ac] if ac else [])
@@ -1215,7 +1230,9 @@ class TemsilciKaynakVeListeler(unittest.TestCase):
         kod = ("import akis2 as A,json,random\n"
                "r=random.Random(3);S=['yama','pil','kamera','ekran','satis','rapor','fiyat','model','test','beta','cip','bant','lens','kasa']\n"
                "O=[dict(t='x',l=str(i),z=1000+i*60,dil='tr',tok=set(r.sample(S,5)),var=set(r.sample(S,2)),ent=set()) for i in range(160)]\n"
-               "print(json.dumps([[o['l'] for o in k['ogeler']] for k in A.kumele_tam(O)]))")
+               "H={'xiaomi','samsung','apple','google','tesla','intel','nvidia','sony'};B=[' '.join(r.sample(['Xiaomi','Samsung','Apple','Google','Tesla','Intel','Nvidia','Sony'],3)+r.sample(S,3)) for _ in O]\n"
+               "K=[dict(ogeler=[dict(o,t=b)],tok=o['tok'],son=o['z']) for o,b in zip(O,B)]\n"
+               "print(json.dumps([[[o['l'] for o in k['ogeler']] for k in L] for L in (A.birlestir_akis(K,H),A.kumele_tam(O))]))")
         cik = {subprocess.run([sys.executable, '-W', 'ignore', '-c', kod], cwd=A.os.path.dirname(A.os.path.abspath(A.__file__)), env=dict(A.os.environ, PYTHONHASHSEED=h),
                               capture_output=True, text=True, check=True).stdout for h in '0123'}
         self.assertEqual(len(cik), 1)

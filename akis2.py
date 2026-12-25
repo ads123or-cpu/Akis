@@ -2293,7 +2293,7 @@ def gunc_yeni(gunc, simdi, n=10):
     for g in aday:
         if say[g['k']] >= 3: continue
         say[g['k']] += 1; x = oge[g['ids'][0]]
-        out.append(dict(ad=g['ad'], k=g['k'], urun=g['urun'], tur=g['tur'], ilk=g['ilk'], n=g['n'], id=x['id'], t=x['t'], x=dict(x, og=x['og'][:3])))
+        out.append(dict(ad=g['ad'], k=g['k'], urun=g['urun'], tur=g['tur'], ilk=g['ilk'], n=g['n'], id=x['id'], t=x['t'], x={k: v for k, v in x.items() if k != 'og'}))
     return sorted(out[:n], key=lambda g: -g['ilk'])
 
 def main():
@@ -2438,7 +2438,7 @@ def main():
     kart = {}
     def karta(c):
         if c['id'] not in kart:
-            kart[c['id']] = tam(c, og=c['og'][:6], iz=izler[c['id']], **({'masada': 1} if any(sosyal_ayni(c['t'], t) for t in masa_baslik) else {}))
+            kart[c['id']] = tam(c, iz=izler[c['id']], **({'masada': 1} if any(sosyal_ayni(c['t'], t) for t in masa_baslik) else {}))
         return {k: c[k] for k in ('id', 't', 'kb', 'dil', 'son')}
     sicak = {}
     for w in ('1', '6', '24', '72'):
@@ -2511,7 +2511,8 @@ def main():
     yaz('guncellemeler.json', dict(generated=j['generated'], **gunc))
     yaz('guncelleme-yeni.json', dict(generated=j['generated'], **gunc_hafif(gunc)))
     tr_tr = (trend['ulkeler'].get('TR') or {}).get('trendler', [])
-    for x in masa['tt'] + masa['og']: x['iz'] = izler[x['id']]
+    tam_og = {c['id']: c['og'] for c in tum}      # sosyal kartı 6 kaynak taşır; Bugün'den açılan ayrıntı bütün listeyi göstermeli
+    for x in masa['tt'] + masa['og']: x['iz'] = izler[x['id']]; x['og'] = tam_og[x['id']]
     ozet = dict(generated=j['generated'], masa=masa, kart=list(kart.values()), uretim=datetime.now(timezone.utc).isoformat(), saglik=j.get('saglik', {}), kaynak_durum=dict(durum_say),
                 sicak=sicak, yukselen=yuk, son=son, sayim=sayim, alanlar=[dict(k=a, ad=ALAN_AD[a]) for a in ALANLAR],
                 alt_ad=dict(ALT_AD, **dict(GUNDEM_ALT)),
