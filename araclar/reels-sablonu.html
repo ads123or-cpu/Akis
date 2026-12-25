@@ -894,8 +894,9 @@ var SAF = (function () {
     return out;
   }
   function font(px, agirlik) { return (agirlik || 700) + " " + px + 'px "Archivo", "Bricolage Grotesque", system-ui, sans-serif'; }
-  function aralik(px) { if ("letterSpacing" in c) { c.letterSpacing = (-0.018 * px).toFixed(2) + "px"; } }
-  function aralikPx(n) { if ("letterSpacing" in c) { c.letterSpacing = n + "px"; } }
+  function aralik(px) { if ("letterSpacing" in c) { c.letterSpacing = (-0.018 * px).toFixed(2) + "px"; } if ("wordSpacing" in c) { c.wordSpacing = "0px"; c.wordSpacing = Math.max(0, px * 0.26 - c.measureText(" ").width).toFixed(2) + "px"; } } // boşluk en az 0,26 em: dar yazıda "36.521 LİRA" bitişik okunmasın
+  function kelimeAra(px) { return Math.max(c.measureText(" ").width, px * 0.26); }
+  function aralikPx(n) { if ("letterSpacing" in c) { c.letterSpacing = n + "px"; } if ("wordSpacing" in c) { c.wordSpacing = "0px"; } }
   function aralikSifir() { aralikPx(0); }
   function buyuk(s) { return String(s || "").split(/(\s+)/).map(function (w) { return /^[a-zçğıöşü]+[A-ZÇĞİÖŞÜ]/.test(w) ? w.toUpperCase() : w.toLocaleUpperCase("tr-TR"); }).join(""); } // "iPhone" → "IPHONE", "istanbul" → "İSTANBUL"
   // Rengin parlaklığı (0-1, WCAG göreli): renkli zeminde yazı koyu mu beyaz mı olsun.
@@ -921,7 +922,7 @@ var SAF = (function () {
     var olc = function (k) { c.font = fontFn(px, k); aralik(px); return c.measureText(o.buyuk ? buyuk(k.t) : k.t).width; };
     var px = o.pxMax, satirlar, bosluk;
     for (; px >= o.pxMin; px -= 2) {
-      c.font = fontFn(px, { v: false }); aralik(px); bosluk = c.measureText(" ").width * (o.bosluk || 1);
+      c.font = fontFn(px, { v: false }); aralik(px); bosluk = kelimeAra(px) * (o.bosluk || 1);
       satirlar = sar(kel, o.maksW, bosluk, olc);
       if (satirlar.length <= o.maxSatir && kel.every(k=>olc(k)<=o.maksW)) { break; }
     }
@@ -1197,7 +1198,7 @@ var SAF = (function () {
     var o = { maksW: 700, pxMax: 200, pxMin: 40, fontFn: function (px) { return font(px, T.agirlik); }, bosluk: 1, buyuk: T.buyukHarf };
     var kel = kelimeler(vurguHazirla(metin)); if (!kel.length) { return null; }
     var n = Math.min(4, kel.length), en = null, px = 200, bos, olc = function (k) { c.font = o.fontFn(px); aralik(px); return c.measureText(o.buyuk ? buyuk(k.t) : k.t).width; };
-    c.font = o.fontFn(px); aralik(px); bos = c.measureText(" ").width;
+    c.font = o.fontFn(px); aralik(px); bos = kelimeAra(px);
     for (var s = 1; s <= n; s++) {
       var lo = 0, hi = 99999; for (var i = 0; i < 24; i++) { var mid = (lo + hi) / 2; if (sar(kel, mid, bos, olc).length <= s && kel.every(function (k) { return olc(k) <= mid; })) { hi = mid; } else { lo = mid; } }
       var sat = sar(kel, hi, bos, olc), pxl = sat.map(function (x) { var g = x.reduce(function (t, k, j) { return t + olc(k) + (j ? bos : 0); }, 0); return Math.min(430, px * maksW / g); });
@@ -1331,7 +1332,7 @@ var SAF = (function () {
       var T = tema(), R = alanK(), kh = g.kicker ? 80 : 0, A = afisYerles(g.yazi, R.sag - R.sol, R.alt - kaynakPay() - R.ust - kh, T), top = R.ust + Math.max(0, (R.alt - kaynakPay() - R.ust - kh - (A ? A.h : 0)) / 2), ust = top + kh;
       if (!A) { return olcKaydet(null); } if (g.kicker) { ustSatir(g.kicker, R.sol, top, T, false, "sol", R.sag - R.sol); }
       A.sat.forEach(function (sat, i) {
-        var px = A.pxl[i], yy, x = R.sol - Math.round(px * 0.03); yy = ust + A.y[i]; c.font = font(px, T.agirlik); aralik(px); c.textAlign = "left"; c.textBaseline = "alphabetic"; var bo = c.measureText(" ").width;
+        var px = A.pxl[i], yy, x = R.sol - Math.round(px * 0.03); yy = ust + A.y[i]; c.font = font(px, T.agirlik); aralik(px); c.textAlign = "left"; c.textBaseline = "alphabetic"; var bo = kelimeAra(px);
         sat.forEach(function (k) { var t = T.buyukHarf ? buyuk(k.t) : k.t; c.fillStyle = k.v ? T.aksan : T.yazi; c.fillText(t, x, yy); x += c.measureText(t).width + bo; });
       }); aralikSifir(); if ($("kyAc").checked) { kaynakYaz(T, false, R.sol); }
       var enK = Math.min.apply(null, A.pxl); S.bos = { ust: 300, alt: 400 };
@@ -2613,8 +2614,8 @@ var SAF = (function () {
         for (var top = R.ust + kh; top + gorH(y) < H * 0.62; top += 14) {
           var enK = 0, toplam = 0, ilk = 0;
           kutular.forEach(function (h) { var p = oran(h[0], top + h[1], h[2], top + h[3]); enK = Math.max(enK, p); toplam += p; if (!h[4]) { ilk = Math.max(ilk, p); } });
-          toplam /= Math.max(1, kutular.length); if (toplam < 0.05 || toplam > 0.24 || enK > 0.62) { continue; } // hiç örtülmüyorsa derinlik yok; çok örtülürse okunmaz
-          var pu = px * (1 - Math.abs(toplam - 0.13)) - (satir === 2 && ilk > 0.05 ? 60 : 0); if (pu > puan) { puan = pu; en = { y: y, top: top, kh: kh, ortme: toplam, enCok: enK }; }
+          toplam /= Math.max(1, kutular.length); if (toplam < 0.03 || toplam > 0.2 || enK > 0.34) { continue; } // hiç örtülmüyorsa derinlik yok; bir harfin üçte birinden çoğu kapanınca başka harf sanılıyor (Z → 7)
+          var pu = px * (1 - Math.abs(toplam - 0.1)) - (satir === 2 && ilk > 0.05 ? 60 : 0); if (pu > puan) { puan = pu; en = { y: y, top: top, kh: kh, ortme: toplam, enCok: enK }; }
         }
       }
       if (en && px < puan * 0.8) { break; }
