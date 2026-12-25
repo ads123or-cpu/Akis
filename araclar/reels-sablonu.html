@@ -2516,7 +2516,7 @@ var SAF = (function () {
     var o = HSEC, img = new Image(), b = this; if (!o || !o.gorsel) { return; }
     b.disabled = true; $("haberGorselNot").textContent = "Görsel isteniyor…"; img.crossOrigin = "anonymous"; img.referrerPolicy = "no-referrer";
     var sinir = setTimeout(function () { img.onload = null; img.src = ""; olmadi(); }, 15000);
-    function olmadi() { clearTimeout(sinir); b.disabled = false; if (HSEC === o) { $("haberGorselNot").textContent = "Bu site görselini başka sayfada kullandırmıyor. Haberi açıp görseli kaydet, sonra Konu fotoğrafı alanına bırak."; } }
+    function olmadi() { clearTimeout(sinir); b.disabled = false; if (HSEC === o) { $("haberGorselNot").textContent = "Görsel buraya alınamadı: site izin vermiyor ya da bağlantı yok. Haberi açıp görseli kaydet, sonra Konu fotoğrafı alanına bırak."; } }
     img.onerror = olmadi;
     img.onload = function () { clearTimeout(sinir); b.disabled = false; if (HSEC !== o) { return; } if (img.width < 400) { $("haberGorselNot").textContent = "Görsel çok küçük (" + img.width + " px); kapakta bulanık durur. Daha büyüğünü bul."; return; }
       fotoKoy("foto", img, "Haber görseli"); $("haberGorselNot").textContent = "Görsel eklendi (" + img.width + "×" + img.height + "). Kullanım hakkı haber sitesindedir; yayından önce kontrol et."; };
