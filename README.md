@@ -3,7 +3,7 @@
 Haber merkezi + Google Trends + güncelleme radarı + Reels konu keşfi. GitHub Actions kaynakları çeker, GitHub Pages yayınlar. Arayüz canlı değildir: üstteki saat **son başarılı veri üretimini** gösterir.
 
 ## Ekranlar (Akış 3, 2026-11-10)
-- **Bugün:** Google Trends şeridi (Türkiye), öne çıkanlar (1/6/24 sa, en az 2 bağımsız kaynak), takip ettiklerin, yükselen, son gelenler. Sağda: "Aranıyor, yazan az" (trend var, haberimiz yok/tek kaynak), güncelleme radarı özeti, Reels önerileri. "Günün özetini kopyala" gündem + trend + güncellemeleri metin olarak panoya alır.
+- **Bugün:** Okan'ın masası. TechTurco ve Okan Gündem için paylaşılacak haberler, yeni güncellemeler (48 saat), çekilecek Reels konuları ve Google'da yükselen aramalar; altında gündem (1/6/24 sa, 3 gün) ve her haberin izi (hangi anda kaç haber yazıldı). Masaüstünde üç sütun, telefonda hesap seçici. Pırıl profilinde hesaplar ve Reels görünmez.
 - **Akış:** 13 çalışma alanı. Zaman, dil, kaynak, bağımsız kaynak sayısı ve alt konu süzgeçleri. Önemli / En yeni sıralama. Satırdaki özet düğmesi metni yerinde açar. Ayrıntılar ve kaynak bağlantısı bu alandan erişilebilir.
 - **Trendler:** Google Trends (TR, ABD, BK, Almanya, Fransa, Japonya, Kore). Hacim, başlangıç saati, hacim seyri, Google'ın gösterdiği haberler, Akış'taki eşleşen konu, "Bizde yok / az" süzgeci, son 48 saatte sönenler.
 - **Güncellemeler:** iOS, Android, One UI, HyperOS, Windows, WhatsApp, Instagram, Chrome, ChatGPT, Gemini, Claude… ürün bazında; tür: Yayında / Yeni özellik / Arayüz / Beta / Güvenlik / Sızıntı.
@@ -33,7 +33,7 @@ Haber satırı, özet ve ayrıntıdan X veya Facebook taslağı açılır. Okan 
 | `tests/` | `python3 -m unittest discover -s tests -t .` |
 
 ## Veri akışı (parçalı)
-İlk açılış: `index.html` + `data/ozet.json` (+ arkadan `data/trendler.json`). Diğerleri tembel: `data/guncellemeler.json`, `data/kume-<alan>.json`, `data/reels.json`, `data/kaynaklar.json`, `data/indeks.json` (ilk aramada). `site/data/` git'e girmez (`.gitignore`); her turda üretilir ve yayın paketine girer.
+İlk açılış: `index.html` + `data/ozet.json` (+ arkadan `data/trendler.json`). Diğerleri tembel: `data/guncelleme-yeni.json` (Güncellemeler > Yeniler), `data/guncellemeler.json` (yalnız Tüm haberler), `data/kume-<alan>.json`, `data/reels.json`, `data/kaynaklar.json`, `data/indeks.json` (ilk aramada). `site/data/` git'e girmez (`.gitignore`); her turda üretilir ve yayın paketine girer.
 
 Akış’ta bir kaynak seçilince `data/kaynak/<id>.json` açılır. Bu dosya genel alan sıralamasında kaçıncı olduğuna bakmadan kaynağın son 25 konu kümesini, kaynağın kendi başlığı ve bağlantısıyla gösterir.
 
