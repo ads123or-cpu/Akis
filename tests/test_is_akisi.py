@@ -14,7 +14,7 @@ class IsAkisi(unittest.TestCase):
         self.assertIn('if: ${{ !cancelled() }}', Y); self.assertIn('gh workflow run refresh.yml', Y); self.assertIn('cron: "*/30 * * * *"', Y)
     def test_es_zamanli_calisma_yok(self): self.assertIn('concurrency: refresh', Y)
     def test_push_cakismasinda_rebase(self):
-        self.assertIn('git pull --rebase origin main', Y); self.assertLess(Y.index('git commit -m'), Y.index('git pull --rebase origin main'))
+        self.assertIn('git pull --rebase origin main', Y); self.assertLess(Y.index('git commit -q -m'), Y.index('git pull --rebase origin main'))
     def test_pages_yalniz_site(self): self.assertIn('path: site', Y)
     def test_gizli_bilgi_yok(self):
         for dosya in ('index.tpl.html', 'fetch_feeds.py', 'akis2.py'):

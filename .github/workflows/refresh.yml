@@ -6,9 +6,11 @@ on:
     # Zincir bir sebeple kopsa bu cron (ya da elle calistirma) yeniden baslatir.
     - cron: "*/30 * * * *"
   workflow_dispatch:          # Actions sekmesinden elle de çalıştırılabilir
+    inputs:
+      sifirdan: { type: boolean, default: false, description: "Geçmiş hiçbir yerde kalmadıysa boş geçmişle başla (trend ve güncelleme geçmişi silinir)" }
   push:
     branches: [main]            # gelistirme dallari yayin zincirini baslatmasin
-    paths: [sources.json, fetch_feeds.py, masa.py, akis2.py, teknoloji.py, reels_fikir.py, sosyal_video.py, ekler.py, guncelleme.py, index.tpl.html, build.py, kisisel.py, kisisel/**, tests/**, .github/workflows/refresh.yml]
+    paths: [sources.json, fetch_feeds.py, masa.py, akis2.py, teknoloji.py, reels_fikir.py, sosyal_video.py, ekler.py, guncelleme.py, index.tpl.html, build.py, kisisel.py, kisisel/**, tools/durum.py, tests/**, .github/workflows/refresh.yml]
 permissions:
   contents: write
   actions: write
@@ -24,6 +26,28 @@ jobs:
       # Testler agsiz ve ~5 sn: kirik kod yayina girmez. Veri zinciri yine de kopmaz: 'tekrar' isi basarisizlikta da calisir.
       - name: Testler
         run: python -m unittest discover -s tests -t .
+      # Önceki turun durumu (haberler, ETag, trend ve güncelleme geçmişi) git'te değil önbellekte taşınır.
+      # İki "path" listesi ve tools/durum.py DOSYALAR aynı olmalı: farklıysa önbellek bulunmaz.
+      # Dosyalar henüz git'ten geliyorsa (ilk geçiş turu) en tazesi odur, önbellek üstüne yazmaz.
+      - name: Önceki turun durumu (önbellek)
+        if: ${{ hashFiles('site/feeds.json') == '' }}
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            site/feeds.json
+            site/kaynak-durum.json
+            site/gorsel.json
+            site/trend-gecmis.json
+            site/guncelleme-gecmis.json
+            site/surumler.json
+            site/kisisel/piril/feeds.json
+            site/kisisel/piril/kaynak-durum.json
+            site/kisisel/piril/gorsel.json
+          key: durum-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: durum-
+      # Önbellek yoksa ya da eskiyse canlı siteden alır; o da yoksa tur durur, yayındaki site ve geçmiş olduğu gibi kalır.
+      - name: Durumu denetle, eksikse canlı siteden al
+        run: python tools/durum.py ${{ inputs.sifirdan && '--sifirdan' || '' }}
       - run: python fetch_feeds.py
       - run: python masa.py          # eski cikti (masa.json): TechTurco paneli okur
       - run: python akis2.py         # yeni arayuzun parcali verisi (site/data/*.json), Google Trends ve Guncelleme Radari (ekler.py)
@@ -44,15 +68,39 @@ jobs:
         run: python kisisel.py
       - name: "Cikti dogrulama (bozuk uretim commitlenmez, onceki site yayinda kalir)"
         run: python -m unittest tests.test_sozlesme tests.test_cikti -v
-      - name: "Değişiklik varsa kaydet (site/data commitlenmez, .gitignore'da; yalnız durum ve eski çıktılar)"
+      - name: Durumu sonraki tura sakla (yalnız doğrulanmış çıktı)
+        continue-on-error: true      # saklanamazsa sonraki tur canlı siteden alır
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            site/feeds.json
+            site/kaynak-durum.json
+            site/gorsel.json
+            site/trend-gecmis.json
+            site/guncelleme-gecmis.json
+            site/surumler.json
+            site/kisisel/piril/feeds.json
+            site/kisisel/piril/kaynak-durum.json
+            site/kisisel/piril/gorsel.json
+          key: durum-${{ github.run_id }}-${{ github.run_attempt }}
+      # Normal turda commit atılmaz. İki istisna:
+      # 1) Geçiş: site/ hâlâ git'te izleniyorsa bir kez izlemeden çıkarılır (dosyalar yayın paketinde kalır).
+      # 2) GitHub, 60 gün hareketsiz açık depoda cron'u kapatır; son commit 45 günden eskiyse küçük bir tarih dosyası yazılır.
+      - name: Gerekirse git bakımı
         run: |
           git config user.name "akis-bot"
           git config user.email "akis-bot@users.noreply.github.com"
-          git add site
+          if [ -n "$(git ls-files site)" ]; then
+            git rm -r -q --cached site
+            mesaj="site/ artık git'te tutulmuyor"
+          elif [ $(( $(date +%s) - $(git log -1 --format=%ct) )) -gt $((45 * 86400)) ]; then
+            date -u +%F > .github/son-etkinlik.txt
+            git add .github/son-etkinlik.txt
+            mesaj="Zamanlayıcı açık kalsın"
+          fi
           # Elle yapılan bir push ile çakışırsa (rejected / cannot lock ref) tur düşmesin: uzak dalı alıp üstüne ekle, 3 kez dene.
-          # Bot yalnız site/ altına yazar, elle gönderimler site/ dosyalarına dokunmaz; rebase çakışırsa iptal edilip adım başarısız olur.
           if ! git diff --cached --quiet; then
-            git commit -m "Akış yenilendi"
+            git commit -q -m "$mesaj"
             for i in 1 2 3; do
               git push && exit 0
               git pull --rebase origin main || { git rebase --abort; exit 1; }

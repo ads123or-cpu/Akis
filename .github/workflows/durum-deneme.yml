@@ -1,0 +1,125 @@
+# GEÇİCİ: PR birleşmeden silinir. Yayın yapmaz, commit atmaz.
+name: Durum denemesi
+on:
+  push:
+    branches: [claude/project-thread-2geuxg]
+permissions: { contents: read }
+jobs:
+  tur1:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env: { TUR: "1" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: 2. turda site/ git'te yok say
+        if: ${{ env.TUR == '2' }}
+        run: rm -rf site
+      - if: ${{ hashFiles('site/feeds.json') == '' }}
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            site/feeds.json
+            site/kaynak-durum.json
+            site/gorsel.json
+            site/trend-gecmis.json
+            site/guncelleme-gecmis.json
+            site/surumler.json
+            site/kisisel/piril/feeds.json
+            site/kisisel/piril/kaynak-durum.json
+            site/kisisel/piril/gorsel.json
+          key: durum-${{ github.run_id }}-yok
+          restore-keys: durum-${{ github.run_id }}-
+      - run: python tools/durum.py
+      - run: python .github/deneme-olc.py once
+      - run: python fetch_feeds.py | head -1
+      - run: python masa.py && python akis2.py | tail -3
+      - run: python sosyal_video.py || true
+      - run: python guncelleme.py || true
+      - run: python build.py && python fetch_feeds.py --profil piril | head -1 && python kisisel.py
+      - run: python -m unittest tests.test_sozlesme tests.test_cikti
+      - run: python .github/deneme-olc.py sonra
+      - uses: actions/cache/save@v4
+        with:
+          key: durum-${{ github.run_id }}-${{ env.TUR }}
+          path: |
+            site/feeds.json
+            site/kaynak-durum.json
+            site/gorsel.json
+            site/trend-gecmis.json
+            site/guncelleme-gecmis.json
+            site/surumler.json
+            site/kisisel/piril/feeds.json
+            site/kisisel/piril/kaynak-durum.json
+            site/kisisel/piril/gorsel.json
+      - name: Geçiş commit'i ve sonraki tur (yalnız yerelde, push yok)
+        run: |
+          git config user.name x; git config user.email x@x
+          if [ "$TUR" = 1 ]; then git rm -r -q --cached site; git commit -q -m gecis; fi
+          git add -A . ; git reset -q -- .github; echo "izlenen site dosyası: $(git ls-files site | wc -l)"; echo "commitlenecek:"; git diff --cached --stat | tail -3
+  tur2:
+    needs: tur1
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env: { TUR: "2" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: 2. turda site/ git'te yok say
+        if: ${{ env.TUR == '2' }}
+        run: rm -rf site
+      - if: ${{ hashFiles('site/feeds.json') == '' }}
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            site/feeds.json
+            site/kaynak-durum.json
+            site/gorsel.json
+            site/trend-gecmis.json
+            site/guncelleme-gecmis.json
+            site/surumler.json
+            site/kisisel/piril/feeds.json
+            site/kisisel/piril/kaynak-durum.json
+            site/kisisel/piril/gorsel.json
+          key: durum-${{ github.run_id }}-yok
+          restore-keys: durum-${{ github.run_id }}-
+      - run: python tools/durum.py
+      - run: python .github/deneme-olc.py once
+      - run: python fetch_feeds.py | head -1
+      - run: python masa.py && python akis2.py | tail -3
+      - run: python sosyal_video.py || true
+      - run: python guncelleme.py || true
+      - run: python build.py && python fetch_feeds.py --profil piril | head -1 && python kisisel.py
+      - run: python -m unittest tests.test_sozlesme tests.test_cikti
+      - run: python .github/deneme-olc.py sonra
+      - uses: actions/cache/save@v4
+        with:
+          key: durum-${{ github.run_id }}-${{ env.TUR }}
+          path: |
+            site/feeds.json
+            site/kaynak-durum.json
+            site/gorsel.json
+            site/trend-gecmis.json
+            site/guncelleme-gecmis.json
+            site/surumler.json
+            site/kisisel/piril/feeds.json
+            site/kisisel/piril/kaynak-durum.json
+            site/kisisel/piril/gorsel.json
+      - name: Geçiş commit'i ve sonraki tur (yalnız yerelde, push yok)
+        run: |
+          git config user.name x; git config user.email x@x
+          if [ "$TUR" = 1 ]; then git rm -r -q --cached site; git commit -q -m gecis; fi
+          git add -A . ; git reset -q -- .github; echo "izlenen site dosyası: $(git ls-files site | wc -l)"; echo "commitlenecek:"; git diff --cached --stat | tail -3
+  bos_onbellek:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          rm -rf site
+          echo "--- canlı erişilemez, önbellek yok: durmalı"
+          if AKIS_TABAN=https://ads123or-cpu.github.io/olmayan-yol python tools/durum.py; then echo "DURMADI"; exit 1; fi
+          test ! -e site/feeds.json
+          echo "--- önbellek yok, canlı var: dolmalı"
+          python tools/durum.py && python .github/deneme-olc.py once && python tools/durum.py
