@@ -726,9 +726,12 @@ var SAF = (function () {
     var govde = new Float32Array(n); if (ana) { for (i = 0; i < ana.length; i++) { govde[ana[i]] = 1; } }
     return { alan: dolu / n, kenar: sinir ? belirsiz / sinir : 99, tepe: tepe < 0 ? 1 : tepe / h, ustDolu: ust, tek: dolu ? enB / dolu : 0, govde: govde };
   }
+  function basKesik(o) { return o.tepe < 0.02 || o.ustDolu > 0.05; }
+  // Başlığa yer açmak için görüntü en çok kaç px aşağı inebilir: saç tepesi karenin %36'sını, çene yazı alanının altını geçmez.
+  function kaydirSiniri(tepe, cene, h, alt) { return Math.max(0, Math.floor(Math.min((0.36 - tepe) * h, alt - Math.max(tepe, cene) * h))); }
   function derinlikKarar(o) { // boş dize = uygun; değilse kullanıcıya söylenecek neden
     if (o.alan < 0.06) { return "Görüntüde kişi bulunamadı."; }
-    if (o.tepe < 0.17 || o.ustDolu > 0.05) { return "Kişinin başı üst kenara çok yakın; başlığa yer kalmıyor."; }
+    if (basKesik(o)) { return "Kişinin başı görüntünün üst kenarında kesiliyor."; }
     if (o.alan > 0.72) { return "Kişi görüntünün neredeyse tamamını kaplıyor."; }
     if (o.tek < 0.93) { return "Kişi tek parça ayrılamadı (arkada başka biri ya da nesne olabilir)."; }
     if (o.kenar > 12) { return "Kişinin kenarları yeterince temiz çıkmadı."; }
@@ -782,7 +785,7 @@ var SAF = (function () {
     return par.concat(merkez, [new Uint8Array(s.buffer)]);
   }
   return { duz: duz, baslikTemiz: baslikTemiz, kisaBasliklar: kisaBasliklar, rakamBul: rakamBul, cumleBul: cumleBul, kaynakAd: kaynakAd, haberOnerisi: haberOnerisi, gri: gri, kareOlc: kareOlc, fark: fark, karePuanla: karePuanla, kareSec: kareSec,
-    kutu: kutu, kenarOturt: kenarOturt, maskeOlc: maskeOlc, derinlikKarar: derinlikKarar, cikan: cikan, giren: giren, acilma: acilma, girisSonu: girisSonu, CIKIS: CIKIS, kareSayisi: kareSayisi, sayiCoz: sayiCoz, sayiYaz: sayiYaz, oranlar: oranlar, cizelgeOku: cizelgeOku, crc32: crc32, zipYap: zipYap };
+    kutu: kutu, kenarOturt: kenarOturt, maskeOlc: maskeOlc, derinlikKarar: derinlikKarar, basKesik: basKesik, kaydirSiniri: kaydirSiniri, cikan: cikan, giren: giren, acilma: acilma, girisSonu: girisSonu, CIKIS: CIKIS, kareSayisi: kareSayisi, sayiCoz: sayiCoz, sayiYaz: sayiYaz, oranlar: oranlar, cizelgeOku: cizelgeOku, crc32: crc32, zipYap: zipYap };
 })();
 /* SAF:BITIS */
 (function () {
@@ -991,14 +994,20 @@ var SAF = (function () {
     return k === "konu" ? konu || kisi : (k === "kisi" || S.sonGorsel === "kisi" ? kisi || konu : konu || kisi);
   }
   // Kaynağın (sx,sy,sw,sh) penceresini orana uydurup yere sığdırır; px/py 0-1 kayma.
-  function kapla(im, sx, sy, sw, sh, x, y, w, h, px, py) {
-    var k = Math.max(w / sw, h / sh), cw = w / k, ch = h / k;
-    c.imageSmoothingQuality = "high"; c.drawImage(im, sx + (sw - cw) * px, sy + (sh - ch) * py, cw, ch, x, y, w, h);
+  // kay: görüntüyü bu kadar px aşağı indirir; önce fotoğrafın üstte kırpılan gerçek bölümü açılır, yetmezse üstte boşluk kalır.
+  function kapla(im, sx, sy, sw, sh, x, y, w, h, px, py, kay) {
+    var k = Math.max(w / sw, h / sh), cw = w / k, ch = h / k, ust = (sh - ch) * py;
+    if (kay) { var pay = Math.min(kay, ust * k); ust -= pay / k; y += kay - pay; }
+    c.imageSmoothingQuality = "high"; c.drawImage(im, sx + (sw - cw) * px, sy + ust, cw, ch, x, y, w, h);
   }
-  function gorselCiz(ad, x, y, w, h) {
-    if (ad === "foto") { kapla(foto, 0, 0, foto.width, foto.height, x, y, w, h, $("fotoX").value / 100, $("fotoY").value / 100); }
-    else if (ad === "foto2") { kapla(foto2, 0, 0, foto2.width, foto2.height, x, y, w, h, $("foto2X").value / 100, $("foto2Y").value / 100); }
-    else if (ad === "video") { var k = kirpim(); kapla(v, k.sx, k.sy, k.sw, k.sh, x, y, w, h, $("foto2X").value / 100, $("foto2Y").value / 100); }
+  function ustPayi(ad) { // tam karede fotoğrafın üstünde kırpılıp görünmeyen gerçek bölüm (px)
+    var k = ad === "video" ? kirpim() : { sw: (ad === "foto" ? foto : foto2).width, sh: (ad === "foto" ? foto : foto2).height };
+    return Math.max(0, (k.sh * Math.max(W / k.sw, H / k.sh) - H) * $(ad === "foto" ? "fotoY" : "foto2Y").value / 100);
+  }
+  function gorselCiz(ad, x, y, w, h, kay) {
+    if (ad === "foto") { kapla(foto, 0, 0, foto.width, foto.height, x, y, w, h, $("fotoX").value / 100, $("fotoY").value / 100, kay); }
+    else if (ad === "foto2") { kapla(foto2, 0, 0, foto2.width, foto2.height, x, y, w, h, $("foto2X").value / 100, $("foto2Y").value / 100, kay); }
+    else if (ad === "video") { var k = kirpim(); kapla(v, k.sx, k.sy, k.sw, k.sh, x, y, w, h, $("foto2X").value / 100, $("foto2Y").value / 100, kay); }
   }
   function videoKapla(x, y, w, h) { var k = kirpim(); kapla(v, k.sx, k.sy, k.sw, k.sh, x, y, w, h, 0.5, 0.5); }
   function bulanikArka() {
@@ -1014,7 +1023,7 @@ var SAF = (function () {
     // Düzen yerlerini söylediyse (kapaklar ve videonun üç katlı açılışı) görüntüler oraya konur.
     if (S.yer && (kapakta() || S.acilis) && !(tam && kadraj === "sigdir" && kaynakSec(S.yer[0].k) === "video")) {
       c.fillStyle = S.zemin || tema().zemin; c.fillRect(0, 0, W, H);
-      S.yer.forEach(function (p) { gorselCiz(kaynakSec(p.k), p.x, p.y, p.w, p.h); });
+      S.yer.forEach(function (p) { gorselCiz(kaynakSec(p.k), p.x, p.y, p.w, p.h, p.kay); });
       return;
     }
     if (!videoVar) { c.fillStyle = tema().zemin; c.fillRect(0, 0, W, H); if (fotoAcik()) { gorselCiz("foto", 0, 0, W, H); } return; }
@@ -1308,12 +1317,13 @@ var SAF = (function () {
     },
     // Derinlik: başlık kişinin arkasında. Yeri derinYerles() ölçer; kişi katmanı ciz() içinde başlığın üstüne konur.
     derin: function (g) {
-      var T = tema(), D = S.derin.yerlesim; tamKare("kisi");
+      var T = tema(), D = S.derin.yerlesim, kay = S.derin.taban + D.kay, bos = Math.round(kay - ustPayi(kaynakSec("kisi"))); tamKare("kisi"); S.yer[0].kay = kay;
+      if (bos > 0) { c.fillStyle = T.zemin; c.fillRect(0, 0, W, bos + 1); perde(bos, bos + 320, T.zemin, 1, 0); } // fotoğrafın bittiği yer hesabın koyu zeminine erir
       // Koyulaştırma yalnız başlığın çevresinde; altta fotoğraf kendi hâlinde kalır, kişinin kenarında iz oluşmaz.
       var ka = Math.max(0.42, Math.min(0.64, 1 - 0.36 / Math.max(0.05, S.derin.isik))), kb = Math.round(D.top + gorH(D.y) * 0.6); c.fillStyle = rgba(T.zemin, ka); c.fillRect(0, 0, W, kb); gecis(kb + 520, kb, ka);
       if (g.kicker) { ustSatir(g.kicker, W / 2, D.top - D.kh, T, false, "orta", W - 160); }
       gorCiz(D.y, W / 2, D.top, T, false, "orta", false);
-      S.sonra = function () { c.drawImage(S.derin.kisi, 0, 0); if ($("kyAc").checked) { kaynakYaz(T, false, W / 2, "orta"); } }; // kişi başlığın önünde, kaynak satırı en üstte
+      S.sonra = function () { c.drawImage(S.derin.kisi, 0, D.kay); if ($("kyAc").checked) { kaynakYaz(T, false, W / 2, "orta"); } }; // kişi başlığın önünde, kaynak satırı en üstte
       return bitir(D.y, W / 2 - D.y.gen / 2, D.top - D.kh, W / 2 + D.y.gen / 2, D.top + gorH(D.y), W - 100);
     },
     // Görüntüsüz kapaklar: düzeni yalnız yazı kurar.
@@ -2594,11 +2604,13 @@ var SAF = (function () {
     return !!D.yerlesim;
   }
   function derinYerles(D, g) {
-    var T = tema(), R = alanK(), mw = D.mw, mh = D.mh, T2 = D.toplam, en = null, puan = 0;
+    var T = tema(), R = alanK(), mw = D.mw, mh = D.mh, T2 = D.toplam, en = null, puan = 0, kay, sinir = 0;
     function oran(x0, y0, x1, y1) { // dikdörtgenin kişi tarafından örtülen payı (toplam tablosundan)
-      var a = Math.max(0, Math.round(x0 * mw / W)), b = Math.min(mw, Math.round(x1 * mw / W)), d = Math.max(0, Math.round(y0 * mh / H)), e = Math.min(mh, Math.round(y1 * mh / H)), n = (b - a) * (e - d);
+      var a = Math.max(0, Math.round(x0 * mw / W)), b = Math.min(mw, Math.round(x1 * mw / W)), d = Math.max(0, Math.round(y0 * mh / H)), e = Math.max(0, Math.min(mh, Math.round(y1 * mh / H))), n = (b - a) * Math.round((y1 - y0) * mh / H);
       return n > 0 ? (T2[e * (mw + 1) + b] - T2[d * (mw + 1) + b] - T2[e * (mw + 1) + a] + T2[d * (mw + 1) + a]) / n : 0;
     }
+    // Önce görüntü yerinde denenir; başlık sığmıyorsa güvenli sınıra kadar aşağı indirilir (yalnız bu kapakta, kaydırıcılar değişmez).
+    for (var tur = 0; tur < 2 && !en; tur++, sinir = D.sinir) {
     for (var px = yatayEkran() ? 300 : 380; px >= 120; px -= 20) {
       for (var satir = 1; satir <= 2; satir++) {
         var y = bYerles(g.yazi, W - 100, px, px, satir, T); if (!y || y.satirlar.length !== satir || y.gen > W - 100) { continue; }
@@ -2611,16 +2623,26 @@ var SAF = (function () {
             x += y.olc(k) + y.bosluk;
           });
         });
-        for (var top = R.ust + kh; top + gorH(y) < H * 0.62; top += 14) {
+        for (var top = R.ust + kh; top + gorH(y) < H * 0.62; top += 14) { for (kay = tur * 20; kay <= sinir; kay += 20) {
           var enK = 0, toplam = 0, ilk = 0;
-          kutular.forEach(function (h) { var p = oran(h[0], top + h[1], h[2], top + h[3]); enK = Math.max(enK, p); toplam += p; if (!h[4]) { ilk = Math.max(ilk, p); } });
+          kutular.forEach(function (h) { var p = oran(h[0], top - kay + h[1], h[2], top - kay + h[3]); enK = Math.max(enK, p); toplam += p; if (!h[4]) { ilk = Math.max(ilk, p); } });
           toplam /= Math.max(1, kutular.length); if (toplam < 0.03 || toplam > 0.2 || enK > 0.34) { continue; } // hiç örtülmüyorsa derinlik yok; bir harfin üçte birinden çoğu kapanınca başka harf sanılıyor (Z → 7)
-          var pu = px * (1 - Math.abs(toplam - 0.1)) - (satir === 2 && ilk > 0.05 ? 60 : 0); if (pu > puan) { puan = pu; en = { y: y, top: top, kh: kh, ortme: toplam, enCok: enK }; }
-        }
+          var pu = px * (1 - Math.abs(toplam - 0.1)) - (satir === 2 && ilk > 0.05 ? 60 : 0) - kay * 0.4; if (pu > puan) { puan = pu; en = { y: y, top: top, kh: kh, kay: kay, ortme: toplam, enCok: enK }; }
+        } }
       }
       if (en && px < puan * 0.8) { break; }
     }
+    }
     aralikSifir(); return en;
+  }
+  function kisiAyir(A, ad, taban) { // görüntüyü taban px aşağıda çizer; kişi maskesini, ölçümünü ve çenenin yerini verir
+    var G = ktTuval(W, H), ana = c; c = G.getContext("2d", { willReadFrequently: true }); try { gorselCiz(ad, 0, 0, W, H, taban); } finally { c = ana; }
+    var r = A.segment(G), m0 = r.confidenceMasks[0], gw = m0.width, gh = m0.height, ham = m0.getAsFloat32Array(), yuz = r.confidenceMasks[3].getAsFloat32Array(), mw = Math.round(W / 2), mh = Math.round(H / 2), i, xx, yy, cene = 0, kisi = new Float32Array(mw * mh);
+    for (yy = 0; yy < mh; yy++) { for (xx = 0; xx < mw; xx++) { kisi[yy * mw + xx] = 1 - ham[Math.min(gh - 1, Math.floor((yy + 0.5) * gh / mh)) * gw + Math.min(gw - 1, Math.floor((xx + 0.5) * gw / mw))]; } }
+    for (yy = 0; yy < gh; yy++) { var say = 0; for (xx = 0; xx < gw; xx++) { if (yuz[yy * gw + xx] >= 0.5) { say++; } } if (say > gw * 0.02) { cene = (yy + 1) / gh; } }
+    r.close();
+    var K = ktTuval(mw, mh), kx = K.getContext("2d", { willReadFrequently: true }); kx.imageSmoothingQuality = "high"; kx.drawImage(G, 0, 0, mw, mh); var I = SAF.gri(kx.getImageData(0, 0, mw, mh).data, mw * mh); for (i = 0; i < I.length; i++) { I[i] /= 255; }
+    return { G: G, K: K, kx: kx, I: I, kisi: kisi, mw: mw, mh: mh, cene: cene, taban: taban, o: SAF.maskeOlc(kisi, mw, mh) };
   }
   async function derinDene() {
     var b = $("derinAc"), not = $("derinNot"), an = derinAnahtar(), ad = kaynakSec("kisi"); if (!ad) { not.textContent = "Önce kapak pozunu ya da videodan bir kare ekle."; return; }
@@ -2628,21 +2650,18 @@ var SAF = (function () {
     try {
       var A = await ayiriciAl(); not.textContent = "Kişi ayrılıyor…"; await bekle(30);
       if (an !== derinAnahtar()) { not.textContent = "Görüntü değişti; yeniden dene."; return; }
-      var G = ktTuval(W, H), ana = c; c = G.getContext("2d", { willReadFrequently: true }); try { gorselCiz(ad, 0, 0, W, H); } finally { c = ana; }
-      var r = A.segment(G), m0 = r.confidenceMasks[0], gw = m0.width, gh = m0.height, ham = m0.getAsFloat32Array(), mw = Math.round(W / 2), mh = Math.round(H / 2), i, xx, yy, kisi = new Float32Array(mw * mh);
-      for (yy = 0; yy < mh; yy++) { for (xx = 0; xx < mw; xx++) { kisi[yy * mw + xx] = 1 - ham[Math.min(gh - 1, Math.floor((yy + 0.5) * gh / mh)) * gw + Math.min(gw - 1, Math.floor((xx + 0.5) * gw / mw))]; } }
-      r.close();
-      var K = ktTuval(mw, mh), kx = K.getContext("2d", { willReadFrequently: true }); kx.imageSmoothingQuality = "high"; kx.drawImage(G, 0, 0, mw, mh); var I = SAF.gri(kx.getImageData(0, 0, mw, mh).data, mw * mh); for (i = 0; i < I.length; i++) { I[i] /= 255; }
-      var o = SAF.maskeOlc(kisi, mw, mh), neden = SAF.derinlikKarar(o), q = SAF.kenarOturt(I, kisi, mw, mh, 6, 0.0009), yay = SAF.kutu(o.govde, mw, mh, 10); S.derinOlc = { alan: o.alan, kenar: o.kenar, tepe: o.tepe, ustDolu: o.ustDolu, tek: o.tek };
+      var B = kisiAyir(A, ad, 0), pay = ustPayi(ad); if (SAF.basKesik(B.o) && pay > 1) { B = kisiAyir(A, ad, Math.min(pay, H * 0.2)); } // baş yalnız kırpmada kesildiyse fotoğrafın üstünü aç
+      var G = B.G, K = B.K, kx = B.kx, I = B.I, kisi = B.kisi, mw = B.mw, mh = B.mh, o = B.o, i, xx, yy, neden = SAF.derinlikKarar(o), q = SAF.kenarOturt(I, kisi, mw, mh, 6, 0.0009), yay = SAF.kutu(o.govde, mw, mh, 10);
+      S.derinOlc = { alan: o.alan, kenar: o.kenar, tepe: o.tepe, cene: B.cene, ustDolu: o.ustDolu, tek: o.tek };
       if (neden) { S.derin = null; not.textContent = neden + " Derinlik kapağı bu görüntüde açılmadı."; duvarCiz(); return; }
       var im = kx.createImageData(mw, mh), top = new Float64Array((mw + 1) * (mh + 1)), isT = 0, isN = 0;
       for (i = 0; i < mw * mh / 2; i++) { if (kisi[i] < 0.5) { isT += I[i]; isN++; } }
       for (yy = 0; yy < mh; yy++) { for (xx = 0; xx < mw; xx++) { i = yy * mw + xx; var a = yay[i] > 0.02 ? Math.max(0, Math.min(1, (q[i] - 0.3) / 0.6)) : 0; im.data[i * 4 + 3] = Math.round(a * 255); top[(yy + 1) * (mw + 1) + xx + 1] = a + top[yy * (mw + 1) + xx + 1] + top[(yy + 1) * (mw + 1) + xx] - top[yy * (mw + 1) + xx]; } }
       kx.putImageData(im, 0, 0); var gx = G.getContext("2d"); gx.globalCompositeOperation = "destination-in"; gx.imageSmoothingQuality = "high"; gx.drawImage(K, 0, 0, W, H);
-      S.derin = { anahtar: an, kisi: G, mw: mw, mh: mh, toplam: top, isik: isN ? isT / isN : 0.5 };
+      S.derin = { anahtar: an, taban: B.taban, sinir: SAF.kaydirSiniri(o.tepe, B.cene, H, alanK().alt), kisi: G, mw: mw, mh: mh, toplam: top, isik: isN ? isT / isN : 0.5 };
       var onceki = KAPAK, hazir; KAPAK = true; try { hazir = derinHazir(); } finally { KAPAK = onceki; } // video yüklüyken de kapak için ölçülür
-      if (!hazir) { not.textContent = "Kişi temiz ayrıldı, ama bu başlık arkada okunur kalmıyor. Başlığı 1–2 kısa kelimeye indir ya da pozu aşağı kaydır; uygun olunca duvarda belirir."; duvarCiz(); return; }
-      S.tasarim = "derin"; depoYaz("rs-tasarim", "derin"); kirli = true; duvarCiz(); not.textContent = "Derinlik kapağı duvara eklendi. Saç ve omuz kenarına tam kapakta bak; kare ya da kırpma değişirse yeniden dene.";
+      if (!hazir) { not.textContent = "Kişi temiz ayrıldı, ama bu başlık arkada okunur kalmıyor. Başlığı 1–2 kısa kelimeye indir ya da başının üstünde daha çok boşluk olan bir poz seç; uygun olunca duvarda belirir."; duvarCiz(); return; }
+      S.tasarim = "derin"; depoYaz("rs-tasarim", "derin"); kirli = true; duvarCiz(); not.textContent = "Derinlik kapağı duvara eklendi. " + (S.derin.taban + S.derin.yerlesim.kay ? "Başlığa yer açmak için görüntü yalnız bu kapakta aşağı alındı. " : "") + "Saç ve omuz kenarına tam kapakta bak; kare ya da kırpma değişirse yeniden dene.";
     } catch (e) { not.textContent = "Ayırma aracı yüklenemedi. Diğer kapaklar normal çalışır; bağlantını kontrol edip yeniden deneyebilirsin."; }
     finally { b.disabled = false; }
   }
@@ -2941,7 +2960,7 @@ var SAF = (function () {
   window.__reels = { olc: function () { return S.olcKapak || S.olc; }, denetle: kapakDenetle, kontrol: function () { return Array.from($("kontrol").children).map(function (l) { return l.className + ": " + l.textContent; }); },
     kapakPng: function () { var r = $("rehberAc").checked; $("rehberAc").checked = false; KAPAK = true; try { ciz(99); return tuval.toDataURL("image/png"); } finally { KAPAK = false; $("rehberAc").checked = r; ciz(); } },
     fotoYukle: function (u, yer) { var img = new Image(); return new Promise(function (ok, no) { img.onload = function () { fotoKoy(yer === "foto2" ? "foto2" : "foto", img, "Fotoğraf"); ok(true); }; img.onerror = no; img.src = u; }); },
-    duvar: function () { return duvarListe(); }, etkin: function (k) { return etkinKapak(k || S.tasarim); }, derin: function () { return S.derin ? { olc: S.derinOlc, yer: S.derin.yerlesim && { ust: S.derin.yerlesim.top, px: S.derin.yerlesim.y.px, ortme: S.derin.yerlesim.ortme, enCok: S.derin.yerlesim.enCok } } : { olc: S.derinOlc }; }, parca: PS, haberUygula: function (h) { haberUygula(SAF.haberOnerisi(h)); },
+    duvar: function () { return duvarListe(); }, etkin: function (k) { return etkinKapak(k || S.tasarim); }, derin: function () { return S.derin ? { olc: S.derinOlc, yer: S.derin.yerlesim && { ust: S.derin.yerlesim.top, px: S.derin.yerlesim.y.px, kay: S.derin.taban + S.derin.yerlesim.kay, ortme: S.derin.yerlesim.ortme, enCok: S.derin.yerlesim.enCok } } : { olc: S.derinOlc }; }, parca: PS, haberUygula: function (h) { haberUygula(SAF.haberOnerisi(h)); },
     ciz: ciz, hazirla: hazirla, sonuc: function () { return S.sonuc; }, tasarim: tasarimSec, marka: markaSec, platform: platformSec, kes: KES, kirp: KIRP, kirpDegisti: kirpDegisti, altyazi: function (l) { ayYukle(l); }, srtOku: srtOku };
 })();
 </script>
