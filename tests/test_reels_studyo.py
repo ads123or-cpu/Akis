@@ -54,8 +54,16 @@ class SafIslevTest(unittest.TestCase):
     def test_derinlik_uygun_olmayani_reddeder(self):
         iyi = {"alan": 0.35, "tepe": 0.3, "ustDolu": 0, "tek": 1, "kenar": 6}
         self.assertEqual(self.js("SAF.derinlikKarar(%s)" % json.dumps(iyi)), "")
-        for kotu in ({"alan": 0.01}, {"tepe": 0.05}, {"tek": 0.5}, {"kenar": 40}):
+        for kotu in ({"alan": 0.01}, {"tepe": 0}, {"ustDolu": 0.2}, {"alan": 0.8}, {"tek": 0.5}, {"kenar": 40}):
             self.assertTrue(self.js("SAF.derinlikKarar(%s)" % json.dumps({**iyi, **kotu})), kotu)
+        self.assertEqual(self.js("SAF.derinlikKarar(%s)" % json.dumps({**iyi, "tepe": 0.05})), "", "baş yukarıda ama kesik değilse görüntü aşağı alınır")
+
+    def test_derinlik_kaydirma_siniri(self):
+        # saç tepesi karenin %36'sını (691 px), çene yazı alanının altını (1570 px) geçmez; sınırdaysa hiç kaymaz
+        self.assertEqual(self.js("[[.05,.4],[.2,.6],[.05,.75],[.4,.7],[.2,.9]].map(function(x){return SAF.kaydirSiniri(x[0],x[1],1920,1570)})"), [595, 307, 130, 0, 0])
+
+    def test_derinlik_harf_ortme_siniri_korunur(self):
+        self.assertIn("toplam < 0.03 || toplam > 0.2 || enK > 0.34", SAYFA)
 
     def test_hareket_belirlenimci_ve_sicramasiz(self):
         r = self.js("""(function(){var a=[];for(var i=0;i<SAF.kareSayisi(3,60);i++){a.push(SAF.acilma(i/60,3,0,'tam'))}return a})()""")

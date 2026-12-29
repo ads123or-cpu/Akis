@@ -79,7 +79,7 @@ Okan'ın haber merkezi: ~770 RSS kaynağı, çok dilli kümeleme, 12 çalışma 
 - **Okan puanı** = hesap uyumu (%60) + editoryal puan (%40). Hesap uyumu `hesap/okangulesofficial-reels.json`'daki ölçülmüş 68 Reels'ten (okuma 07.12.2026) gelir. Tahmindir, viral garantisi değildir; veri yenilenmedikçe eskir.
 - Aday: son 72 sa, editoryal ≥25, içerik kapısı ya da uyum ≥62, Okan puanı ≥50, `REELS_POT_ALT`/`REELS_ILGISIZ` elemesi. Tek kaynaklı yerli konu `teyit` etiketi alır. Kotalar `REELS_KOVA_KOTA`.
 - `hesap/secilmis-konular.json`: elle araştırılmış konular; 14 günden eskisi düşer. `acilis_onerisi` soru olamaz.
-- **Şablon** (`araclar/reels-sablonu.html`): 3 hesap kimliği, 7 düzen (varsayılan Üç bant). Videoda başlık en çok 104 px ve 2 satır, yüzün üstünde (y≥300); perde yalnız yazının arkasında; rakam ve birim bölünmez; altyazı merkezi y %74,5. Yazı alanı ≤%20 bizim eşiğimizdir, Instagram ölçüsü değil. İki kopya (bu ve Claude'da yayınlanan) birlikte güncellenir.
+- **Şablon** (`araclar/reels-sablonu.html`): 3 hesap kimliği, 7 düzen (varsayılan Üç bant). Videoda başlık en çok 104 px ve 2 satır, yüzün üstünde (y≥300); perde yalnız yazının arkasında; rakam ve birim bölünmez; altyazı merkezi y %74,5. Derinlik kapağında başlık sığmazsa görüntü yalnız o kapakta aşağı alınır (`kaydirSiniri`); poz kaydırıcısı değişmez, baş kesikse kapak açılmaz. Yazı alanı ≤%20 bizim eşiğimizdir, Instagram ölçüsü değil. İki kopya (bu ve Claude'da yayınlanan) birlikte güncellenir.
 
 ## Arayüz
 - Görünümler: Liste / Başlıklar / Kartlar / Okuma; okuma ayarları `akis2-ayar` içinde. Yeni ayar adlarında `okx` geçmez. Yeşil vurgu başarı yeşiline çok yakın (Okan kararı bekliyor). `.liste` `overflow:hidden` olduğundan `.zgrup` sticky yapılmaz.
