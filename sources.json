@@ -27127,5 +27127,225 @@
       "n": 25,
       "ms": 269
     }
+  },
+  {
+    "id": "samsung-tr-duyuru",
+    "name": "Samsung Türkiye Haber Merkezi",
+    "lang": "tr",
+    "cat": "samsung",
+    "url": "https://news.samsung.com/tr/feed",
+    "plat": "web",
+    "calisma": "tekno",
+    "tip": "sirket duyurusu",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [
+      "resmi"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-29",
+      "n": 10,
+      "ms": 359
+    }
+  },
+  {
+    "id": "samsung-de-duyuru",
+    "name": "Samsung Newsroom Deutschland",
+    "lang": "de",
+    "cat": "samsung",
+    "url": "https://news.samsung.com/de/feed",
+    "plat": "web",
+    "calisma": "tekno",
+    "tip": "sirket duyurusu",
+    "ulke": "DE",
+    "oncelik": 2,
+    "nitelik": [
+      "resmi"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-29",
+      "n": 10,
+      "ms": 366
+    }
+  },
+  {
+    "id": "oyun-thegamepost",
+    "name": "The Game Post",
+    "lang": "en",
+    "cat": "tech",
+    "url": "https://thegamepost.com/feed/",
+    "plat": "web",
+    "calisma": "oyun",
+    "tip": "uzman teknoloji",
+    "ulke": "US",
+    "oncelik": 2,
+    "nitelik": [
+      "uzman"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-29",
+      "n": 10,
+      "ms": 741
+    }
+  },
+  {
+    "id": "ps-blog-de",
+    "name": "PlayStation.Blog Deutschland",
+    "lang": "de",
+    "cat": "tech",
+    "url": "https://blog.de.playstation.com/feed/",
+    "plat": "web",
+    "calisma": "oyun",
+    "tip": "sirket duyurusu",
+    "ulke": "DE",
+    "oncelik": 2,
+    "nitelik": [
+      "resmi"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-29",
+      "n": 10,
+      "ms": 1313
+    }
+  },
+  {
+    "id": "asus-press",
+    "name": "ASUS Pressroom",
+    "lang": "en",
+    "cat": "tech",
+    "url": "https://press.asus.com/rss.xml",
+    "plat": "web",
+    "calisma": "tekno",
+    "tip": "sirket duyurusu",
+    "ulke": "TW",
+    "oncelik": 2,
+    "nitelik": [
+      "resmi"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-29",
+      "n": 25,
+      "ms": 1176
+    }
+  },
+  {
+    "id": "ps-blog-fr",
+    "name": "PlayStation.Blog France",
+    "lang": "fr",
+    "cat": "tech",
+    "url": "https://blog.fr.playstation.com/feed/",
+    "plat": "web",
+    "calisma": "oyun",
+    "tip": "sirket duyurusu",
+    "ulke": "FR",
+    "oncelik": 2,
+    "nitelik": [
+      "resmi"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-29",
+      "n": 10,
+      "ms": 562
+    }
+  },
+  {
+    "id": "google-de",
+    "name": "Google Deutschland Blog",
+    "lang": "de",
+    "cat": "tech",
+    "url": "https://blog.google/intl/de-de/rss/",
+    "plat": "web",
+    "calisma": "tekno",
+    "tip": "sirket duyurusu",
+    "ulke": "DE",
+    "oncelik": 2,
+    "nitelik": [
+      "resmi"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-29",
+      "n": 20,
+      "ms": 481
+    }
+  },
+  {
+    "id": "google-tr",
+    "name": "Google Türkiye Blog",
+    "lang": "tr",
+    "cat": "tech",
+    "url": "https://blog.google/intl/tr-tr/rss/",
+    "plat": "web",
+    "calisma": "tekno",
+    "tip": "sirket duyurusu",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [
+      "resmi"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-29",
+      "n": 20,
+      "ms": 478
+    }
+  },
+  {
+    "id": "oto-gundem",
+    "name": "Oto Gündem",
+    "lang": "tr",
+    "cat": "auto",
+    "url": "https://www.otogundem.com.tr/feed/",
+    "plat": "web",
+    "calisma": "oto",
+    "tip": "uzman teknoloji",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [
+      "uzman"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-29",
+      "n": 10,
+      "ms": 955
+    }
+  },
+  {
+    "id": "tr-pc-hocasi",
+    "name": "PC Hocası",
+    "lang": "tr",
+    "cat": "tech",
+    "url": "https://pchocasi.com.tr/feed/",
+    "plat": "web",
+    "calisma": "tekno",
+    "tip": "uzman teknoloji",
+    "ulke": "TR",
+    "oncelik": 2,
+    "nitelik": [
+      "uzman"
+    ],
+    "aktif": true,
+    "dogrulama": {
+      "durum": "gecti",
+      "tarih": "2026-12-29",
+      "n": 25,
+      "ms": 449
+    }
   }
 ]

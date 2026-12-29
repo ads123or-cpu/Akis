@@ -1321,3 +1321,58 @@ def test_unsave_badge(ctx):
     assert_clean_nav(b.set_hash('#/akis/gundem'))
     assert b.eval(badge + ".textContent") == 'Senaryo hazır'
     assert b.eval("localStorage.getItem('akis2-not').includes('Bağlam')")
+
+
+@e2e_test('E1_T1_22', 1, 'E1', 'Bugün: sort both accounts on demand, hide speculative stories, save and compare')
+def test_e1_bugun_siralama(ctx):
+    b = ctx.browser
+    b.set_desktop()
+    assert_clean_nav(b.navigate('#/bugun', reset_storage=True))
+    b.wait_for("document.querySelector('.md-tt article')")
+    fetched = "performance.getEntriesByType('resource').some(x=>x.name.includes('sosyal.json'))"
+    assert not b.eval(fetched), 'Sosyal file should be lazy'
+    sosyal = load_json('site/data/sosyal.json')
+    for order in ('cok', 'yeni'):
+        b.click('[data-act=masaSira][data-v=' + order + ']')
+        b.wait_for(fetched)
+        for key, col in [('techturco', 'tt'), ('okangundem', 'og')]:
+            articles = sorted(sosyal[key], key=lambda c: (-c['kb'] if order == 'cok' else 0, -c['son']))[:6]
+            expected = [c['id'] for c in articles]
+            query = "Array.from(document.querySelectorAll('.md-%s article'), x=>x.dataset.id)" % col
+            b.wait_for('JSON.stringify(' + query + ')===JSON.stringify(' + json.dumps(expected) + ')')
+            if articles:
+                assert b.eval("document.querySelector('.md-%s .md-kyn bdi').textContent" % col) == articles[0]['kaynaklar'][0]
+    b.click('[data-act=masaNet]')
+    assert b.eval("document.querySelectorAll('.md .et.sa').length") == 0
+    b.click('[data-act=masaNet]')
+    b.click('[data-act=masaSira][data-v=oneri]')
+    b.click('.md-tt .md-kay')
+    assert b.eval("document.querySelector('.md-tt .md-kay').getAttribute('aria-pressed')") == 'true'
+    b.click('.md-tt .md-kay')
+    assert b.eval("document.querySelector('.md-tt .md-kay').getAttribute('aria-pressed')") == 'false'
+    b.click('[data-act=masaSurum]')
+    assert b.eval("[...document.querySelectorAll('.md-gunc li .et')].every(x=>['Yayında','Güvenlik'].includes(x.textContent))")
+    if b.eval("!!document.querySelector('.md-fark')"):
+        b.click('.md-fark summary')
+        assert b.eval("document.querySelectorAll('.md-fark[open] a[target=_blank]').length") == 2
+
+
+@e2e_test('E4_T1_07', 1, 'E4', 'Source recency filters use measured 72-hour counts, excluding unchecked feeds from zero')
+def test_e4_kaynak_son72(ctx):
+    b = ctx.browser
+    b.set_mobile()
+    assert_clean_nav(b.navigate('#/kaynak', reset_storage=True))
+    b.wait_for("!!document.querySelector('.k-zaman')")
+    sources = load_json('site/data/kaynaklar.json')['kaynaklar']
+    feeds = [x for x in sources if x['aktif']]
+    rows = {
+        'akan': [x for x in feeds if x['haber72'] > 0],
+        'resmi': [x for x in feeds if x['haber72'] > 0 and x['tip'] in ('resmi kurum', 'uluslararasi kurum', 'sirket duyurusu')],
+        'duran': [x for x in feeds if x['haber72'] == 0 and x['son_basari'] and x['durum'] != 'bekliyor'],
+    }
+    for key, expected in rows.items():
+        b.click('[data-act=ksure][data-v=' + key + ']')
+        actual = b.eval("Number((document.querySelector('#kSonuc .sayac b')?.textContent||'0').replaceAll('.',''))")
+        assert actual == len(expected), (key, actual, len(expected))
+    b.click('.k-filtre [data-act=kSifirla]')
+    assert b.eval("document.querySelector('.k-zaman button[aria-pressed=true]').dataset.v") == ''

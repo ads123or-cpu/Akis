@@ -112,6 +112,8 @@ ORG_ALIAS = [  # (desen, kurum) — aynı kuruluşun farklı bölüm akışları
     (r'ars technica|arstechnica|ars$', 'ars'), (r'the verge|theverge|^verge', 'verge'), (r'google', 'googlehaber'), (r'youtube|^yt-', 'youtube'),
     (r'fanatik|^a ?spor\b', 'sabah'), (r'^motorsport\b', 'motorsport'),
     (r'^android central\b', 'androidcentral'), (r'^techturco\b', 'techturco'),
+    (r'^samsung (?:newsroom|türkiye haber merkezi)\b', 'samsung-newsroom'),
+    (r'^playstation[. ]blog\b', 'playstation-blog'),
     (r'^apple (developer|newsroom)\b', 'apple'), (r'^microsoft windows\b|^windows insider\b', 'microsoft'),
 ]
 ORG_RX = [(re.compile(a, re.I), b) for a, b in ORG_ALIAS]
@@ -2135,6 +2137,7 @@ def videolar_uret(cikti, simdi, generated, saglik=None):
                 not_='Videolar kanalların kendi YouTube sayfasına bağlanır; içerik hakları kanallara aittir.')
 
 SOSYAL_SINIR = 24
+MASA_N = 6
 # Paylaşım adayı olmayanlar: soru/SEO sayfası, günlük kesinti listesi, tekil borsa hissesi, spor kulübü işleri, taziye/ziyaret
 SOSYAL_RED = re.compile(r"\?\s*$|\b(?:çıkacak|geldi|oldu|var|yatacak|açıklandı) m[ıiuü]\b|elektrik kesinti|su kesinti|\bhisse(?:ye|si|de|ler\w*)?\b|borsası?\b|borsa istanbul|"
                         r"maç(?:ın)? (?:sonucu|özeti)|mağlup etti|\byendi\b|kapıcı muamelesi|dizi seti|veda ziyareti|trafik kazas|kafa kafaya|şarampole|gözaltına alındı|tutuklama talebiyle|"
@@ -2164,16 +2167,76 @@ def kisaltmalar(t):
     if harf and sum(ch.isupper() for ch in harf) > .5 * len(harf): return set()      # tamamı büyük harfli başlık
     return set(KISALTMA.findall(t)) - GENEL_KISALTMA
 
+# Geniş akışta ulaşım da yer alır. Paylaşım için başlığın ürünü veya yeniliği anlatmasını ara.
+SOSYAL_YEREL = re.compile(r'\bsiber (?:denetim|devriye)|\bşantaj|siber suç\w* operasyon|faturayla çıktı|faturasıyla (?:çıktı|gündem)', re.I)
+SOSYAL_SOYLEM = re.compile(r'\b(?:cumhurbaşkanı|başbakan|bakan|milletvekili|genel başkanı|muhalefet)\b', re.I)
+SOSYAL_EYLEM = re.compile(r'\b(?:güvenlik (?:açığ|yama)|güncelleme|veri ihlal|erişim sorunu|ücretsiz|kullanıma açıldı|uygulama mağaza|uyumlu cihaz|ime[iİ]|btk|şarj (?:tüketim|istasyon)|başvuru|indirim|ödeme tarih|süre uzatı|son gün|yürürlüğe girdi)', re.I)
+SOSYAL_ULASIM = re.compile(r'^(?:yeni model|raylı sistem|metro hattı|hızlı tren|havalimanı|thy|pegasus|ulaşım|trafik|köprü|otoyol|airlines?|flights?|cancel|delay|passenger|commercial)', re.I)
+SOSYAL_SOMUT = re.compile(r'teslim|üretim|sözleşme|ihracat|test (?:uçuş|edil)|güvenlik (?:açığ|yama)|veri ihlal|yürürlüğe|yasalaştı|yayımlandı|kullanıma açıldı|tanıtıldı|çıkış tarih|erişime açıldı', re.I)
+SOSYAL_TAHMIN = re.compile(r'\b(?:iddia\w*|söylenti\w*|kulis\w*|sızdırıldı|sızdı|sızıntı\w*|bekleniyor|öngörülüyor|\w+[ae]bilir|rumou?rs?|leaked?|leaks?|could|might|allegedly|reportedly|unconfirmed)\b', re.I)
+SOSYAL_IHLAL = re.compile(r'(?:veri\w*|bilgi\w*|şifre\w*|parola\w*)\s+sız(?:dırıldı|dı|ıntı\w*)|\bdata leak\w*', re.I)
+SOSYAL_ISLETIM = re.compile(r'\b(?:windows|linux|macos|office|edge|chrome|firefox)\b', re.I)
+SOSYAL_MOBIL = re.compile(r'iphone|ipad|\bios\b|android|galaxy|xiaomi|redmi|hyperos|one ui|pixel|telefon|whatsapp|instagram|tiktok|youtube|\bimei\b|akıllı saat', re.I)
+
+
+SOSYAL_SAYI = re.compile(r'(?<![\w.,])(\d{1,3}(?:\.\d{3})+|\d{1,3}\s+bin(?:\s+\d{1,3})?|\d+)\s*(personel|kontenjan|işçi|araç|mAh|GB|TB|TL)\b', re.I)
+
+
+def sosyal_rakam_farki(t, diger):
+    """Tek bir miktarı veren başlıkları aynı birimde kıyasla. Fark teyit gerektirir, yanlışlık kanıtı değildir."""
+    def miktar(baslik):
+        es = list(SOSYAL_SAYI.finditer(baslik))
+        if len(es) != 1: return None
+        m = es[0]
+        n = HU.kat(m[1]).replace('.', '').split('bin')
+        deger = int(n[0]) if len(n) == 1 else int(n[0]) * 1000 + int(n[1].strip() or 0)
+        return m[2].lower(), deger, m[0]
+    a = miktar(t)
+    if not a: return None
+    for haber in diger:
+        if haber.get('kp'): continue
+        b = miktar(haber['t'])
+        if b and a[0] == b[0] and a[1] != b[1]: return [a[2], b[2]]
+    return None
+
+
+def sosyal_belirsiz(t):
+    """Başlıktaki olasılık veya sızıntı dili teyit sayılmaz. Veri ihlali ayrı bir konu."""
+    return bool(SOSYAL_TAHMIN.search(SOSYAL_IHLAL.sub('', t)))
+
+
+def sosyal_cep(t):
+    if re.search(r'\basgari ücret tarifesi|faturayla çıktı|faturasıyla (?:çıktı|gündem)|faturayı (?:kesti|ödetti)', t, re.I): return False
+    return bool(SOSYAL_CEP.search(t))
+
+
+def sosyal_teknoloji(t, al, uzman=False):
+    if SOSYAL_YEREL.search(t) and not SOSYAL_SOMUT.search(t): return ''
+    if 'siyaset' in al and SOSYAL_SOYLEM.search(t) and not SOSYAL_SOMUT.search(t): return ''
+    if KURAL['siber'].search(t) or re.search(r'güvenlik yama|security patch', t, re.I): return 'Güvenlik'
+    if KURAL['savunma_guclu'].search(t): return 'Savunma'
+    if 'oto' in al and any(not SOSYAL_ULASIM.match(m.group()) for m in KURAL['oto_guclu'].finditer(t)): return 'Otomobil'
+    if 'oyun' in al and KURAL['oyun_guclu'].search(t): return 'Oyun'
+    if KURAL['yz_guclu'].search(t): return 'Yapay zekâ'
+    if SOSYAL_ISLETIM.search(t): return 'Yazılım'
+    if SOSYAL_MOBIL.search(t): return 'Telefon ve uygulama'
+    if 'bilim' in al and (uzman or KURAL['bilim_guclu'].search(t)): return 'Bilim'
+    if 'tekno' in al and (TEKNO_URUN.search(t) or KURAL['tekno_guclu'].search(t)): return 'Teknoloji'
+    return ''
+
+
 def sosyal_ayni(a, b):
     """İki başlık aynı gelişmeyi mi anlatıyor? Gün içinde tekrarlanan akaryakıt/altın/ücret haberleri tek konu sayılır."""
     ga, gb = sosyal_konu(a), sosyal_konu(b)
     if ga and ga == gb: return True
-    if kisaltmalar(a) & kisaltmalar(b): return True
+    if (kisaltmalar(a) & kisaltmalar(b)) - {'IMEI'}: return True
     x, y = ({M.kok(w) for w in M.sozcuk(t)} for t in (a, b))
     return len(x & y) >= 3 and len(x & y) / max(1, min(len(x), len(y))) >= .5
 
 def sosyal_konu(t):
     t = HU.kat(t)
+    if re.search(r'\bimei\b|\bbtk\b', t) and re.search(r'\b(?:bir|1) yil|365 gun|sebeke baglantisi|kullanilmayan|yedek tut', t): return 'imei-inaktif'
+    if re.search(r'\basgari ucret tarifesi', t): return ''
     for ad, rx in (('akaryakit', r'\b(?:motorin|benzin|akaryakit)'), ('altin', r'\bgram altin|\baltin fiyat'), ('asgari', r'\basgari ucret'), ('emekli', r'\bemekli'), ('cokme', r'\benkaz|\bbina\w* .{0,20}cok|\bcoken bina'), ('deprem', r'\bdeprem')):
         if re.search(rx, t): return ad
     return ''
@@ -2191,13 +2254,23 @@ def sosyal_neden(c, t, cep, simdi):
     return ' · '.join((out + ['%d bağımsız kaynak' % c['kb']])[:3])
 
 def sosyal_sec(adaylar, sinir=SOSYAL_SINIR):
-    """Puan sırasını korur; aynı gelişmeyi ve aynı markanın üçüncü haberini listeye almaz."""
-    out, marka = [], Counter()
-    for p, c, k in sorted(adaylar, key=lambda x: -x[0]):
-        mk = canon_bul(c['t']) & MARKA
-        if any(sosyal_ayni(c['t'], x['t']) for x in out) or any(marka[m] >= 2 for m in mk): continue
-        marka.update(mk); out.append(k)
-        if len(out) == sinir: break
+    """İlk altıda aynı başlığa veya markaya yığılmadan uygun kalanları puan sırasıyla ekle."""
+    out, marka, alan = [], Counter(), Counter()
+    kalan = sorted(adaylar, key=lambda x: (-x[0], -x[1]['son'], x[1]['id']))
+    # Gündem seçkisinde "cebe dokunuyor" farklı alanları kapsar, bu rozete konu kotası uygulama.
+    for sira, kota in ((3, 1), (MASA_N, 2), (sinir, sinir)):
+        sonra = []
+        for i, (_, c, k) in enumerate(kalan):
+            if len(out) >= sira:
+                sonra.extend(kalan[i:]); break
+            et = k['etiket']
+            if alan[et] >= kota and et != 'Cebe dokunuyor':
+                sonra.append(kalan[i]); continue
+            mk = canon_bul(c['t']) & MARKA
+            if any(sosyal_ayni(c['t'], x['t']) for x in out) or any(marka[m] >= 2 for m in mk): continue
+            marka.update(mk); alan[et] += 1; out.append(k)
+            if len(out) == sinir: return out
+        kalan = sonra
     return out
 
 def sosyal_uret(cikti, simdi, generated):
@@ -2209,6 +2282,9 @@ def sosyal_uret(cikti, simdi, generated):
                  ks=c['ks'], kb=c['kb'], ilk=c['ilk'], son=c['son'], alanlar=c['alanlar'],
                  kaynaklar=c['kaynaklar'][:6], kanit=c['kanit'], etiket=etiket, neden=neden, og=c['og'][:6], farkli=c['farkli'][:3])
         if hassas: d['hassas'] = 1
+        if sosyal_belirsiz(c['t']): d['belirsiz'] = 1
+        rakam = sosyal_rakam_farki(c['t'], d['og'])
+        if rakam: d['rakam_farki'] = rakam
         return d
     tt_aday, og_aday = [], []
     for c, og, bas in cikti:
@@ -2216,28 +2292,29 @@ def sosyal_uret(cikti, simdi, generated):
         if c['elen'] or c['kb'] < 2 or (simdi - c['son']) > 48 * 3600 or c['dil'] not in ('tr', 'en') or SOSYAL_RED.search(t): continue
         al = set(c['alanlar']); id_kat, id_p = iddiali_bul(t, c['alanlar'])
         taze = math.exp(-(simdi - c['son']) / 3600 / 16)
-        spor = bool(SOSYAL_SPOR.search(t)); cep = bool(SOSYAL_CEP.search(t)); hassas = bool(HASSAS.search(t))
+        spor = bool(SOSYAL_SPOR.search(t)); cep = sosyal_cep(t); hassas = bool(HASSAS.search(t))
         kapsam = 9 * math.log2(1 + min(c['kb'], 24)) + 1.5 * min(c['h6'], 12)     # 36 site ile 12 site arasındaki fark konuyu tek başına belirlemesin
-        tekno = bool(KURAL['tekno_guclu'].search(t) or KURAL['yz_guclu'].search(t) or KURAL['oyun_guclu'].search(t) or KURAL['oto_guclu'].search(t)
-                     or KURAL['siber'].search(t) or KURAL['savunma_guclu'].search(t))
-        if (al & TT_ALAN) and (tekno or (c.get('_uzman') and 'bilim' in al)) and not spor and not hassas:
+        et = sosyal_teknoloji(t, al, c.get('_uzman')) if al & TT_ALAN else ''
+        etki = 14 if SOSYAL_EYLEM.search(t) else 0
+        if et and not spor and not hassas:
             if KURUMSAL_B2B.search(t) and not SOSYAL_ETKI.search(t) and not TURKIYE.search(t): continue
-            p = (kapsam + (14 if SOSYAL_ETKI.search(t) else 0) + (8 if TURKIYE.search(t) else 0) + (6 if c['n_tr'] else 0)
+            p = (kapsam + etki + (14 if SOSYAL_ETKI.search(t) else 0) + (8 if TURKIYE.search(t) else 0) + (6 if c['n_tr'] else 0)
                  + (4 if c.get('_uzman') else 0) + id_p * .8 - (16 if SOSYAL_KURUMSAL.search(t) else 0)) * taze
             if c['dil'] != 'tr': p *= .8
-            et = ('Güvenlik' if KURAL['siber'].search(t) else 'Yapay zekâ' if KURAL['yz_guclu'].search(t) else 'Savunma' if KURAL['savunma_guclu'].search(t)
-                  else 'Oyun' if KURAL['oyun_guclu'].search(t) else 'Telefon ve uygulama' if SOSYAL_ETKI.search(t)
-                  else 'Otomobil' if KURAL['oto_guclu'].search(t) else 'Bilim' if 'bilim' in al else 'Teknoloji')
+            if sosyal_belirsiz(t): p *= .72
             tt_aday.append((p, c, kart(c, et, sosyal_neden(c, t, False, simdi), hassas)))
             continue
         if (al & OG_ALAN) and c['dil'] == 'tr' and not spor:
+            if SOSYAL_YEREL.search(t) and not SOSYAL_SOMUT.search(t): continue
+            if 'siyaset' in al and SOSYAL_SOYLEM.search(t) and not (cep or SOSYAL_SOMUT.search(t) or etki or SOSYAL_ACIL.search(t)): continue
             huk = 'hukuk' in id_kat; acil = bool(SOSYAL_ACIL.search(t))
             if c['kb'] < (2 if cep or huk or acil else 5): continue
             if any(ad in c.get('_ceza', ()) for ad in ('magazin itirafi/polemik', 'rutin siyasi demeç/polemik', 'tekil trafik/kaza/asayiş', 'magazin dedikodusu')): continue
             if KURAL['eglence_guclu'].search(t) and not cep: continue
             dis = bool(YABANCI_ISARET.search(t)) and not TURKIYE.search(t)
-            p = (kapsam + (18 if cep else 0) + (6 if huk else 0) + (10 if acil else 0) + id_p * .8 - (10 if dis else 0) - (12 if SOSYAL_KURUMSAL.search(t) else 0)) * taze
+            p = (kapsam + etki + (18 if cep else 0) + (6 if huk else 0) + (10 if acil else 0) + id_p * .8 - (10 if dis else 0) - (12 if SOSYAL_KURUMSAL.search(t) else 0)) * taze
             et = 'Cebe dokunuyor' if cep else 'Afet ve sağlık' if acil else 'Dünya' if dis else 'Hukuk' if huk else 'Ekonomi' if 'ekonomi' in al and 'siyaset' not in al else 'Türkiye'
+            if sosyal_belirsiz(t): p *= .82
             og_aday.append((p, c, kart(c, et, sosyal_neden(c, t, cep, simdi), hassas)))
     return dict(generated=generated, techturco=sosyal_sec(tt_aday), okangundem=sosyal_sec(og_aday))
 
@@ -2260,7 +2337,6 @@ def paylasim_kapaklari(cikti):
     return parcalar
 
 
-MASA_N = 6
 def haber_izi(og, simdi):
     """Konuyu yazan her haberin kaç dakika önce yayımlandığı (yeniden eskiye). Arayüz bunu zaman çizgisinde nokta olarak çizer."""
     return sorted(max(0, int((simdi - o['z']) // 60)) for o in og)
