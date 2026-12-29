@@ -58,7 +58,7 @@ class IsAkisi(unittest.TestCase):
         listeler = [re.findall(r'site/(\S+\.json)', b) for b in re.findall(r'path: \|\n((?: {12}site/\S+\n)+)', Y)]
         self.assertEqual(listeler, [D.DOSYALAR, D.DOSYALAR])      # geri yükleme ve kaydetme: liste farklıysa önbellek hiç bulunmaz
     def test_sira(self):
-        sira = ['actions/cache/restore', 'python tools/durum.py', 'run: python fetch_feeds.py', 'tests.test_cikti', 'actions/cache/save', 'upload-pages-artifact']
+        sira = ['actions/cache/restore', 'python tools/durum.py', 'run: python fetch_feeds.py', 'tests.test_cikti', 'actions/cache/save', 'upload-pages-artifact', 'git rm -r -q --cached site']
         konum = [Y.index(x) for x in sira]; self.assertEqual(konum, sorted(konum))
     def test_site_gitte_degil(self):
         self.assertIn('site/', open(os.path.join(KOK, '.gitignore'), encoding='utf-8').read().split('\n')); self.assertNotIn('git add site', Y)

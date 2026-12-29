@@ -83,10 +83,15 @@ jobs:
             site/kisisel/piril/kaynak-durum.json
             site/kisisel/piril/gorsel.json
           key: durum-${{ github.run_id }}-${{ github.run_attempt }}
+      # Yayın paketi bu işte, doğrulanmış çıktıdan üretilir (yeniden hesaplama yok, git geçmişi şişmez).
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: site }
       # Normal turda commit atılmaz. İki istisna:
       # 1) Geçiş: site/ hâlâ git'te izleniyorsa bir kez izlemeden çıkarılır (dosyalar yayın paketinde kalır).
       # 2) GitHub, 60 gün hareketsiz açık depoda cron'u kapatır; son commit 45 günden eskiyse küçük bir tarih dosyası yazılır.
+      # Yayın paketinden SONRA gelmeli: rebase, izlemeden çıkarılan site/ dosyalarını diskten siler (denendi). Başarısızsa yayın durmaz, sonraki tur yine dener.
       - name: Gerekirse git bakımı
+        continue-on-error: true
         run: |
           git config user.name "akis-bot"
           git config user.email "akis-bot@users.noreply.github.com"
@@ -108,9 +113,6 @@ jobs:
             done
             exit 1
           fi
-      # Yayın paketi bu işte, doğrulanmış çıktıdan üretilir (yeniden hesaplama yok, git geçmişi şişmez).
-      - uses: actions/upload-pages-artifact@v3
-        with: { path: site }
   deploy:
     needs: refresh
     runs-on: ubuntu-latest

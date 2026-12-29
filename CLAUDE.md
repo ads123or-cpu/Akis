@@ -15,21 +15,27 @@ Okan'ın haber merkezi: ~770 RSS kaynağı, çok dilli kümeleme, 12 çalışma 
 
 ## Çalıştırma ve test
 - Testler: `python3 -m unittest discover -s tests -t .` (ağsız, birkaç saniye). Kapı testleri: `tests.test_sozlesme tests.test_cikti`.
-- Yerel üretim: yukarıdaki sırayla betikleri çalıştır, sonra `python3 tools/yerel_sunucu.py` (port 8765).
+- Yerel üretim: önce `python3 tools/durum.py` (önceki durumu canlıdan indirir), sonra yukarıdaki sırayla betikleri çalıştır, sonra `python3 tools/yerel_sunucu.py` (port 8765).
 - Ekran/ölçüm: `node tools/ekran.mjs ekran <klasör> '<iş-json>'`, `node tools/ekran.mjs olcum`. Canlı için `TABAN=https://ads123or-cpu.github.io/Akis`. Masa 1440 px (asıl), telefon 390 px.
 - Yeni kaynak: `tools/kaynak_test.py` ile sına, sonra `sources.json`.
 
 ## Yayın
-`main`'e push = canlı (push, workflow'u tetikler). **Push Okan'a sorulmadan yapılmaz.** Bot her turda `site/` altına commit atar; push'tan önce `git pull --ff-only`.
+`main`'e push = canlı (push, workflow'u tetikler). **Push Okan'a sorulmadan yapılmaz.** Push'tan önce `git pull --ff-only`.
+
+## Turlar arası durum (29.12.2026)
+- `site/` git'te tutulmaz: bot her tur commit atarken depo 4,1 GB'a çıktı. Bot artık normal turda commit atmaz.
+- Önceki turun durumu (feeds, ETag, görsel, trend ve güncelleme geçmişi) Actions önbelleğinde taşınır; önbellek yoksa ya da eskiyse `tools/durum.py` canlı siteden alır. İkisi de yoksa tur bilerek durur, geçmiş boşla ezilmez. Bilerek sıfırdan başlamak: Actions'tan elle çalıştır, `sifirdan` işaretle.
+- Turdan tura saklanacak yeni dosya üç yere yazılır: `tools/durum.py` `DOSYALAR` ve `refresh.yml`'deki iki `path` listesi (`test_durum` denetler). Dosya canlıda henüz yoksa ilk tur "DURUM YOK" der: önce dosyayı üreten kodu yayınla, bir tur sonra listeye ekle.
+- Yayın paketi (`site/`) bu dosyaları içermeye devam eder; TechTurco paneli `/`, `masa.json`, `data/ozet.json`, `data/videolar.json`'u Pages adresinden okur, git'ten okumaz.
 
 ## Ortam gerçekleri
-- Yerel `site/data/` eski olabilir (git'e girmez); güncel veri canlı `data/*.json`.
+- Yerel `site/` eski olabilir (git'e girmez); güncel veri canlı `data/*.json`.
 - Yerelde erişilen kaynak Actions'tan erişilemeyebilir (403/429); kaynak durumu ilk turdan sonra canlı `data/kaynaklar.json`'da görülür.
 - `kume-<alan>.json` sınırı 1100 KB (test_cikti).
 - Kişisel ayarlar tarayıcıda (`akis2-ayar` vb. localStorage); anahtar adları değiştirilmez.
 
 ## Yapılmayacaklar
-- `site/` dosyaları stage edilmez/commitlenmez (bota ait).
+- `site/` dosyaları commitlenmez (`.gitignore`'da).
 - Kaynakların `cat` alanı yeniden adlandırılmaz (TechTurco paneli kullanır); `masa.py` davranışı ve `site/index.html` içindeki `id="snap"` bloğu bozulmaz.
 - ShiftDelete kaynak olarak kullanılmaz.
 - Geliştirici/kod haberi eklenmez (Okan istemiyor; kaynaklar `aktif:false`, başlık süzgeci `GELISTIRICI`).
