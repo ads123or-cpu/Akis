@@ -339,8 +339,8 @@ def retry_after(deger):
 # --- Devre kesici (27.10.2026) -----------------------------------------
 # X ve Reddit kaynaklari her turda 429 aliyordu; her tur yeniden istek atmak
 # sinirin surmesine yol aciyor ve tur suresini uzatiyordu. Kaynak durumu
-# site/kaynak-durum.json'da turlar arasi saklanir (is akisi site/ klasorunu
-# commit ediyor). 429 ya da ardisik 3 hatada kaynak bir sure atlanir:
+# site/kaynak-durum.json'da turlar arasi saklanir (Actions onbellegi,
+# tools/durum.py). 429 ya da ardisik 3 hatada kaynak bir sure atlanir:
 # min(2^(n-1) x 30 dk, 24 sa) + rastgele pay; Retry-After varsa o kullanilir.
 DURUM_DOSYASI = 'site/kaynak-durum.json'
 TABAN_DK = 30

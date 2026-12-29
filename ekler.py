@@ -5,7 +5,7 @@ from datetime import datetime
 import masa as M
 
 TECHTURCO = re.compile(r'tech\s?turco', re.I)   # Okan'ın kendi sitesi: kaynak olarak gösterilmez (23.12.2026)
-GECMIS = 'site/trend-gecmis.json'      # trendin ilk görüldüğü an, tepe hacmi, hacim serisi (commitlenir, küçük)
+GECMIS = 'site/trend-gecmis.json'      # trendin ilk görüldüğü an, tepe hacmi, hacim serisi (turlar arası: tools/durum.py)
 ESLESEN_ULKE = {'TR', 'US', 'GB'}
 ULKE_AD = {'TR': 'Türkiye', 'US': 'ABD', 'GB': 'Birleşik Krallık', 'DE': 'Almanya', 'FR': 'Fransa', 'JP': 'Japonya', 'KR': 'Güney Kore'}
 # Maç skoru ve hava durumu araması haber fırsatı değildir

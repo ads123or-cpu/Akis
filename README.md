@@ -21,6 +21,7 @@ Haber satırı, özet ve ayrıntıdan X veya Facebook taslağı açılır. Okan 
 |---|---|
 | `sources.json` | Kaynak listesi. Eski alanlar (`id,name,lang,cat,url,plat`) + `calisma, tip, ulke, oncelik, nitelik, aktif, dogrulama`. |
 | `fetch_feeds.py` | Kaynakları çeker: ETag/Last-Modified (304), zaman aşımı, devre kesici, spam ve ShiftDelete süzgeci, yanıt süresi. → `site/feeds.json`, `site/kaynak-durum.json` |
+| `tools/durum.py` | Turdan tura taşınan durum dosyaları: Actions önbelleği eksik ya da eskiyse canlı siteden tamamlar. `site/` git'te tutulmaz. |
 | `masa.py` | **Eski** kümeleme/Reels çıktısı (`site/masa.json`). TechTurco paneli okur; davranışı değişmedi. |
 | `ekler.py` | Google Trends (ht: alanları, `site/trend-gecmis.json` ile ilk görülme/tepe/seri, haber kümesiyle eşleştirme, "bizde yok") ve Güncelleme Radarı (ürün + güncelleme ifadesi aynı başlıkta yakın geçmeli). → `site/data/trendler.json`, `guncellemeler.json` |
 | `guncelleme.py` | Güncellemeleri sürüm başına toplar, 14 günlük geçmişi tutar (`site/guncelleme-gecmis.json`); tek başına çalışınca Xiaomi paketi, App Store ve Windows sürüm kayıtlarını okur → `site/data/surumler.json` |

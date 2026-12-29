@@ -10,7 +10,7 @@ import ekler as E
 import masa as M
 
 GECMIS = 'site/guncelleme-gecmis.json'
-RESMI = 'site/surumler.json'            # son iyi kopya (commitlenir); sayfa site/data/surumler.json'u okur
+RESMI = 'site/surumler.json'            # son iyi kopya (turlar arası: tools/durum.py); sayfa site/data/surumler.json'u okur
 GUN = 14
 YAYIN_TUR = ('guvenlik', 'yayinda', 'beta', 'paket', 'takvim')   # 'Yeni güncellemeler' listesi; özellik/arayüz/sızıntı ayrı durur
 # Bu uygulamalarda güncelleme, yeni özelliğin kendisidir (sürüm numarası haber olmaz)
