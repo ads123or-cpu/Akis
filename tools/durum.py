@@ -27,9 +27,15 @@ def indir(ad):
             time.sleep(2 * (i + 1))
 
 
-def dolu(ham):
-    try: return bool(json.loads(ham))
+def saglam(ad, ham):
+    """Yapısı geçerli mi? Görsel önbelleği ve haber listesi gerçekten boş olabilir (kaynaklar uzun süre yanıtsızsa);
+    boş diye reddedilirse zincir bir daha açılmaz. Geçmiş ve kaynak durumu dosyaları ise hiç boş üretilmez."""
+    try: j = json.loads(ham)
     except ValueError: return False
+    if not isinstance(j, dict): return False
+    if ad.endswith('gorsel.json'): return True
+    if ad.endswith('feeds.json'): return isinstance(j.get('feeds'), dict)
+    return bool(j)
 
 
 def an(ham):
@@ -44,7 +50,7 @@ def eldeki():
         try:
             with open(os.path.join(KOK, ad), 'rb') as f: ham = f.read()
         except OSError: continue
-        if dolu(ham): out[ad] = ham
+        if saglam(ad, ham): out[ad] = ham
     return out
 
 
@@ -62,7 +68,7 @@ def yukle():
     yeni = {}
     for ad in DOSYALAR:
         yeni[ad] = indir(ad)
-        if not dolu(yeni[ad]): raise RuntimeError(ad + ' canlı sitede boş ya da bozuk')
+        if not saglam(ad, yeni[ad]): raise RuntimeError(ad + ' canlı sitede boş ya da bozuk')
     for ad, ham in yeni.items():
         yol = os.path.join(KOK, ad); os.makedirs(os.path.dirname(yol), exist_ok=True)
         with open(yol, 'wb') as f: f.write(ham)

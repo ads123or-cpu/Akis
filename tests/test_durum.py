@@ -7,7 +7,7 @@ KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 Y = open(os.path.join(KOK, '.github', 'workflows', 'refresh.yml'), encoding='utf-8').read()
 
 
-def icerik(ad, saat): return json.dumps({'generated': '2026-12-29T%02d:00:00+00:00' % saat, 'ad': ad}).encode()
+def icerik(ad, saat): return json.dumps({'generated': '2026-12-29T%02d:00:00+00:00' % saat, 'ad': ad, 'feeds': {}}).encode()
 
 
 class Durum(unittest.TestCase):
@@ -47,6 +47,10 @@ class Durum(unittest.TestCase):
             else: self.canli['trend-gecmis.json'] = bozuk
             with self.assertRaises(RuntimeError): D.yukle()
             self.assertEqual(D.eldeki(), {})
+    def test_bos_gorsel_onbellegi_zinciri_durdurmaz(self):
+        self.canli['gorsel.json'] = b'{}'; self.assertEqual(D.yukle(), 'canli'); self.assertEqual(D.yukle(), 'eldeki')
+    def test_yanlis_yapi_reddedilir(self):
+        for ad, ham in (('feeds.json', b'{}'), ('kisisel/piril/feeds.json', b'{"feeds":[]}'), ('gorsel.json', b'[]'), ('kaynak-durum.json', b'{}')): self.assertFalse(D.saglam(ad, ham), ad)
     def test_komut_cikis_kodu(self):
         def cagir(*ek): return subprocess.run([sys.executable, os.path.join(KOK, 'tools', 'durum.py'), *ek], cwd=D.KOK, capture_output=True, text=True, env=dict(os.environ, AKIS_TABAN=D.TABAN))
         self.canli.pop('gorsel.json'); r = cagir(); self.assertEqual(r.returncode, 1); self.assertIn('DURUM YOK', r.stderr)
