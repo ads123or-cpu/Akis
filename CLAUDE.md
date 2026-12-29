@@ -59,6 +59,7 @@ Okan'ın haber merkezi: ~770 RSS kaynağı, çok dilli kümeleme, 12 çalışma 
 ## Seçim kuralları
 - **Yanlış giren ya da kaçan bir haber görülürse önce gerçek başlığı teste yaz, sonra kuralı değiştir** (`test_akis2`, `test_guncelleme`, `test_kesfet`, `test_ekler`).
 - **Kümeleme belirlenimcidir:** aday sıralarında eşitlik açıkça bozulur; `Counter.most_common` küme (set) dolaşımına bağlı kalır ve aynı veri her turda farklı kümelenir (`test_kumeleme_tohumdan_bagimsiz`).
+- **Türkçe-İngilizce köprüsü** (`dil_koprusu.py`, kümelemenin son geçişi): Türkçesi olan konu İngilizce başlıkla ayrı çıkmasın diye başlıklar ortak kavrama iner. Kaçan eşleşmede önce başlık çiftini `test_dil_koprusu`'ya yaz, sonra sözlüğe kavram ekle; eşikleri gevşetme.
 - Kaynak temizliği: `ISTENMEYEN_YAYINCI` ve `SPAM_BASLIK` (`akis2.py`), kümelemeden önce düşer. Yeni kaynakta `dogrulama` zorunlu; pasif kaynağa `pasif_neden` yazılır.
 - **Sosyal:** iki liste ayrık, en çok 24'er, marka başına en çok 2, aynı gelişme bir kez (`sosyal_ayni`). Gerekçe (`neden`) yalnız ölçülen ya da başlıkta görülen şeyi söyler; ölüm/saldırı `hassas:1`.
 - Zaman penceresi 168 saat (`SAAT`). `kume-<alan>.json` en önemli ~360 konu; eskiler `eski-<alan>-<a|b|c>.json` bantlarında, arayüz tembel yükler.

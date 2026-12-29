@@ -20,6 +20,7 @@ import teknoloji as T
 from reels_fikir import fikir_bul
 import ekler as E  # Akış 3: Google Trends ve Güncelleme Radarı
 import guncelleme as G  # sürüm grupları ve güncelleme geçmişi
+import dil_koprusu as D  # aynı olayın Türkçe ve İngilizce konuları
 import kesfet as K  # Keşfet: sıra dışı haberler ve platform akışları
 import masa as M   # sozcuk/kok yardımcıları ve STOP listesi eski hattan alınır
 import hesap_uyum as HU   # Reels: @okangulesofficial'in ölçülmüş sonuçlarına göre konu uyumu
@@ -693,9 +694,9 @@ def surum_notu_ayir(kumeler):
     return out
 
 def kumele_akis(ogeler, havuz=None):
-    """Akış kümelemesi: kumele_tam (masa ile ortak iki geçiş) + ad çifti geçişi; sürüm notları birbirine karışmaz."""
+    """Akış kümelemesi: kumele_tam (masa ile ortak iki geçiş) + ad çifti geçişi + Türkçe-İngilizce köprüsü; sürüm notları birbirine karışmaz."""
     if havuz is None: havuz = ozel_ad_havuzu([o['t'] for o in ogeler])
-    return surum_notu_ayir(birlestir_akis(kumele_tam(ogeler), havuz))
+    return surum_notu_ayir(D.birlestir(birlestir_akis(kumele_tam(ogeler), havuz), lambda t: adlar(t, havuz)))
 
 def bagimsiz_say(og):
     """Bağımsız doğrulama sayısı: kurum başına 1; ajans kopyaları ve aynı bültenden türeyenler ilk yayıncıyla bir sayılır.
